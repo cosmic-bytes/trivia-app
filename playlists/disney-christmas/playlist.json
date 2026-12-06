@@ -1,0 +1,456 @@
+{
+  "id": "disney-christmas",
+  "title": "Disney Christmas",
+  "tracks": [
+    {
+      "itunes_id": 1440662601,
+      "title": "What's This?",
+      "artist": "Danny Elfman",
+      "year": 1993,
+      "audio_file": "audio/1440662601.m4a",
+      "art_file": "art/1440662601.jpg",
+      "title_distractors": [
+        "This Is Halloween",
+        "Making Christmas",
+        "Jack's Lament"
+      ],
+      "artist_distractors": [
+        "Alan Menken",
+        "Randy Newman",
+        "Hans Zimmer"
+      ]
+    },
+    {
+      "itunes_id": 1440662613,
+      "title": "Making Christmas",
+      "artist": "The Citizens of Halloween",
+      "year": 1993,
+      "audio_file": "audio/1440662613.m4a",
+      "art_file": "art/1440662613.jpg",
+      "title_distractors": [
+        "This Is Halloween",
+        "Kidnap the Sandy Claws",
+        "What's This?"
+      ],
+      "artist_distractors": [
+        "The Muppets",
+        "Oogie Boogie",
+        "Cast of Coco"
+      ]
+    },
+    {
+      "itunes_id": 1440778569,
+      "title": "One More Sleep 'til Christmas",
+      "artist": "Kermit the Frog",
+      "year": 1992,
+      "audio_file": "audio/1440778569.m4a",
+      "art_file": "art/1440778569.jpg",
+      "title_distractors": [
+        "It Feels Like Christmas",
+        "Bless Us All",
+        "The Rainbow Connection"
+      ],
+      "artist_distractors": [
+        "Jiminy Cricket",
+        "Olaf",
+        "Fozzie Bear"
+      ]
+    },
+    {
+      "itunes_id": 1440778925,
+      "title": "It Feels Like Christmas",
+      "artist": "The Muppets",
+      "year": 1992,
+      "audio_file": "audio/1440778925.m4a",
+      "art_file": "art/1440778925.jpg",
+      "title_distractors": [
+        "One More Sleep 'til Christmas",
+        "Marley and Marley",
+        "Scrooge"
+      ],
+      "artist_distractors": [
+        "Mickey Mouse & Friends",
+        "The Citizens of Halloween",
+        "The Cheetah Girls"
+      ]
+    },
+    {
+      "itunes_id": 1440633937,
+      "title": "When We're Together",
+      "artist": "Idina Menzel, Kristen Bell, Josh Gad & Jonathan Groff",
+      "year": 2017,
+      "audio_file": "audio/1440633937.m4a",
+      "art_file": "art/1440633937.jpg",
+      "title_distractors": [
+        "Ring in the Season",
+        "For the First Time in Forever",
+        "Love Is an Open Door"
+      ],
+      "artist_distractors": [
+        "Mandy Moore & Zachary Levi",
+        "Auli'i Cravalho & Dwayne Johnson",
+        "Stephanie Beatriz & Cast of Encanto"
+      ]
+    },
+    {
+      "itunes_id": 1440633681,
+      "title": "Ring in the Season",
+      "artist": "Kristen Bell, Idina Menzel & Josh Gad",
+      "year": 2017,
+      "audio_file": "audio/1440633681.m4a",
+      "art_file": "art/1440633681.jpg",
+      "title_distractors": [
+        "When We're Together",
+        "That Time of Year",
+        "Do You Want to Build a Snowman?"
+      ],
+      "artist_distractors": [
+        "Dove Cameron & Sofia Carson",
+        "Mandy Moore & Donna Murphy",
+        "Paige O'Hara & Angela Lansbury"
+      ]
+    },
+    {
+      "itunes_id": 1440633922,
+      "title": "That Time of Year",
+      "artist": "Josh Gad",
+      "year": 2017,
+      "audio_file": "audio/1440633922.m4a",
+      "art_file": "art/1440633922.jpg",
+      "title_distractors": [
+        "In Summer",
+        "Ring in the Season",
+        "When I Am Older"
+      ],
+      "artist_distractors": [
+        "Jonathan Groff",
+        "Santino Fontana",
+        "Nathan Lane"
+      ]
+    },
+    {
+      "itunes_id": 1440626761,
+      "title": "Do You Want to Build a Snowman?",
+      "artist": "Kristen Bell, Agatha Lee Monn & Katie Lopez",
+      "year": 2013,
+      "audio_file": "audio/1440626761.m4a",
+      "art_file": "art/1440626761.jpg",
+      "title_distractors": [
+        "For the First Time in Forever",
+        "Let It Go",
+        "Love Is an Open Door"
+      ],
+      "artist_distractors": [
+        "Idina Menzel & Evan Rachel Wood",
+        "Mandy Moore & Grace Kaufman",
+        "Anika Noni Rose & Jennifer Cody"
+      ]
+    },
+    {
+      "itunes_id": 1582554817,
+      "title": "As Long As There's Christmas",
+      "artist": "Paige O'Hara, Jerry Orbach, Angela Lansbury, David Ogden Stiers & Bernadette Peters",
+      "year": 1997,
+      "audio_file": "audio/1582554817.m4a",
+      "art_file": "art/1582554817.jpg",
+      "title_distractors": [
+        "Stories",
+        "Be Our Guest",
+        "Human Again"
+      ],
+      "artist_distractors": [
+        "Brad Kane & Lea Salonga",
+        "Jodi Benson & Samuel E. Wright",
+        "Susan Egan & Roger Bart"
+      ]
+    },
+    {
+      "itunes_id": 1443080374,
+      "title": "God Bless Us Everyone",
+      "artist": "Andrea Bocelli",
+      "year": 2009,
+      "audio_file": "audio/1443080374.m4a",
+      "art_file": "art/1443080374.jpg",
+      "title_distractors": [
+        "When You Wish Upon a Star",
+        "Someday at Christmas",
+        "Auld Lang Syne"
+      ],
+      "artist_distractors": [
+        "Josh Groban",
+        "Michael Bublé",
+        "Peabo Bryson"
+      ]
+    },
+    {
+      "itunes_id": 1442918866,
+      "title": "Christmas Is Starting Now",
+      "artist": "Big Bad Voodoo Daddy",
+      "year": 2009,
+      "audio_file": "audio/1442918866.m4a",
+      "art_file": "art/1442918866.jpg",
+      "title_distractors": [
+        "Winter Vacation",
+        "Gitchee Gitchee Goo",
+        "What Does He Want?"
+      ],
+      "artist_distractors": [
+        "Bowling for Soup",
+        "They Might Be Giants",
+        "The Brian Setzer Orchestra"
+      ]
+    },
+    {
+      "itunes_id": 1443640296,
+      "title": "From All of Us to All of You",
+      "artist": "Jiminy Cricket",
+      "year": 1958,
+      "audio_file": "audio/1443640296.m4a",
+      "art_file": "art/1443640296.jpg",
+      "title_distractors": [
+        "When You Wish Upon a Star",
+        "Give a Little Whistle",
+        "A Very Merry Unbirthday"
+      ],
+      "artist_distractors": [
+        "Kermit the Frog",
+        "Mary Poppins",
+        "Pinocchio"
+      ]
+    },
+    {
+      "itunes_id": 1482519607,
+      "title": "Twelve Days of Christmas",
+      "artist": "John Denver & The Muppets",
+      "year": 1979,
+      "audio_file": "audio/1482519607.m4a",
+      "art_file": "art/1482519607.jpg",
+      "title_distractors": [
+        "A Baby Just Like You",
+        "We Wish You a Merry Christmas",
+        "The Peace Carol"
+      ],
+      "artist_distractors": [
+        "Bing Crosby & The Andrews Sisters",
+        "Burl Ives & Mickey Mouse",
+        "Andy Williams & Kermit the Frog"
+      ]
+    },
+    {
+      "itunes_id": 1442605845,
+      "title": "Rockin' Around the Christmas Tree",
+      "artist": "Miley Cyrus",
+      "year": 2007,
+      "audio_file": "audio/1442605845.m4a",
+      "art_file": "art/1442605845.jpg",
+      "title_distractors": [
+        "Jingle Bell Rock",
+        "Winter Wonderland",
+        "Santa Claus Is Comin' to Town"
+      ],
+      "artist_distractors": [
+        "Selena Gomez",
+        "Demi Lovato",
+        "Hilary Duff"
+      ]
+    },
+    {
+      "itunes_id": 1490158669,
+      "title": "Santa Claus Lane",
+      "artist": "Hilary Duff",
+      "year": 2002,
+      "audio_file": "audio/1490158669.m4a",
+      "art_file": "art/1490158669.jpg",
+      "title_distractors": [
+        "Tell Me a Story",
+        "What Christmas Should Be",
+        "Come Clean"
+      ],
+      "artist_distractors": [
+        "Lindsay Lohan",
+        "Raven-Symoné",
+        "Aly & AJ"
+      ]
+    },
+    {
+      "itunes_id": 1445880840,
+      "title": "Greatest Time of Year",
+      "artist": "Aly & AJ",
+      "year": 2006,
+      "audio_file": "audio/1445880840.m4a",
+      "art_file": "art/1445880840.jpg",
+      "title_distractors": [
+        "Rush",
+        "Deck the Halls",
+        "The First Noel"
+      ],
+      "artist_distractors": [
+        "The Veronicas",
+        "Hilary Duff",
+        "Ashley Tisdale"
+      ]
+    },
+    {
+      "itunes_id": 1769241014,
+      "title": "Wonderful Christmastime",
+      "artist": "Demi Lovato",
+      "year": 2008,
+      "audio_file": "audio/1769241014.m4a",
+      "art_file": "art/1769241014.jpg",
+      "title_distractors": [
+        "This Is Me",
+        "This Christmas",
+        "Have Yourself a Merry Little Christmas"
+      ],
+      "artist_distractors": [
+        "Miley Cyrus",
+        "Selena Gomez",
+        "Vanessa Hudgens"
+      ]
+    },
+    {
+      "itunes_id": 1445880310,
+      "title": "Girl of My Dreams",
+      "artist": "Jonas Brothers",
+      "year": 2007,
+      "audio_file": "audio/1445880310.m4a",
+      "art_file": "art/1445880310.jpg",
+      "title_distractors": [
+        "Summertime Anthem",
+        "Year 3000",
+        "Burnin' Up"
+      ],
+      "artist_distractors": [
+        "Big Time Rush",
+        "Allstar Weekend",
+        "Ross Lynch"
+      ]
+    },
+    {
+      "itunes_id": 1445880825,
+      "title": "Last Christmas",
+      "artist": "Ashley Tisdale",
+      "year": 2007,
+      "audio_file": "audio/1445880825.m4a",
+      "art_file": "art/1445880825.jpg",
+      "title_distractors": [
+        "He Said She Said",
+        "All I Want for Christmas Is You",
+        "Santa Baby"
+      ],
+      "artist_distractors": [
+        "Vanessa Hudgens",
+        "Brenda Song",
+        "Hilary Duff"
+      ]
+    },
+    {
+      "itunes_id": 1769241013,
+      "title": "Winter Wonderland",
+      "artist": "Selena Gomez & The Scene",
+      "year": 2009,
+      "audio_file": "audio/1769241013.m4a",
+      "art_file": "art/1769241013.jpg",
+      "title_distractors": [
+        "Naturally",
+        "Let It Snow! Let It Snow! Let It Snow!",
+        "Sleigh Ride"
+      ],
+      "artist_distractors": [
+        "Demi Lovato",
+        "Miley Cyrus",
+        "Zendaya"
+      ]
+    },
+    {
+      "itunes_id": 1443868267,
+      "title": "Shake Santa Shake",
+      "artist": "Zendaya",
+      "year": 2012,
+      "audio_file": "audio/1443868267.m4a",
+      "art_file": "art/1443868267.jpg",
+      "title_distractors": [
+        "Replay",
+        "Christmas Soul",
+        "Jolly to the Core"
+      ],
+      "artist_distractors": [
+        "Bella Thorne",
+        "China Anne McClain",
+        "Bridgit Mendler"
+      ]
+    },
+    {
+      "itunes_id": 1443864838,
+      "title": "Cheetah-licious Christmas",
+      "artist": "The Cheetah Girls",
+      "year": 2005,
+      "audio_file": "audio/1443864838.m4a",
+      "art_file": "art/1443864838.jpg",
+      "title_distractors": [
+        "Five More Days 'til Christmas",
+        "Strut",
+        "Christmas in California"
+      ],
+      "artist_distractors": [
+        "Aly & AJ",
+        "Jump5",
+        "B5"
+      ]
+    },
+    {
+      "itunes_id": 1443071503,
+      "title": "Jolly to the Core",
+      "artist": "Dove Cameron, Sofia Carson, Cameron Boyce & Booboo Stewart",
+      "year": 2016,
+      "audio_file": "audio/1443071503.m4a",
+      "art_file": "art/1443071503.jpg",
+      "title_distractors": [
+        "Rotten to the Core",
+        "Ways to Be Wicked",
+        "Good Is the New Bad"
+      ],
+      "artist_distractors": [
+        "The Cast of Teen Beach Movie",
+        "The Cast of High School Musical",
+        "The Cast of Zombies"
+      ]
+    },
+    {
+      "itunes_id": 1444855779,
+      "title": "Silver Nights",
+      "artist": "Sabrina Carpenter",
+      "year": 2014,
+      "audio_file": "audio/1444855779.m4a",
+      "art_file": "art/1444855779.jpg",
+      "title_distractors": [
+        "Christmas the Whole Year Round",
+        "Eyes Wide Open",
+        "White Flag"
+      ],
+      "artist_distractors": [
+        "Dove Cameron",
+        "Olivia Holt",
+        "Laura Marano"
+      ]
+    },
+    {
+      "itunes_id": 1443868578,
+      "title": "My Song for You",
+      "artist": "Bridgit Mendler & Shane Harper",
+      "year": 2012,
+      "audio_file": "audio/1443868578.m4a",
+      "art_file": "art/1443868578.jpg",
+      "title_distractors": [
+        "Ready or Not",
+        "Hurricane",
+        "Deck the Halls"
+      ],
+      "artist_distractors": [
+        "Austin Moon & Ally Dawson",
+        "Olivia Holt & Luke Benward",
+        "Zendaya & Bella Thorne"
+      ]
+    }
+  ]
+}

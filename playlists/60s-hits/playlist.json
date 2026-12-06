@@ -1,0 +1,456 @@
+{
+  "id": "60s-hits",
+  "title": "60s Hits",
+  "tracks": [
+    {
+      "itunes_id": 1441164589,
+      "title": "Here Comes the Sun",
+      "artist": "The Beatles",
+      "year": 1969,
+      "audio_file": "audio/1441164589.m4a",
+      "art_file": "art/1441164589.jpg",
+      "title_distractors": [
+        "Hey Jude",
+        "Come Together",
+        "Twist and Shout"
+      ],
+      "artist_distractors": [
+        "The Rolling Stones",
+        "The Beach Boys",
+        "The Kinks"
+      ]
+    },
+    {
+      "itunes_id": 937107838,
+      "title": "Respect",
+      "artist": "Aretha Franklin",
+      "year": 1967,
+      "audio_file": "audio/937107838.m4a",
+      "art_file": "art/937107838.jpg",
+      "title_distractors": [
+        "(You Make Me Feel Like) A Natural Woman",
+        "I Say a Little Prayer",
+        "Chain of Fools"
+      ],
+      "artist_distractors": [
+        "Etta James",
+        "Diana Ross",
+        "Tina Turner"
+      ]
+    },
+    {
+      "itunes_id": 1440765093,
+      "title": "(I Can't Get No) Satisfaction",
+      "artist": "The Rolling Stones",
+      "year": 1965,
+      "audio_file": "audio/1440765093.m4a",
+      "art_file": "art/1440765093.jpg",
+      "title_distractors": [
+        "Paint It, Black",
+        "Jumpin' Jack Flash",
+        "Sympathy for the Devil"
+      ],
+      "artist_distractors": [
+        "The Beatles",
+        "The Who",
+        "The Animals"
+      ]
+    },
+    {
+      "itunes_id": 1442865074,
+      "title": "Good Vibrations",
+      "artist": "The Beach Boys",
+      "year": 1966,
+      "audio_file": "audio/1442865074.m4a",
+      "art_file": "art/1442865074.jpg",
+      "title_distractors": [
+        "Wouldn't It Be Nice",
+        "God Only Knows",
+        "California Girls"
+      ],
+      "artist_distractors": [
+        "The Four Seasons",
+        "The Byrds",
+        "The Turtles"
+      ]
+    },
+    {
+      "itunes_id": 1423301921,
+      "title": "My Girl",
+      "artist": "The Temptations",
+      "year": 1964,
+      "audio_file": "audio/1423301921.m4a",
+      "art_file": "art/1423301921.jpg",
+      "title_distractors": [
+        "Ain't Too Proud to Beg",
+        "Papa Was a Rollin' Stone",
+        "I Heard It Through the Grapevine"
+      ],
+      "artist_distractors": [
+        "Four Tops",
+        "Smokey Robinson & The Miracles",
+        "The Isley Brothers"
+      ]
+    },
+    {
+      "itunes_id": 738196409,
+      "title": "Stand by Me",
+      "artist": "Ben E. King",
+      "year": 1961,
+      "audio_file": "audio/738196409.m4a",
+      "art_file": "art/738196409.jpg",
+      "title_distractors": [
+        "Under the Boardwalk",
+        "Save the Last Dance for Me",
+        "A Change Is Gonna Come"
+      ],
+      "artist_distractors": [
+        "Sam Cooke",
+        "Otis Redding",
+        "Percy Sledge"
+      ]
+    },
+    {
+      "itunes_id": 420123652,
+      "title": "Be My Baby",
+      "artist": "The Ronettes",
+      "year": 1963,
+      "audio_file": "audio/420123652.m4a",
+      "art_file": "art/420123652.jpg",
+      "title_distractors": [
+        "Then He Kissed Me",
+        "Will You Love Me Tomorrow",
+        "Leader of the Pack"
+      ],
+      "artist_distractors": [
+        "The Crystals",
+        "The Shirelles",
+        "The Shangri-Las"
+      ]
+    },
+    {
+      "itunes_id": 1440803412,
+      "title": "Ain't No Mountain High Enough",
+      "artist": "Marvin Gaye & Tammi Terrell",
+      "year": 1967,
+      "audio_file": "audio/1440803412.m4a",
+      "art_file": "art/1440803412.jpg",
+      "title_distractors": [
+        "Ain't Nothing Like the Real Thing",
+        "I Heard It Through the Grapevine",
+        "You're All I Need to Get By"
+      ],
+      "artist_distractors": [
+        "Stevie Wonder",
+        "The Temptations",
+        "Martha & The Vandellas"
+      ]
+    },
+    {
+      "itunes_id": 1443094110,
+      "title": "You Can't Hurry Love",
+      "artist": "The Supremes",
+      "year": 1966,
+      "audio_file": "audio/1443094110.m4a",
+      "art_file": "art/1443094110.jpg",
+      "title_distractors": [
+        "Stop! In the Name of Love",
+        "Baby Love",
+        "Where Did Our Love Go"
+      ],
+      "artist_distractors": [
+        "Martha & The Vandellas",
+        "The Marvelettes",
+        "The Ronettes"
+      ]
+    },
+    {
+      "itunes_id": 1838782096,
+      "title": "Brown Eyed Girl",
+      "artist": "Van Morrison",
+      "year": 1967,
+      "audio_file": "audio/1838782096.m4a",
+      "art_file": "art/1838782096.jpg",
+      "title_distractors": [
+        "Moondance",
+        "Into the Mystic",
+        "Sweet Caroline"
+      ],
+      "artist_distractors": [
+        "Neil Diamond",
+        "Cat Stevens",
+        "Bob Dylan"
+      ]
+    },
+    {
+      "itunes_id": 1422721989,
+      "title": "Sweet Caroline",
+      "artist": "Neil Diamond",
+      "year": 1969,
+      "audio_file": "audio/1422721989.m4a",
+      "art_file": "art/1422721989.jpg",
+      "title_distractors": [
+        "Cracklin' Rosie",
+        "Cherry, Cherry",
+        "Brown Eyed Girl"
+      ],
+      "artist_distractors": [
+        "Van Morrison",
+        "Barry Manilow",
+        "Tom Jones"
+      ]
+    },
+    {
+      "itunes_id": 995809798,
+      "title": "(Sittin' On) The Dock of the Bay",
+      "artist": "Otis Redding",
+      "year": 1968,
+      "audio_file": "audio/995809798.m4a",
+      "art_file": "art/995809798.jpg",
+      "title_distractors": [
+        "Try a Little Tenderness",
+        "Stand by Me",
+        "These Arms of Mine"
+      ],
+      "artist_distractors": [
+        "Sam Cooke",
+        "Wilson Pickett",
+        "Al Green"
+      ]
+    },
+    {
+      "itunes_id": 872478306,
+      "title": "Oh, Pretty Woman",
+      "artist": "Roy Orbison",
+      "year": 1964,
+      "audio_file": "audio/872478306.m4a",
+      "art_file": "art/872478306.jpg",
+      "title_distractors": [
+        "Only the Lonely",
+        "Crying",
+        "In Dreams"
+      ],
+      "artist_distractors": [
+        "The Everly Brothers",
+        "Del Shannon",
+        "Johnny Cash"
+      ]
+    },
+    {
+      "itunes_id": 1440796325,
+      "title": "California Dreamin'",
+      "artist": "The Mamas & The Papas",
+      "year": 1965,
+      "audio_file": "audio/1440796325.m4a",
+      "art_file": "art/1440796325.jpg",
+      "title_distractors": [
+        "Monday, Monday",
+        "Dedicated to the One I Love",
+        "San Francisco"
+      ],
+      "artist_distractors": [
+        "The Byrds",
+        "Crosby, Stills & Nash",
+        "Simon & Garfunkel"
+      ]
+    },
+    {
+      "itunes_id": 176080628,
+      "title": "I'm a Believer",
+      "artist": "The Monkees",
+      "year": 1966,
+      "audio_file": "audio/176080628.m4a",
+      "art_file": "art/176080628.jpg",
+      "title_distractors": [
+        "Daydream Believer",
+        "Last Train to Clarksville",
+        "Happy Together"
+      ],
+      "artist_distractors": [
+        "The Turtles",
+        "The Hollies",
+        "The Beatles"
+      ]
+    },
+    {
+      "itunes_id": 1440950725,
+      "title": "Fortunate Son",
+      "artist": "Creedence Clearwater Revival",
+      "year": 1969,
+      "audio_file": "audio/1440950725.m4a",
+      "art_file": "art/1440950725.jpg",
+      "title_distractors": [
+        "Bad Moon Rising",
+        "Have You Ever Seen the Rain?",
+        "Proud Mary"
+      ],
+      "artist_distractors": [
+        "The Doors",
+        "Steppenwolf",
+        "Buffalo Springfield"
+      ]
+    },
+    {
+      "itunes_id": 1440912105,
+      "title": "I Want You Back",
+      "artist": "Jackson 5",
+      "year": 1969,
+      "audio_file": "audio/1440912105.m4a",
+      "art_file": "art/1440912105.jpg",
+      "title_distractors": [
+        "ABC",
+        "The Love You Save",
+        "I'll Be There"
+      ],
+      "artist_distractors": [
+        "The Temptations",
+        "Sly & The Family Stone",
+        "Stevie Wonder"
+      ]
+    },
+    {
+      "itunes_id": 1439430419,
+      "title": "Build Me Up Buttercup",
+      "artist": "The Foundations",
+      "year": 1968,
+      "audio_file": "audio/1439430419.m4a",
+      "art_file": "art/1439430419.jpg",
+      "title_distractors": [
+        "Baby, Now That I've Found You",
+        "Sugar, Sugar",
+        "My Girl"
+      ],
+      "artist_distractors": [
+        "Four Tops",
+        "The Spinners",
+        "The Drifters"
+      ]
+    },
+    {
+      "itunes_id": 257837972,
+      "title": "Son of a Preacher Man",
+      "artist": "Dusty Springfield",
+      "year": 1968,
+      "audio_file": "audio/257837972.m4a",
+      "art_file": "art/257837972.jpg",
+      "title_distractors": [
+        "You Don't Have to Say You Love Me",
+        "I Only Want to Be with You",
+        "Piece of My Heart"
+      ],
+      "artist_distractors": [
+        "Petula Clark",
+        "Aretha Franklin",
+        "Nancy Sinatra"
+      ]
+    },
+    {
+      "itunes_id": 214805381,
+      "title": "Sugar, Sugar",
+      "artist": "The Archies",
+      "year": 1969,
+      "audio_file": "audio/214805381.m4a",
+      "art_file": "art/214805381.jpg",
+      "title_distractors": [
+        "Build Me Up Buttercup",
+        "Daydream Believer",
+        "Happy Together"
+      ],
+      "artist_distractors": [
+        "The Monkees",
+        "Tommy James & The Shondells",
+        "The Partridge Family"
+      ]
+    },
+    {
+      "itunes_id": 1440492772,
+      "title": "Unchained Melody",
+      "artist": "The Righteous Brothers",
+      "year": 1965,
+      "audio_file": "audio/1440492772.m4a",
+      "art_file": "art/1440492772.jpg",
+      "title_distractors": [
+        "You've Lost That Lovin' Feelin'",
+        "Can't Help Falling in Love",
+        "When a Man Loves a Woman"
+      ],
+      "artist_distractors": [
+        "The Walker Brothers",
+        "Roy Orbison",
+        "The Everly Brothers"
+      ]
+    },
+    {
+      "itunes_id": 1440781975,
+      "title": "House of the Rising Sun",
+      "artist": "The Animals",
+      "year": 1964,
+      "audio_file": "audio/1440781975.m4a",
+      "art_file": "art/1440781975.jpg",
+      "title_distractors": [
+        "Paint It, Black",
+        "Light My Fire",
+        "For What It's Worth"
+      ],
+      "artist_distractors": [
+        "The Doors",
+        "The Yardbirds",
+        "The Kinks"
+      ]
+    },
+    {
+      "itunes_id": 79087150,
+      "title": "Happy Together",
+      "artist": "The Turtles",
+      "year": 1967,
+      "audio_file": "audio/79087150.m4a",
+      "art_file": "art/79087150.jpg",
+      "title_distractors": [
+        "Elenore",
+        "I'm a Believer",
+        "She'd Rather Be with Me"
+      ],
+      "artist_distractors": [
+        "The Monkees",
+        "The Association",
+        "The Lovin' Spoonful"
+      ]
+    },
+    {
+      "itunes_id": 203304387,
+      "title": "Mrs. Robinson",
+      "artist": "Simon & Garfunkel",
+      "year": 1968,
+      "audio_file": "audio/203304387.m4a",
+      "art_file": "art/203304387.jpg",
+      "title_distractors": [
+        "The Sound of Silence",
+        "Bridge Over Troubled Water",
+        "Cecilia"
+      ],
+      "artist_distractors": [
+        "Crosby, Stills & Nash",
+        "The Mamas & The Papas",
+        "The Byrds"
+      ]
+    },
+    {
+      "itunes_id": 1463251666,
+      "title": "I Got You (I Feel Good)",
+      "artist": "James Brown",
+      "year": 1965,
+      "audio_file": "audio/1463251666.m4a",
+      "art_file": "art/1463251666.jpg",
+      "title_distractors": [
+        "Papa's Got a Brand New Bag",
+        "Get Up Offa That Thing",
+        "Mustang Sally"
+      ],
+      "artist_distractors": [
+        "Wilson Pickett",
+        "Otis Redding",
+        "Stevie Wonder"
+      ]
+    }
+  ]
+}

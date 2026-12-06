@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music Trivia — Host Screen</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="host-layout" data-role="host">
+  <header class="host-header">
+    <div class="brand">
+      <div class="brand-icon">&#9835;</div>
+      <div>
+        <h1>Party Music Trivia</h1>
+        <span id="host-subline" class="pill">Lobby</span>
+      </div>
+    </div>
+
+    <div class="host-controls-bar">
+      <span id="host-conn-pill" class="pill live">Connected</span>
+      <div class="auto-advance-control">
+        <button id="btn-auto-advance" class="btn-secondary" type="button" aria-pressed="false">Auto-Next: Manual</button>
+        <select id="auto-advance-delay" class="select-compact hidden" aria-label="Auto-next delay">
+          <option value="15">15s</option>
+          <option value="20">20s</option>
+          <option value="25">25s</option>
+          <option value="30">30s</option>
+        </select>
+      </div>
+      <button id="btn-audio-unlock" class="btn-secondary hidden" type="button">Play Audio</button>
+      <button id="btn-mute" class="btn-secondary" type="button">Sound: On</button>
+      <button id="btn-end-game" class="btn-danger hidden" type="button">End Game</button>
+    </div>
+  </header>
+
+  <main class="host-main">
+    <!-- LOBBY VIEW -->
+    <section id="view-lobby" class="lobby-grid">
+      <div class="card">
+        <h2 class="section-title">Game Setup</h2>
+
+        <div class="field-group">
+          <label class="field-label" for="playlist-select">Playlist</label>
+          <select id="playlist-select" class="select-input"></select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="song-count-select">Number of Songs</label>
+          <select id="song-count-select" class="select-input"></select>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Question Mode</span>
+          <div class="mode-group" id="mode-group">
+            <button type="button" class="mode-btn" data-mode="title">Song Title</button>
+            <button type="button" class="mode-btn" data-mode="artist">Artist / Band</button>
+            <button type="button" class="mode-btn active" data-mode="mix">Random Mix</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="checkbox-row">
+            <input type="checkbox" id="shuffle-tracks" checked>
+            <span>Shuffle track order</span>
+          </label>
+        </div>
+
+        <button id="btn-start-game" class="btn-primary" type="button" style="width: 100%;">
+          Start Game
+        </button>
+        <p id="lobby-hint" style="margin-top: 0.85rem; color: var(--muted); font-size: 0.9rem;">
+          Players can scan the QR code to join before or during the game.
+        </p>
+      </div>
+
+      <div class="card qr-panel">
+        <h2 class="section-title" style="margin-bottom: 0.25rem;">Scan to Join on Your Phone</h2>
+        <div class="qr-frame">
+          <img src="/qr.png" alt="Join Game QR Code">
+        </div>
+        <div id="join-url-display" class="join-url">Loading join link...</div>
+
+        <div class="roster-header">
+          <span class="field-label" style="margin: 0;">Players in Lobby</span>
+          <span id="lobby-player-count" class="pill">0 joined</span>
+        </div>
+        <div id="lobby-players" class="player-chips"></div>
+      </div>
+    </section>
+
+    <!-- PLAYING VIEW -->
+    <section id="view-playing" class="playing-stage hidden">
+      <div class="card">
+        <div class="prompt-banner">
+          <div>
+            <div id="playing-kicker" class="prompt-kicker">Round 1 of 10</div>
+            <h2 id="playing-prompt" class="prompt-title">Name the Song Title</h2>
+          </div>
+          <div class="eq-badge">
+            <div class="eq-bars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <span id="audio-status-label">Playing 30s Clip</span>
+          </div>
+        </div>
+
+        <div class="timer-wrap" style="margin-top: 1.25rem;">
+          <div class="timer-track">
+            <div id="host-timer-fill" class="timer-fill"></div>
+          </div>
+          <div id="host-timer-text" class="timer-text">15.0s</div>
+        </div>
+      </div>
+
+      <div id="host-choices-grid" class="host-choices-grid"></div>
+
+      <div class="card playing-footer">
+        <div>
+          <span id="answered-progress" class="pill" style="margin-bottom: 0.5rem;">0 / 0 answered</span>
+          <div id="playing-players" class="player-chips"></div>
+        </div>
+        <button id="btn-reveal-now" class="btn-secondary" type="button">Reveal Now</button>
+      </div>
+    </section>
+
+    <!-- REVEAL VIEW -->
+    <section id="view-reveal" class="reveal-grid hidden">
+      <div class="card track-reveal-card">
+        <div class="track-hero">
+          <img id="reveal-art" class="album-art" src="" alt="Album Cover">
+          <div class="track-meta">
+            <div id="reveal-round-label" class="prompt-kicker">Round 1</div>
+            <h2 id="reveal-title">Track Title</h2>
+            <div id="reveal-artist" class="artist-name">Artist</div>
+            <span id="reveal-year" class="year-badge">2003</span>
+          </div>
+        </div>
+
+        <div id="reveal-fastest" class="fastest-callout hidden"></div>
+
+        <div>
+          <span class="field-label">Answer Breakdown</span>
+          <div id="reveal-choices" class="reveal-choices-summary"></div>
+        </div>
+      </div>
+
+      <div class="card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;">
+        <div>
+          <h2 class="section-title">Live Leaderboard</h2>
+          <div id="reveal-leaderboard" class="leaderboard-list"></div>
+        </div>
+        <button id="btn-next-round" class="btn-primary" type="button" style="width: 100%;">
+          Next Round
+        </button>
+      </div>
+    </section>
+
+    <!-- FINISHED VIEW -->
+    <section id="view-finished" class="podium-wrap hidden">
+      <h2 class="prompt-title">Final Results</h2>
+      <div id="final-podium" class="podium-cards"></div>
+      <div class="card" style="width: 100%; max-width: 720px;">
+        <h3 class="section-title">Full Standings</h3>
+        <div id="final-leaderboard" class="leaderboard-list"></div>
+      </div>
+      <button id="btn-back-lobby" class="btn-primary" type="button">Play Again (Back to Lobby)</button>
+    </section>
+  </main>
+
+  <audio id="host-audio" preload="auto"></audio>
+  <script src="/app.js"></script>
+</body>
+</html>

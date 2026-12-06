@@ -1,0 +1,456 @@
+{
+  "id": "70s-hits",
+  "title": "70s Hits",
+  "tracks": [
+    {
+      "itunes_id": 6781024437,
+      "title": "Bohemian Rhapsody",
+      "artist": "Queen",
+      "year": 1975,
+      "audio_file": "audio/6781024437.m4a",
+      "art_file": "art/6781024437.jpg",
+      "title_distractors": [
+        "Don't Stop Me Now",
+        "Somebody to Love",
+        "We Will Rock You"
+      ],
+      "artist_distractors": [
+        "David Bowie",
+        "Elton John",
+        "Electric Light Orchestra"
+      ]
+    },
+    {
+      "itunes_id": 1440900114,
+      "title": "Stayin' Alive",
+      "artist": "Bee Gees",
+      "year": 1977,
+      "audio_file": "audio/1440900114.m4a",
+      "art_file": "art/1440900114.jpg",
+      "title_distractors": [
+        "Night Fever",
+        "How Deep Is Your Love",
+        "More Than a Woman"
+      ],
+      "artist_distractors": [
+        "KC and the Sunshine Band",
+        "ABBA",
+        "Chic"
+      ]
+    },
+    {
+      "itunes_id": 1422648513,
+      "title": "Dancing Queen",
+      "artist": "ABBA",
+      "year": 1976,
+      "audio_file": "audio/1422648513.m4a",
+      "art_file": "art/1422648513.jpg",
+      "title_distractors": [
+        "Mamma Mia",
+        "Take a Chance on Me",
+        "Gimme! Gimme! Gimme!"
+      ],
+      "artist_distractors": [
+        "Bee Gees",
+        "Boney M.",
+        "Blondie"
+      ]
+    },
+    {
+      "itunes_id": 635770202,
+      "title": "Hotel California",
+      "artist": "Eagles",
+      "year": 1976,
+      "audio_file": "audio/635770202.m4a",
+      "art_file": "art/635770202.jpg",
+      "title_distractors": [
+        "Take It Easy",
+        "Desperado",
+        "Life in the Fast Lane"
+      ],
+      "artist_distractors": [
+        "Fleetwood Mac",
+        "America",
+        "Lynyrd Skynyrd"
+      ]
+    },
+    {
+      "itunes_id": 202272624,
+      "title": "Dreams",
+      "artist": "Fleetwood Mac",
+      "year": 1977,
+      "audio_file": "audio/202272624.m4a",
+      "art_file": "art/202272624.jpg",
+      "title_distractors": [
+        "Go Your Own Way",
+        "The Chain",
+        "Landslide"
+      ],
+      "artist_distractors": [
+        "Eagles",
+        "Heart",
+        "Stevie Nicks"
+      ]
+    },
+    {
+      "itunes_id": 1456623340,
+      "title": "September",
+      "artist": "Earth, Wind & Fire",
+      "year": 1978,
+      "audio_file": "audio/1456623340.m4a",
+      "art_file": "art/1456623340.jpg",
+      "title_distractors": [
+        "Boogie Wonderland",
+        "Let's Groove",
+        "Shining Star"
+      ],
+      "artist_distractors": [
+        "Kool & The Gang",
+        "Commodores",
+        "Chic"
+      ]
+    },
+    {
+      "itunes_id": 1440808985,
+      "title": "Superstition",
+      "artist": "Stevie Wonder",
+      "year": 1972,
+      "audio_file": "audio/1440808985.m4a",
+      "art_file": "art/1440808985.jpg",
+      "title_distractors": [
+        "Sir Duke",
+        "Signed, Sealed, Delivered (I'm Yours)",
+        "I Wish"
+      ],
+      "artist_distractors": [
+        "Marvin Gaye",
+        "Bill Withers",
+        "Earth, Wind & Fire"
+      ]
+    },
+    {
+      "itunes_id": 894170619,
+      "title": "Mr. Blue Sky",
+      "artist": "Electric Light Orchestra",
+      "year": 1977,
+      "audio_file": "audio/894170619.m4a",
+      "art_file": "art/894170619.jpg",
+      "title_distractors": [
+        "Evil Woman",
+        "Don't Bring Me Down",
+        "Telephone Line"
+      ],
+      "artist_distractors": [
+        "Queen",
+        "Supertramp",
+        "10cc"
+      ]
+    },
+    {
+      "itunes_id": 1443818368,
+      "title": "I Will Survive",
+      "artist": "Gloria Gaynor",
+      "year": 1978,
+      "audio_file": "audio/1443818368.m4a",
+      "art_file": "art/1443818368.jpg",
+      "title_distractors": [
+        "Hot Stuff",
+        "Last Dance",
+        "We Are Family"
+      ],
+      "artist_distractors": [
+        "Donna Summer",
+        "Diana Ross",
+        "Sister Sledge"
+      ]
+    },
+    {
+      "itunes_id": 1452863597,
+      "title": "Tiny Dancer",
+      "artist": "Elton John",
+      "year": 1971,
+      "audio_file": "audio/1452863597.m4a",
+      "art_file": "art/1452863597.jpg",
+      "title_distractors": [
+        "Rocket Man",
+        "Bennie and the Jets",
+        "Your Song"
+      ],
+      "artist_distractors": [
+        "Billy Joel",
+        "David Bowie",
+        "Rod Stewart"
+      ]
+    },
+    {
+      "itunes_id": 158815547,
+      "title": "Piano Man",
+      "artist": "Billy Joel",
+      "year": 1973,
+      "audio_file": "audio/158815547.m4a",
+      "art_file": "art/158815547.jpg",
+      "title_distractors": [
+        "Vienna",
+        "Movin' Out (Anthony's Song)",
+        "Just the Way You Are"
+      ],
+      "artist_distractors": [
+        "Elton John",
+        "Jackson Browne",
+        "Cat Stevens"
+      ]
+    },
+    {
+      "itunes_id": 913902137,
+      "title": "More Than a Feeling",
+      "artist": "Boston",
+      "year": 1976,
+      "audio_file": "audio/913902137.m4a",
+      "art_file": "art/913902137.jpg",
+      "title_distractors": [
+        "Peace of Mind",
+        "Carry On Wayward Son",
+        "Barracuda"
+      ],
+      "artist_distractors": [
+        "Kansas",
+        "Foreigner",
+        "Journey"
+      ]
+    },
+    {
+      "itunes_id": 1440895662,
+      "title": "YMCA",
+      "artist": "Village People",
+      "year": 1978,
+      "audio_file": "audio/1440895662.m4a",
+      "art_file": "art/1440895662.jpg",
+      "title_distractors": [
+        "Macho Man",
+        "In the Navy",
+        "Celebration"
+      ],
+      "artist_distractors": [
+        "KC and the Sunshine Band",
+        "Bee Gees",
+        "Boney M."
+      ]
+    },
+    {
+      "itunes_id": 391725484,
+      "title": "Lean on Me",
+      "artist": "Bill Withers",
+      "year": 1972,
+      "audio_file": "audio/391725484.m4a",
+      "art_file": "art/391725484.jpg",
+      "title_distractors": [
+        "Ain't No Sunshine",
+        "Lovely Day",
+        "Just the Two of Us"
+      ],
+      "artist_distractors": [
+        "Al Green",
+        "Stevie Wonder",
+        "Marvin Gaye"
+      ]
+    },
+    {
+      "itunes_id": 1440834619,
+      "title": "American Pie",
+      "artist": "Don McLean",
+      "year": 1971,
+      "audio_file": "audio/1440834619.m4a",
+      "art_file": "art/1440834619.jpg",
+      "title_distractors": [
+        "Vincent",
+        "Take Me Home, Country Roads",
+        "Horse with No Name"
+      ],
+      "artist_distractors": [
+        "Jim Croce",
+        "Cat Stevens",
+        "James Taylor"
+      ]
+    },
+    {
+      "itunes_id": 511074294,
+      "title": "Take Me Home, Country Roads",
+      "artist": "John Denver",
+      "year": 1971,
+      "audio_file": "audio/511074294.m4a",
+      "art_file": "art/511074294.jpg",
+      "title_distractors": [
+        "Rocky Mountain High",
+        "Annie's Song",
+        "Sunshine on My Shoulders"
+      ],
+      "artist_distractors": [
+        "James Taylor",
+        "Don McLean",
+        "Gordon Lightfoot"
+      ]
+    },
+    {
+      "itunes_id": 198226129,
+      "title": "Play That Funky Music",
+      "artist": "Wild Cherry",
+      "year": 1976,
+      "audio_file": "audio/198226129.m4a",
+      "art_file": "art/198226129.jpg",
+      "title_distractors": [
+        "Get Down Tonight",
+        "Le Freak",
+        "Brick House"
+      ],
+      "artist_distractors": [
+        "KC and the Sunshine Band",
+        "Commodores",
+        "Average White Band"
+      ]
+    },
+    {
+      "itunes_id": 197055097,
+      "title": "Come and Get Your Love",
+      "artist": "Redbone",
+      "year": 1974,
+      "audio_file": "audio/197055097.m4a",
+      "art_file": "art/197055097.jpg",
+      "title_distractors": [
+        "Hooked on a Feeling",
+        "Brandy (You're a Fine Girl)",
+        "Escape (The Piña Colada Song)"
+      ],
+      "artist_distractors": [
+        "Blue Swede",
+        "Looking Glass",
+        "Three Dog Night"
+      ]
+    },
+    {
+      "itunes_id": 924503377,
+      "title": "Hooked on a Feeling",
+      "artist": "Blue Swede",
+      "year": 1974,
+      "audio_file": "audio/924503377.m4a",
+      "art_file": "art/924503377.jpg",
+      "title_distractors": [
+        "Come and Get Your Love",
+        "Spirit in the Sky",
+        "Stuck in the Middle with You"
+      ],
+      "artist_distractors": [
+        "Redbone",
+        "B.J. Thomas",
+        "Stealers Wheel"
+      ]
+    },
+    {
+      "itunes_id": 1442990560,
+      "title": "Le Freak",
+      "artist": "Chic",
+      "year": 1978,
+      "audio_file": "audio/1442990560.m4a",
+      "art_file": "art/1442990560.jpg",
+      "title_distractors": [
+        "Good Times",
+        "We Are Family",
+        "September"
+      ],
+      "artist_distractors": [
+        "Sister Sledge",
+        "Earth, Wind & Fire",
+        "Kool & The Gang"
+      ]
+    },
+    {
+      "itunes_id": 1413948381,
+      "title": "Sweet Home Alabama",
+      "artist": "Lynyrd Skynyrd",
+      "year": 1974,
+      "audio_file": "audio/1413948381.m4a",
+      "art_file": "art/1413948381.jpg",
+      "title_distractors": [
+        "Free Bird",
+        "Simple Man",
+        "Ramblin' Man"
+      ],
+      "artist_distractors": [
+        "The Allman Brothers Band",
+        "Creedence Clearwater Revival",
+        "ZZ Top"
+      ]
+    },
+    {
+      "itunes_id": 580708280,
+      "title": "Immigrant Song",
+      "artist": "Led Zeppelin",
+      "year": 1970,
+      "audio_file": "audio/580708280.m4a",
+      "art_file": "art/580708280.jpg",
+      "title_distractors": [
+        "Stairway to Heaven",
+        "Whole Lotta Love",
+        "Black Dog"
+      ],
+      "artist_distractors": [
+        "Black Sabbath",
+        "Deep Purple",
+        "The Who"
+      ]
+    },
+    {
+      "itunes_id": 1045058681,
+      "title": "Born to Run",
+      "artist": "Bruce Springsteen",
+      "year": 1975,
+      "audio_file": "audio/1045058681.m4a",
+      "art_file": "art/1045058681.jpg",
+      "title_distractors": [
+        "Thunder Road",
+        "Dancing in the Dark",
+        "Hungry Heart"
+      ],
+      "artist_distractors": [
+        "Tom Petty",
+        "Bob Seger",
+        "Billy Joel"
+      ]
+    },
+    {
+      "itunes_id": 1440930363,
+      "title": "Heart of Glass",
+      "artist": "Blondie",
+      "year": 1978,
+      "audio_file": "audio/1440930363.m4a",
+      "art_file": "art/1440930363.jpg",
+      "title_distractors": [
+        "Call Me",
+        "One Way or Another",
+        "Rapture"
+      ],
+      "artist_distractors": [
+        "The Cars",
+        "Talking Heads",
+        "Pat Benatar"
+      ]
+    },
+    {
+      "itunes_id": 716268684,
+      "title": "My Sharona",
+      "artist": "The Knack",
+      "year": 1979,
+      "audio_file": "audio/716268684.m4a",
+      "art_file": "art/716268684.jpg",
+      "title_distractors": [
+        "Good Girls Don't",
+        "Just What I Needed",
+        "Surrender"
+      ],
+      "artist_distractors": [
+        "The Cars",
+        "Cheap Trick",
+        "Blondie"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,456 @@
+{
+  "id": "classic-christmas",
+  "title": "Classic Christmas",
+  "tracks": [
+    {
+      "itunes_id": 585972803,
+      "title": "All I Want for Christmas Is You",
+      "artist": "Mariah Carey",
+      "year": 1994,
+      "audio_file": "audio/585972803.m4a",
+      "art_file": "art/585972803.jpg",
+      "title_distractors": [
+        "Christmas (Baby Please Come Home)",
+        "Underneath the Tree",
+        "Santa Tell Me"
+      ],
+      "artist_distractors": [
+        "Whitney Houston",
+        "Céline Dion",
+        "Kelly Clarkson"
+      ]
+    },
+    {
+      "itunes_id": 202117984,
+      "title": "Last Christmas",
+      "artist": "Wham!",
+      "year": 1984,
+      "audio_file": "audio/202117984.m4a",
+      "art_file": "art/202117984.jpg",
+      "title_distractors": [
+        "Do They Know It's Christmas?",
+        "Driving Home for Christmas",
+        "Step Into Christmas"
+      ],
+      "artist_distractors": [
+        "Duran Duran",
+        "Culture Club",
+        "Tears for Fears"
+      ]
+    },
+    {
+      "itunes_id": 1768182689,
+      "title": "Jingle Bell Rock",
+      "artist": "Bobby Helms",
+      "year": 1957,
+      "audio_file": "audio/1768182689.m4a",
+      "art_file": "art/1768182689.jpg",
+      "title_distractors": [
+        "Rockin' Around the Christmas Tree",
+        "Run Rudolph Run",
+        "A Holly Jolly Christmas"
+      ],
+      "artist_distractors": [
+        "Chuck Berry",
+        "Gene Autry",
+        "Elvis Presley"
+      ]
+    },
+    {
+      "itunes_id": 1444032015,
+      "title": "Rockin' Around the Christmas Tree",
+      "artist": "Brenda Lee",
+      "year": 1958,
+      "audio_file": "audio/1444032015.m4a",
+      "art_file": "art/1444032015.jpg",
+      "title_distractors": [
+        "Jingle Bell Rock",
+        "Sleigh Ride",
+        "Santa Baby"
+      ],
+      "artist_distractors": [
+        "Connie Francis",
+        "Patsy Cline",
+        "The Ronettes"
+      ]
+    },
+    {
+      "itunes_id": 1452817821,
+      "title": "White Christmas",
+      "artist": "Bing Crosby",
+      "year": 1942,
+      "audio_file": "audio/1452817821.m4a",
+      "art_file": "art/1452817821.jpg",
+      "title_distractors": [
+        "Silver Bells",
+        "I'll Be Home for Christmas",
+        "Have Yourself a Merry Little Christmas"
+      ],
+      "artist_distractors": [
+        "Frank Sinatra",
+        "Perry Como",
+        "Dean Martin"
+      ]
+    },
+    {
+      "itunes_id": 171434594,
+      "title": "It's the Most Wonderful Time of the Year",
+      "artist": "Andy Williams",
+      "year": 1963,
+      "audio_file": "audio/171434594.m4a",
+      "art_file": "art/171434594.jpg",
+      "title_distractors": [
+        "It's Beginning to Look a Lot Like Christmas",
+        "Happy Holiday",
+        "Sleigh Ride"
+      ],
+      "artist_distractors": [
+        "Perry Como",
+        "Johnny Mathis",
+        "Tony Bennett"
+      ]
+    },
+    {
+      "itunes_id": 1435551062,
+      "title": "The Christmas Song (Chestnuts Roasting on an Open Fire)",
+      "artist": "Nat King Cole",
+      "year": 1946,
+      "audio_file": "audio/1435551062.m4a",
+      "art_file": "art/1435551062.jpg",
+      "title_distractors": [
+        "Have Yourself a Merry Little Christmas",
+        "Winter Wonderland",
+        "White Christmas"
+      ],
+      "artist_distractors": [
+        "Frank Sinatra",
+        "Sammy Davis Jr.",
+        "Bing Crosby"
+      ]
+    },
+    {
+      "itunes_id": 255615879,
+      "title": "Feliz Navidad",
+      "artist": "José Feliciano",
+      "year": 1970,
+      "audio_file": "audio/255615879.m4a",
+      "art_file": "art/255615879.jpg",
+      "title_distractors": [
+        "Mele Kalikimaka",
+        "Rudolph the Red-Nosed Reindeer",
+        "Little Drummer Boy"
+      ],
+      "artist_distractors": [
+        "Julio Iglesias",
+        "Ritchie Valens",
+        "Carlos Santana"
+      ]
+    },
+    {
+      "itunes_id": 724322860,
+      "title": "Let It Snow! Let It Snow! Let It Snow!",
+      "artist": "Dean Martin",
+      "year": 1959,
+      "audio_file": "audio/724322860.m4a",
+      "art_file": "art/724322860.jpg",
+      "title_distractors": [
+        "Baby, It's Cold Outside",
+        "Winter Wonderland",
+        "Marshmallow World"
+      ],
+      "artist_distractors": [
+        "Frank Sinatra",
+        "Bing Crosby",
+        "Andy Williams"
+      ]
+    },
+    {
+      "itunes_id": 1444213351,
+      "title": "A Holly Jolly Christmas",
+      "artist": "Burl Ives",
+      "year": 1964,
+      "audio_file": "audio/1444213351.m4a",
+      "art_file": "art/1444213351.jpg",
+      "title_distractors": [
+        "Rudolph the Red-Nosed Reindeer",
+        "Frosty the Snowman",
+        "Silver and Gold"
+      ],
+      "artist_distractors": [
+        "Gene Autry",
+        "Bobby Helms",
+        "Jimmy Durante"
+      ]
+    },
+    {
+      "itunes_id": 1742830149,
+      "title": "Santa Baby",
+      "artist": "Eartha Kitt",
+      "year": 1953,
+      "audio_file": "audio/1742830149.m4a",
+      "art_file": "art/1742830149.jpg",
+      "title_distractors": [
+        "All I Want for Christmas Is You",
+        "Sleigh Ride",
+        "Blue Christmas"
+      ],
+      "artist_distractors": [
+        "Ella Fitzgerald",
+        "Peggy Lee",
+        "Billie Holiday"
+      ]
+    },
+    {
+      "itunes_id": 1440953990,
+      "title": "Wonderful Christmastime",
+      "artist": "Paul McCartney",
+      "year": 1979,
+      "audio_file": "audio/1440953990.m4a",
+      "art_file": "art/1440953990.jpg",
+      "title_distractors": [
+        "Happy Xmas (War Is Over)",
+        "Step Into Christmas",
+        "Please Come Home for Christmas"
+      ],
+      "artist_distractors": [
+        "John Lennon",
+        "Elton John",
+        "George Harrison"
+      ]
+    },
+    {
+      "itunes_id": 676288368,
+      "title": "Blue Christmas",
+      "artist": "Elvis Presley",
+      "year": 1957,
+      "audio_file": "audio/676288368.m4a",
+      "art_file": "art/676288368.jpg",
+      "title_distractors": [
+        "Santa Bring My Baby Back (To Me)",
+        "Jingle Bell Rock",
+        "White Christmas"
+      ],
+      "artist_distractors": [
+        "Bobby Helms",
+        "Dean Martin",
+        "Chuck Berry"
+      ]
+    },
+    {
+      "itunes_id": 1443832242,
+      "title": "Run Rudolph Run",
+      "artist": "Chuck Berry",
+      "year": 1958,
+      "audio_file": "audio/1443832242.m4a",
+      "art_file": "art/1443832242.jpg",
+      "title_distractors": [
+        "Rockin' Around the Christmas Tree",
+        "Jingle Bell Rock",
+        "Little Saint Nick"
+      ],
+      "artist_distractors": [
+        "Elvis Presley",
+        "Bobby Helms",
+        "Little Richard"
+      ]
+    },
+    {
+      "itunes_id": 336037282,
+      "title": "Sleigh Ride",
+      "artist": "The Ronettes",
+      "year": 1963,
+      "audio_file": "audio/336037282.m4a",
+      "art_file": "art/336037282.jpg",
+      "title_distractors": [
+        "Frosty the Snowman",
+        "Christmas (Baby Please Come Home)",
+        "Rockin' Around the Christmas Tree"
+      ],
+      "artist_distractors": [
+        "The Crystals",
+        "Darlene Love",
+        "The Supremes"
+      ]
+    },
+    {
+      "itunes_id": 336037344,
+      "title": "Christmas (Baby Please Come Home)",
+      "artist": "Darlene Love",
+      "year": 1963,
+      "audio_file": "audio/336037344.m4a",
+      "art_file": "art/336037344.jpg",
+      "title_distractors": [
+        "Sleigh Ride",
+        "Marshmallow World",
+        "Santa Baby"
+      ],
+      "artist_distractors": [
+        "The Ronettes",
+        "Brenda Lee",
+        "Aretha Franklin"
+      ]
+    },
+    {
+      "itunes_id": 1440862453,
+      "title": "Have Yourself a Merry Little Christmas",
+      "artist": "Frank Sinatra",
+      "year": 1957,
+      "audio_file": "audio/1440862453.m4a",
+      "art_file": "art/1440862453.jpg",
+      "title_distractors": [
+        "The Christmas Waltz",
+        "I'll Be Home for Christmas",
+        "White Christmas"
+      ],
+      "artist_distractors": [
+        "Bing Crosby",
+        "Nat King Cole",
+        "Dean Martin"
+      ]
+    },
+    {
+      "itunes_id": 6821811875,
+      "title": "It's Beginning to Look a Lot Like Christmas",
+      "artist": "Perry Como",
+      "year": 1951,
+      "audio_file": "audio/6821811875.m4a",
+      "art_file": "art/6821811875.jpg",
+      "title_distractors": [
+        "Home for the Holidays",
+        "Silver Bells",
+        "It's the Most Wonderful Time of the Year"
+      ],
+      "artist_distractors": [
+        "Andy Williams",
+        "Bing Crosby",
+        "Johnny Mathis"
+      ]
+    },
+    {
+      "itunes_id": 200299291,
+      "title": "Rudolph the Red-Nosed Reindeer",
+      "artist": "Gene Autry",
+      "year": 1949,
+      "audio_file": "audio/200299291.m4a",
+      "art_file": "art/200299291.jpg",
+      "title_distractors": [
+        "Frosty the Snowman",
+        "Here Comes Santa Claus",
+        "A Holly Jolly Christmas"
+      ],
+      "artist_distractors": [
+        "Burl Ives",
+        "Bobby Helms",
+        "Bing Crosby"
+      ]
+    },
+    {
+      "itunes_id": 1527742022,
+      "title": "Happy Xmas (War Is Over)",
+      "artist": "John Lennon",
+      "year": 1971,
+      "audio_file": "audio/1527742022.m4a",
+      "art_file": "art/1527742022.jpg",
+      "title_distractors": [
+        "Wonderful Christmastime",
+        "Do They Know It's Christmas?",
+        "I Believe in Father Christmas"
+      ],
+      "artist_distractors": [
+        "Paul McCartney",
+        "George Harrison",
+        "Elton John"
+      ]
+    },
+    {
+      "itunes_id": 1484999360,
+      "title": "Step Into Christmas",
+      "artist": "Elton John",
+      "year": 1973,
+      "audio_file": "audio/1484999360.m4a",
+      "art_file": "art/1484999360.jpg",
+      "title_distractors": [
+        "Wonderful Christmastime",
+        "Last Christmas",
+        "Thank God It's Christmas"
+      ],
+      "artist_distractors": [
+        "Paul McCartney",
+        "Billy Joel",
+        "Queen"
+      ]
+    },
+    {
+      "itunes_id": 1445001424,
+      "title": "Do They Know It's Christmas?",
+      "artist": "Band Aid",
+      "year": 1984,
+      "audio_file": "audio/1445001424.m4a",
+      "art_file": "art/1445001424.jpg",
+      "title_distractors": [
+        "Last Christmas",
+        "Driving Home for Christmas",
+        "Merry Xmas Everybody"
+      ],
+      "artist_distractors": [
+        "Wham!",
+        "USA for Africa",
+        "Queen"
+      ]
+    },
+    {
+      "itunes_id": 299701862,
+      "title": "Santa Claus Is Comin' to Town",
+      "artist": "Bruce Springsteen",
+      "year": 1975,
+      "audio_file": "audio/299701862.m4a",
+      "art_file": "art/299701862.jpg",
+      "title_distractors": [
+        "Run Rudolph Run",
+        "Please Come Home for Christmas",
+        "Winter Wonderland"
+      ],
+      "artist_distractors": [
+        "Tom Petty",
+        "John Mellencamp",
+        "Bob Seger"
+      ]
+    },
+    {
+      "itunes_id": 1440856020,
+      "title": "Little Saint Nick",
+      "artist": "The Beach Boys",
+      "year": 1963,
+      "audio_file": "audio/1440856020.m4a",
+      "art_file": "art/1440856020.jpg",
+      "title_distractors": [
+        "The Man with All the Toys",
+        "Sleigh Ride",
+        "Run Rudolph Run"
+      ],
+      "artist_distractors": [
+        "The Four Seasons",
+        "Jan & Dean",
+        "The Beatles"
+      ]
+    },
+    {
+      "itunes_id": 635815759,
+      "title": "Please Come Home for Christmas",
+      "artist": "Eagles",
+      "year": 1978,
+      "audio_file": "audio/635815759.m4a",
+      "art_file": "art/635815759.jpg",
+      "title_distractors": [
+        "Blue Christmas",
+        "Merry Christmas Baby",
+        "Have Yourself a Merry Little Christmas"
+      ],
+      "artist_distractors": [
+        "Fleetwood Mac",
+        "Jackson Browne",
+        "Billy Joel"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,456 @@
+{
+  "id": "80s-hits",
+  "title": "80s Hits",
+  "tracks": [
+    {
+      "itunes_id": 269573364,
+      "title": "Billie Jean",
+      "artist": "Michael Jackson",
+      "year": 1982,
+      "audio_file": "audio/269573364.m4a",
+      "art_file": "art/269573364.jpg",
+      "title_distractors": [
+        "Beat It",
+        "Thriller",
+        "Smooth Criminal"
+      ],
+      "artist_distractors": [
+        "Prince",
+        "Lionel Richie",
+        "George Michael"
+      ]
+    },
+    {
+      "itunes_id": 380907765,
+      "title": "Take On Me",
+      "artist": "a-ha",
+      "year": 1985,
+      "audio_file": "audio/380907765.m4a",
+      "art_file": "art/380907765.jpg",
+      "title_distractors": [
+        "The Sun Always Shines on T.V.",
+        "Everybody Wants to Rule the World",
+        "Don't You (Forget About Me)"
+      ],
+      "artist_distractors": [
+        "Tears for Fears",
+        "Duran Duran",
+        "Depeche Mode"
+      ]
+    },
+    {
+      "itunes_id": 169003415,
+      "title": "Don't Stop Believin'",
+      "artist": "Journey",
+      "year": 1981,
+      "audio_file": "audio/169003415.m4a",
+      "art_file": "art/169003415.jpg",
+      "title_distractors": [
+        "Separate Ways (Worlds Apart)",
+        "Any Way You Want It",
+        "Faithfully"
+      ],
+      "artist_distractors": [
+        "Foreigner",
+        "REO Speedwagon",
+        "Boston"
+      ]
+    },
+    {
+      "itunes_id": 1422955211,
+      "title": "Livin' on a Prayer",
+      "artist": "Bon Jovi",
+      "year": 1986,
+      "audio_file": "audio/1422955211.m4a",
+      "art_file": "art/1422955211.jpg",
+      "title_distractors": [
+        "You Give Love a Bad Name",
+        "Wanted Dead or Alive",
+        "Pour Some Sugar on Me"
+      ],
+      "artist_distractors": [
+        "Def Leppard",
+        "Van Halen",
+        "Guns N' Roses"
+      ]
+    },
+    {
+      "itunes_id": 400603693,
+      "title": "Girls Just Want to Have Fun",
+      "artist": "Cyndi Lauper",
+      "year": 1983,
+      "audio_file": "audio/400603693.m4a",
+      "art_file": "art/400603693.jpg",
+      "title_distractors": [
+        "Time After Time",
+        "True Colors",
+        "Material Girl"
+      ],
+      "artist_distractors": [
+        "Madonna",
+        "Whitney Houston",
+        "Belinda Carlisle"
+      ]
+    },
+    {
+      "itunes_id": 1377813701,
+      "title": "Sweet Child O' Mine",
+      "artist": "Guns N' Roses",
+      "year": 1987,
+      "audio_file": "audio/1377813701.m4a",
+      "art_file": "art/1377813701.jpg",
+      "title_distractors": [
+        "Welcome to the Jungle",
+        "Paradise City",
+        "November Rain"
+      ],
+      "artist_distractors": [
+        "Aerosmith",
+        "Mötley Crüe",
+        "Def Leppard"
+      ]
+    },
+    {
+      "itunes_id": 840431935,
+      "title": "I Wanna Dance with Somebody (Who Loves Me)",
+      "artist": "Whitney Houston",
+      "year": 1987,
+      "audio_file": "audio/840431935.m4a",
+      "art_file": "art/840431935.jpg",
+      "title_distractors": [
+        "How Will I Know",
+        "Greatest Love of All",
+        "Holiday"
+      ],
+      "artist_distractors": [
+        "Madonna",
+        "Janet Jackson",
+        "Cyndi Lauper"
+      ]
+    },
+    {
+      "itunes_id": 185717604,
+      "title": "Africa",
+      "artist": "Toto",
+      "year": 1982,
+      "audio_file": "audio/185717604.m4a",
+      "art_file": "art/185717604.jpg",
+      "title_distractors": [
+        "Rosanna",
+        "Hold the Line",
+        "Down Under"
+      ],
+      "artist_distractors": [
+        "Men at Work",
+        "Foreigner",
+        "Hall & Oates"
+      ]
+    },
+    {
+      "itunes_id": 255966421,
+      "title": "Sweet Dreams (Are Made of This)",
+      "artist": "Eurythmics",
+      "year": 1983,
+      "audio_file": "audio/255966421.m4a",
+      "art_file": "art/255966421.jpg",
+      "title_distractors": [
+        "Here Comes the Rain Again",
+        "Tainted Love",
+        "Blue Monday"
+      ],
+      "artist_distractors": [
+        "Depeche Mode",
+        "Soft Cell",
+        "New Order"
+      ]
+    },
+    {
+      "itunes_id": 1440882897,
+      "title": "Every Breath You Take",
+      "artist": "The Police",
+      "year": 1983,
+      "audio_file": "audio/1440882897.m4a",
+      "art_file": "art/1440882897.jpg",
+      "title_distractors": [
+        "Roxanne",
+        "Message in a Bottle",
+        "With or Without You"
+      ],
+      "artist_distractors": [
+        "U2",
+        "Dire Straits",
+        "Phil Collins"
+      ]
+    },
+    {
+      "itunes_id": 83445997,
+      "title": "Like a Prayer",
+      "artist": "Madonna",
+      "year": 1989,
+      "audio_file": "audio/83445997.m4a",
+      "art_file": "art/83445997.jpg",
+      "title_distractors": [
+        "Material Girl",
+        "Like a Virgin",
+        "Into the Groove"
+      ],
+      "artist_distractors": [
+        "Cyndi Lauper",
+        "Whitney Houston",
+        "Janet Jackson"
+      ]
+    },
+    {
+      "itunes_id": 1229320478,
+      "title": "Purple Rain",
+      "artist": "Prince",
+      "year": 1984,
+      "audio_file": "audio/1229320478.m4a",
+      "art_file": "art/1229320478.jpg",
+      "title_distractors": [
+        "When Doves Cry",
+        "Kiss",
+        "1999"
+      ],
+      "artist_distractors": [
+        "Michael Jackson",
+        "Stevie Wonder",
+        "Lionel Richie"
+      ]
+    },
+    {
+      "itunes_id": 1559885421,
+      "title": "Never Gonna Give You Up",
+      "artist": "Rick Astley",
+      "year": 1987,
+      "audio_file": "audio/1559885421.m4a",
+      "art_file": "art/1559885421.jpg",
+      "title_distractors": [
+        "Together Forever",
+        "Wake Me Up Before You Go-Go",
+        "Karma Chameleon"
+      ],
+      "artist_distractors": [
+        "Wham!",
+        "George Michael",
+        "Culture Club"
+      ]
+    },
+    {
+      "itunes_id": 193084947,
+      "title": "Wake Me Up Before You Go-Go",
+      "artist": "Wham!",
+      "year": 1984,
+      "audio_file": "audio/193084947.m4a",
+      "art_file": "art/193084947.jpg",
+      "title_distractors": [
+        "Careless Whisper",
+        "Freedom",
+        "Never Gonna Give You Up"
+      ],
+      "artist_distractors": [
+        "Culture Club",
+        "Duran Duran",
+        "Rick Astley"
+      ]
+    },
+    {
+      "itunes_id": 254685026,
+      "title": "Eye of the Tiger",
+      "artist": "Survivor",
+      "year": 1982,
+      "audio_file": "audio/254685026.m4a",
+      "art_file": "art/254685026.jpg",
+      "title_distractors": [
+        "Burning Heart",
+        "The Final Countdown",
+        "Footloose"
+      ],
+      "artist_distractors": [
+        "Europe",
+        "Journey",
+        "Foreigner"
+      ]
+    },
+    {
+      "itunes_id": 1440813515,
+      "title": "Everybody Wants to Rule the World",
+      "artist": "Tears for Fears",
+      "year": 1985,
+      "audio_file": "audio/1440813515.m4a",
+      "art_file": "art/1440813515.jpg",
+      "title_distractors": [
+        "Shout",
+        "Head Over Heels",
+        "Take On Me"
+      ],
+      "artist_distractors": [
+        "Duran Duran",
+        "Simple Minds",
+        "a-ha"
+      ]
+    },
+    {
+      "itunes_id": 1443234133,
+      "title": "Don't You (Forget About Me)",
+      "artist": "Simple Minds",
+      "year": 1985,
+      "audio_file": "audio/1443234133.m4a",
+      "art_file": "art/1443234133.jpg",
+      "title_distractors": [
+        "Alive and Kicking",
+        "Everybody Wants to Rule the World",
+        "In Your Eyes"
+      ],
+      "artist_distractors": [
+        "Tears for Fears",
+        "INXS",
+        "The Psychedelic Furs"
+      ]
+    },
+    {
+      "itunes_id": 1490914106,
+      "title": "Come On Eileen",
+      "artist": "Dexys Midnight Runners",
+      "year": 1982,
+      "audio_file": "audio/1490914106.m4a",
+      "art_file": "art/1490914106.jpg",
+      "title_distractors": [
+        "Geno",
+        "I Melt with You",
+        "Down Under"
+      ],
+      "artist_distractors": [
+        "Madness",
+        "Modern English",
+        "Men at Work"
+      ]
+    },
+    {
+      "itunes_id": 1440823965,
+      "title": "Summer of '69",
+      "artist": "Bryan Adams",
+      "year": 1984,
+      "audio_file": "audio/1440823965.m4a",
+      "art_file": "art/1440823965.jpg",
+      "title_distractors": [
+        "Run to You",
+        "Heaven",
+        "Jessie's Girl"
+      ],
+      "artist_distractors": [
+        "John Mellencamp",
+        "Rick Springfield",
+        "Tom Petty"
+      ]
+    },
+    {
+      "itunes_id": 724214046,
+      "title": "Karma Chameleon",
+      "artist": "Culture Club",
+      "year": 1983,
+      "audio_file": "audio/724214046.m4a",
+      "art_file": "art/724214046.jpg",
+      "title_distractors": [
+        "Do You Really Want to Hurt Me",
+        "Time (Clock of the Heart)",
+        "Wake Me Up Before You Go-Go"
+      ],
+      "artist_distractors": [
+        "Wham!",
+        "Spandau Ballet",
+        "Duran Duran"
+      ]
+    },
+    {
+      "itunes_id": 1504111288,
+      "title": "Total Eclipse of the Heart",
+      "artist": "Bonnie Tyler",
+      "year": 1983,
+      "audio_file": "audio/1504111288.m4a",
+      "art_file": "art/1504111288.jpg",
+      "title_distractors": [
+        "Holding Out for a Hero",
+        "Alone",
+        "I Want to Know What Love Is"
+      ],
+      "artist_distractors": [
+        "Heart",
+        "Pat Benatar",
+        "Cyndi Lauper"
+      ]
+    },
+    {
+      "itunes_id": 1164757333,
+      "title": "Footloose",
+      "artist": "Kenny Loggins",
+      "year": 1984,
+      "audio_file": "audio/1164757333.m4a",
+      "art_file": "art/1164757333.jpg",
+      "title_distractors": [
+        "Danger Zone",
+        "I'm Alright",
+        "The Heat Is On"
+      ],
+      "artist_distractors": [
+        "Huey Lewis & The News",
+        "Billy Ocean",
+        "Glenn Frey"
+      ]
+    },
+    {
+      "itunes_id": 286005748,
+      "title": "Jessie's Girl",
+      "artist": "Rick Springfield",
+      "year": 1981,
+      "audio_file": "audio/286005748.m4a",
+      "art_file": "art/286005748.jpg",
+      "title_distractors": [
+        "Don't Talk to Strangers",
+        "Summer of '69",
+        "867-5309 / Jenny"
+      ],
+      "artist_distractors": [
+        "Bryan Adams",
+        "Tommy Tutone",
+        "Eddie Money"
+      ]
+    },
+    {
+      "itunes_id": 200008030,
+      "title": "Walk Like an Egyptian",
+      "artist": "The Bangles",
+      "year": 1986,
+      "audio_file": "audio/200008030.m4a",
+      "art_file": "art/200008030.jpg",
+      "title_distractors": [
+        "Manic Monday",
+        "Eternal Flame",
+        "We Got the Beat"
+      ],
+      "artist_distractors": [
+        "The Go-Go's",
+        "Bananarama",
+        "Blondie"
+      ]
+    },
+    {
+      "itunes_id": 1440517679,
+      "title": "Tainted Love",
+      "artist": "Soft Cell",
+      "year": 1981,
+      "audio_file": "audio/1440517679.m4a",
+      "art_file": "art/1440517679.jpg",
+      "title_distractors": [
+        "Sweet Dreams (Are Made of This)",
+        "Just Can't Get Enough",
+        "Blue Monday"
+      ],
+      "artist_distractors": [
+        "Depeche Mode",
+        "Eurythmics",
+        "Human League"
+      ]
+    }
+  ]
+}

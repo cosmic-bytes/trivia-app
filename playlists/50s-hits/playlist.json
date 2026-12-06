@@ -1,0 +1,456 @@
+{
+  "id": "50s-hits",
+  "title": "50s Hits",
+  "tracks": [
+    {
+      "itunes_id": 1452976390,
+      "title": "Johnny B. Goode",
+      "artist": "Chuck Berry",
+      "year": 1958,
+      "audio_file": "audio/1452976390.m4a",
+      "art_file": "art/1452976390.jpg",
+      "title_distractors": [
+        "Roll Over Beethoven",
+        "Maybellene",
+        "Rock and Roll Music"
+      ],
+      "artist_distractors": [
+        "Little Richard",
+        "Bo Diddley",
+        "Buddy Holly"
+      ]
+    },
+    {
+      "itunes_id": 388127880,
+      "title": "Hound Dog",
+      "artist": "Elvis Presley",
+      "year": 1956,
+      "audio_file": "audio/388127880.m4a",
+      "art_file": "art/388127880.jpg",
+      "title_distractors": [
+        "Jailhouse Rock",
+        "Blue Suede Shoes",
+        "Heartbreak Hotel"
+      ],
+      "artist_distractors": [
+        "Carl Perkins",
+        "Jerry Lee Lewis",
+        "Gene Vincent"
+      ]
+    },
+    {
+      "itunes_id": 6783431716,
+      "title": "Rock Around the Clock",
+      "artist": "Bill Haley & His Comets",
+      "year": 1954,
+      "audio_file": "audio/6783431716.m4a",
+      "art_file": "art/6783431716.jpg",
+      "title_distractors": [
+        "Shake, Rattle and Roll",
+        "See You Later, Alligator",
+        "At the Hop"
+      ],
+      "artist_distractors": [
+        "Danny & The Juniors",
+        "The Coasters",
+        "Chuck Berry"
+      ]
+    },
+    {
+      "itunes_id": 1440936639,
+      "title": "Tutti Frutti",
+      "artist": "Little Richard",
+      "year": 1955,
+      "audio_file": "audio/1440936639.m4a",
+      "art_file": "art/1440936639.jpg",
+      "title_distractors": [
+        "Long Tall Sally",
+        "Good Golly, Miss Molly",
+        "Lucille"
+      ],
+      "artist_distractors": [
+        "Chuck Berry",
+        "Fats Domino",
+        "Jerry Lee Lewis"
+      ]
+    },
+    {
+      "itunes_id": 1443901152,
+      "title": "Great Balls of Fire",
+      "artist": "Jerry Lee Lewis",
+      "year": 1957,
+      "audio_file": "audio/1443901152.m4a",
+      "art_file": "art/1443901152.jpg",
+      "title_distractors": [
+        "Whole Lotta Shakin' Goin' On",
+        "Breathless",
+        "Peggy Sue"
+      ],
+      "artist_distractors": [
+        "Elvis Presley",
+        "Carl Perkins",
+        "Buddy Holly"
+      ]
+    },
+    {
+      "itunes_id": 1434879232,
+      "title": "That'll Be the Day",
+      "artist": "Buddy Holly",
+      "year": 1957,
+      "audio_file": "audio/1434879232.m4a",
+      "art_file": "art/1434879232.jpg",
+      "title_distractors": [
+        "Peggy Sue",
+        "Everyday",
+        "Oh, Boy!"
+      ],
+      "artist_distractors": [
+        "Ritchie Valens",
+        "The Everly Brothers",
+        "Eddie Cochran"
+      ]
+    },
+    {
+      "itunes_id": 989254352,
+      "title": "La Bamba",
+      "artist": "Ritchie Valens",
+      "year": 1958,
+      "audio_file": "audio/989254352.m4a",
+      "art_file": "art/989254352.jpg",
+      "title_distractors": [
+        "Donna",
+        "Come On, Let's Go",
+        "Tequila"
+      ],
+      "artist_distractors": [
+        "Buddy Holly",
+        "The Champs",
+        "Dion"
+      ]
+    },
+    {
+      "itunes_id": 1396312106,
+      "title": "Blueberry Hill",
+      "artist": "Fats Domino",
+      "year": 1956,
+      "audio_file": "audio/1396312106.m4a",
+      "art_file": "art/1396312106.jpg",
+      "title_distractors": [
+        "Ain't That a Shame",
+        "I'm Walkin'",
+        "Walking to New Orleans"
+      ],
+      "artist_distractors": [
+        "Little Richard",
+        "Chubby Checker",
+        "Ray Charles"
+      ]
+    },
+    {
+      "itunes_id": 1443115554,
+      "title": "Earth Angel",
+      "artist": "The Penguins",
+      "year": 1954,
+      "audio_file": "audio/1443115554.m4a",
+      "art_file": "art/1443115554.jpg",
+      "title_distractors": [
+        "In the Still of the Night",
+        "Sh-Boom",
+        "Only You (And You Alone)"
+      ],
+      "artist_distractors": [
+        "The Five Satins",
+        "The Platters",
+        "The Flamingos"
+      ]
+    },
+    {
+      "itunes_id": 358042510,
+      "title": "In the Still of the Night",
+      "artist": "The Five Satins",
+      "year": 1956,
+      "audio_file": "audio/358042510.m4a",
+      "art_file": "art/358042510.jpg",
+      "title_distractors": [
+        "Earth Angel",
+        "A Teenager in Love",
+        "Smoke Gets in Your Eyes"
+      ],
+      "artist_distractors": [
+        "The Penguins",
+        "The Drifters",
+        "The Platters"
+      ]
+    },
+    {
+      "itunes_id": 1440922191,
+      "title": "Only You (And You Alone)",
+      "artist": "The Platters",
+      "year": 1955,
+      "audio_file": "audio/1440922191.m4a",
+      "art_file": "art/1440922191.jpg",
+      "title_distractors": [
+        "The Great Pretender",
+        "Smoke Gets in Your Eyes",
+        "Twilight Time"
+      ],
+      "artist_distractors": [
+        "The Ink Spots",
+        "The Penguins",
+        "The Coasters"
+      ]
+    },
+    {
+      "itunes_id": 1713978664,
+      "title": "Wake Up Little Susie",
+      "artist": "The Everly Brothers",
+      "year": 1957,
+      "audio_file": "audio/1713978664.m4a",
+      "art_file": "art/1713978664.jpg",
+      "title_distractors": [
+        "Bye Bye Love",
+        "All I Have to Do Is Dream",
+        "Bird Dog"
+      ],
+      "artist_distractors": [
+        "Buddy Holly",
+        "Ricky Nelson",
+        "The Righteous Brothers"
+      ]
+    },
+    {
+      "itunes_id": 319516998,
+      "title": "Tequila",
+      "artist": "The Champs",
+      "year": 1958,
+      "audio_file": "audio/319516998.m4a",
+      "art_file": "art/319516998.jpg",
+      "title_distractors": [
+        "Rumble",
+        "Sleep Walk",
+        "La Bamba"
+      ],
+      "artist_distractors": [
+        "The Ventures",
+        "Link Wray",
+        "Duane Eddy"
+      ]
+    },
+    {
+      "itunes_id": 30393093,
+      "title": "Mack the Knife",
+      "artist": "Bobby Darin",
+      "year": 1959,
+      "audio_file": "audio/30393093.m4a",
+      "art_file": "art/30393093.jpg",
+      "title_distractors": [
+        "Beyond the Sea",
+        "Dream Lover",
+        "Splish Splash"
+      ],
+      "artist_distractors": [
+        "Frank Sinatra",
+        "Dean Martin",
+        "Paul Anka"
+      ]
+    },
+    {
+      "itunes_id": 775742927,
+      "title": "What'd I Say",
+      "artist": "Ray Charles",
+      "year": 1959,
+      "audio_file": "audio/775742927.m4a",
+      "art_file": "art/775742927.jpg",
+      "title_distractors": [
+        "I Got a Woman",
+        "Hit the Road Jack",
+        "Georgia on My Mind"
+      ],
+      "artist_distractors": [
+        "Sam Cooke",
+        "Fats Domino",
+        "James Brown"
+      ]
+    },
+    {
+      "itunes_id": 1088172910,
+      "title": "You Send Me",
+      "artist": "Sam Cooke",
+      "year": 1957,
+      "audio_file": "audio/1088172910.m4a",
+      "art_file": "art/1088172910.jpg",
+      "title_distractors": [
+        "Cupid",
+        "Wonderful World",
+        "Twistin' the Night Away"
+      ],
+      "artist_distractors": [
+        "Jackie Wilson",
+        "Ray Charles",
+        "Ben E. King"
+      ]
+    },
+    {
+      "itunes_id": 1750853099,
+      "title": "Lollipop",
+      "artist": "The Chordettes",
+      "year": 1958,
+      "audio_file": "audio/1750853099.m4a",
+      "art_file": "art/1750853099.jpg",
+      "title_distractors": [
+        "Mr. Sandman",
+        "Stupid Cupid",
+        "Yakety Yak"
+      ],
+      "artist_distractors": [
+        "The Shirelles",
+        "Connie Francis",
+        "The McGuire Sisters"
+      ]
+    },
+    {
+      "itunes_id": 76145951,
+      "title": "Why Do Fools Fall in Love",
+      "artist": "Frankie Lymon & The Teenagers",
+      "year": 1956,
+      "audio_file": "audio/76145951.m4a",
+      "art_file": "art/76145951.jpg",
+      "title_distractors": [
+        "I'm Not a Juvenile Delinquent",
+        "Book of Love",
+        "Little Darlin'"
+      ],
+      "artist_distractors": [
+        "The Diamonds",
+        "The Monotones",
+        "The Five Satins"
+      ]
+    },
+    {
+      "itunes_id": 402064794,
+      "title": "At the Hop",
+      "artist": "Danny & The Juniors",
+      "year": 1957,
+      "audio_file": "audio/402064794.m4a",
+      "art_file": "art/402064794.jpg",
+      "title_distractors": [
+        "Rock and Roll Is Here to Stay",
+        "Rock Around the Clock",
+        "Charlie Brown"
+      ],
+      "artist_distractors": [
+        "Bill Haley & His Comets",
+        "The Coasters",
+        "Dion & The Belmonts"
+      ]
+    },
+    {
+      "itunes_id": 1165518915,
+      "title": "Yakety Yak",
+      "artist": "The Coasters",
+      "year": 1958,
+      "audio_file": "audio/1165518915.m4a",
+      "art_file": "art/1165518915.jpg",
+      "title_distractors": [
+        "Charlie Brown",
+        "Poison Ivy",
+        "Searchin'"
+      ],
+      "artist_distractors": [
+        "The Drifters",
+        "The Platters",
+        "Danny & The Juniors"
+      ]
+    },
+    {
+      "itunes_id": 1184119192,
+      "title": "Put Your Head on My Shoulder",
+      "artist": "Paul Anka",
+      "year": 1959,
+      "audio_file": "audio/1184119192.m4a",
+      "art_file": "art/1184119192.jpg",
+      "title_distractors": [
+        "Diana",
+        "Lonely Boy",
+        "Puppy Love"
+      ],
+      "artist_distractors": [
+        "Bobby Vee",
+        "Neil Sedaka",
+        "Ricky Nelson"
+      ]
+    },
+    {
+      "itunes_id": 825832056,
+      "title": "I Walk the Line",
+      "artist": "Johnny Cash",
+      "year": 1956,
+      "audio_file": "audio/825832056.m4a",
+      "art_file": "art/825832056.jpg",
+      "title_distractors": [
+        "Folsom Prison Blues",
+        "Ring of Fire",
+        "Hey Porter"
+      ],
+      "artist_distractors": [
+        "Hank Williams",
+        "Carl Perkins",
+        "Marty Robbins"
+      ]
+    },
+    {
+      "itunes_id": 715591830,
+      "title": "Fever",
+      "artist": "Peggy Lee",
+      "year": 1958,
+      "audio_file": "audio/715591830.m4a",
+      "art_file": "art/715591830.jpg",
+      "title_distractors": [
+        "Is That All There Is?",
+        "Sway",
+        "Cry Me a River"
+      ],
+      "artist_distractors": [
+        "Ella Fitzgerald",
+        "Julie London",
+        "Dinah Washington"
+      ]
+    },
+    {
+      "itunes_id": 1444030090,
+      "title": "Unforgettable",
+      "artist": "Nat King Cole",
+      "year": 1951,
+      "audio_file": "audio/1444030090.m4a",
+      "art_file": "art/1444030090.jpg",
+      "title_distractors": [
+        "L-O-V-E",
+        "Mona Lisa",
+        "Fly Me to the Moon"
+      ],
+      "artist_distractors": [
+        "Frank Sinatra",
+        "Tony Bennett",
+        "Dean Martin"
+      ]
+    },
+    {
+      "itunes_id": 725832556,
+      "title": "Come Fly with Me",
+      "artist": "Frank Sinatra",
+      "year": 1958,
+      "audio_file": "audio/725832556.m4a",
+      "art_file": "art/725832556.jpg",
+      "title_distractors": [
+        "Fly Me to the Moon",
+        "New York, New York",
+        "That's Amore"
+      ],
+      "artist_distractors": [
+        "Dean Martin",
+        "Bobby Darin",
+        "Nat King Cole"
+      ]
+    }
+  ]
+}

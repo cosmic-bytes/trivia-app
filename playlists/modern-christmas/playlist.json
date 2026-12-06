@@ -1,0 +1,456 @@
+{
+  "id": "modern-christmas",
+  "title": "Modern Christmas",
+  "tracks": [
+    {
+      "itunes_id": 1444319982,
+      "title": "Santa Tell Me",
+      "artist": "Ariana Grande",
+      "year": 2014,
+      "audio_file": "audio/1444319982.m4a",
+      "art_file": "art/1444319982.jpg",
+      "title_distractors": [
+        "Underneath the Tree",
+        "A Nonsense Christmas",
+        "Cozy Little Christmas"
+      ],
+      "artist_distractors": [
+        "Sabrina Carpenter",
+        "Kelly Clarkson",
+        "Taylor Swift"
+      ]
+    },
+    {
+      "itunes_id": 720861445,
+      "title": "Underneath the Tree",
+      "artist": "Kelly Clarkson",
+      "year": 2013,
+      "audio_file": "audio/720861445.m4a",
+      "art_file": "art/720861445.jpg",
+      "title_distractors": [
+        "Santa Tell Me",
+        "Santa, Can't You Hear Me",
+        "One More Sleep"
+      ],
+      "artist_distractors": [
+        "Ariana Grande",
+        "Katy Perry",
+        "Leona Lewis"
+      ]
+    },
+    {
+      "itunes_id": 1440640717,
+      "title": "Mistletoe",
+      "artist": "Justin Bieber",
+      "year": 2011,
+      "audio_file": "audio/1440640717.m4a",
+      "art_file": "art/1440640717.jpg",
+      "title_distractors": [
+        "Like It's Christmas",
+        "Drummer Boy",
+        "Holiday"
+      ],
+      "artist_distractors": [
+        "Shawn Mendes",
+        "Jonas Brothers",
+        "Ed Sheeran"
+      ]
+    },
+    {
+      "itunes_id": 1440098017,
+      "title": "Snowman",
+      "artist": "Sia",
+      "year": 2017,
+      "audio_file": "audio/1440098017.m4a",
+      "art_file": "art/1440098017.jpg",
+      "title_distractors": [
+        "Candy Cane Lane",
+        "Santa's Coming for Us",
+        "Christmas Without You"
+      ],
+      "artist_distractors": [
+        "Ellie Goulding",
+        "Ava Max",
+        "Carly Rae Jepsen"
+      ]
+    },
+    {
+      "itunes_id": 1831874211,
+      "title": "It's Beginning to Look a Lot Like Christmas",
+      "artist": "Michael Bublé",
+      "year": 2011,
+      "audio_file": "audio/1831874211.m4a",
+      "art_file": "art/1831874211.jpg",
+      "title_distractors": [
+        "Holly Jolly Christmas",
+        "Cold December Night",
+        "Santa Claus Is Coming to Town"
+      ],
+      "artist_distractors": [
+        "John Legend",
+        "Josh Groban",
+        "Harry Connick Jr."
+      ]
+    },
+    {
+      "itunes_id": 1490369895,
+      "title": "Christmas Tree Farm",
+      "artist": "Taylor Swift",
+      "year": 2019,
+      "audio_file": "audio/1490369895.m4a",
+      "art_file": "art/1490369895.jpg",
+      "title_distractors": [
+        "Christmases When You Were Mine",
+        "Glittery",
+        "Cozy Little Christmas"
+      ],
+      "artist_distractors": [
+        "Kacey Musgraves",
+        "Katy Perry",
+        "Sabrina Carpenter"
+      ]
+    },
+    {
+      "itunes_id": 1484609636,
+      "title": "Cozy Little Christmas",
+      "artist": "Katy Perry",
+      "year": 2018,
+      "audio_file": "audio/1484609636.m4a",
+      "art_file": "art/1484609636.jpg",
+      "title_distractors": [
+        "Santa Tell Me",
+        "Christmas Tree Farm",
+        "You Make It Feel Like Christmas"
+      ],
+      "artist_distractors": [
+        "Taylor Swift",
+        "Gwen Stefani",
+        "Meghan Trainor"
+      ]
+    },
+    {
+      "itunes_id": 1485796558,
+      "title": "Like It's Christmas",
+      "artist": "Jonas Brothers",
+      "year": 2019,
+      "audio_file": "audio/1485796558.m4a",
+      "art_file": "art/1485796558.jpg",
+      "title_distractors": [
+        "I Need You Christmas",
+        "Mistletoe",
+        "Shake Up Christmas"
+      ],
+      "artist_distractors": [
+        "Maroon 5",
+        "OneRepublic",
+        "Justin Bieber"
+      ]
+    },
+    {
+      "itunes_id": 693526009,
+      "title": "Christmas Lights",
+      "artist": "Coldplay",
+      "year": 2010,
+      "audio_file": "audio/693526009.m4a",
+      "art_file": "art/693526009.jpg",
+      "title_distractors": [
+        "Shake Up Christmas",
+        "Merry Christmas",
+        "Winter Winds"
+      ],
+      "artist_distractors": [
+        "Train",
+        "Snow Patrol",
+        "The Killers"
+      ]
+    },
+    {
+      "itunes_id": 6825548977,
+      "title": "You Make It Feel Like Christmas",
+      "artist": "Gwen Stefani",
+      "year": 2017,
+      "audio_file": "audio/6825548977.m4a",
+      "art_file": "art/6825548977.jpg",
+      "title_distractors": [
+        "My Gift Is You",
+        "Cozy Little Christmas",
+        "Underneath the Tree"
+      ],
+      "artist_distractors": [
+        "Fergie",
+        "P!nk",
+        "Katy Perry"
+      ]
+    },
+    {
+      "itunes_id": 1707634094,
+      "title": "DJ Play a Christmas Song",
+      "artist": "Cher",
+      "year": 2023,
+      "audio_file": "audio/1707634094.m4a",
+      "art_file": "art/1707634094.jpg",
+      "title_distractors": [
+        "Santa Baby",
+        "Christmas (Baby Please Come Home)",
+        "One More Sleep"
+      ],
+      "artist_distractors": [
+        "Kylie Minogue",
+        "Cyndi Lauper",
+        "Madonna"
+      ]
+    },
+    {
+      "itunes_id": 733985599,
+      "title": "One More Sleep",
+      "artist": "Leona Lewis",
+      "year": 2013,
+      "audio_file": "audio/733985599.m4a",
+      "art_file": "art/733985599.jpg",
+      "title_distractors": [
+        "Underneath the Tree",
+        "Christmas Without You",
+        "Make It to Christmas"
+      ],
+      "artist_distractors": [
+        "Jessie J",
+        "Ellie Goulding",
+        "Kelly Clarkson"
+      ]
+    },
+    {
+      "itunes_id": 1537659110,
+      "title": "My Only Wish (This Year)",
+      "artist": "Britney Spears",
+      "year": 2000,
+      "audio_file": "audio/1537659110.m4a",
+      "art_file": "art/1537659110.jpg",
+      "title_distractors": [
+        "Santa Tell Me",
+        "8 Days of Christmas",
+        "Where Are You Christmas?"
+      ],
+      "artist_distractors": [
+        "Christina Aguilera",
+        "Jessica Simpson",
+        "Mandy Moore"
+      ]
+    },
+    {
+      "itunes_id": 1440913942,
+      "title": "Where Are You Christmas?",
+      "artist": "Faith Hill",
+      "year": 2000,
+      "audio_file": "audio/1440913942.m4a",
+      "art_file": "art/1440913942.jpg",
+      "title_distractors": [
+        "A Baby Changes Everything",
+        "My Only Wish (This Year)",
+        "Glittery"
+      ],
+      "artist_distractors": [
+        "Shania Twain",
+        "Martina McBride",
+        "Carrie Underwood"
+      ]
+    },
+    {
+      "itunes_id": 192877465,
+      "title": "8 Days of Christmas",
+      "artist": "Destiny's Child",
+      "year": 2001,
+      "audio_file": "audio/192877465.m4a",
+      "art_file": "art/192877465.jpg",
+      "title_distractors": [
+        "My Only Wish (This Year)",
+        "This Christmas",
+        "All I Want for Christmas Is You"
+      ],
+      "artist_distractors": [
+        "TLC",
+        "En Vogue",
+        "Fifth Harmony"
+      ]
+    },
+    {
+      "itunes_id": 1658432710,
+      "title": "A Nonsense Christmas",
+      "artist": "Sabrina Carpenter",
+      "year": 2023,
+      "audio_file": "audio/1658432710.m4a",
+      "art_file": "art/1658432710.jpg",
+      "title_distractors": [
+        "Santa Tell Me",
+        "buy me presents",
+        "Christmas Tree Farm"
+      ],
+      "artist_distractors": [
+        "Ariana Grande",
+        "Olivia Rodrigo",
+        "Dua Lipa"
+      ]
+    },
+    {
+      "itunes_id": 1597450885,
+      "title": "Merry Christmas",
+      "artist": "Ed Sheeran & Elton John",
+      "year": 2021,
+      "audio_file": "audio/1597450885.m4a",
+      "art_file": "art/1597450885.jpg",
+      "title_distractors": [
+        "Step Into Christmas",
+        "Sausage Rolls for Everyone",
+        "Christmas Lights"
+      ],
+      "artist_distractors": [
+        "Sam Smith",
+        "Coldplay",
+        "Shawn Mendes & Camila Cabello"
+      ]
+    },
+    {
+      "itunes_id": 1535473482,
+      "title": "Christmas Without You",
+      "artist": "Ava Max",
+      "year": 2020,
+      "audio_file": "audio/1535473482.m4a",
+      "art_file": "art/1535473482.jpg",
+      "title_distractors": [
+        "Snowman",
+        "Make It to Christmas",
+        "One More Sleep"
+      ],
+      "artist_distractors": [
+        "Dua Lipa",
+        "Bebe Rexha",
+        "Sia"
+      ]
+    },
+    {
+      "itunes_id": 1049043307,
+      "title": "Mary, Did You Know?",
+      "artist": "Pentatonix",
+      "year": 2014,
+      "audio_file": "audio/1049043307.m4a",
+      "art_file": "art/1049043307.jpg",
+      "title_distractors": [
+        "Hallelujah",
+        "Little Drummer Boy",
+        "That's Christmas to Me"
+      ],
+      "artist_distractors": [
+        "Straight No Chaser",
+        "Home Free",
+        "Boyz II Men"
+      ]
+    },
+    {
+      "itunes_id": 1485650052,
+      "title": "Make It to Christmas",
+      "artist": "Alessia Cara",
+      "year": 2019,
+      "audio_file": "audio/1485650052.m4a",
+      "art_file": "art/1485650052.jpg",
+      "title_distractors": [
+        "I'll Be Home",
+        "Christmas Without You",
+        "Santa Tell Me"
+      ],
+      "artist_distractors": [
+        "Hailee Steinfeld",
+        "Camila Cabello",
+        "Zara Larsson"
+      ]
+    },
+    {
+      "itunes_id": 1539569485,
+      "title": "Holiday",
+      "artist": "Lil Nas X",
+      "year": 2020,
+      "audio_file": "audio/1539569485.m4a",
+      "art_file": "art/1539569485.jpg",
+      "title_distractors": [
+        "Mistletoe",
+        "Christmas in Hollis",
+        "12 Days of Christmas"
+      ],
+      "artist_distractors": [
+        "Post Malone",
+        "Doja Cat",
+        "Tyler, The Creator"
+      ]
+    },
+    {
+      "itunes_id": 939015076,
+      "title": "I'll Be Home",
+      "artist": "Meghan Trainor",
+      "year": 2014,
+      "audio_file": "audio/939015076.m4a",
+      "art_file": "art/939015076.jpg",
+      "title_distractors": [
+        "Make It to Christmas",
+        "My Kind of Present",
+        "Holidays"
+      ],
+      "artist_distractors": [
+        "Alessia Cara",
+        "Carly Rae Jepsen",
+        "Tori Kelly"
+      ]
+    },
+    {
+      "itunes_id": 425320615,
+      "title": "Shake Up Christmas",
+      "artist": "Train",
+      "year": 2010,
+      "audio_file": "audio/425320615.m4a",
+      "art_file": "art/425320615.jpg",
+      "title_distractors": [
+        "Christmas Lights",
+        "Like It's Christmas",
+        "This Christmas"
+      ],
+      "artist_distractors": [
+        "Maroon 5",
+        "Matchbox Twenty",
+        "OneRepublic"
+      ]
+    },
+    {
+      "itunes_id": 1445297300,
+      "title": "Have Yourself a Merry Little Christmas",
+      "artist": "Sam Smith",
+      "year": 2014,
+      "audio_file": "audio/1445297300.m4a",
+      "art_file": "art/1445297300.jpg",
+      "title_distractors": [
+        "Night Before Christmas",
+        "It's Beginning to Look a Lot Like Christmas",
+        "Mary, Did You Know?"
+      ],
+      "artist_distractors": [
+        "John Legend",
+        "Michael Bublé",
+        "Adele"
+      ]
+    },
+    {
+      "itunes_id": 1488044838,
+      "title": "Glittery",
+      "artist": "Kacey Musgraves",
+      "year": 2019,
+      "audio_file": "audio/1488044838.m4a",
+      "art_file": "art/1488044838.jpg",
+      "title_distractors": [
+        "Christmas Makes Me Cry",
+        "Christmas Tree Farm",
+        "Where Are You Christmas?"
+      ],
+      "artist_distractors": [
+        "Taylor Swift",
+        "Maren Morris",
+        "Carrie Underwood"
+      ]
+    }
+  ]
+}

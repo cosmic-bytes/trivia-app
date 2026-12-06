@@ -1,0 +1,456 @@
+{
+  "id": "disney-movies",
+  "title": "Disney Movies",
+  "tracks": [
+    {
+      "itunes_id": 1440626764,
+      "title": "Let It Go",
+      "artist": "Frozen",
+      "year": 2013,
+      "audio_file": "audio/1440626764.m4a",
+      "art_file": "art/1440626764.jpg",
+      "title_distractors": [
+        "Do You Want to Build a Snowman?",
+        "Into the Unknown",
+        "For the First Time in Forever"
+      ],
+      "artist_distractors": [
+        "Tangled",
+        "Moana",
+        "Brave"
+      ]
+    },
+    {
+      "itunes_id": 1445883291,
+      "title": "A Whole New World",
+      "artist": "Aladdin",
+      "year": 1992,
+      "audio_file": "audio/1445883291.m4a",
+      "art_file": "art/1445883291.jpg",
+      "title_distractors": [
+        "Friend Like Me",
+        "Prince Ali",
+        "One Jump Ahead"
+      ],
+      "artist_distractors": [
+        "Beauty and the Beast",
+        "The Little Mermaid",
+        "Hercules"
+      ]
+    },
+    {
+      "itunes_id": 1445732924,
+      "title": "Circle of Life",
+      "artist": "The Lion King",
+      "year": 1994,
+      "audio_file": "audio/1445732924.m4a",
+      "art_file": "art/1445732924.jpg",
+      "title_distractors": [
+        "Hakuna Matata",
+        "Can You Feel the Love Tonight",
+        "I Just Can't Wait to Be King"
+      ],
+      "artist_distractors": [
+        "The Jungle Book",
+        "Tarzan",
+        "Pocahontas"
+      ]
+    },
+    {
+      "itunes_id": 1440800842,
+      "title": "Under the Sea",
+      "artist": "The Little Mermaid",
+      "year": 1989,
+      "audio_file": "audio/1440800842.m4a",
+      "art_file": "art/1440800842.jpg",
+      "title_distractors": [
+        "Part of Your World",
+        "Kiss the Girl",
+        "Poor Unfortunate Souls"
+      ],
+      "artist_distractors": [
+        "Aladdin",
+        "Finding Nemo",
+        "Moana"
+      ]
+    },
+    {
+      "itunes_id": 1699102826,
+      "title": "Be Our Guest",
+      "artist": "Beauty and the Beast",
+      "year": 1991,
+      "audio_file": "audio/1699102826.m4a",
+      "art_file": "art/1699102826.jpg",
+      "title_distractors": [
+        "Belle",
+        "Gaston",
+        "Something There"
+      ],
+      "artist_distractors": [
+        "Cinderella",
+        "Aladdin",
+        "Sleeping Beauty"
+      ]
+    },
+    {
+      "itunes_id": 1440635266,
+      "title": "How Far I'll Go",
+      "artist": "Moana",
+      "year": 2016,
+      "audio_file": "audio/1440635266.m4a",
+      "art_file": "art/1440635266.jpg",
+      "title_distractors": [
+        "You're Welcome",
+        "Shiny",
+        "Where You Are"
+      ],
+      "artist_distractors": [
+        "Frozen",
+        "Encanto",
+        "Raya and the Last Dragon"
+      ]
+    },
+    {
+      "itunes_id": 1707094990,
+      "title": "We Don't Talk About Bruno",
+      "artist": "Encanto",
+      "year": 2021,
+      "audio_file": "audio/1707094990.m4a",
+      "art_file": "art/1707094990.jpg",
+      "title_distractors": [
+        "Surface Pressure",
+        "The Family Madrigal",
+        "Dos Oruguitas"
+      ],
+      "artist_distractors": [
+        "Coco",
+        "Moana",
+        "Turning Red"
+      ]
+    },
+    {
+      "itunes_id": 1440779979,
+      "title": "I'll Make a Man Out of You",
+      "artist": "Mulan",
+      "year": 1998,
+      "audio_file": "audio/1440779979.m4a",
+      "art_file": "art/1440779979.jpg",
+      "title_distractors": [
+        "Reflection",
+        "A Girl Worth Fighting For",
+        "Honor to Us All"
+      ],
+      "artist_distractors": [
+        "Hercules",
+        "Tarzan",
+        "Pocahontas"
+      ]
+    },
+    {
+      "itunes_id": 1440669784,
+      "title": "You've Got a Friend in Me",
+      "artist": "Toy Story",
+      "year": 1995,
+      "audio_file": "audio/1440669784.m4a",
+      "art_file": "art/1440669784.jpg",
+      "title_distractors": [
+        "When She Loved Me",
+        "Strange Things",
+        "If I Didn't Have You"
+      ],
+      "artist_distractors": [
+        "Monsters, Inc.",
+        "Cars",
+        "A Bug's Life"
+      ]
+    },
+    {
+      "itunes_id": 1442941902,
+      "title": "Colors of the Wind",
+      "artist": "Pocahontas",
+      "year": 1995,
+      "audio_file": "audio/1442941902.m4a",
+      "art_file": "art/1442941902.jpg",
+      "title_distractors": [
+        "Just Around the Riverbend",
+        "Savages",
+        "Go the Distance"
+      ],
+      "artist_distractors": [
+        "Mulan",
+        "The Hunchback of Notre Dame",
+        "Beauty and the Beast"
+      ]
+    },
+    {
+      "itunes_id": 1412859037,
+      "title": "Zero to Hero",
+      "artist": "Hercules",
+      "year": 1997,
+      "audio_file": "audio/1412859037.m4a",
+      "art_file": "art/1412859037.jpg",
+      "title_distractors": [
+        "Go the Distance",
+        "I Won't Say (I'm in Love)",
+        "The Gospel Truth"
+      ],
+      "artist_distractors": [
+        "Mulan",
+        "Aladdin",
+        "The Emperor's New Groove"
+      ]
+    },
+    {
+      "itunes_id": 1437333662,
+      "title": "You'll Be in My Heart",
+      "artist": "Tarzan",
+      "year": 1999,
+      "audio_file": "audio/1437333662.m4a",
+      "art_file": "art/1437333662.jpg",
+      "title_distractors": [
+        "Strangers Like Me",
+        "Two Worlds",
+        "Son of Man"
+      ],
+      "artist_distractors": [
+        "Brother Bear",
+        "The Lion King",
+        "The Jungle Book"
+      ]
+    },
+    {
+      "itunes_id": 1440639422,
+      "title": "I See the Light",
+      "artist": "Tangled",
+      "year": 2010,
+      "audio_file": "audio/1440639422.m4a",
+      "art_file": "art/1440639422.jpg",
+      "title_distractors": [
+        "When Will My Life Begin?",
+        "Mother Knows Best",
+        "Almost There"
+      ],
+      "artist_distractors": [
+        "Frozen",
+        "The Princess and the Frog",
+        "Brave"
+      ]
+    },
+    {
+      "itunes_id": 1440671244,
+      "title": "Remember Me",
+      "artist": "Coco",
+      "year": 2017,
+      "audio_file": "audio/1440671244.m4a",
+      "art_file": "art/1440671244.jpg",
+      "title_distractors": [
+        "Un Poco Loco",
+        "The World Es Mi Familia",
+        "La Llorona"
+      ],
+      "artist_distractors": [
+        "Encanto",
+        "The Book of Life",
+        "Luca"
+      ]
+    },
+    {
+      "itunes_id": 1443995765,
+      "title": "Almost There",
+      "artist": "The Princess and the Frog",
+      "year": 2009,
+      "audio_file": "audio/1443995765.m4a",
+      "art_file": "art/1443995765.jpg",
+      "title_distractors": [
+        "Dig a Little Deeper",
+        "Friends on the Other Side",
+        "Down in New Orleans"
+      ],
+      "artist_distractors": [
+        "Tangled",
+        "Enchanted",
+        "Brave"
+      ]
+    },
+    {
+      "itunes_id": 1442849462,
+      "title": "The Bare Necessities",
+      "artist": "The Jungle Book",
+      "year": 1967,
+      "audio_file": "audio/1442849462.m4a",
+      "art_file": "art/1442849462.jpg",
+      "title_distractors": [
+        "I Wan'na Be Like You",
+        "Trust in Me",
+        "Everybody Wants to Be a Cat"
+      ],
+      "artist_distractors": [
+        "The Aristocats",
+        "Robin Hood",
+        "The Lion King"
+      ]
+    },
+    {
+      "itunes_id": 1440796668,
+      "title": "Supercalifragilisticexpialidocious",
+      "artist": "Mary Poppins",
+      "year": 1964,
+      "audio_file": "audio/1440796668.m4a",
+      "art_file": "art/1440796668.jpg",
+      "title_distractors": [
+        "A Spoonful of Sugar",
+        "Chim Chim Cher-ee",
+        "Feed the Birds"
+      ],
+      "artist_distractors": [
+        "The Sound of Music",
+        "Bedknobs and Broomsticks",
+        "Chitty Chitty Bang Bang"
+      ]
+    },
+    {
+      "itunes_id": 533502288,
+      "title": "When You Wish Upon a Star",
+      "artist": "Pinocchio",
+      "year": 1940,
+      "audio_file": "audio/533502288.m4a",
+      "art_file": "art/533502288.jpg",
+      "title_distractors": [
+        "I've Got No Strings",
+        "Hi-Diddle-Dee-Dee",
+        "A Dream Is a Wish Your Heart Makes"
+      ],
+      "artist_distractors": [
+        "Dumbo",
+        "Bambi",
+        "Peter Pan"
+      ]
+    },
+    {
+      "itunes_id": 1440631603,
+      "title": "A Dream Is a Wish Your Heart Makes",
+      "artist": "Cinderella",
+      "year": 1950,
+      "audio_file": "audio/1440631603.m4a",
+      "art_file": "art/1440631603.jpg",
+      "title_distractors": [
+        "Bibbidi-Bobbidi-Boo",
+        "So This Is Love",
+        "Once Upon a Dream"
+      ],
+      "artist_distractors": [
+        "Sleeping Beauty",
+        "Snow White and the Seven Dwarfs",
+        "Alice in Wonderland"
+      ]
+    },
+    {
+      "itunes_id": 1440670280,
+      "title": "Once Upon a Dream",
+      "artist": "Sleeping Beauty",
+      "year": 1959,
+      "audio_file": "audio/1440670280.m4a",
+      "art_file": "art/1440670280.jpg",
+      "title_distractors": [
+        "I Wonder",
+        "Someday My Prince Will Come",
+        "A Dream Is a Wish Your Heart Makes"
+      ],
+      "artist_distractors": [
+        "Cinderella",
+        "Snow White and the Seven Dwarfs",
+        "Beauty and the Beast"
+      ]
+    },
+    {
+      "itunes_id": 1409984039,
+      "title": "Heigh-Ho",
+      "artist": "Snow White and the Seven Dwarfs",
+      "year": 1937,
+      "audio_file": "audio/1409984039.m4a",
+      "art_file": "art/1409984039.jpg",
+      "title_distractors": [
+        "Whistle While You Work",
+        "Someday My Prince Will Come",
+        "Hi-Diddle-Dee-Dee"
+      ],
+      "artist_distractors": [
+        "Pinocchio",
+        "Cinderella",
+        "Sleeping Beauty"
+      ]
+    },
+    {
+      "itunes_id": 1440736677,
+      "title": "Hawaiian Roller Coaster Ride",
+      "artist": "Lilo & Stitch",
+      "year": 2002,
+      "audio_file": "audio/1440736677.m4a",
+      "art_file": "art/1440736677.jpg",
+      "title_distractors": [
+        "He Mele No Lilo",
+        "Aloha 'Oe",
+        "You're Welcome"
+      ],
+      "artist_distractors": [
+        "Moana",
+        "The Emperor's New Groove",
+        "Brother Bear"
+      ]
+    },
+    {
+      "itunes_id": 1440667007,
+      "title": "Try Everything",
+      "artist": "Zootopia",
+      "year": 2016,
+      "audio_file": "audio/1440667007.m4a",
+      "art_file": "art/1440667007.jpg",
+      "title_distractors": [
+        "How Far I'll Go",
+        "Touch the Sky",
+        "When Can I See You Again?"
+      ],
+      "artist_distractors": [
+        "Wreck-It Ralph",
+        "Big Hero 6",
+        "Sing"
+      ]
+    },
+    {
+      "itunes_id": 1440669863,
+      "title": "Everybody Wants to Be a Cat",
+      "artist": "The Aristocats",
+      "year": 1970,
+      "audio_file": "audio/1440669863.m4a",
+      "art_file": "art/1440669863.jpg",
+      "title_distractors": [
+        "The Bare Necessities",
+        "Cruella De Vil",
+        "Scales and Arpeggios"
+      ],
+      "artist_distractors": [
+        "Lady and the Tramp",
+        "One Hundred and One Dalmatians",
+        "The Jungle Book"
+      ]
+    },
+    {
+      "itunes_id": 1440667482,
+      "title": "Life Is a Highway",
+      "artist": "Cars",
+      "year": 2006,
+      "audio_file": "audio/1440667482.m4a",
+      "art_file": "art/1440667482.jpg",
+      "title_distractors": [
+        "Real Gone",
+        "Route 66",
+        "Our Town"
+      ],
+      "artist_distractors": [
+        "Toy Story",
+        "The Incredibles",
+        "Monsters, Inc."
+      ]
+    }
+  ]
+}

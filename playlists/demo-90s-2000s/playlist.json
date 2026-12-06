@@ -1,0 +1,456 @@
+{
+  "id": "demo-90s-2000s",
+  "title": "90s & 2000s Crowd Pleasers",
+  "tracks": [
+    {
+      "itunes_id": 1440891171,
+      "title": "Mr. Brightside",
+      "artist": "The Killers",
+      "year": 2003,
+      "audio_file": "audio/1440891171.m4a",
+      "art_file": "art/1440891171.jpg",
+      "title_distractors": [
+        "Somebody Told Me",
+        "Take Me Out",
+        "Last Nite"
+      ],
+      "artist_distractors": [
+        "Franz Ferdinand",
+        "The Strokes",
+        "Interpol"
+      ]
+    },
+    {
+      "itunes_id": 1573849255,
+      "title": "Wannabe",
+      "artist": "Spice Girls",
+      "year": 1996,
+      "audio_file": "audio/1573849255.m4a",
+      "art_file": "art/1573849255.jpg",
+      "title_distractors": [
+        "Say You'll Be There",
+        "MMMBop",
+        "Genie in a Bottle"
+      ],
+      "artist_distractors": [
+        "All Saints",
+        "Destiny's Child",
+        "TLC"
+      ]
+    },
+    {
+      "itunes_id": 1440783625,
+      "title": "Smells Like Teen Spirit",
+      "artist": "Nirvana",
+      "year": 1991,
+      "audio_file": "audio/1440783625.m4a",
+      "art_file": "art/1440783625.jpg",
+      "title_distractors": [
+        "Come as You Are",
+        "Black Hole Sun",
+        "Alive"
+      ],
+      "artist_distractors": [
+        "Pearl Jam",
+        "Soundgarden",
+        "Alice in Chains"
+      ]
+    },
+    {
+      "itunes_id": 1774799818,
+      "title": "Hey Ya!",
+      "artist": "Outkast",
+      "year": 2003,
+      "audio_file": "audio/1774799818.m4a",
+      "art_file": "art/1774799818.jpg",
+      "title_distractors": [
+        "Ms. Jackson",
+        "Crazy",
+        "Drop It Like It's Hot"
+      ],
+      "artist_distractors": [
+        "N.E.R.D",
+        "Black Eyed Peas",
+        "Gnarls Barkley"
+      ]
+    },
+    {
+      "itunes_id": 283567164,
+      "title": "I Want It That Way",
+      "artist": "Backstreet Boys",
+      "year": 1999,
+      "audio_file": "audio/283567164.m4a",
+      "art_file": "art/283567164.jpg",
+      "title_distractors": [
+        "Bye Bye Bye",
+        "Quit Playing Games (With My Heart)",
+        "Tearin' Up My Heart"
+      ],
+      "artist_distractors": [
+        "*NSYNC",
+        "98 Degrees",
+        "Westlife"
+      ]
+    },
+    {
+      "itunes_id": 201274644,
+      "title": "Crazy in Love",
+      "artist": "Beyoncé",
+      "year": 2003,
+      "audio_file": "audio/201274644.m4a",
+      "art_file": "art/201274644.jpg",
+      "title_distractors": [
+        "Single Ladies",
+        "Umbrella",
+        "Work It"
+      ],
+      "artist_distractors": [
+        "Rihanna",
+        "Alicia Keys",
+        "Ciara"
+      ]
+    },
+    {
+      "itunes_id": 1517447333,
+      "title": "Wonderwall",
+      "artist": "Oasis",
+      "year": 1995,
+      "audio_file": "audio/1517447333.m4a",
+      "art_file": "art/1517447333.jpg",
+      "title_distractors": [
+        "Champagne Supernova",
+        "Bitter Sweet Symphony",
+        "Song 2"
+      ],
+      "artist_distractors": [
+        "Blur",
+        "The Verve",
+        "Pulp"
+      ]
+    },
+    {
+      "itunes_id": 251948354,
+      "title": "Toxic",
+      "artist": "Britney Spears",
+      "year": 2003,
+      "audio_file": "audio/251948354.m4a",
+      "art_file": "art/251948354.jpg",
+      "title_distractors": [
+        "...Baby One More Time",
+        "Can't Get You Out of My Head",
+        "Hips Don't Lie"
+      ],
+      "artist_distractors": [
+        "Christina Aguilera",
+        "Kylie Minogue",
+        "Gwen Stefani"
+      ]
+    },
+    {
+      "itunes_id": 298575248,
+      "title": "No Scrubs",
+      "artist": "TLC",
+      "year": 1999,
+      "audio_file": "audio/298575248.m4a",
+      "art_file": "art/298575248.jpg",
+      "title_distractors": [
+        "Waterfalls",
+        "Say My Name",
+        "Bills, Bills, Bills"
+      ],
+      "artist_distractors": [
+        "Destiny's Child",
+        "En Vogue",
+        "SWV"
+      ]
+    },
+    {
+      "itunes_id": 1533513537,
+      "title": "Seven Nation Army",
+      "artist": "The White Stripes",
+      "year": 2003,
+      "audio_file": "audio/1533513537.m4a",
+      "art_file": "art/1533513537.jpg",
+      "title_distractors": [
+        "Fell in Love with a Girl",
+        "Are You Gonna Be My Girl",
+        "Steady, As She Goes"
+      ],
+      "artist_distractors": [
+        "Jet",
+        "The Black Keys",
+        "Queens of the Stone Age"
+      ]
+    },
+    {
+      "itunes_id": 386153478,
+      "title": "Yeah!",
+      "artist": "Usher",
+      "year": 2004,
+      "audio_file": "audio/386153478.m4a",
+      "art_file": "art/386153478.jpg",
+      "title_distractors": [
+        "Burn",
+        "My Boo",
+        "OMG"
+      ],
+      "artist_distractors": [
+        "Ne-Yo",
+        "Chris Brown",
+        "Akon"
+      ]
+    },
+    {
+      "itunes_id": 303171368,
+      "title": "Bye Bye Bye",
+      "artist": "*NSYNC",
+      "year": 2000,
+      "audio_file": "audio/303171368.m4a",
+      "art_file": "art/303171368.jpg",
+      "title_distractors": [
+        "It's Gonna Be Me",
+        "I Want It That Way",
+        "Larger Than Life"
+      ],
+      "artist_distractors": [
+        "Backstreet Boys",
+        "98 Degrees",
+        "O-Town"
+      ]
+    },
+    {
+      "itunes_id": 1440915693,
+      "title": "All Star",
+      "artist": "Smash Mouth",
+      "year": 1999,
+      "audio_file": "audio/1440915693.m4a",
+      "art_file": "art/1440915693.jpg",
+      "title_distractors": [
+        "Walkin' on the Sun",
+        "Semi-Charmed Life",
+        "Fly"
+      ],
+      "artist_distractors": [
+        "Sugar Ray",
+        "Third Eye Blind",
+        "Barenaked Ladies"
+      ]
+    },
+    {
+      "itunes_id": 1817217063,
+      "title": "Hips Don't Lie",
+      "artist": "Shakira",
+      "year": 2006,
+      "audio_file": "audio/1817217063.m4a",
+      "art_file": "art/1817217063.jpg",
+      "title_distractors": [
+        "Whenever, Wherever",
+        "La Tortura",
+        "Promiscuous"
+      ],
+      "artist_distractors": [
+        "Jennifer Lopez",
+        "Nelly Furtado",
+        "Ricky Martin"
+      ]
+    },
+    {
+      "itunes_id": 1440903439,
+      "title": "Lose Yourself",
+      "artist": "Eminem",
+      "year": 2002,
+      "audio_file": "audio/1440903439.m4a",
+      "art_file": "art/1440903439.jpg",
+      "title_distractors": [
+        "Without Me",
+        "The Real Slim Shady",
+        "In da Club"
+      ],
+      "artist_distractors": [
+        "50 Cent",
+        "Dr. Dre",
+        "Jay-Z"
+      ]
+    },
+    {
+      "itunes_id": 1441154437,
+      "title": "Umbrella",
+      "artist": "Rihanna",
+      "year": 2007,
+      "audio_file": "audio/1441154437.m4a",
+      "art_file": "art/1441154437.jpg",
+      "title_distractors": [
+        "Don't Stop the Music",
+        "Pon de Replay",
+        "Irreplaceable"
+      ],
+      "artist_distractors": [
+        "Beyoncé",
+        "Alicia Keys",
+        "Katy Perry"
+      ]
+    },
+    {
+      "itunes_id": 1440818665,
+      "title": "Poker Face",
+      "artist": "Lady Gaga",
+      "year": 2008,
+      "audio_file": "audio/1440818665.m4a",
+      "art_file": "art/1440818665.jpg",
+      "title_distractors": [
+        "Just Dance",
+        "Bad Romance",
+        "Tik Tok"
+      ],
+      "artist_distractors": [
+        "Katy Perry",
+        "Kesha",
+        "Britney Spears"
+      ]
+    },
+    {
+      "itunes_id": 1440769310,
+      "title": "I Gotta Feeling",
+      "artist": "Black Eyed Peas",
+      "year": 2009,
+      "audio_file": "audio/1440769310.m4a",
+      "art_file": "art/1440769310.jpg",
+      "title_distractors": [
+        "Boom Boom Pow",
+        "Let's Get It Started",
+        "Where Is the Love?"
+      ],
+      "artist_distractors": [
+        "LMFAO",
+        "Pitbull",
+        "Outkast"
+      ]
+    },
+    {
+      "itunes_id": 275765380,
+      "title": "Since U Been Gone",
+      "artist": "Kelly Clarkson",
+      "year": 2004,
+      "audio_file": "audio/275765380.m4a",
+      "art_file": "art/275765380.jpg",
+      "title_distractors": [
+        "Breakaway",
+        "Behind These Hazel Eyes",
+        "Complicated"
+      ],
+      "artist_distractors": [
+        "Avril Lavigne",
+        "P!nk",
+        "Ashlee Simpson"
+      ]
+    },
+    {
+      "itunes_id": 1440735156,
+      "title": "Hot in Herre",
+      "artist": "Nelly",
+      "year": 2002,
+      "audio_file": "audio/1440735156.m4a",
+      "art_file": "art/1440735156.jpg",
+      "title_distractors": [
+        "Dilemma",
+        "Country Grammar",
+        "Drop It Like It's Hot"
+      ],
+      "artist_distractors": [
+        "Ludacris",
+        "Ja Rule",
+        "Snoop Dogg"
+      ]
+    },
+    {
+      "itunes_id": 1122773680,
+      "title": "Viva La Vida",
+      "artist": "Coldplay",
+      "year": 2008,
+      "audio_file": "audio/1122773680.m4a",
+      "art_file": "art/1122773680.jpg",
+      "title_distractors": [
+        "Clocks",
+        "Fix You",
+        "Chasing Cars"
+      ],
+      "artist_distractors": [
+        "Keane",
+        "Snow Patrol",
+        "Muse"
+      ]
+    },
+    {
+      "itunes_id": 1445007713,
+      "title": "Party in the U.S.A.",
+      "artist": "Miley Cyrus",
+      "year": 2009,
+      "audio_file": "audio/1445007713.m4a",
+      "art_file": "art/1445007713.jpg",
+      "title_distractors": [
+        "The Climb",
+        "See You Again",
+        "California Gurls"
+      ],
+      "artist_distractors": [
+        "Taylor Swift",
+        "Demi Lovato",
+        "Selena Gomez"
+      ]
+    },
+    {
+      "itunes_id": 164394654,
+      "title": "Semi-Charmed Life",
+      "artist": "Third Eye Blind",
+      "year": 1997,
+      "audio_file": "audio/164394654.m4a",
+      "art_file": "art/164394654.jpg",
+      "title_distractors": [
+        "Jumper",
+        "Slide",
+        "One Week"
+      ],
+      "artist_distractors": [
+        "Goo Goo Dolls",
+        "Matchbox Twenty",
+        "Barenaked Ladies"
+      ]
+    },
+    {
+      "itunes_id": 286006506,
+      "title": "Torn",
+      "artist": "Natalie Imbruglia",
+      "year": 1997,
+      "audio_file": "audio/286006506.m4a",
+      "art_file": "art/286006506.jpg",
+      "title_distractors": [
+        "Bitch",
+        "Kiss Me",
+        "Ironic"
+      ],
+      "artist_distractors": [
+        "Alanis Morissette",
+        "Sheryl Crow",
+        "Sixpence None the Richer"
+      ]
+    },
+    {
+      "itunes_id": 315025823,
+      "title": "Complicated",
+      "artist": "Avril Lavigne",
+      "year": 2002,
+      "audio_file": "audio/315025823.m4a",
+      "art_file": "art/315025823.jpg",
+      "title_distractors": [
+        "Sk8er Boi",
+        "I'm with You",
+        "Soak Up the Sun"
+      ],
+      "artist_distractors": [
+        "Kelly Clarkson",
+        "Michelle Branch",
+        "Vanessa Carlton"
+      ]
+    }
+  ]
+}

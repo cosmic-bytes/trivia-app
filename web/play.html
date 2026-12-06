@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Music Trivia — Join & Play</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="play-layout" data-role="player">
+  <div id="play-conn-banner" class="conn-banner hidden">Reconnecting to host...</div>
+
+  <header id="play-hud" class="play-hud hidden">
+    <div class="play-hud-name" id="hud-name">Player</div>
+    <div style="display: flex; align-items: center; gap: 0.5rem;">
+      <span id="hud-round" class="pill">Lobby</span>
+      <span id="hud-score" class="play-hud-score">0 pts</span>
+    </div>
+  </header>
+
+  <!-- JOIN SCREEN -->
+  <section id="view-join" class="play-card-center">
+    <div class="card">
+      <div class="brand" style="margin-bottom: 1rem;">
+        <div class="brand-icon">&#9835;</div>
+        <div>
+          <h1 style="font-size: 1.35rem;">Party Music Trivia</h1>
+          <span style="color: var(--muted); font-size: 0.9rem;">Listen to the TV &amp; tap fast!</span>
+        </div>
+      </div>
+
+      <form id="join-form">
+        <label class="field-label" for="nickname-input">Your Nickname</label>
+        <input
+          id="nickname-input"
+          class="text-input"
+          type="text"
+          maxlength="20"
+          placeholder="e.g. DJ Alex"
+          autocomplete="nickname"
+          required
+        >
+        <button class="btn-primary" type="submit" style="width: 100%;">Join Party</button>
+      </form>
+      <p id="join-error" style="color: #fca5a5; font-size: 0.9rem; margin-top: 0.75rem;"></p>
+    </div>
+  </section>
+
+  <!-- WAITING IN LOBBY -->
+  <section id="view-waiting" class="play-card-center hidden">
+    <div class="card" style="text-align: center;">
+      <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">&#127911;</div>
+      <h2 style="font-size: 1.4rem; margin-bottom: 0.4rem;">You're In!</h2>
+      <p id="waiting-msg" style="color: var(--muted); margin-bottom: 1.25rem;">
+        Watch the host screen. The game will start soon!
+      </p>
+      <button id="btn-change-name" class="btn-secondary" type="button">Change Nickname</button>
+    </div>
+  </section>
+
+  <!-- ACTIVE QUESTION -->
+  <section id="view-play-playing" class="play-playing-wrap hidden">
+    <div class="timer-track" style="height: 10px;">
+      <div id="play-timer-fill" class="timer-fill"></div>
+    </div>
+    <div id="play-prompt" class="play-prompt">Name the Song Title</div>
+    <div id="play-choices" class="play-choices"></div>
+    <div id="play-feedback" class="feedback-banner hidden"></div>
+  </section>
+
+  <!-- ROUND REVEAL -->
+  <section id="view-play-reveal" class="play-card-center hidden">
+    <div class="card" style="text-align: center;">
+      <div id="play-reveal-badge" class="feedback-banner" style="margin-bottom: 1rem;">Round Over</div>
+      <img id="play-reveal-art" class="play-reveal-art" src="" alt="Album Cover">
+      <h2 id="play-reveal-title" style="font-size: 1.25rem; font-weight: 800;">Track</h2>
+      <p id="play-reveal-artist" style="color: #c4b5fd; font-weight: 600; margin-bottom: 0.25rem;">Artist</p>
+      <p id="play-reveal-rank" style="color: var(--muted); font-size: 0.95rem; margin-top: 0.8rem;"></p>
+    </div>
+  </section>
+
+  <!-- GAME FINISHED -->
+  <section id="view-play-finished" class="play-card-center hidden">
+    <div class="card" style="text-align: center;">
+      <div style="font-size: 2.2rem; margin-bottom: 0.25rem;">&#127942;</div>
+      <div style="color: var(--muted); font-weight: 700; text-transform: uppercase; font-size: 0.8rem;">Final Place</div>
+      <div id="play-final-rank" class="big-rank">#1</div>
+      <div id="play-final-score" style="font-size: 1.35rem; font-weight: 800; margin-bottom: 1rem;">0 pts</div>
+      <div id="play-final-top3" class="leaderboard-list" style="text-align: left;"></div>
+    </div>
+  </section>
+
+  <script src="/app.js"></script>
+</body>
+</html>

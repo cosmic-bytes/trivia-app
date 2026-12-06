@@ -1,0 +1,456 @@
+{
+  "id": "2000s-country",
+  "title": "2000s Country & Western",
+  "tracks": [
+    {
+      "itunes_id": 214696369,
+      "title": "Before He Cheats",
+      "artist": "Carrie Underwood",
+      "year": 2006,
+      "audio_file": "audio/214696369.m4a",
+      "art_file": "art/214696369.jpg",
+      "title_distractors": [
+        "Jesus, Take the Wheel",
+        "Gunpowder & Lead",
+        "Cowboy Casanova"
+      ],
+      "artist_distractors": [
+        "Miranda Lambert",
+        "Martina McBride",
+        "Sara Evans"
+      ]
+    },
+    {
+      "itunes_id": 1585172570,
+      "title": "Chicken Fried",
+      "artist": "Zac Brown Band",
+      "year": 2008,
+      "audio_file": "audio/1585172570.m4a",
+      "art_file": "art/1585172570.jpg",
+      "title_distractors": [
+        "Toes",
+        "Knee Deep",
+        "Save a Horse (Ride a Cowboy)"
+      ],
+      "artist_distractors": [
+        "Kenny Chesney",
+        "Dierks Bentley",
+        "Little Big Town"
+      ]
+    },
+    {
+      "itunes_id": 721253705,
+      "title": "Need You Now",
+      "artist": "Lady A",
+      "year": 2009,
+      "audio_file": "audio/721253705.m4a",
+      "art_file": "art/721253705.jpg",
+      "title_distractors": [
+        "Just a Kiss",
+        "I Run to You",
+        "What Hurts the Most"
+      ],
+      "artist_distractors": [
+        "Sugarland",
+        "Little Big Town",
+        "Rascal Flatts"
+      ]
+    },
+    {
+      "itunes_id": 129642110,
+      "title": "Live Like You Were Dying",
+      "artist": "Tim McGraw",
+      "year": 2004,
+      "audio_file": "audio/129642110.m4a",
+      "art_file": "art/129642110.jpg",
+      "title_distractors": [
+        "Humble and Kind",
+        "My Best Friend",
+        "Remember When"
+      ],
+      "artist_distractors": [
+        "Kenny Chesney",
+        "Alan Jackson",
+        "Keith Urban"
+      ]
+    },
+    {
+      "itunes_id": 333314586,
+      "title": "Save a Horse (Ride a Cowboy)",
+      "artist": "Big & Rich",
+      "year": 2004,
+      "audio_file": "audio/333314586.m4a",
+      "art_file": "art/333314586.jpg",
+      "title_distractors": [
+        "Redneck Woman",
+        "Honky Tonk Badonkadonk",
+        "She's Country"
+      ],
+      "artist_distractors": [
+        "Montgomery Gentry",
+        "Brooks & Dunn",
+        "Toby Keith"
+      ]
+    },
+    {
+      "itunes_id": 206559394,
+      "title": "Redneck Woman",
+      "artist": "Gretchen Wilson",
+      "year": 2004,
+      "audio_file": "audio/206559394.m4a",
+      "art_file": "art/206559394.jpg",
+      "title_distractors": [
+        "Here for the Party",
+        "Gunpowder & Lead",
+        "Suds in the Bucket"
+      ],
+      "artist_distractors": [
+        "Shania Twain",
+        "Miranda Lambert",
+        "Kellie Pickler"
+      ]
+    },
+    {
+      "itunes_id": 1440873189,
+      "title": "Bless the Broken Road",
+      "artist": "Rascal Flatts",
+      "year": 2004,
+      "audio_file": "audio/1440873189.m4a",
+      "art_file": "art/1440873189.jpg",
+      "title_distractors": [
+        "Life Is a Highway",
+        "What Hurts the Most",
+        "Amazed"
+      ],
+      "artist_distractors": [
+        "Lonestar",
+        "Lady A",
+        "Diamond Rio"
+      ]
+    },
+    {
+      "itunes_id": 270220272,
+      "title": "It's Five O'Clock Somewhere",
+      "artist": "Alan Jackson",
+      "year": 2003,
+      "audio_file": "audio/270220272.m4a",
+      "art_file": "art/270220272.jpg",
+      "title_distractors": [
+        "Chattahoochee",
+        "Toes",
+        "Beer for My Horses"
+      ],
+      "artist_distractors": [
+        "George Strait",
+        "Jimmy Buffett",
+        "Toby Keith"
+      ]
+    },
+    {
+      "itunes_id": 1452802605,
+      "title": "As Good as I Once Was",
+      "artist": "Toby Keith",
+      "year": 2005,
+      "audio_file": "audio/1452802605.m4a",
+      "art_file": "art/1452802605.jpg",
+      "title_distractors": [
+        "Should've Been a Cowboy",
+        "Red Solo Cup",
+        "I Love This Bar"
+      ],
+      "artist_distractors": [
+        "Trace Adkins",
+        "Alan Jackson",
+        "Blake Shelton"
+      ]
+    },
+    {
+      "itunes_id": 1771036395,
+      "title": "Wagon Wheel",
+      "artist": "Old Crow Medicine Show",
+      "year": 2004,
+      "audio_file": "audio/1771036395.m4a",
+      "art_file": "art/1771036395.jpg",
+      "title_distractors": [
+        "Chicken Fried",
+        "Tennessee Whiskey",
+        "Take Me Home, Country Roads"
+      ],
+      "artist_distractors": [
+        "Darius Rucker",
+        "Zac Brown Band",
+        "Chris Stapleton"
+      ]
+    },
+    {
+      "itunes_id": 1552791427,
+      "title": "Love Story",
+      "artist": "Taylor Swift",
+      "year": 2008,
+      "audio_file": "audio/1552791427.m4a",
+      "art_file": "art/1552791427.jpg",
+      "title_distractors": [
+        "You Belong with Me",
+        "Our Song",
+        "Teardrops on My Guitar"
+      ],
+      "artist_distractors": [
+        "Carrie Underwood",
+        "Kacey Musgraves",
+        "Faith Hill"
+      ]
+    },
+    {
+      "itunes_id": 294551171,
+      "title": "Mud on the Tires",
+      "artist": "Brad Paisley",
+      "year": 2003,
+      "audio_file": "audio/294551171.m4a",
+      "art_file": "art/294551171.jpg",
+      "title_distractors": [
+        "Ticks",
+        "Alcohol",
+        "What Was I Thinkin'"
+      ],
+      "artist_distractors": [
+        "Keith Urban",
+        "Dierks Bentley",
+        "Blake Shelton"
+      ]
+    },
+    {
+      "itunes_id": 1440797871,
+      "title": "I Hope You Dance",
+      "artist": "Lee Ann Womack",
+      "year": 2000,
+      "audio_file": "audio/1440797871.m4a",
+      "art_file": "art/1440797871.jpg",
+      "title_distractors": [
+        "Breathe",
+        "Concrete Angel",
+        "Independence Day"
+      ],
+      "artist_distractors": [
+        "Martina McBride",
+        "Faith Hill",
+        "Trisha Yearwood"
+      ]
+    },
+    {
+      "itunes_id": 724348972,
+      "title": "Somebody Like You",
+      "artist": "Keith Urban",
+      "year": 2002,
+      "audio_file": "audio/724348972.m4a",
+      "art_file": "art/724348972.jpg",
+      "title_distractors": [
+        "Days Go By",
+        "Blue Ain't Your Color",
+        "Bless the Broken Road"
+      ],
+      "artist_distractors": [
+        "Tim McGraw",
+        "Brad Paisley",
+        "Kenny Chesney"
+      ]
+    },
+    {
+      "itunes_id": 1685920224,
+      "title": "She's Country",
+      "artist": "Jason Aldean",
+      "year": 2008,
+      "audio_file": "audio/1685920224.m4a",
+      "art_file": "art/1685920224.jpg",
+      "title_distractors": [
+        "Dirt Road Anthem",
+        "Big Green Tractor",
+        "Hicktown"
+      ],
+      "artist_distractors": [
+        "Luke Bryan",
+        "Eric Church",
+        "Jake Owen"
+      ]
+    },
+    {
+      "itunes_id": 269960642,
+      "title": "No Shoes, No Shirt, No Problems",
+      "artist": "Kenny Chesney",
+      "year": 2002,
+      "audio_file": "audio/269960642.m4a",
+      "art_file": "art/269960642.jpg",
+      "title_distractors": [
+        "When the Sun Goes Down",
+        "American Kids",
+        "It's Five O'Clock Somewhere"
+      ],
+      "artist_distractors": [
+        "Zac Brown Band",
+        "Tim McGraw",
+        "Billy Currington"
+      ]
+    },
+    {
+      "itunes_id": 265095994,
+      "title": "Suds in the Bucket",
+      "artist": "Sara Evans",
+      "year": 2004,
+      "audio_file": "audio/265095994.m4a",
+      "art_file": "art/265095994.jpg",
+      "title_distractors": [
+        "Born to Fly",
+        "Strawberry Wine",
+        "Redneck Woman"
+      ],
+      "artist_distractors": [
+        "Martina McBride",
+        "Deana Carter",
+        "Gretchen Wilson"
+      ]
+    },
+    {
+      "itunes_id": 321981543,
+      "title": "The Way You Love Me",
+      "artist": "Faith Hill",
+      "year": 2000,
+      "audio_file": "audio/321981543.m4a",
+      "art_file": "art/321981543.jpg",
+      "title_distractors": [
+        "Breathe",
+        "This Kiss",
+        "I Hope You Dance"
+      ],
+      "artist_distractors": [
+        "Shania Twain",
+        "LeAnn Rimes",
+        "Lee Ann Womack"
+      ]
+    },
+    {
+      "itunes_id": 1440726015,
+      "title": "Your Man",
+      "artist": "Josh Turner",
+      "year": 2005,
+      "audio_file": "audio/1440726015.m4a",
+      "art_file": "art/1440726015.jpg",
+      "title_distractors": [
+        "Long Black Train",
+        "Why Don't We Just Dance",
+        "Check Yes or No"
+      ],
+      "artist_distractors": [
+        "Scotty McCreery",
+        "Randy Travis",
+        "Chris Young"
+      ]
+    },
+    {
+      "itunes_id": 1444213116,
+      "title": "Tequila Makes Her Clothes Fall Off",
+      "artist": "Joe Nichols",
+      "year": 2005,
+      "audio_file": "audio/1444213116.m4a",
+      "art_file": "art/1444213116.jpg",
+      "title_distractors": [
+        "Brokenheartsville",
+        "You and Tequila",
+        "Good Directions"
+      ],
+      "artist_distractors": [
+        "Trace Adkins",
+        "Blake Shelton",
+        "Gary Allan"
+      ]
+    },
+    {
+      "itunes_id": 251081801,
+      "title": "Gunpowder & Lead",
+      "artist": "Miranda Lambert",
+      "year": 2008,
+      "audio_file": "audio/251081801.m4a",
+      "art_file": "art/251081801.jpg",
+      "title_distractors": [
+        "The House That Built Me",
+        "Mama's Broken Heart",
+        "Before He Cheats"
+      ],
+      "artist_distractors": [
+        "Carrie Underwood",
+        "Gretchen Wilson",
+        "Ashley Monroe"
+      ]
+    },
+    {
+      "itunes_id": 1440839758,
+      "title": "What Was I Thinkin'",
+      "artist": "Dierks Bentley",
+      "year": 2003,
+      "audio_file": "audio/1440839758.m4a",
+      "art_file": "art/1440839758.jpg",
+      "title_distractors": [
+        "Drunk on a Plane",
+        "5-1-5-0",
+        "Mud on the Tires"
+      ],
+      "artist_distractors": [
+        "Brad Paisley",
+        "Eric Church",
+        "Jake Owen"
+      ]
+    },
+    {
+      "itunes_id": 1440768240,
+      "title": "Good Directions",
+      "artist": "Billy Currington",
+      "year": 2006,
+      "audio_file": "audio/1440768240.m4a",
+      "art_file": "art/1440768240.jpg",
+      "title_distractors": [
+        "People Are Crazy",
+        "Must Be Doin' Somethin' Right",
+        "Alright"
+      ],
+      "artist_distractors": [
+        "Darius Rucker",
+        "Luke Bryan",
+        "Kenny Chesney"
+      ]
+    },
+    {
+      "itunes_id": 1440715553,
+      "title": "Give It Away",
+      "artist": "George Strait",
+      "year": 2006,
+      "audio_file": "audio/1440715553.m4a",
+      "art_file": "art/1440715553.jpg",
+      "title_distractors": [
+        "Check Yes or No",
+        "Amarillo by Morning",
+        "Troubadour"
+      ],
+      "artist_distractors": [
+        "Alan Jackson",
+        "Brooks & Dunn",
+        "Clint Black"
+      ]
+    },
+    {
+      "itunes_id": 1403586724,
+      "title": "Red Dirt Road",
+      "artist": "Brooks & Dunn",
+      "year": 2003,
+      "audio_file": "audio/1403586724.m4a",
+      "art_file": "art/1403586724.jpg",
+      "title_distractors": [
+        "Neon Moon",
+        "Boot Scootin' Boogie",
+        "My Maria"
+      ],
+      "artist_distractors": [
+        "Montgomery Gentry",
+        "Alabama",
+        "Big & Rich"
+      ]
+    }
+  ]
+}

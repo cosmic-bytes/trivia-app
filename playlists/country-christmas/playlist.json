@@ -1,0 +1,456 @@
+{
+  "id": "country-christmas",
+  "title": "Country Christmas",
+  "tracks": [
+    {
+      "itunes_id": 258613237,
+      "title": "Hard Candy Christmas",
+      "artist": "Dolly Parton",
+      "year": 1982,
+      "audio_file": "audio/258613237.m4a",
+      "art_file": "art/258613237.jpg",
+      "title_distractors": [
+        "With Bells On",
+        "Coat of Many Colors",
+        "Christmas Without You"
+      ],
+      "artist_distractors": [
+        "Loretta Lynn",
+        "Tammy Wynette",
+        "Emmylou Harris"
+      ]
+    },
+    {
+      "itunes_id": 533826530,
+      "title": "Christmas in Dixie",
+      "artist": "Alabama",
+      "year": 1982,
+      "audio_file": "audio/533826530.m4a",
+      "art_file": "art/533826530.jpg",
+      "title_distractors": [
+        "Thistlehair the Christmas Bear",
+        "Tennessee Christmas",
+        "Mountain Music"
+      ],
+      "artist_distractors": [
+        "The Oak Ridge Boys",
+        "Sawyer Brown",
+        "Restless Heart"
+      ]
+    },
+    {
+      "itunes_id": 1443835316,
+      "title": "Christmas Cookies",
+      "artist": "George Strait",
+      "year": 1999,
+      "audio_file": "audio/1443835316.m4a",
+      "art_file": "art/1443835316.jpg",
+      "title_distractors": [
+        "Merry Christmas Strait to You",
+        "Old Time Christmas",
+        "When It's Christmas Time in Texas"
+      ],
+      "artist_distractors": [
+        "Alan Jackson",
+        "Clint Black",
+        "Randy Travis"
+      ]
+    },
+    {
+      "itunes_id": 1440854762,
+      "title": "Let It Be Christmas",
+      "artist": "Alan Jackson",
+      "year": 2002,
+      "audio_file": "audio/1440854762.m4a",
+      "art_file": "art/1440854762.jpg",
+      "title_distractors": [
+        "Honky Tonk Christmas",
+        "A Holly Jolly Christmas",
+        "The Angels Cried"
+      ],
+      "artist_distractors": [
+        "George Strait",
+        "Tim McGraw",
+        "Travis Tritt"
+      ]
+    },
+    {
+      "itunes_id": 192483851,
+      "title": "Pretty Paper",
+      "artist": "Willie Nelson",
+      "year": 1979,
+      "audio_file": "audio/192483851.m4a",
+      "art_file": "art/192483851.jpg",
+      "title_distractors": [
+        "Blue Christmas",
+        "Please Come Home for Christmas",
+        "Always on My Mind"
+      ],
+      "artist_distractors": [
+        "Waylon Jennings",
+        "Roy Orbison",
+        "Kris Kristofferson"
+      ]
+    },
+    {
+      "itunes_id": 714893090,
+      "title": "If We Make It Through December",
+      "artist": "Merle Haggard",
+      "year": 1973,
+      "audio_file": "audio/714893090.m4a",
+      "art_file": "art/714893090.jpg",
+      "title_distractors": [
+        "Daddy Won't Be Home Anymore for Christmas",
+        "Silver Bells",
+        "Mama Tried"
+      ],
+      "artist_distractors": [
+        "Buck Owens",
+        "George Jones",
+        "Conway Twitty"
+      ]
+    },
+    {
+      "itunes_id": 1470151842,
+      "title": "Santa Looked a Lot Like Daddy",
+      "artist": "Buck Owens",
+      "year": 1965,
+      "audio_file": "audio/1470151842.m4a",
+      "art_file": "art/1470151842.jpg",
+      "title_distractors": [
+        "Christmas Time's A-Comin'",
+        "All I Want for Christmas, Dear, Is You",
+        "Act Naturally"
+      ],
+      "artist_distractors": [
+        "Merle Haggard",
+        "Hank Snow",
+        "Ernest Tubb"
+      ]
+    },
+    {
+      "itunes_id": 1434907899,
+      "title": "Old Toy Trains",
+      "artist": "Roger Miller",
+      "year": 1967,
+      "audio_file": "audio/1434907899.m4a",
+      "art_file": "art/1434907899.jpg",
+      "title_distractors": [
+        "King of the Road",
+        "Little Toy Trains",
+        "Silent Night"
+      ],
+      "artist_distractors": [
+        "Glen Campbell",
+        "Johnny Cash",
+        "Eddy Arnold"
+      ]
+    },
+    {
+      "itunes_id": 1151582795,
+      "title": "Country Christmas",
+      "artist": "Loretta Lynn",
+      "year": 1966,
+      "audio_file": "audio/1151582795.m4a",
+      "art_file": "art/1151582795.jpg",
+      "title_distractors": [
+        "To Heck with Ole Santa Claus",
+        "It Wasn't God Who Made Honky Tonk Angels",
+        "Away in a Manger"
+      ],
+      "artist_distractors": [
+        "Dolly Parton",
+        "Patsy Cline",
+        "Kitty Wells"
+      ]
+    },
+    {
+      "itunes_id": 703002967,
+      "title": "The Little Drummer Boy",
+      "artist": "Johnny Cash",
+      "year": 1959,
+      "audio_file": "audio/703002967.m4a",
+      "art_file": "art/703002967.jpg",
+      "title_distractors": [
+        "The Christmas Guest",
+        "I Heard the Bells on Christmas Day",
+        "Ring of Fire"
+      ],
+      "artist_distractors": [
+        "Willie Nelson",
+        "Marty Robbins",
+        "Tennessee Ernie Ford"
+      ]
+    },
+    {
+      "itunes_id": 1658892449,
+      "title": "Til Santa's Gone (I Just Can't Wait)",
+      "artist": "Clint Black",
+      "year": 1995,
+      "audio_file": "audio/1658892449.m4a",
+      "art_file": "art/1658892449.jpg",
+      "title_distractors": [
+        "Looking for Christmas",
+        "The Kid",
+        "Killin' Time"
+      ],
+      "artist_distractors": [
+        "Tracy Lawrence",
+        "John Michael Montgomery",
+        "Vince Gill"
+      ]
+    },
+    {
+      "itunes_id": 694642274,
+      "title": "Merry Christmas from the Family",
+      "artist": "Robert Earl Keen",
+      "year": 1994,
+      "audio_file": "audio/694642274.m4a",
+      "art_file": "art/694642274.jpg",
+      "title_distractors": [
+        "The Road Goes On Forever",
+        "Christmas in Texas",
+        "Happy Holidays Y'all"
+      ],
+      "artist_distractors": [
+        "Jerry Jeff Walker",
+        "Lyle Lovett",
+        "Townes Van Zandt"
+      ]
+    },
+    {
+      "itunes_id": 158710979,
+      "title": "Leroy the Redneck Reindeer",
+      "artist": "Joe Diffie",
+      "year": 1995,
+      "audio_file": "audio/158710979.m4a",
+      "art_file": "art/158710979.jpg",
+      "title_distractors": [
+        "Pickup Man",
+        "Grandma Got Run Over by a Reindeer",
+        "Redneck Christmas"
+      ],
+      "artist_distractors": [
+        "Sammy Kershaw",
+        "Mark Chesnutt",
+        "Tracy Byrd"
+      ]
+    },
+    {
+      "itunes_id": 199090185,
+      "title": "Mary, Did You Know?",
+      "artist": "Kenny Rogers & Wynonna",
+      "year": 1996,
+      "audio_file": "audio/199090185.m4a",
+      "art_file": "art/199090185.jpg",
+      "title_distractors": [
+        "With Bells On",
+        "Christmas in America",
+        "Breath of Heaven"
+      ],
+      "artist_distractors": [
+        "Kenny Rogers & Dolly Parton",
+        "Vince Gill & Amy Grant",
+        "Randy Travis & Reba McEntire"
+      ]
+    },
+    {
+      "itunes_id": 267254917,
+      "title": "O Holy Night",
+      "artist": "Martina McBride",
+      "year": 1998,
+      "audio_file": "audio/267254917.m4a",
+      "art_file": "art/267254917.jpg",
+      "title_distractors": [
+        "White Christmas",
+        "Have Yourself a Merry Little Christmas",
+        "What Child Is This"
+      ],
+      "artist_distractors": [
+        "Faith Hill",
+        "Trisha Yearwood",
+        "Sara Evans"
+      ]
+    },
+    {
+      "itunes_id": 1443805012,
+      "title": "I'll Be Home for Christmas",
+      "artist": "Reba McEntire",
+      "year": 1987,
+      "audio_file": "audio/1443805012.m4a",
+      "art_file": "art/1443805012.jpg",
+      "title_distractors": [
+        "Secret of Giving",
+        "On This Day",
+        "The Christmas Song"
+      ],
+      "artist_distractors": [
+        "Martina McBride",
+        "Dolly Parton",
+        "Patty Loveless"
+      ]
+    },
+    {
+      "itunes_id": 418429631,
+      "title": "Rockin' Little Christmas",
+      "artist": "Brooks & Dunn",
+      "year": 2002,
+      "audio_file": "audio/418429631.m4a",
+      "art_file": "art/418429631.jpg",
+      "title_distractors": [
+        "It Won't Be Christmas Without You",
+        "Hangin' Round the Mistletoe",
+        "Boot Scootin' Boogie"
+      ],
+      "artist_distractors": [
+        "Montgomery Gentry",
+        "Diamond Rio",
+        "Lonestar"
+      ]
+    },
+    {
+      "itunes_id": 262613368,
+      "title": "All I Want for Christmas Is a Real Good Tan",
+      "artist": "Kenny Chesney",
+      "year": 2003,
+      "audio_file": "audio/262613368.m4a",
+      "art_file": "art/262613368.jpg",
+      "title_distractors": [
+        "Christmas in Blue Chair Bay",
+        "Just Put a Ribbon in Your Hair",
+        "No Shoes, No Shirt, No Problems"
+      ],
+      "artist_distractors": [
+        "Brad Paisley",
+        "Toby Keith",
+        "Tim McGraw"
+      ]
+    },
+    {
+      "itunes_id": 736889400,
+      "title": "A Baby Changes Everything",
+      "artist": "Faith Hill",
+      "year": 2008,
+      "audio_file": "audio/736889400.m4a",
+      "art_file": "art/736889400.jpg",
+      "title_distractors": [
+        "Where Are You Christmas?",
+        "Joy to the World",
+        "What a Wonderful World"
+      ],
+      "artist_distractors": [
+        "Martina McBride",
+        "Shania Twain",
+        "Carrie Underwood"
+      ]
+    },
+    {
+      "itunes_id": 715999521,
+      "title": "Run Run Rudolph",
+      "artist": "Luke Bryan",
+      "year": 2008,
+      "audio_file": "audio/715999521.m4a",
+      "art_file": "art/715999521.jpg",
+      "title_distractors": [
+        "Country Girl (Shake It for Me)",
+        "Jingle Bell Rock",
+        "Santa's Coming for Us"
+      ],
+      "artist_distractors": [
+        "Blake Shelton",
+        "Jason Aldean",
+        "Eric Church"
+      ]
+    },
+    {
+      "itunes_id": 1440818996,
+      "title": "Candy Cane Christmas",
+      "artist": "Darius Rucker",
+      "year": 2014,
+      "audio_file": "audio/1440818996.m4a",
+      "art_file": "art/1440818996.jpg",
+      "title_distractors": [
+        "Homegrown Honey",
+        "What God Wants for Christmas",
+        "Wagon Wheel"
+      ],
+      "artist_distractors": [
+        "Scotty McCreery",
+        "Zac Brown Band",
+        "Josh Turner"
+      ]
+    },
+    {
+      "itunes_id": 1438552420,
+      "title": "Glow",
+      "artist": "Brett Eldredge",
+      "year": 2016,
+      "audio_file": "audio/1438552420.m4a",
+      "art_file": "art/1438552420.jpg",
+      "title_distractors": [
+        "Baby, It's Cold Outside",
+        "Mr. Christmas",
+        "Drunk on Your Love"
+      ],
+      "artist_distractors": [
+        "Chris Young",
+        "Thomas Rhett",
+        "Cole Swindell"
+      ]
+    },
+    {
+      "itunes_id": 1440871142,
+      "title": "Ribbons and Bows",
+      "artist": "Kacey Musgraves",
+      "year": 2016,
+      "audio_file": "audio/1440871142.m4a",
+      "art_file": "art/1440871142.jpg",
+      "title_distractors": [
+        "Glittery",
+        "Present Without a Bow",
+        "Christmas Makes Me Cry"
+      ],
+      "artist_distractors": [
+        "Miranda Lambert",
+        "Maren Morris",
+        "Ashley McBryde"
+      ]
+    },
+    {
+      "itunes_id": 1581269211,
+      "title": "Favorite Time of Year",
+      "artist": "Carrie Underwood",
+      "year": 2020,
+      "audio_file": "audio/1581269211.m4a",
+      "art_file": "art/1581269211.jpg",
+      "title_distractors": [
+        "My Gift",
+        "Stretchy Pants",
+        "Hallelujah"
+      ],
+      "artist_distractors": [
+        "Kelly Clarkson",
+        "Miranda Lambert",
+        "Kelsea Ballerini"
+      ]
+    },
+    {
+      "itunes_id": 1537388503,
+      "title": "Take Me Home for Christmas",
+      "artist": "Dan + Shay",
+      "year": 2020,
+      "audio_file": "audio/1537388503.m4a",
+      "art_file": "art/1537388503.jpg",
+      "title_distractors": [
+        "Officially Christmas",
+        "Holiday Party",
+        "Speechless"
+      ],
+      "artist_distractors": [
+        "Florida Georgia Line",
+        "Old Dominion",
+        "Rascal Flatts"
+      ]
+    }
+  ]
+}
