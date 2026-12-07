@@ -119,6 +119,279 @@
     return { start, stop };
   }
 
+  function createConfettiController() {
+    const COLORS = ["#fbbf24", "#7c5cff", "#f43f8e", "#10b981", "#38bdf8", "#fb923c", "#facc15", "#ffffff"];
+    let canvasEl = null;
+    let ctx = null;
+    let rafId = null;
+    let particles = [];
+    let pendingBursts = [];
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let lastTime = 0;
+    let elapsedSec = 0;
+    let resizeHandler = null;
+
+    function randBetween(min, max) {
+      return min + Math.random() * (max - min);
+    }
+
+    function resizeCanvas() {
+      if (!canvasEl) return;
+      width = window.innerWidth || document.documentElement.clientWidth || 375;
+      height = window.innerHeight || document.documentElement.clientHeight || 667;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvasEl.width = Math.max(1, Math.floor(width * dpr));
+      canvasEl.height = Math.max(1, Math.floor(height * dpr));
+    }
+
+    function clear() {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      if (resizeHandler) {
+        window.removeEventListener("resize", resizeHandler);
+        resizeHandler = null;
+      }
+      particles = [];
+      pendingBursts = [];
+      lastTime = 0;
+      elapsedSec = 0;
+      if (canvasEl) {
+        canvasEl.remove();
+        canvasEl = null;
+        ctx = null;
+      }
+    }
+
+    function spawnBurst(opts) {
+      const baseUnit = Math.min(width, height);
+      const ox = opts.xRatio * width;
+      const oy = opts.yRatio * height;
+
+      for (let i = 0; i < opts.count; i++) {
+        const isCircle = Math.random() < 0.2;
+        const w = isCircle ? randBetween(6, 10) : randBetween(7, 13);
+        const h = isCircle ? w : randBetween(4, 9);
+        const angleRad = (randBetween(opts.minAngleDeg, opts.maxAngleDeg) * Math.PI) / 180;
+        const speed = randBetween(opts.minSpeedRatio, opts.maxSpeedRatio) * baseUnit;
+        const maxLife = randBetween(2.3, 3.4);
+
+        particles.push({
+          x: ox,
+          y: oy,
+          vx: Math.cos(angleRad) * speed,
+          vy: Math.sin(angleRad) * speed - (opts.upwardBoostRatio || 0) * height,
+          gravity: randBetween(0.75, 1.05) * height,
+          drag: randBetween(0.935, 0.96),
+          wobblePhase: randBetween(0, Math.PI * 2),
+          wobbleSpeed: randBetween(4, 8),
+          wobbleAmp: randBetween(18, 46),
+          rotation: randBetween(0, Math.PI * 2),
+          rotSpeed: randBetween(-6, 6),
+          tilt: randBetween(0, Math.PI * 2),
+          tiltSpeed: randBetween(6, 12) * (Math.random() < 0.5 ? -1 : 1),
+          w,
+          h,
+          isCircle,
+          color: COLORS[Math.floor(Math.random() * COLORS.length)],
+          age: 0,
+          maxLife,
+          fadeStart: maxLife * 0.72,
+        });
+      }
+    }
+
+    function tick(now) {
+      if (!canvasEl || !ctx) return;
+
+      let dt;
+      if (lastTime === 0) {
+        lastTime = now;
+        dt = 1 / 60;
+      } else {
+        dt = Math.min(Math.max((now - lastTime) / 1000, 0), 0.05);
+        lastTime = now;
+      }
+      elapsedSec += dt;
+
+      for (let i = pendingBursts.length - 1; i >= 0; i--) {
+        if (pendingBursts[i].delaySec <= elapsedSec) {
+          spawnBurst(pendingBursts[i].opts);
+          pendingBursts.splice(i, 1);
+        }
+      }
+
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.age += dt;
+        if (p.age >= p.maxLife) {
+          particles[i] = particles[particles.length - 1];
+          particles.pop();
+          continue;
+        }
+
+        const dragFactor = Math.pow(p.drag, dt * 60);
+        p.vx *= dragFactor;
+        p.vy = p.vy * dragFactor + p.gravity * dt;
+        p.wobblePhase += p.wobbleSpeed * dt;
+        p.x += p.vx * dt + Math.sin(p.wobblePhase) * p.wobbleAmp * dt;
+        p.y += p.vy * dt;
+        p.rotation += p.rotSpeed * dt;
+        p.tilt += p.tiltSpeed * dt;
+
+        if (p.y > height + 30) {
+          particles[i] = particles[particles.length - 1];
+          particles.pop();
+          continue;
+        }
+
+        const alpha =
+          p.age <= p.fadeStart
+            ? 1
+            : Math.max(0, 1 - (p.age - p.fadeStart) / (p.maxLife - p.fadeStart));
+
+        const cosR = Math.cos(p.rotation);
+        const sinR = Math.sin(p.rotation);
+        const scaleY = p.isCircle ? 1 : Math.cos(p.tilt);
+
+        ctx.setTransform(
+          cosR * dpr,
+          sinR * dpr,
+          -sinR * scaleY * dpr,
+          cosR * scaleY * dpr,
+          p.x * dpr,
+          p.y * dpr
+        );
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = p.color;
+
+        if (p.isCircle) {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.w * 0.5, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillRect(-p.w * 0.5, -p.h * 0.5, p.w, p.h);
+        }
+      }
+
+      if ((pendingBursts.length === 0 && particles.length === 0) || elapsedSec > 6) {
+        clear();
+        return;
+      }
+
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function launch(preset) {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+      }
+      clear();
+
+      const canvas = document.createElement("canvas");
+      canvas.className = "confetti-layer";
+      canvas.setAttribute("aria-hidden", "true");
+      document.body.appendChild(canvas);
+
+      const context = canvas.getContext("2d");
+      if (!context) {
+        canvas.remove();
+        return;
+      }
+
+      canvasEl = canvas;
+      ctx = context;
+      resizeHandler = resizeCanvas;
+      window.addEventListener("resize", resizeHandler, { passive: true });
+      resizeCanvas();
+
+      if (preset === "host") {
+        pendingBursts.push(
+          {
+            delaySec: 0,
+            opts: {
+              xRatio: 0.5,
+              yRatio: 0.38,
+              count: 60,
+              minAngleDeg: -180,
+              maxAngleDeg: 180,
+              minSpeedRatio: 0.55,
+              maxSpeedRatio: 1.75,
+              upwardBoostRatio: 0.42,
+            },
+          },
+          {
+            delaySec: 0.22,
+            opts: {
+              xRatio: 0.08,
+              yRatio: 0.82,
+              count: 35,
+              minAngleDeg: -78,
+              maxAngleDeg: -28,
+              minSpeedRatio: 1.45,
+              maxSpeedRatio: 2.75,
+              upwardBoostRatio: 0.25,
+            },
+          },
+          {
+            delaySec: 0.22,
+            opts: {
+              xRatio: 0.92,
+              yRatio: 0.82,
+              count: 35,
+              minAngleDeg: -152,
+              maxAngleDeg: -102,
+              minSpeedRatio: 1.45,
+              maxSpeedRatio: 2.75,
+              upwardBoostRatio: 0.25,
+            },
+          }
+        );
+      } else {
+        pendingBursts.push(
+          {
+            delaySec: 0,
+            opts: {
+              xRatio: 0.5,
+              yRatio: 0.34,
+              count: 48,
+              minAngleDeg: -180,
+              maxAngleDeg: 180,
+              minSpeedRatio: 0.55,
+              maxSpeedRatio: 1.7,
+              upwardBoostRatio: 0.38,
+            },
+          },
+          {
+            delaySec: 0.24,
+            opts: {
+              xRatio: 0.5,
+              yRatio: 0.26,
+              count: 22,
+              minAngleDeg: -150,
+              maxAngleDeg: -30,
+              minSpeedRatio: 0.65,
+              maxSpeedRatio: 1.55,
+              upwardBoostRatio: 0.25,
+            },
+          }
+        );
+      }
+
+      rafId = requestAnimationFrame(tick);
+    }
+
+    return { launch, clear };
+  }
+
+  const confetti = createConfettiController();
+
   // ==================== HOST CONTROLLER ====================
   if (role === "host") {
     const viewLobby = document.getElementById("view-lobby");
@@ -142,6 +415,9 @@
     const joinUrlDisplay = document.getElementById("join-url-display");
     const lobbyPlayerCount = document.getElementById("lobby-player-count");
     const lobbyPlayers = document.getElementById("lobby-players");
+    const sessionGamesPill = document.getElementById("session-games-pill");
+    const btnResetScoreboard = document.getElementById("btn-reset-scoreboard");
+    const lobbyScoreboard = document.getElementById("lobby-scoreboard");
 
     const playingKicker = document.getElementById("playing-kicker");
     const playingPrompt = document.getElementById("playing-prompt");
@@ -176,9 +452,12 @@
     let lastAudioRoundSeq = -1;
     let playlistsLoaded = false;
     let playlistTrackCounts = {};
-    let autoAdvanceEnabled = false;
+    let lastServerPlaylistID = "";
+    let pendingPlaylistID = null;
+    let autoAdvanceEnabled = true;
     let autoAdvanceSec = 15;
     let autoNextInterval = null;
+    let lastHostPhase = null;
 
     function stopAutoNextCountdown() {
       if (autoNextInterval !== null) {
@@ -268,6 +547,11 @@
             playlistSelect.appendChild(opt);
           });
           btnStartGame.disabled = false;
+          playlistsLoaded = true;
+          const targetPlaylistID = pendingPlaylistID || lastServerPlaylistID;
+          if (targetPlaylistID && Object.prototype.hasOwnProperty.call(playlistTrackCounts, targetPlaylistID)) {
+            playlistSelect.value = targetPlaylistID;
+          }
           populateSongCountOptions(playlistTrackCounts[playlistSelect.value] || 0);
         }
         playlistsLoaded = true;
@@ -276,10 +560,6 @@
       }
     }
     loadPlaylists();
-
-    playlistSelect.addEventListener("change", () => {
-      populateSongCountOptions(playlistTrackCounts[playlistSelect.value] || 0);
-    });
 
     modeGroup.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-mode]");
@@ -362,9 +642,49 @@
         .join("");
     }
 
+    function renderSessionScoreboard(entries, gamesPlayed) {
+      const count = gamesPlayed || 0;
+      sessionGamesPill.textContent = count === 1 ? "1 game" : `${count} games`;
+      const hasEntries = Array.isArray(entries) && entries.length > 0;
+      btnResetScoreboard.classList.toggle("hidden", count === 0 && !hasEntries);
+
+      if (!hasEntries) {
+        lobbyScoreboard.innerHTML = `<p class="scoreboard-empty">Finish a game to start tracking session scores.</p>`;
+        return;
+      }
+
+      lobbyScoreboard.innerHTML = entries
+        .map((p) => {
+          const rankClass = p.rank === 1 ? "rank-1" : "";
+          const gp = p.games_played || 0;
+          const gamesText = gp === 1 ? "1 game" : `${gp} games`;
+          return `
+            <div class="lb-row ${rankClass}">
+              <div class="lb-left">
+                <span class="lb-rank">${p.rank}</span>
+                <div class="lb-name-wrap">
+                  <span class="lb-name">${escapeHTML(p.name)}</span>
+                  <span class="lb-sub">${gamesText}</span>
+                </div>
+              </div>
+              <div class="lb-right">
+                <span class="lb-score">${p.score}</span>
+              </div>
+            </div>`;
+        })
+        .join("");
+    }
+
     function renderHostState(state) {
       syncAutoAdvanceControls(state);
+      renderSessionScoreboard(state.session_leaderboard || [], state.session_games_played || 0);
       const phase = state.phase || "LOBBY";
+      if (state.playlist_id) {
+        lastServerPlaylistID = state.playlist_id;
+      }
+      if (phase !== "LOBBY" || (pendingPlaylistID !== null && state.playlist_id === pendingPlaylistID)) {
+        pendingPlaylistID = null;
+      }
       viewLobby.classList.toggle("hidden", phase !== "LOBBY");
       viewPlaying.classList.toggle("hidden", phase !== "PLAYING");
       viewReveal.classList.toggle("hidden", phase !== "REVEAL");
@@ -374,6 +694,9 @@
       if (phase !== "REVEAL") {
         stopAutoNextCountdown();
       }
+      if (phase !== "FINISHED") {
+        confetti.clear();
+      }
 
       if (phase === "LOBBY") {
         hostSubline.textContent = "Lobby";
@@ -381,7 +704,12 @@
         stopHostAudio();
         lastAudioRoundSeq = -1;
 
-        if (playlistsLoaded && state.playlist_id && playlistSelect.querySelector(`option[value="${CSS.escape(state.playlist_id)}"]`)) {
+        if (
+          playlistsLoaded &&
+          pendingPlaylistID === null &&
+          state.playlist_id &&
+          Object.prototype.hasOwnProperty.call(playlistTrackCounts, state.playlist_id)
+        ) {
           if (playlistSelect.value !== state.playlist_id) {
             playlistSelect.value = state.playlist_id;
             populateSongCountOptions(playlistTrackCounts[playlistSelect.value] || 0);
@@ -495,12 +823,20 @@
           : `<p style="color: var(--muted);">No players scored.</p>`;
 
         renderLeaderboard(finalLeaderboard, players, false);
+        if (lastHostPhase !== "FINISHED" && players.length > 0 && players[0].score > 0) {
+          confetti.launch("host");
+        }
       }
+      lastHostPhase = phase;
     }
 
     const client = createWSClient(
       "host",
-      () => {},
+      () => {
+        if (pendingPlaylistID) {
+          client.send({ type: "SET_PLAYLIST", playlist_id: pendingPlaylistID });
+        }
+      },
       (msg) => {
         if (msg.type === "STATE") {
           renderHostState(msg);
@@ -559,6 +895,15 @@
       });
     });
 
+    playlistSelect.addEventListener("change", () => {
+      const nextPlaylistID = playlistSelect.value;
+      populateSongCountOptions(playlistTrackCounts[nextPlaylistID] || 0);
+      if (nextPlaylistID) {
+        pendingPlaylistID = nextPlaylistID;
+        client.send({ type: "SET_PLAYLIST", playlist_id: nextPlaylistID });
+      }
+    });
+
     autoAdvanceDelay.addEventListener("change", () => {
       const chosenSec = parseInt(autoAdvanceDelay.value, 10) || 15;
       client.send({
@@ -566,6 +911,12 @@
         auto_advance: true,
         auto_advance_sec: chosenSec,
       });
+    });
+
+    btnResetScoreboard.addEventListener("click", () => {
+      if (window.confirm("Reset the session scoreboard?")) {
+        client.send({ type: "RESET_SCOREBOARD" });
+      }
     });
 
     return;
@@ -613,6 +964,7 @@
   const playFinalRank = document.getElementById("play-final-rank");
   const playFinalScore = document.getElementById("play-final-score");
   const playFinalTop3 = document.getElementById("play-final-top3");
+  const playFinishedCard = viewPlayFinished ? viewPlayFinished.querySelector(".card") : null;
 
   const playTimer = createTimerAnimator(document.getElementById("play-timer-fill"), null);
 
@@ -620,6 +972,7 @@
   let currentRound = 0;
   let renderedRoundSeq = -1;
   let localSelectedIdx = -1;
+  let lastPlayerPhase = null;
 
   if (nickname) {
     nicknameInput.value = nickname;
@@ -688,6 +1041,13 @@
 
     const phase = state.phase || "LOBBY";
     currentRound = state.round || 0;
+
+    if (phase !== "FINISHED") {
+      confetti.clear();
+      if (playFinishedCard) {
+        playFinishedCard.classList.remove("winner-card");
+      }
+    }
 
     if (phase === "LOBBY") {
       playTimer.stop();
@@ -774,7 +1134,16 @@
             <span class="lb-score">${p.score}</span>
           </div>`)
         .join("");
+
+      const isWinner = me.rank === 1 && me.score > 0;
+      if (playFinishedCard) {
+        playFinishedCard.classList.toggle("winner-card", isWinner);
+      }
+      if (lastPlayerPhase !== "FINISHED" && isWinner) {
+        confetti.launch("player");
+      }
     }
+    lastPlayerPhase = phase;
   }
 
   const client = createWSClient(

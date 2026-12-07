@@ -1,0 +1,474 @@
+{
+  "id": "legend-of-zelda",
+  "title": "The Legend of Zelda",
+  "tracks": [
+    {
+      "itunes_id": 694454794,
+      "title": "Zelda's Lullaby",
+      "artist": "Ocarina of Time",
+      "year": 1998,
+      "audio_file": "audio/694454794.m4a",
+      "art_file": "art/694454794.jpg",
+      "title_distractors": [
+        "Epona's Song",
+        "Song of Healing",
+        "Serenade of Water"
+      ],
+      "artist_distractors": [
+        "The Wind Waker",
+        "Majora's Mask",
+        "Link's Awakening"
+      ]
+    },
+    {
+      "itunes_id": 1641664382,
+      "title": "Epona's Song",
+      "artist": "Ocarina of Time",
+      "year": 1998,
+      "audio_file": "audio/1641664382.m4a",
+      "art_file": "art/1641664382.jpg",
+      "title_distractors": [
+        "Zelda's Lullaby",
+        "Saria's Song",
+        "Sun's Song"
+      ],
+      "artist_distractors": [
+        "The Wind Waker",
+        "Skyward Sword",
+        "Twilight Princess"
+      ]
+    },
+    {
+      "itunes_id": 694454795,
+      "title": "Saria's Song",
+      "artist": "Ocarina of Time",
+      "year": 1998,
+      "audio_file": "audio/694454795.m4a",
+      "art_file": "art/694454795.jpg",
+      "title_distractors": [
+        "Minuet of Forest",
+        "Song of Storms",
+        "Sonata of Awakening"
+      ],
+      "artist_distractors": [
+        "Majora's Mask",
+        "The Wind Waker",
+        "Link's Awakening"
+      ]
+    },
+    {
+      "itunes_id": 1693194662,
+      "title": "Sun's Song",
+      "artist": "Ocarina of Time",
+      "year": 1998,
+      "audio_file": "audio/1693194662.m4a",
+      "art_file": "art/1693194662.jpg",
+      "title_distractors": [
+        "Song of Time",
+        "Song of Soaring",
+        "Prelude of Light"
+      ],
+      "artist_distractors": [
+        "Majora's Mask",
+        "Skyward Sword",
+        "The Wind Waker"
+      ]
+    },
+    {
+      "itunes_id": 954901514,
+      "title": "Song of Time",
+      "artist": "Ocarina of Time",
+      "year": 1998,
+      "audio_file": "audio/954901514.m4a",
+      "art_file": "art/954901514.jpg",
+      "title_distractors": [
+        "Prelude of Light",
+        "Song of Healing",
+        "Oath to Order"
+      ],
+      "artist_distractors": [
+        "Skyward Sword",
+        "The Wind Waker",
+        "Oracle of Ages"
+      ]
+    },
+    {
+      "itunes_id": 6821887016,
+      "title": "Song of Storms",
+      "artist": "Ocarina of Time",
+      "year": 1998,
+      "audio_file": "audio/6821887016.m4a",
+      "art_file": "art/6821887016.jpg",
+      "title_distractors": [
+        "Bolero of Fire",
+        "Saria's Song",
+        "Wind's Requiem"
+      ],
+      "artist_distractors": [
+        "The Wind Waker",
+        "Twilight Princess",
+        "Skyward Sword"
+      ]
+    },
+    {
+      "itunes_id": 694454796,
+      "title": "Minuet of Forest",
+      "artist": "Ocarina of Time",
+      "year": 1998,
+      "audio_file": "audio/694454796.m4a",
+      "art_file": "art/694454796.jpg",
+      "title_distractors": [
+        "Serenade of Water",
+        "Saria's Song",
+        "Sonata of Awakening"
+      ],
+      "artist_distractors": [
+        "Majora's Mask",
+        "The Wind Waker",
+        "Skyward Sword"
+      ]
+    },
+    {
+      "itunes_id": 694454797,
+      "title": "Bolero of Fire",
+      "artist": "Ocarina of Time",
+      "year": 1998,
+      "audio_file": "audio/694454797.m4a",
+      "art_file": "art/694454797.jpg",
+      "title_distractors": [
+        "Requiem of Spirit",
+        "Nocturne of Shadow",
+        "Goron Lullaby"
+      ],
+      "artist_distractors": [
+        "Majora's Mask",
+        "Twilight Princess",
+        "Skyward Sword"
+      ]
+    },
+    {
+      "itunes_id": 694454799,
+      "title": "Serenade of Water",
+      "artist": "Ocarina of Time",
+      "year": 1998,
+      "audio_file": "audio/694454799.m4a",
+      "art_file": "art/694454799.jpg",
+      "title_distractors": [
+        "Prelude of Light",
+        "Zelda's Lullaby",
+        "New Wave Bossa Nova"
+      ],
+      "artist_distractors": [
+        "Majora's Mask",
+        "The Wind Waker",
+        "Link's Awakening"
+      ]
+    },
+    {
+      "itunes_id": 694454801,
+      "title": "Requiem of Spirit",
+      "artist": "Ocarina of Time",
+      "year": 1998,
+      "audio_file": "audio/694454801.m4a",
+      "art_file": "art/694454801.jpg",
+      "title_distractors": [
+        "Nocturne of Shadow",
+        "Bolero of Fire",
+        "Elegy of Emptiness"
+      ],
+      "artist_distractors": [
+        "Majora's Mask",
+        "Twilight Princess",
+        "Spirit Tracks"
+      ]
+    },
+    {
+      "itunes_id": 694454800,
+      "title": "Nocturne of Shadow",
+      "artist": "Ocarina of Time",
+      "year": 1998,
+      "audio_file": "audio/694454800.m4a",
+      "art_file": "art/694454800.jpg",
+      "title_distractors": [
+        "Requiem of Spirit",
+        "Elegy of Emptiness",
+        "Song of Time"
+      ],
+      "artist_distractors": [
+        "Majora's Mask",
+        "Twilight Princess",
+        "Skyward Sword"
+      ]
+    },
+    {
+      "itunes_id": 694454798,
+      "title": "Prelude of Light",
+      "artist": "Ocarina of Time",
+      "year": 1998,
+      "audio_file": "audio/694454798.m4a",
+      "art_file": "art/694454798.jpg",
+      "title_distractors": [
+        "Serenade of Water",
+        "Minuet of Forest",
+        "Song of Time"
+      ],
+      "artist_distractors": [
+        "Skyward Sword",
+        "The Wind Waker",
+        "Majora's Mask"
+      ]
+    },
+    {
+      "itunes_id": 954904609,
+      "title": "Song of Healing",
+      "artist": "Majora's Mask",
+      "year": 2000,
+      "audio_file": "audio/954904609.m4a",
+      "art_file": "art/954904609.jpg",
+      "title_distractors": [
+        "Zelda's Lullaby",
+        "Song of Time",
+        "Oath to Order"
+      ],
+      "artist_distractors": [
+        "Ocarina of Time",
+        "Twilight Princess",
+        "Skyward Sword"
+      ]
+    },
+    {
+      "itunes_id": 954904630,
+      "title": "Song of Soaring",
+      "artist": "Majora's Mask",
+      "year": 2000,
+      "audio_file": "audio/954904630.m4a",
+      "art_file": "art/954904630.jpg",
+      "title_distractors": [
+        "Sun's Song",
+        "Wind's Requiem",
+        "Prelude of Light"
+      ],
+      "artist_distractors": [
+        "Ocarina of Time",
+        "The Wind Waker",
+        "Skyward Sword"
+      ]
+    },
+    {
+      "itunes_id": 954904631,
+      "title": "Sonata of Awakening",
+      "artist": "Majora's Mask",
+      "year": 2000,
+      "audio_file": "audio/954904631.m4a",
+      "art_file": "art/954904631.jpg",
+      "title_distractors": [
+        "Minuet of Forest",
+        "Saria's Song",
+        "Goron Lullaby"
+      ],
+      "artist_distractors": [
+        "Ocarina of Time",
+        "Link's Awakening",
+        "The Wind Waker"
+      ]
+    },
+    {
+      "itunes_id": 1400640741,
+      "title": "Goron Lullaby",
+      "artist": "Majora's Mask",
+      "year": 2000,
+      "audio_file": "audio/1400640741.m4a",
+      "art_file": "art/1400640741.jpg",
+      "title_distractors": [
+        "Zelda's Lullaby",
+        "Bolero of Fire",
+        "Elegy of Emptiness"
+      ],
+      "artist_distractors": [
+        "Ocarina of Time",
+        "Twilight Princess",
+        "Skyward Sword"
+      ]
+    },
+    {
+      "itunes_id": 954904624,
+      "title": "New Wave Bossa Nova",
+      "artist": "Majora's Mask",
+      "year": 2000,
+      "audio_file": "audio/954904624.m4a",
+      "art_file": "art/954904624.jpg",
+      "title_distractors": [
+        "Serenade of Water",
+        "Wind God's Aria",
+        "Sonata of Awakening"
+      ],
+      "artist_distractors": [
+        "The Wind Waker",
+        "Ocarina of Time",
+        "Link's Awakening"
+      ]
+    },
+    {
+      "itunes_id": 954904633,
+      "title": "Elegy of Emptiness",
+      "artist": "Majora's Mask",
+      "year": 2000,
+      "audio_file": "audio/954904633.m4a",
+      "art_file": "art/954904633.jpg",
+      "title_distractors": [
+        "Nocturne of Shadow",
+        "Requiem of Spirit",
+        "Oath to Order"
+      ],
+      "artist_distractors": [
+        "Ocarina of Time",
+        "Twilight Princess",
+        "Oracle of Ages"
+      ]
+    },
+    {
+      "itunes_id": 954904663,
+      "title": "Oath to Order",
+      "artist": "Majora's Mask",
+      "year": 2000,
+      "audio_file": "audio/954904663.m4a",
+      "art_file": "art/954904663.jpg",
+      "title_distractors": [
+        "Song of Healing",
+        "Song of Time",
+        "Elegy of Emptiness"
+      ],
+      "artist_distractors": [
+        "Ocarina of Time",
+        "Skyward Sword",
+        "The Wind Waker"
+      ]
+    },
+    {
+      "itunes_id": 1479007284,
+      "title": "Wind's Requiem",
+      "artist": "The Wind Waker",
+      "year": 2002,
+      "audio_file": "audio/1479007284.m4a",
+      "art_file": "art/1479007284.jpg",
+      "title_distractors": [
+        "Wind God's Aria",
+        "Ballad of the Wind Fish",
+        "Song of Soaring"
+      ],
+      "artist_distractors": [
+        "Ocarina of Time",
+        "Skyward Sword",
+        "Link's Awakening"
+      ]
+    },
+    {
+      "itunes_id": 955035407,
+      "title": "Earth God's Lyric",
+      "artist": "The Wind Waker",
+      "year": 2002,
+      "audio_file": "audio/955035407.m4a",
+      "art_file": "art/955035407.jpg",
+      "title_distractors": [
+        "Wind God's Aria",
+        "Requiem of Spirit",
+        "Song of the Hero"
+      ],
+      "artist_distractors": [
+        "Skyward Sword",
+        "Majora's Mask",
+        "Twilight Princess"
+      ]
+    },
+    {
+      "itunes_id": 955035426,
+      "title": "Wind God's Aria",
+      "artist": "The Wind Waker",
+      "year": 2002,
+      "audio_file": "audio/955035426.m4a",
+      "art_file": "art/955035426.jpg",
+      "title_distractors": [
+        "Earth God's Lyric",
+        "Wind's Requiem",
+        "Ballad of the Goddess"
+      ],
+      "artist_distractors": [
+        "Skyward Sword",
+        "Link's Awakening",
+        "Spirit Tracks"
+      ]
+    },
+    {
+      "itunes_id": 6833210934,
+      "title": "Ballad of the Wind Fish",
+      "artist": "Link's Awakening",
+      "year": 1993,
+      "audio_file": "audio/6833210934.m4a",
+      "art_file": "art/6833210934.jpg",
+      "title_distractors": [
+        "Ballad of the Goddess",
+        "Wind's Requiem",
+        "Zelda's Lullaby"
+      ],
+      "artist_distractors": [
+        "The Wind Waker",
+        "Ocarina of Time",
+        "Oracle of Ages"
+      ]
+    },
+    {
+      "itunes_id": 954901726,
+      "title": "Ballad of the Goddess",
+      "artist": "Skyward Sword",
+      "year": 2011,
+      "audio_file": "audio/954901726.m4a",
+      "art_file": "art/954901726.jpg",
+      "title_distractors": [
+        "Zelda's Lullaby",
+        "Song of the Hero",
+        "Ballad of the Wind Fish"
+      ],
+      "artist_distractors": [
+        "Ocarina of Time",
+        "Twilight Princess",
+        "The Wind Waker"
+      ]
+    },
+    {
+      "itunes_id": 954901725,
+      "title": "Song of the Hero",
+      "artist": "Skyward Sword",
+      "year": 2011,
+      "audio_file": "audio/954901725.m4a",
+      "art_file": "art/954901725.jpg",
+      "title_distractors": [
+        "Ballad of the Goddess",
+        "Oath to Order",
+        "Earth God's Lyric"
+      ],
+      "artist_distractors": [
+        "The Wind Waker",
+        "Twilight Princess",
+        "Majora's Mask"
+      ]
+    },
+    {
+      "itunes_id": 1482680647,
+      "title": "Gerudo Valley",
+      "artist": "Ocarina of Time",
+      "year": 1998,
+      "audio_file": "audio/1482680647.m4a",
+      "art_file": "art/1482680647.jpg",
+      "title_distractors": [
+        "Lost Woods",
+        "Kakariko Village",
+        "Dragon Roost Island"
+      ],
+      "artist_distractors": [
+        "Majora's Mask",
+        "The Wind Waker",
+        "Twilight Princess"
+      ]
+    }
+  ]
+}

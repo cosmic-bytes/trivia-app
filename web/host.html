@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Music Trivia — Host Screen</title>
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/style.css?v=4">
 </head>
 <body class="host-layout" data-role="host">
   <header class="host-header">
@@ -19,8 +19,8 @@
     <div class="host-controls-bar">
       <span id="host-conn-pill" class="pill live">Connected</span>
       <div class="auto-advance-control">
-        <button id="btn-auto-advance" class="btn-secondary" type="button" aria-pressed="false">Auto-Next: Manual</button>
-        <select id="auto-advance-delay" class="select-compact hidden" aria-label="Auto-next delay">
+        <button id="btn-auto-advance" class="btn-secondary active" type="button" aria-pressed="true">Auto-Next: On</button>
+        <select id="auto-advance-delay" class="select-compact" aria-label="Auto-next delay">
           <option value="15">15s</option>
           <option value="20">20s</option>
           <option value="25">25s</option>
@@ -71,6 +71,19 @@
         <p id="lobby-hint" style="margin-top: 0.85rem; color: var(--muted); font-size: 0.9rem;">
           Players can scan the QR code to join before or during the game.
         </p>
+      </div>
+
+      <div class="card scoreboard-panel">
+        <div class="scoreboard-header">
+          <div>
+            <h2 class="section-title" style="margin-bottom: 0.35rem;">Scoreboard</h2>
+            <span id="session-games-pill" class="pill">0 games</span>
+          </div>
+          <button id="btn-reset-scoreboard" class="btn-secondary btn-compact hidden" type="button">Reset</button>
+        </div>
+        <div id="lobby-scoreboard" class="leaderboard-list lobby-scoreboard-list">
+          <p class="scoreboard-empty">Finish a game to start tracking session scores.</p>
+        </div>
       </div>
 
       <div class="card qr-panel">
@@ -168,6 +181,6 @@
   </main>
 
   <audio id="host-audio" preload="auto"></audio>
-  <script src="/app.js"></script>
+  <script src="/app.js?v=5"></script>
 </body>
 </html>

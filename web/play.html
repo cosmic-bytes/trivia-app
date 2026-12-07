@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Music Trivia — Join & Play</title>
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/style.css?v=4">
 </head>
 <body class="play-layout" data-role="player">
   <div id="play-conn-banner" class="conn-banner hidden">Reconnecting to host...</div>
@@ -59,10 +59,12 @@
 
   <!-- ACTIVE QUESTION -->
   <section id="view-play-playing" class="play-playing-wrap hidden">
-    <div class="timer-track" style="height: 10px;">
-      <div id="play-timer-fill" class="timer-fill"></div>
+    <div class="card play-question-card">
+      <div id="play-prompt" class="play-prompt">Name the Song Title</div>
+      <div class="timer-track play-timer-track">
+        <div id="play-timer-fill" class="timer-fill"></div>
+      </div>
     </div>
-    <div id="play-prompt" class="play-prompt">Name the Song Title</div>
     <div id="play-choices" class="play-choices"></div>
     <div id="play-feedback" class="feedback-banner hidden"></div>
   </section>
@@ -89,6 +91,6 @@
     </div>
   </section>
 
-  <script src="/app.js"></script>
+  <script src="/app.js?v=5"></script>
 </body>
 </html>

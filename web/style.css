@@ -25,7 +25,8 @@
   padding: 0;
 }
 
-html, body {
+html,
+body {
   min-height: 100%;
   background: radial-gradient(circle at top right, #1d1642 0%, var(--bg) 55%);
   color: var(--text);
@@ -210,14 +211,34 @@ body.host-layout {
 /* Host Lobby */
 .lobby-grid {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: minmax(290px, 1fr) minmax(290px, 1.05fr) minmax(280px, 0.95fr);
   gap: 1.5rem;
   align-items: stretch;
 }
 
-@media (max-width: 960px) {
+.lobby-grid>.card {
+  min-width: 0;
+}
+
+@media (max-width: 1120px) {
+  .lobby-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lobby-grid .scoreboard-panel {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+}
+
+@media (max-width: 780px) {
   .lobby-grid {
     grid-template-columns: 1fr;
+  }
+
+  .lobby-grid .scoreboard-panel {
+    grid-column: auto;
+    order: 0;
   }
 }
 
@@ -262,8 +283,8 @@ body.host-layout {
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 0.75rem 0.6rem;
-  font-size: 0.95rem;
+  padding: 0.7rem 0.45rem;
+  font-size: 0.9rem;
   font-weight: 600;
   color: var(--muted);
 }
@@ -302,12 +323,15 @@ body.host-layout {
   border-radius: 16px;
   margin: 0.75rem 0 1rem;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  max-width: 100%;
 }
 
 .qr-frame img {
   display: block;
-  width: 240px;
-  height: 240px;
+  width: 220px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
 }
 
 .join-url {
@@ -435,13 +459,26 @@ body.host-layout {
   animation: eqBounce 0.8s ease-in-out infinite alternate;
 }
 
-.eq-bars span:nth-child(2) { animation-delay: 0.2s; }
-.eq-bars span:nth-child(3) { animation-delay: 0.4s; }
-.eq-bars span:nth-child(4) { animation-delay: 0.15s; }
+.eq-bars span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.eq-bars span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.eq-bars span:nth-child(4) {
+  animation-delay: 0.15s;
+}
 
 @keyframes eqBounce {
-  0% { height: 4px; }
-  100% { height: 18px; }
+  0% {
+    height: 4px;
+  }
+
+  100% {
+    height: 18px;
+  }
 }
 
 .timer-wrap {
@@ -451,12 +488,18 @@ body.host-layout {
 }
 
 .timer-track {
-  flex: 1;
+  width: 100%;
+  flex: 0 0 auto;
   height: 16px;
   background: var(--surface-2);
   border-radius: 999px;
   overflow: hidden;
   border: 1px solid var(--border);
+}
+
+.timer-wrap .timer-track {
+  flex: 1;
+  width: auto;
 }
 
 .timer-fill {
@@ -497,10 +540,21 @@ body.host-layout {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
 }
 
-.host-choice-card.opt-0 { background: var(--opt-a); }
-.host-choice-card.opt-1 { background: var(--opt-b); }
-.host-choice-card.opt-2 { background: var(--opt-c); }
-.host-choice-card.opt-3 { background: var(--opt-d); }
+.host-choice-card.opt-0 {
+  background: var(--opt-a);
+}
+
+.host-choice-card.opt-1 {
+  background: var(--opt-b);
+}
+
+.host-choice-card.opt-2 {
+  background: var(--opt-c);
+}
+
+.host-choice-card.opt-3 {
+  background: var(--opt-d);
+}
 
 .choice-letter {
   width: 42px;
@@ -699,6 +753,46 @@ body.host-layout {
   font-variant-numeric: tabular-nums;
 }
 
+.scoreboard-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.scoreboard-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.btn-compact {
+  font-size: 0.85rem;
+  padding: 0.45rem 0.85rem;
+}
+
+.lobby-scoreboard-list {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 460px;
+}
+
+.scoreboard-empty {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.lb-name-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.lb-sub {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
 /* Final Podium */
 .podium-wrap {
   display: flex;
@@ -723,9 +817,18 @@ body.host-layout {
   border: 2px solid var(--border);
 }
 
-.podium-card.place-1 { border-color: var(--gold); background: rgba(251, 191, 36, 0.12); }
-.podium-card.place-2 { border-color: var(--silver); }
-.podium-card.place-3 { border-color: var(--bronze); }
+.podium-card.place-1 {
+  border-color: var(--gold);
+  background: rgba(251, 191, 36, 0.12);
+}
+
+.podium-card.place-2 {
+  border-color: var(--silver);
+}
+
+.podium-card.place-3 {
+  border-color: var(--bronze);
+}
 
 .podium-medal {
   font-size: 2rem;
@@ -825,6 +928,20 @@ body.play-layout {
   gap: 0.85rem;
 }
 
+.play-question-card {
+  flex: 0 0 auto;
+  padding: 0.95rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.play-timer-track {
+  width: 100%;
+  height: 10px;
+  flex: 0 0 auto;
+}
+
 .play-prompt {
   font-size: 1.2rem;
   font-weight: 800;
@@ -852,10 +969,21 @@ body.play-layout {
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
 }
 
-.choice-btn.opt-0 { background: var(--opt-a); }
-.choice-btn.opt-1 { background: var(--opt-b); }
-.choice-btn.opt-2 { background: var(--opt-c); }
-.choice-btn.opt-3 { background: var(--opt-d); }
+.choice-btn.opt-0 {
+  background: var(--opt-a);
+}
+
+.choice-btn.opt-1 {
+  background: var(--opt-b);
+}
+
+.choice-btn.opt-2 {
+  background: var(--opt-c);
+}
+
+.choice-btn.opt-3 {
+  background: var(--opt-d);
+}
 
 .choice-btn.dimmed {
   opacity: 0.32;
@@ -914,4 +1042,26 @@ body.play-layout {
   font-weight: 900;
   color: var(--gold);
   text-align: center;
+}
+
+/* ==================== CONFETTI EXPLOSION ==================== */
+.confetti-layer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.card.winner-card {
+  border-color: var(--gold);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4), 0 0 28px rgba(251, 191, 36, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti-layer {
+    display: none !important;
+  }
 }

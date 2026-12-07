@@ -1,0 +1,456 @@
+{
+  "id": "90s-2000s-tv-themes",
+  "title": "90s & 2000s TV & Cartoon Themes",
+  "tracks": [
+    {
+      "itunes_id": 309484327,
+      "title": "The Fresh Prince of Bel-Air",
+      "artist": "The Fresh Prince of Bel-Air",
+      "year": 1990,
+      "audio_file": "audio/309484327.m4a",
+      "art_file": "art/309484327.jpg",
+      "title_distractors": [
+        "Family Matters Theme",
+        "Saved by the Bell Theme",
+        "Martin Theme"
+      ],
+      "artist_distractors": [
+        "Family Matters",
+        "Saved by the Bell",
+        "Martin"
+      ]
+    },
+    {
+      "itunes_id": 95844236,
+      "title": "The X-Files Theme",
+      "artist": "The X-Files",
+      "year": 1993,
+      "audio_file": "audio/95844236.m4a",
+      "art_file": "art/95844236.jpg",
+      "title_distractors": [
+        "Twin Peaks Theme",
+        "Buffy the Vampire Slayer Theme",
+        "Law & Order Theme"
+      ],
+      "artist_distractors": [
+        "Twin Peaks",
+        "Buffy the Vampire Slayer",
+        "Unsolved Mysteries"
+      ]
+    },
+    {
+      "itunes_id": 1444118093,
+      "title": "Go Go Power Rangers",
+      "artist": "Mighty Morphin Power Rangers",
+      "year": 1993,
+      "audio_file": "audio/1444118093.m4a",
+      "art_file": "art/1444118093.jpg",
+      "title_distractors": [
+        "Teenage Mutant Ninja Turtles Theme",
+        "Captain Planet Theme",
+        "Gargoyles Main Title"
+      ],
+      "artist_distractors": [
+        "Teenage Mutant Ninja Turtles",
+        "Big Bad Beetleborgs",
+        "Gargoyles"
+      ]
+    },
+    {
+      "itunes_id": 318037502,
+      "title": "I'll Be There for You",
+      "artist": "Friends",
+      "year": 1994,
+      "audio_file": "audio/318037502.m4a",
+      "art_file": "art/318037502.jpg",
+      "title_distractors": [
+        "Where Everybody Knows Your Name",
+        "Thank You for Being a Friend",
+        "At Least It Was Here"
+      ],
+      "artist_distractors": [
+        "Seinfeld",
+        "How I Met Your Mother",
+        "Frasier"
+      ]
+    },
+    {
+      "itunes_id": 1708581773,
+      "title": "I Don't Want to Wait",
+      "artist": "Dawson's Creek",
+      "year": 1998,
+      "audio_file": "audio/1708581773.m4a",
+      "art_file": "art/1708581773.jpg",
+      "title_distractors": [
+        "Where You Lead",
+        "Save Me",
+        "I Don't Want to Be"
+      ],
+      "artist_distractors": [
+        "One Tree Hill",
+        "Gilmore Girls",
+        "Felicity"
+      ]
+    },
+    {
+      "itunes_id": 1608608752,
+      "title": "Woke Up This Morning",
+      "artist": "The Sopranos",
+      "year": 1999,
+      "audio_file": "audio/1608608752.m4a",
+      "art_file": "art/1608608752.jpg",
+      "title_distractors": [
+        "Way Down in the Hole",
+        "Bad Things",
+        "Carry On Wayward Son"
+      ],
+      "artist_distractors": [
+        "The Wire",
+        "Breaking Bad",
+        "Deadwood"
+      ]
+    },
+    {
+      "itunes_id": 1609311990,
+      "title": "Boss of Me",
+      "artist": "Malcolm in the Middle",
+      "year": 2000,
+      "audio_file": "audio/1609311990.m4a",
+      "art_file": "art/1609311990.jpg",
+      "title_distractors": [
+        "That '70s Song",
+        "Superman",
+        "I'll Be There for You"
+      ],
+      "artist_distractors": [
+        "That '70s Show",
+        "Everybody Hates Chris",
+        "Arrested Development"
+      ]
+    },
+    {
+      "itunes_id": 1444166874,
+      "title": "Superman",
+      "artist": "Scrubs",
+      "year": 2001,
+      "audio_file": "audio/1444166874.m4a",
+      "art_file": "art/1444166874.jpg",
+      "title_distractors": [
+        "Boss of Me",
+        "It's a Jungle Out There",
+        "I Know, You Know"
+      ],
+      "artist_distractors": [
+        "House",
+        "Psych",
+        "How I Met Your Mother"
+      ]
+    },
+    {
+      "itunes_id": 169731532,
+      "title": "California",
+      "artist": "The O.C.",
+      "year": 2003,
+      "audio_file": "audio/169731532.m4a",
+      "art_file": "art/169731532.jpg",
+      "title_distractors": [
+        "I Don't Want to Be",
+        "Save Me",
+        "Chasing Cars"
+      ],
+      "artist_distractors": [
+        "One Tree Hill",
+        "Gossip Girl",
+        "Veronica Mars"
+      ]
+    },
+    {
+      "itunes_id": 303092295,
+      "title": "I Found a Way",
+      "artist": "Drake & Josh",
+      "year": 2004,
+      "audio_file": "audio/303092295.m4a",
+      "art_file": "art/303092295.jpg",
+      "title_distractors": [
+        "Leave It All to Me",
+        "Follow Me",
+        "Make It Shine"
+      ],
+      "artist_distractors": [
+        "Zoey 101",
+        "iCarly",
+        "Ned's Declassified School Survival Guide"
+      ]
+    },
+    {
+      "itunes_id": 1440778789,
+      "title": "The Best of Both Worlds",
+      "artist": "Hannah Montana",
+      "year": 2006,
+      "audio_file": "audio/1440778789.m4a",
+      "art_file": "art/1440778789.jpg",
+      "title_distractors": [
+        "That's So Raven",
+        "Everything Is Not What It Seems",
+        "Here I Am"
+      ],
+      "artist_distractors": [
+        "That's So Raven",
+        "Wizards of Waverly Place",
+        "The Suite Life of Zack & Cody"
+      ]
+    },
+    {
+      "itunes_id": 1515310414,
+      "title": "Big Bang Theory Theme",
+      "artist": "The Big Bang Theory",
+      "year": 2007,
+      "audio_file": "audio/1515310414.m4a",
+      "art_file": "art/1515310414.jpg",
+      "title_distractors": [
+        "The Office Theme",
+        "Parks and Recreation Theme",
+        "30 Rock Theme"
+      ],
+      "artist_distractors": [
+        "How I Met Your Mother",
+        "Two and a Half Men",
+        "Modern Family"
+      ]
+    },
+    {
+      "itunes_id": 260227740,
+      "title": "The Simpsons Main Title Theme",
+      "artist": "The Simpsons",
+      "year": 1989,
+      "audio_file": "audio/260227740.m4a",
+      "art_file": "art/260227740.jpg",
+      "title_distractors": [
+        "Family Guy Main Title",
+        "Futurama Theme",
+        "King of the Hill Theme"
+      ],
+      "artist_distractors": [
+        "Family Guy",
+        "Futurama",
+        "South Park"
+      ]
+    },
+    {
+      "itunes_id": 1456163229,
+      "title": "Batman: The Animated Series Theme",
+      "artist": "Batman: The Animated Series",
+      "year": 1992,
+      "audio_file": "audio/1456163229.m4a",
+      "art_file": "art/1456163229.jpg",
+      "title_distractors": [
+        "Superman: The Animated Series Theme",
+        "X-Men: The Animated Series Theme",
+        "Spider-Man: The Animated Series Theme"
+      ],
+      "artist_distractors": [
+        "Superman: The Animated Series",
+        "X-Men: The Animated Series",
+        "Spider-Man: The Animated Series"
+      ]
+    },
+    {
+      "itunes_id": 322839119,
+      "title": "King of the Hill Theme",
+      "artist": "King of the Hill",
+      "year": 1997,
+      "audio_file": "audio/322839119.m4a",
+      "art_file": "art/322839119.jpg",
+      "title_distractors": [
+        "South Park Theme",
+        "Futurama Theme",
+        "American Dad! Theme"
+      ],
+      "artist_distractors": [
+        "South Park",
+        "Beavis and Butt-Head",
+        "Daria"
+      ]
+    },
+    {
+      "itunes_id": 1833899281,
+      "title": "Pokémon Theme",
+      "artist": "Pokémon",
+      "year": 1998,
+      "audio_file": "audio/1833899281.m4a",
+      "art_file": "art/1833899281.jpg",
+      "title_distractors": [
+        "Digimon Theme",
+        "Yu-Gi-Oh! Theme",
+        "Dragon Ball Z Theme"
+      ],
+      "artist_distractors": [
+        "Digimon",
+        "Yu-Gi-Oh!",
+        "Dragon Ball Z"
+      ]
+    },
+    {
+      "itunes_id": 1521453384,
+      "title": "Tank!",
+      "artist": "Cowboy Bebop",
+      "year": 1998,
+      "audio_file": "audio/1521453384.m4a",
+      "art_file": "art/1521453384.jpg",
+      "title_distractors": [
+        "A Cruel Angel's Thesis",
+        "Cha-La Head-Cha-La",
+        "Inner Universe"
+      ],
+      "artist_distractors": [
+        "Trigun",
+        "Samurai Champloo",
+        "Neon Genesis Evangelion"
+      ]
+    },
+    {
+      "itunes_id": 289319967,
+      "title": "SpongeBob SquarePants Theme Song",
+      "artist": "SpongeBob SquarePants",
+      "year": 1999,
+      "audio_file": "audio/289319967.m4a",
+      "art_file": "art/289319967.jpg",
+      "title_distractors": [
+        "The Fairly OddParents Theme Song",
+        "Rugrats Theme Song",
+        "Jimmy Neutron Theme Song"
+      ],
+      "artist_distractors": [
+        "The Fairly OddParents",
+        "Rugrats",
+        "Hey Arnold!"
+      ]
+    },
+    {
+      "itunes_id": 1504583013,
+      "title": "Futurama Theme",
+      "artist": "Futurama",
+      "year": 1999,
+      "audio_file": "audio/1504583013.m4a",
+      "art_file": "art/1504583013.jpg",
+      "title_distractors": [
+        "The Simpsons Main Title Theme",
+        "King of the Hill Theme",
+        "Family Guy Main Title"
+      ],
+      "artist_distractors": [
+        "The Simpsons",
+        "American Dad!",
+        "Rick and Morty"
+      ]
+    },
+    {
+      "itunes_id": 1664949993,
+      "title": "The Fairly OddParents Theme Song",
+      "artist": "The Fairly OddParents",
+      "year": 2001,
+      "audio_file": "audio/1664949993.m4a",
+      "art_file": "art/1664949993.jpg",
+      "title_distractors": [
+        "Danny Phantom Theme Song",
+        "SpongeBob SquarePants Theme Song",
+        "CatDog Theme Song"
+      ],
+      "artist_distractors": [
+        "Danny Phantom",
+        "The Adventures of Jimmy Neutron",
+        "Foster's Home for Imaginary Friends"
+      ]
+    },
+    {
+      "itunes_id": 1494973474,
+      "title": "Call Me, Beep Me!",
+      "artist": "Kim Possible",
+      "year": 2002,
+      "audio_file": "audio/1494973474.m4a",
+      "art_file": "art/1494973474.jpg",
+      "title_distractors": [
+        "Today Is Gonna Be a Great Day",
+        "The Proud Family Theme Song",
+        "That's So Raven"
+      ],
+      "artist_distractors": [
+        "The Proud Family",
+        "American Dragon: Jake Long",
+        "Lilo & Stitch: The Series"
+      ]
+    },
+    {
+      "itunes_id": 1575640579,
+      "title": "What's New, Scooby-Doo?",
+      "artist": "What's New, Scooby-Doo?",
+      "year": 2002,
+      "audio_file": "audio/1575640579.m4a",
+      "art_file": "art/1575640579.jpg",
+      "title_distractors": [
+        "Teen Titans Theme",
+        "Ben 10 Theme",
+        "Danny Phantom Theme"
+      ],
+      "artist_distractors": [
+        "Codename: Kids Next Door",
+        "The Grim Adventures of Billy & Mandy",
+        "Foster's Home for Imaginary Friends"
+      ]
+    },
+    {
+      "itunes_id": 1536364857,
+      "title": "Teen Titans Theme",
+      "artist": "Teen Titans",
+      "year": 2003,
+      "audio_file": "audio/1536364857.m4a",
+      "art_file": "art/1536364857.jpg",
+      "title_distractors": [
+        "Ben 10 Theme",
+        "Samurai Jack Theme",
+        "Justice League Theme"
+      ],
+      "artist_distractors": [
+        "Ben 10",
+        "Justice League",
+        "Young Justice"
+      ]
+    },
+    {
+      "itunes_id": 1698175924,
+      "title": "Avatar: The Last Airbender Main Title",
+      "artist": "Avatar: The Last Airbender",
+      "year": 2005,
+      "audio_file": "audio/1698175924.m4a",
+      "art_file": "art/1698175924.jpg",
+      "title_distractors": [
+        "Samurai Jack Theme",
+        "Teen Titans Theme",
+        "Batman: The Animated Series Theme"
+      ],
+      "artist_distractors": [
+        "Samurai Jack",
+        "The Legend of Korra",
+        "Fullmetal Alchemist"
+      ]
+    },
+    {
+      "itunes_id": 1440631151,
+      "title": "Today Is Gonna Be a Great Day",
+      "artist": "Phineas and Ferb",
+      "year": 2007,
+      "audio_file": "audio/1440631151.m4a",
+      "art_file": "art/1440631151.jpg",
+      "title_distractors": [
+        "Call Me, Beep Me!",
+        "I Wanna Be Famous",
+        "Leave It All to Me"
+      ],
+      "artist_distractors": [
+        "Gravity Falls",
+        "Kim Possible",
+        "Total Drama Island"
+      ]
+    }
+  ]
+}

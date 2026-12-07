@@ -154,6 +154,25 @@ type LeaderboardEntry struct {
 	RoundElapsedSec float64 `json:"round_elapsed_sec"`
 }
 
+// SessionScore accumulates a player's points across completed games in memory.
+type SessionScore struct {
+	PlayerID        string
+	Name            string
+	TotalScore      int
+	GamesPlayed     int
+	TotalElapsedSec float64
+}
+
+// SessionLeaderboardEntry represents a ranked player row across the session.
+type SessionLeaderboardEntry struct {
+	Rank        int    `json:"rank"`
+	PlayerID    string `json:"player_id"`
+	Name        string `json:"name"`
+	Score       int    `json:"score"`
+	GamesPlayed int    `json:"games_played"`
+	Connected   bool   `json:"connected"`
+}
+
 // FastestInfo describes the fastest correct player in a round.
 type FastestInfo struct {
 	PlayerID   string  `json:"player_id"`
@@ -207,9 +226,11 @@ type StateMsg struct {
 	AutoNextRemainingMs int64              `json:"auto_next_remaining_ms"`
 	AnsweredCount       int                `json:"answered_count"`
 	ConnectedCount      int                `json:"connected_count"`
-	RoundData           *RoundPayload      `json:"round_data,omitempty"`
-	Players             []LeaderboardEntry `json:"players"`
-	Me                  *PlayerSelfState   `json:"me,omitempty"`
+	RoundData           *RoundPayload             `json:"round_data,omitempty"`
+	Players             []LeaderboardEntry        `json:"players"`
+	SessionGamesPlayed  int                       `json:"session_games_played"`
+	SessionLeaderboard  []SessionLeaderboardEntry `json:"session_leaderboard"`
+	Me                  *PlayerSelfState          `json:"me,omitempty"`
 }
 
 // AnswerResultMsg gives immediate tap feedback to the submitting player.
@@ -234,10 +255,13 @@ type Hub struct {
 	mu            sync.Mutex
 	playlists     map[string]*Playlist
 	playlistOrder []string
-	clients       map[*Client]struct{}
-	players       map[string]*Player
-	playerOrder   []string
-	rng           *rand.Rand
+	clients            map[*Client]struct{}
+	players            map[string]*Player
+	playerOrder        []string
+	sessionScores      map[string]*SessionScore
+	sessionOrder       []string
+	sessionGamesPlayed int
+	rng                *rand.Rand
 
 	phase              string
 	playlistID         string
@@ -270,10 +294,12 @@ func newHub(playlists map[string]*Playlist, order []string) *Hub {
 		playlistOrder:  order,
 		clients:        make(map[*Client]struct{}),
 		players:        make(map[string]*Player),
+		sessionScores:  make(map[string]*SessionScore),
 		rng:            rand.New(rand.NewSource(time.Now().UnixNano())),
 		phase:          phaseLobby,
 		playlistID:     defaultPlaylistID,
 		mode:           modeMix,
+		autoAdvance:    true,
 		autoAdvanceSec: 15,
 		correctIndex:   -1,
 	}
@@ -415,6 +441,16 @@ func (h *Hub) handleMessage(c *Client, raw []byte) {
 			return
 		}
 		h.handleSetAutoAdvance(msg.AutoAdvance, msg.AutoAdvanceSec)
+	case "SET_PLAYLIST":
+		if c.role != "host" {
+			return
+		}
+		h.handleSetPlaylist(msg.PlaylistID)
+	case "RESET_SCOREBOARD":
+		if c.role != "host" {
+			return
+		}
+		h.handleResetScoreboard()
 	}
 }
 
@@ -451,6 +487,9 @@ func (h *Hub) handleJoin(c *Client, playerID, name string) {
 		}
 		h.players[cleanID] = p
 		h.playerOrder = append(h.playerOrder, cleanID)
+	}
+	if ss, exists := h.sessionScores[cleanID]; exists {
+		ss.Name = h.players[cleanID].Name
 	}
 
 	deliveries := h.prepareBroadcastLocked()
@@ -569,7 +608,7 @@ func (h *Hub) handleNextRound(c *Client) {
 	}
 	h.stopRevealTimerLocked()
 	if h.roundNumber >= len(h.queue) {
-		h.phase = phaseFinished
+		h.finishGameLocked(true)
 	} else {
 		h.startRoundLocked()
 	}
@@ -599,7 +638,49 @@ func (h *Hub) handleEndGame() {
 		h.roundTimer = nil
 	}
 	h.stopRevealTimerLocked()
+	h.finishGameLocked(false)
+	deliveries := h.prepareBroadcastLocked()
+	h.mu.Unlock()
+
+	h.sendDeliveries(deliveries)
+}
+
+// finishGameLocked transitions the game to FINISHED once and optionally records cumulative session scores.
+func (h *Hub) finishGameLocked(recordSession bool) {
+	if h.phase == phaseFinished {
+		return
+	}
 	h.phase = phaseFinished
+	if !recordSession || len(h.players) == 0 {
+		return
+	}
+
+	h.sessionGamesPlayed++
+	for _, pid := range h.playerOrder {
+		p := h.players[pid]
+		if p == nil {
+			continue
+		}
+		entry, ok := h.sessionScores[pid]
+		if !ok {
+			entry = &SessionScore{
+				PlayerID: pid,
+			}
+			h.sessionScores[pid] = entry
+			h.sessionOrder = append(h.sessionOrder, pid)
+		}
+		entry.Name = p.Name
+		entry.TotalScore += p.Score
+		entry.GamesPlayed++
+		entry.TotalElapsedSec += p.TotalElapsedSec
+	}
+}
+
+func (h *Hub) handleResetScoreboard() {
+	h.mu.Lock()
+	h.sessionScores = make(map[string]*SessionScore)
+	h.sessionOrder = nil
+	h.sessionGamesPlayed = 0
 	deliveries := h.prepareBroadcastLocked()
 	h.mu.Unlock()
 
@@ -881,6 +962,23 @@ func (h *Hub) handleSetAutoAdvance(enabled bool, sec int) {
 	h.sendDeliveries(deliveries)
 }
 
+func (h *Hub) handleSetPlaylist(playlistID string) {
+	h.mu.Lock()
+	if h.phase != phaseLobby {
+		h.mu.Unlock()
+		return
+	}
+	if _, ok := h.playlists[playlistID]; !ok {
+		h.mu.Unlock()
+		return
+	}
+	h.playlistID = playlistID
+	deliveries := h.prepareBroadcastLocked()
+	h.mu.Unlock()
+
+	h.sendDeliveries(deliveries)
+}
+
 func (h *Hub) stopRevealTimerLocked() {
 	if h.revealTimer != nil {
 		h.revealTimer.Stop()
@@ -909,7 +1007,7 @@ func (h *Hub) onRevealAutoAdvance(seq int64) {
 	if h.phase == phaseReveal && h.roundSeq == seq && h.autoAdvance {
 		h.stopRevealTimerLocked()
 		if h.roundNumber >= len(h.queue) {
-			h.phase = phaseFinished
+			h.finishGameLocked(true)
 		} else {
 			h.startRoundLocked()
 		}
@@ -977,6 +1075,42 @@ func (h *Hub) leaderboardLocked() []LeaderboardEntry {
 			RoundCorrect:    p.RoundCorrect,
 			RoundPoints:     p.RoundPoints,
 			RoundElapsedSec: p.RoundElapsedSec,
+		}
+	}
+	return entries
+}
+
+func (h *Hub) sessionLeaderboardLocked() []SessionLeaderboardEntry {
+	list := make([]*SessionScore, 0, len(h.sessionScores))
+	for _, pid := range h.sessionOrder {
+		if s := h.sessionScores[pid]; s != nil {
+			list = append(list, s)
+		}
+	}
+
+	sort.SliceStable(list, func(i, j int) bool {
+		if list[i].TotalScore != list[j].TotalScore {
+			return list[i].TotalScore > list[j].TotalScore
+		}
+		if list[i].TotalElapsedSec != list[j].TotalElapsedSec {
+			return list[i].TotalElapsedSec < list[j].TotalElapsedSec
+		}
+		return strings.ToLower(list[i].Name) < strings.ToLower(list[j].Name)
+	})
+
+	entries := make([]SessionLeaderboardEntry, len(list))
+	for i, s := range list {
+		connected := false
+		if p := h.players[s.PlayerID]; p != nil {
+			connected = p.Connected
+		}
+		entries[i] = SessionLeaderboardEntry{
+			Rank:        i + 1,
+			PlayerID:    s.PlayerID,
+			Name:        s.Name,
+			Score:       s.TotalScore,
+			GamesPlayed: s.GamesPlayed,
+			Connected:   connected,
 		}
 	}
 	return entries
@@ -1107,6 +1241,8 @@ func (h *Hub) marshalStateLocked(c *Client) []byte {
 		ConnectedCount:      connectedCount,
 		RoundData:           roundPayload,
 		Players:             leaderboard,
+		SessionGamesPlayed:  h.sessionGamesPlayed,
+		SessionLeaderboard:  h.sessionLeaderboardLocked(),
 		Me:                  me,
 	}
 	b, _ := json.Marshal(state)
@@ -1333,7 +1469,7 @@ func serveEmbeddedFile(w http.ResponseWriter, path, contentType string) {
 		return
 	}
 	w.Header().Set("Content-Type", contentType)
-	w.Header().Set("Cache-Control", "no-cache")
+	w.Header().Set("Cache-Control", "no-store, no-cache, must-revalidate")
 	_, _ = w.Write(data)
 }
 

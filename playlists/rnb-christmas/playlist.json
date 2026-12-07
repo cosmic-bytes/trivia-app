@@ -1,0 +1,456 @@
+{
+  "id": "rnb-christmas",
+  "title": "R&B Christmas",
+  "tracks": [
+    {
+      "itunes_id": 281714391,
+      "title": "This Christmas",
+      "artist": "Donny Hathaway",
+      "year": 1970,
+      "audio_file": "audio/281714391.m4a",
+      "art_file": "art/281714391.jpg",
+      "title_distractors": [
+        "What Christmas Means to Me",
+        "Please Come Home for Christmas",
+        "Someday at Christmas"
+      ],
+      "artist_distractors": [
+        "Marvin Gaye",
+        "Stevie Wonder",
+        "Luther Vandross"
+      ]
+    },
+    {
+      "itunes_id": 1749926433,
+      "title": "What Christmas Means to Me",
+      "artist": "Stevie Wonder",
+      "year": 1967,
+      "audio_file": "audio/1749926433.m4a",
+      "art_file": "art/1749926433.jpg",
+      "title_distractors": [
+        "Someday at Christmas",
+        "This Christmas",
+        "Give Love on Christmas Day"
+      ],
+      "artist_distractors": [
+        "Marvin Gaye",
+        "Smokey Robinson",
+        "Donny Hathaway"
+      ]
+    },
+    {
+      "itunes_id": 1440863535,
+      "title": "Silent Night",
+      "artist": "The Temptations",
+      "year": 1970,
+      "audio_file": "audio/1440863535.m4a",
+      "art_file": "art/1440863535.jpg",
+      "title_distractors": [
+        "O Holy Night",
+        "Little Drummer Boy",
+        "The First Noel"
+      ],
+      "artist_distractors": [
+        "The Four Tops",
+        "The O'Jays",
+        "The Isley Brothers"
+      ]
+    },
+    {
+      "itunes_id": 1452949759,
+      "title": "I Saw Mommy Kissing Santa Claus",
+      "artist": "Jackson 5",
+      "year": 1970,
+      "audio_file": "audio/1452949759.m4a",
+      "art_file": "art/1452949759.jpg",
+      "title_distractors": [
+        "Santa Claus Is Comin' to Town",
+        "Frosty the Snowman",
+        "Up on the Housetop"
+      ],
+      "artist_distractors": [
+        "The Supremes",
+        "The Temptations",
+        "New Edition"
+      ]
+    },
+    {
+      "itunes_id": 1434905024,
+      "title": "Purple Snowflakes",
+      "artist": "Marvin Gaye",
+      "year": 1964,
+      "audio_file": "audio/1434905024.m4a",
+      "art_file": "art/1434905024.jpg",
+      "title_distractors": [
+        "I Want to Come Home for Christmas",
+        "Winter Wonderland",
+        "Silver Bells"
+      ],
+      "artist_distractors": [
+        "Sam Cooke",
+        "Otis Redding",
+        "Al Green"
+      ]
+    },
+    {
+      "itunes_id": 576234632,
+      "title": "Merry Christmas Baby",
+      "artist": "Otis Redding",
+      "year": 1968,
+      "audio_file": "audio/576234632.m4a",
+      "art_file": "art/576234632.jpg",
+      "title_distractors": [
+        "White Christmas",
+        "Please Come Home for Christmas",
+        "Blue Christmas"
+      ],
+      "artist_distractors": [
+        "Wilson Pickett",
+        "Sam Cooke",
+        "Ray Charles"
+      ]
+    },
+    {
+      "itunes_id": 1469585955,
+      "title": "Santa Claus Go Straight to the Ghetto",
+      "artist": "James Brown",
+      "year": 1968,
+      "audio_file": "audio/1469585955.m4a",
+      "art_file": "art/1469585955.jpg",
+      "title_distractors": [
+        "Soulful Christmas",
+        "Back Door Santa",
+        "Run Rudolph Run"
+      ],
+      "artist_distractors": [
+        "Curtis Mayfield",
+        "Isaac Hayes",
+        "Sly & The Family Stone"
+      ]
+    },
+    {
+      "itunes_id": 1859265717,
+      "title": "Please Come Home for Christmas",
+      "artist": "Charles Brown",
+      "year": 1960,
+      "audio_file": "audio/1859265717.m4a",
+      "art_file": "art/1859265717.jpg",
+      "title_distractors": [
+        "Merry Christmas Baby",
+        "Lonesome Christmas",
+        "Blue Christmas"
+      ],
+      "artist_distractors": [
+        "Ray Charles",
+        "Nat King Cole",
+        "B.B. King"
+      ]
+    },
+    {
+      "itunes_id": 1598927090,
+      "title": "Christmas Ain't Christmas (Without the One You Love)",
+      "artist": "The O'Jays",
+      "year": 1969,
+      "audio_file": "audio/1598927090.m4a",
+      "art_file": "art/1598927090.jpg",
+      "title_distractors": [
+        "Give Love on Christmas Day",
+        "Every Year, Every Christmas",
+        "This Christmas"
+      ],
+      "artist_distractors": [
+        "The Temptations",
+        "The Spinners",
+        "Earth, Wind & Fire"
+      ]
+    },
+    {
+      "itunes_id": 1777486600,
+      "title": "Give Love on Christmas Day",
+      "artist": "New Edition",
+      "year": 1985,
+      "audio_file": "audio/1777486600.m4a",
+      "art_file": "art/1777486600.jpg",
+      "title_distractors": [
+        "All I Want for Christmas",
+        "Let It Snow",
+        "The Christmas Song"
+      ],
+      "artist_distractors": [
+        "Boyz II Men",
+        "Jodeci",
+        "Bell Biv DeVoe"
+      ]
+    },
+    {
+      "itunes_id": 352113870,
+      "title": "Do You Hear What I Hear?",
+      "artist": "Whitney Houston",
+      "year": 1987,
+      "audio_file": "audio/352113870.m4a",
+      "art_file": "art/352113870.jpg",
+      "title_distractors": [
+        "Joy to the World",
+        "O Holy Night",
+        "Who Would Imagine a King"
+      ],
+      "artist_distractors": [
+        "Mariah Carey",
+        "Anita Baker",
+        "Patti LaBelle"
+      ]
+    },
+    {
+      "itunes_id": 1443734190,
+      "title": "My Gift to You",
+      "artist": "Alexander O'Neal",
+      "year": 1988,
+      "audio_file": "audio/1443734190.m4a",
+      "art_file": "art/1443734190.jpg",
+      "title_distractors": [
+        "Sleigh Ride",
+        "Remember Why (It's Christmas)",
+        "Every Year, Every Christmas"
+      ],
+      "artist_distractors": [
+        "Freddie Jackson",
+        "Luther Vandross",
+        "Keith Sweat"
+      ]
+    },
+    {
+      "itunes_id": 1772797317,
+      "title": "Let It Snow",
+      "artist": "Boyz II Men",
+      "year": 1993,
+      "audio_file": "audio/1772797317.m4a",
+      "art_file": "art/1772797317.jpg",
+      "title_distractors": [
+        "Silent Night",
+        "Cold December Nights",
+        "Share Love"
+      ],
+      "artist_distractors": [
+        "112",
+        "Dru Hill",
+        "Jagged Edge"
+      ]
+    },
+    {
+      "itunes_id": 1246368625,
+      "title": "Sleigh Ride",
+      "artist": "TLC",
+      "year": 1993,
+      "audio_file": "audio/1246368625.m4a",
+      "art_file": "art/1246368625.jpg",
+      "title_distractors": [
+        "8 Days of Christmas",
+        "Winter Wonderland",
+        "Jingle Bells"
+      ],
+      "artist_distractors": [
+        "SWV",
+        "En Vogue",
+        "Destiny's Child"
+      ]
+    },
+    {
+      "itunes_id": 585972807,
+      "title": "Christmas (Baby Please Come Home)",
+      "artist": "Mariah Carey",
+      "year": 1994,
+      "audio_file": "audio/585972807.m4a",
+      "art_file": "art/585972807.jpg",
+      "title_distractors": [
+        "All I Want for Christmas Is You",
+        "Miss You Most (At Christmas Time)",
+        "Oh Santa!"
+      ],
+      "artist_distractors": [
+        "Whitney Houston",
+        "Toni Braxton",
+        "Mary J. Blige"
+      ]
+    },
+    {
+      "itunes_id": 209536839,
+      "title": "Every Year, Every Christmas",
+      "artist": "Luther Vandross",
+      "year": 1995,
+      "audio_file": "audio/209536839.m4a",
+      "art_file": "art/209536839.jpg",
+      "title_distractors": [
+        "This Is Christmas",
+        "At Christmas Time",
+        "My Gift to You"
+      ],
+      "artist_distractors": [
+        "Babyface",
+        "Peabo Bryson",
+        "Freddie Jackson"
+      ]
+    },
+    {
+      "itunes_id": 1444091854,
+      "title": "Have Yourself a Merry Little Christmas",
+      "artist": "Brian McKnight",
+      "year": 1998,
+      "audio_file": "audio/1444091854.m4a",
+      "art_file": "art/1444091854.jpg",
+      "title_distractors": [
+        "Bethlehem Tonight",
+        "The Christmas Song",
+        "White Christmas"
+      ],
+      "artist_distractors": [
+        "Babyface",
+        "Joe",
+        "Usher"
+      ]
+    },
+    {
+      "itunes_id": 192877465,
+      "title": "8 Days of Christmas",
+      "artist": "Destiny's Child",
+      "year": 2001,
+      "audio_file": "audio/192877465.m4a",
+      "art_file": "art/192877465.jpg",
+      "title_distractors": [
+        "Winter Paradise",
+        "Sleigh Ride",
+        "Spread a Little Love on Christmas Day"
+      ],
+      "artist_distractors": [
+        "TLC",
+        "SWV",
+        "En Vogue"
+      ]
+    },
+    {
+      "itunes_id": 1445667024,
+      "title": "Christmas Time Again",
+      "artist": "Ashanti",
+      "year": 2003,
+      "audio_file": "audio/1445667024.m4a",
+      "art_file": "art/1445667024.jpg",
+      "title_distractors": [
+        "Snowflakes of Love",
+        "Winter Wonderland",
+        "Hey Santa"
+      ],
+      "artist_distractors": [
+        "Monica",
+        "Brandy",
+        "Aaliyah"
+      ]
+    },
+    {
+      "itunes_id": 1443525691,
+      "title": "Be Mine for Christmas",
+      "artist": "Kem",
+      "year": 2012,
+      "audio_file": "audio/1443525691.m4a",
+      "art_file": "art/1443525691.jpg",
+      "title_distractors": [
+        "What Christmas Means",
+        "Glorify the King",
+        "Every Year, Every Christmas"
+      ],
+      "artist_distractors": [
+        "Anthony Hamilton",
+        "Maxwell",
+        "Musiq Soulchild"
+      ]
+    },
+    {
+      "itunes_id": 1440820459,
+      "title": "My Favorite Things",
+      "artist": "Mary J. Blige",
+      "year": 2013,
+      "audio_file": "audio/1440820459.m4a",
+      "art_file": "art/1440820459.jpg",
+      "title_distractors": [
+        "Have Yourself a Merry Little Christmas",
+        "This Christmas",
+        "Christmas in the City"
+      ],
+      "artist_distractors": [
+        "Toni Braxton",
+        "Faith Evans",
+        "Keyshia Cole"
+      ]
+    },
+    {
+      "itunes_id": 923464151,
+      "title": "'Tis the Season",
+      "artist": "Anthony Hamilton",
+      "year": 2014,
+      "audio_file": "audio/923464151.m4a",
+      "art_file": "art/923464151.jpg",
+      "title_distractors": [
+        "Coming Home for Christmas",
+        "Home for the Holidays",
+        "Be Mine for Christmas"
+      ],
+      "artist_distractors": [
+        "Kem",
+        "John Legend",
+        "Raheem DeVaughn"
+      ]
+    },
+    {
+      "itunes_id": 1485014028,
+      "title": "Bring Me Love",
+      "artist": "John Legend",
+      "year": 2018,
+      "audio_file": "audio/1485014028.m4a",
+      "art_file": "art/1485014028.jpg",
+      "title_distractors": [
+        "You Deserve It All",
+        "Wrap Me Up in Your Love",
+        "Waiting for Christmas"
+      ],
+      "artist_distractors": [
+        "Ne-Yo",
+        "Usher",
+        "Miguel"
+      ]
+    },
+    {
+      "itunes_id": 1651348943,
+      "title": "December Back 2 June",
+      "artist": "Alicia Keys",
+      "year": 2022,
+      "audio_file": "audio/1651348943.m4a",
+      "art_file": "art/1651348943.jpg",
+      "title_distractors": [
+        "Santa Baby",
+        "You Don't Have to Be Alone",
+        "Christmas Time Is Here"
+      ],
+      "artist_distractors": [
+        "H.E.R.",
+        "Jazmine Sullivan",
+        "Brandy"
+      ]
+    },
+    {
+      "itunes_id": 1715541739,
+      "title": "Christmas Time Is Here",
+      "artist": "H.E.R.",
+      "year": 2022,
+      "audio_file": "audio/1715541739.m4a",
+      "art_file": "art/1715541739.jpg",
+      "title_distractors": [
+        "December Back 2 June",
+        "Winter Wonderland",
+        "The Christmas Song"
+      ],
+      "artist_distractors": [
+        "Summer Walker",
+        "Snoh Aalegra",
+        "Ari Lennox"
+      ]
+    }
+  ]
+}
