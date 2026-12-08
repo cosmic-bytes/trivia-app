@@ -2,6 +2,17 @@
 
 A self-contained, local-network party music trivia web application built in Go. Compiles into a single binary with all HTML, CSS, and vanilla JavaScript embedded (`//go:embed web/*`), requires no Node.js, no external CDNs, no runtime API keys, and no internet connection during a party.
 
+<table>
+  <tr>
+    <th width="74%">Host Screen (<code>/host</code>)</th>
+    <th width="26%">Mobile (<code>/play</code>)</th>
+  </tr>
+  <tr>
+    <td width="74%"><img src="docs/screenshots/host-lobby.jpg" alt="Party Music Trivia host screen lobby" width="100%" /></td>
+    <td width="26%"><img src="docs/screenshots/player-controller.jpg" alt="Party Music Trivia mobile player controller" width="100%" /></td>
+  </tr>
+</table>
+
 ## Features
 
 - **Single Binary + Local Assets:** Audio (`.m4a`), album artwork (`.jpg`), and trivia distractors live locally in `./playlists/<playlist-id>/`.
