@@ -11,6 +11,25 @@ A self-contained, local-network party music trivia web application built in Go. 
 - **Server-Authoritative Decay Scoring:**
   - Wrong or > 15.0s: `0` points
   - Correct at elapsed seconds $t \in [0, 15]$: $\text{round}(\max(100, 1000 \times (1 - t/15)))$
+- **Power Cards Mode:** Optional lobby toggle awarding bottom-50% round performers a card roll (max hand of 3, up to 1 card played per reveal break) to affect the next round:
+  - **Buffs**
+    - ⚡ **Double Points (`2×`):** Doubles your points on the next round (stacks with other multipliers).
+    - ✂️ **50/50 Cut (`50/50`):** Eliminates 2 wrong answer choices on the next round.
+    - 🛡️ **Shield (`BLOCK`):** Clears any debuffs already targeting you and blocks all incoming debuffs for the next round.
+    - ❄️ **Time Freeze (`5s`):** Freezes your score decay for the first 5 seconds of the next round (full 1,000 base points within 5s, shifted decay afterward; the 15s timeout still applies).
+    - 🪞 **Reverse (`REFLECT`):** Secretly arms a trap during the break (hidden from rivals and the host feed until triggered) that bounces existing and incoming debuffs back onto their senders.
+    - 🛟 **Second Chance (`2 TRIES`):** Your first wrong answer crosses out that option instead of locking you out.
+    - 🎲 **High Roller (`3× / -500`):** Triples your points if correct next round, but costs `-500` points if you miss or time out.
+    - 🦜 **Piggyback (`75%`):** Target a rival to also earn 75% of whatever points they score on the next round (without subtracting from them).
+  - **Opponent Debuffs**
+    - 📉 **Half Points (`½×`):** Halves a rival's points on the next round (stacks with other multipliers).
+    - 🔀 **Word Scramble (`XYZ`):** Scrambles the letters in a rival's choices, randomizes button order, and hides A–D labels.
+    - 🌪️ **Button Chaos (`0.2s`):** Continuously shuffles a rival's answer button positions every 0.2 seconds.
+    - 🔒 **Lockout (`4s`):** Disables a rival's answer buttons for the first 4 seconds of the next round.
+    - 🙃 **Upside Down (`180°`):** Flips a rival's answer buttons upside down for the next round.
+    - 👆 **Sticky Buttons (`3× TAP`):** Forces a rival to tap an answer 3 times to lock it in on the next round.
+    - 🦝 **Pickpocket (`40%`):** Steals 40% of the points a rival earns on the next round.
+- **Session Scoreboard:** Tracks cumulative scores across completed games in memory with an optional host reset.
 
 ## Quick Start
 
@@ -43,11 +62,35 @@ music-trivia/
 ├── main.go
 ├── main_test.go
 ├── README.md
+├── internal/
+│   ├── cards/
+│   │   ├── catalog.go
+│   │   ├── effects.go
+│   │   └── cards_test.go
+│   ├── game/
+│   │   ├── cards.go
+│   │   ├── cards_test.go
+│   │   ├── client.go
+│   │   ├── game_test.go
+│   │   ├── hub.go
+│   │   ├── player.go
+│   │   ├── protocol.go
+│   │   ├── round.go
+│   │   ├── scoring.go
+│   │   └── state.go
+│   ├── playlist/
+│   │   ├── playlist.go
+│   │   └── playlist_test.go
+│   └── server/
+│       ├── lan.go
+│       ├── router.go
+│       └── server_test.go
 ├── web/
 │   ├── host.html
 │   ├── play.html
 │   ├── style.css
-│   └── app.js
+│   ├── app.js
+│   └── cards.js
 ├── scripts/
 │   └── prep_playlist.go
 └── playlists/

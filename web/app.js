@@ -409,6 +409,7 @@
 
     const playlistSelect = document.getElementById("playlist-select");
     const songCountSelect = document.getElementById("song-count-select");
+    const gameModeGroup = document.getElementById("game-mode-group");
     const modeGroup = document.getElementById("mode-group");
     const shuffleCheckbox = document.getElementById("shuffle-tracks");
     const btnStartGame = document.getElementById("btn-start-game");
@@ -436,6 +437,9 @@
     const revealChoices = document.getElementById("reveal-choices");
     const revealLeaderboard = document.getElementById("reveal-leaderboard");
     const btnNextRound = document.getElementById("btn-next-round");
+    const hostCardBreakPanel = document.getElementById("host-card-break-panel");
+    const hostCardReadyPill = document.getElementById("host-card-ready-pill");
+    const hostCardFeed = document.getElementById("host-card-feed");
 
     const finalPodium = document.getElementById("final-podium");
     const finalLeaderboard = document.getElementById("final-leaderboard");
@@ -448,6 +452,8 @@
     );
 
     let selectedMode = "mix";
+    let cardsEnabled = false;
+    let pendingCardsEnabled = null;
     let isMuted = false;
     let lastAudioRoundSeq = -1;
     let playlistsLoaded = false;
@@ -561,6 +567,24 @@
     }
     loadPlaylists();
 
+    function syncGameModeButtons(enabled) {
+      if (!gameModeGroup) return;
+      gameModeGroup.querySelectorAll(".mode-btn").forEach((b) => {
+        b.classList.toggle("active", (b.dataset.cards === "true") === Boolean(enabled));
+      });
+    }
+
+    if (gameModeGroup) {
+      gameModeGroup.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-cards]");
+        if (!btn) return;
+        cardsEnabled = btn.dataset.cards === "true";
+        pendingCardsEnabled = cardsEnabled;
+        syncGameModeButtons(cardsEnabled);
+        client.send({ type: "SET_CARDS_MODE", cards_enabled: cardsEnabled });
+      });
+    }
+
     modeGroup.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-mode]");
       if (!btn) return;
@@ -614,7 +638,7 @@
       }
     }
 
-    function renderLeaderboard(container, players, showRoundDelta) {
+    function renderLeaderboard(container, players, showRoundDelta, showCardBreak) {
       if (!players || players.length === 0) {
         container.innerHTML = `<p style="color: var(--muted);">No players in game.</p>`;
         return;
@@ -625,15 +649,31 @@
           const deltaHTML = showRoundDelta
             ? p.round_points > 0
               ? `<span class="lb-delta pos">+${p.round_points}</span>`
+              : p.round_points < 0
+              ? `<span class="lb-delta neg">${p.round_points}</span>`
               : `<span class="lb-delta zero">+0</span>`
             : "";
+          const cardIconsHTML =
+            showCardBreak && Array.isArray(p.incoming_effect_icons) && p.incoming_effect_icons.length > 0
+              ? `<span class="lb-effect-icons">${escapeHTML(p.incoming_effect_icons.join(" "))}</span>`
+              : "";
+          const readyHTML =
+            showCardBreak && p.connected
+              ? p.card_break_ready
+                ? `<span class="lb-card-status ready">Ready</span>`
+                : p.has_pending_roll
+                ? `<span class="lb-card-status rolling">Rolling</span>`
+                : `<span class="lb-card-status picking">Picking</span>`
+              : "";
           return `
             <div class="lb-row ${rankClass}">
               <div class="lb-left">
                 <span class="lb-rank">${p.rank}</span>
                 <span class="lb-name">${escapeHTML(p.name)}${p.connected ? "" : " (offline)"}</span>
+                ${cardIconsHTML}
               </div>
               <div class="lb-right">
+                ${readyHTML}
                 ${deltaHTML}
                 <span class="lb-score">${p.score}</span>
               </div>
@@ -679,6 +719,15 @@
       syncAutoAdvanceControls(state);
       renderSessionScoreboard(state.session_leaderboard || [], state.session_games_played || 0);
       const phase = state.phase || "LOBBY";
+      if (typeof state.cards_enabled === "boolean") {
+        if (phase !== "LOBBY" || (pendingCardsEnabled !== null && state.cards_enabled === pendingCardsEnabled)) {
+          pendingCardsEnabled = null;
+        }
+        if (pendingCardsEnabled === null) {
+          cardsEnabled = state.cards_enabled;
+          syncGameModeButtons(cardsEnabled);
+        }
+      }
       if (state.playlist_id) {
         lastServerPlaylistID = state.playlist_id;
       }
@@ -755,11 +804,18 @@
         const players = state.players || [];
         playingPlayers.innerHTML = players
           .filter((p) => p.connected)
-          .map((p) => `
-            <span class="player-chip ${p.round_answered ? "answered" : ""}">
-              <span class="status-dot"></span>
-              <span>${escapeHTML(p.name)}</span>
-            </span>`)
+          .map((p) => {
+            const icons =
+              Array.isArray(p.active_effect_icons) && p.active_effect_icons.length > 0
+                ? `<span class="chip-effects">${escapeHTML(p.active_effect_icons.join(""))}</span>`
+                : "";
+            return `
+              <span class="player-chip ${p.round_answered ? "answered" : ""}">
+                <span class="status-dot"></span>
+                <span>${escapeHTML(p.name)}</span>
+                ${icons}
+              </span>`;
+          })
           .join("");
       } else if (phase === "REVEAL") {
         hostTimer.stop();
@@ -794,7 +850,24 @@
             </div>`)
           .join("");
 
-        renderLeaderboard(revealLeaderboard, state.players || [], true);
+        renderLeaderboard(revealLeaderboard, state.players || [], true, Boolean(state.card_break_active));
+        if (hostCardBreakPanel) {
+          hostCardBreakPanel.classList.toggle("hidden", !state.card_break_active);
+          if (state.card_break_active) {
+            hostCardReadyPill.textContent = `${state.card_ready_count || 0} / ${state.connected_count || 0} ready`;
+            const events = Array.isArray(state.card_events) ? state.card_events.slice().reverse() : [];
+            if (events.length === 0) {
+              hostCardFeed.innerHTML = `<p class="scoreboard-empty">Players are checking their decks...</p>`;
+            } else {
+              hostCardFeed.innerHTML = events
+                .map((ev) => {
+                  const cls = ev.kind === "play" ? `play ${ev.category === "buff" ? "buff" : "debuff"}` : "roll";
+                  return `<div class="host-feed-item ${cls}">${escapeHTML(ev.text)}</div>`;
+                })
+                .join("");
+            }
+          }
+        }
         const nextLabel = state.round >= state.total_rounds ? "See Final Results" : "Next Round";
         if (state.auto_advance && state.auto_next_remaining_ms > 0) {
           startAutoNextCountdown(nextLabel, state.auto_next_remaining_ms);
@@ -822,7 +895,7 @@
               .join("")
           : `<p style="color: var(--muted);">No players scored.</p>`;
 
-        renderLeaderboard(finalLeaderboard, players, false);
+        renderLeaderboard(finalLeaderboard, players, false, false);
         if (lastHostPhase !== "FINISHED" && players.length > 0 && players[0].score > 0) {
           confetti.launch("host");
         }
@@ -835,6 +908,9 @@
       () => {
         if (pendingPlaylistID) {
           client.send({ type: "SET_PLAYLIST", playlist_id: pendingPlaylistID });
+        }
+        if (pendingCardsEnabled !== null) {
+          client.send({ type: "SET_CARDS_MODE", cards_enabled: pendingCardsEnabled });
         }
       },
       (msg) => {
@@ -865,6 +941,7 @@
         mode: selectedMode,
         shuffle: shuffleCheckbox.checked,
         song_count: parseInt(songCountSelect.value, 10) || 0,
+        cards_enabled: cardsEnabled,
       });
     });
 
@@ -952,14 +1029,47 @@
   const btnChangeName = document.getElementById("btn-change-name");
 
   const playPrompt = document.getElementById("play-prompt");
+  const playActiveEffects = document.getElementById("play-active-effects");
+  const playLockoutBanner = document.getElementById("play-lockout-banner");
   const playChoices = document.getElementById("play-choices");
   const playFeedback = document.getElementById("play-feedback");
 
+  const playRevealClassic = document.getElementById("play-reveal-classic");
   const playRevealBadge = document.getElementById("play-reveal-badge");
   const playRevealArt = document.getElementById("play-reveal-art");
   const playRevealTitle = document.getElementById("play-reveal-title");
   const playRevealArtist = document.getElementById("play-reveal-artist");
   const playRevealRank = document.getElementById("play-reveal-rank");
+  const playRevealNotes = document.getElementById("play-reveal-notes");
+
+  const playCardBreak = document.getElementById("play-card-break");
+  const cardBreakBadge = document.getElementById("card-break-badge");
+  const cardBreakTimer = document.getElementById("card-break-timer");
+  const cardBreakSong = document.getElementById("card-break-song");
+  const cardBreakNotes = document.getElementById("card-break-notes");
+  const cardRollStage = document.getElementById("card-roll-stage");
+  const cardRollViewport = document.getElementById("card-roll-viewport");
+  const cardRollResult = document.getElementById("card-roll-result");
+  const cardRollShowcase = document.getElementById("card-roll-showcase");
+  const cardRollKeepWrap = document.getElementById("card-roll-keep-wrap");
+  const btnRollKeep = document.getElementById("btn-roll-keep");
+  const cardRollSwapWrap = document.getElementById("card-roll-swap-wrap");
+  const cardRollSwapHand = document.getElementById("card-roll-swap-hand");
+  const btnRollDiscard = document.getElementById("btn-roll-discard");
+  const cardPlayStage = document.getElementById("card-play-stage");
+  const cardIncomingWarning = document.getElementById("card-incoming-warning");
+  const cardPlayedBanner = document.getElementById("card-played-banner");
+  const cardHandCount = document.getElementById("card-hand-count");
+  const cardHandList = document.getElementById("card-hand-list");
+  const cardActionPanel = document.getElementById("card-action-panel");
+  const cardSelectedSummary = document.getElementById("card-selected-summary");
+  const cardSelfConfirm = document.getElementById("card-self-confirm");
+  const btnPlaySelfCard = document.getElementById("btn-play-self-card");
+  const cardTargetPicker = document.getElementById("card-target-picker");
+  const cardTargetList = document.getElementById("card-target-list");
+  const btnCancelCardSelect = document.getElementById("btn-cancel-card-select");
+  const btnCardReady = document.getElementById("btn-card-ready");
+  const cardWaitingStatus = document.getElementById("card-waiting-status");
 
   const playFinalRank = document.getElementById("play-final-rank");
   const playFinalScore = document.getElementById("play-final-score");
@@ -967,12 +1077,31 @@
   const playFinishedCard = viewPlayFinished ? viewPlayFinished.querySelector(".card") : null;
 
   const playTimer = createTimerAnimator(document.getElementById("play-timer-fill"), null);
+  const Cards = window.TriviaCards;
+  const rollAnimator = Cards.createRollAnimator(cardRollViewport);
+  const buttonShuffler = Cards.createButtonShuffler(playChoices);
 
   let joined = false;
   let currentRound = 0;
   let renderedRoundSeq = -1;
   let localSelectedIdx = -1;
   let lastPlayerPhase = null;
+  let isButtonShuffleActive = false;
+  let lockoutIntervalId = null;
+  let lockoutDeadlinePerf = 0;
+  let isLockoutActive = false;
+  let localWrongAttempts = new Set();
+  let stickyChoiceIdx = -1;
+  let stickyTapCount = 0;
+  let suppressNextClick = false;
+  let awaitingSecondChance = false;
+  let cardBreakCountdownTimer = null;
+  let activeRollKey = "";
+  let rollAnimationDone = false;
+  let selectedCardInstanceID = null;
+  let cardBreakRoundSeq = -1;
+  let lastRenderedState = null;
+  let lastKnownCatalog = [];
 
   if (nickname) {
     nicknameInput.value = nickname;
@@ -993,19 +1122,281 @@
     });
   }
 
+  function stopCardBreakCountdown() {
+    if (cardBreakCountdownTimer !== null) {
+      clearInterval(cardBreakCountdownTimer);
+      cardBreakCountdownTimer = null;
+    }
+  }
+
+  function startCardBreakCountdown(autoAdvance, remainingMs) {
+    stopCardBreakCountdown();
+    if (!cardBreakTimer) return;
+    if (!autoAdvance || !remainingMs || remainingMs <= 0) {
+      cardBreakTimer.textContent = autoAdvance ? "0s" : "Manual";
+      return;
+    }
+    const deadline = performance.now() + remainingMs;
+    function tick() {
+      const secs = Math.max(0, Math.ceil((deadline - performance.now()) / 1000));
+      cardBreakTimer.textContent = `${secs}s`;
+    }
+    tick();
+    cardBreakCountdownTimer = setInterval(tick, 250);
+  }
+
+  function renderRollOutcome(state) {
+    if (!state || !state.me || !state.me.pending_roll) return;
+    const me = state.me;
+    const rolled = me.pending_roll;
+    const hand = Array.isArray(me.hand) ? me.hand : [];
+
+    cardRollResult.classList.remove("hidden");
+    cardRollShowcase.innerHTML = Cards.renderCardTileHTML(rolled, { disabled: true });
+
+    if (hand.length < 3) {
+      cardRollKeepWrap.classList.remove("hidden");
+      cardRollSwapWrap.classList.add("hidden");
+    } else {
+      cardRollKeepWrap.classList.add("hidden");
+      cardRollSwapWrap.classList.remove("hidden");
+      cardRollSwapHand.innerHTML = hand
+        .map((c) => Cards.renderCardTileHTML(c, { compact: true, dataAttr: `data-swap-id="${escapeHTML(c.instance_id)}"` }))
+        .join("");
+    }
+  }
+
+  function renderCardPlayStage(state) {
+    const me = state.me;
+    const hand = Array.isArray(me.hand) ? me.hand : [];
+
+    const incomingSummary = Cards.renderIncomingEffectsSummary(me.incoming_effects);
+    if (incomingSummary) {
+      cardIncomingWarning.textContent = `Next round effects on you: ${incomingSummary}`;
+      cardIncomingWarning.classList.remove("hidden");
+    } else {
+      cardIncomingWarning.classList.add("hidden");
+    }
+
+    if (me.card_played_this_break) {
+      cardPlayedBanner.textContent = "Card played! Max 1 card per break.";
+      cardPlayedBanner.classList.remove("hidden");
+    } else {
+      cardPlayedBanner.classList.add("hidden");
+    }
+
+    cardHandCount.textContent = `${hand.length} / 3`;
+
+    if (
+      me.card_played_this_break ||
+      me.card_break_ready ||
+      !hand.some((c) => c.instance_id === selectedCardInstanceID)
+    ) {
+      selectedCardInstanceID = null;
+    }
+
+    if (hand.length === 0) {
+      cardHandList.innerHTML = `<p class="card-empty-hint">No cards in deck yet. Bottom 50% each round roll a card!</p>`;
+    } else {
+      const canSelect = !me.card_played_this_break && !me.card_break_ready;
+      cardHandList.innerHTML = hand
+        .map((c) =>
+          Cards.renderCardTileHTML(c, {
+            selected: c.instance_id === selectedCardInstanceID,
+            disabled: !canSelect,
+            dataAttr: `data-hand-id="${escapeHTML(c.instance_id)}"`,
+          })
+        )
+        .join("");
+    }
+
+    const selectedCard = hand.find((c) => c.instance_id === selectedCardInstanceID) || null;
+    if (selectedCard && !me.card_played_this_break && !me.card_break_ready) {
+      cardActionPanel.classList.remove("hidden");
+      cardSelectedSummary.textContent = `Selected: ${selectedCard.icon} ${selectedCard.name}`;
+      if (selectedCard.target_type === "self") {
+        cardSelfConfirm.classList.remove("hidden");
+        cardTargetPicker.classList.add("hidden");
+      } else {
+        cardSelfConfirm.classList.add("hidden");
+        cardTargetPicker.classList.remove("hidden");
+        const rivals = (state.players || []).filter((p) => p.connected && p.player_id !== me.id);
+        if (rivals.length === 0) {
+          cardTargetList.innerHTML = `<p class="card-empty-hint">No connected rivals available to target.</p>`;
+        } else {
+          cardTargetList.innerHTML = rivals
+            .map((p) => {
+              const icons =
+                Array.isArray(p.incoming_effect_icons) && p.incoming_effect_icons.length > 0
+                  ? `<span class="target-icons">${escapeHTML(p.incoming_effect_icons.join(" "))}</span>`
+                  : "";
+              return `
+                <button type="button" class="target-row-btn" data-target-id="${escapeHTML(p.player_id)}">
+                  <span>#${p.rank} ${escapeHTML(p.name)}</span>
+                  <span style="display: inline-flex; align-items: center; gap: 0.45rem;">
+                    ${icons}
+                    <span class="target-score">${p.score} pts</span>
+                  </span>
+                </button>`;
+            })
+            .join("");
+        }
+      }
+    } else {
+      cardActionPanel.classList.add("hidden");
+    }
+
+    if (me.card_break_ready) {
+      btnCardReady.classList.add("hidden");
+      cardWaitingStatus.classList.remove("hidden");
+    } else {
+      btnCardReady.classList.remove("hidden");
+      cardWaitingStatus.classList.add("hidden");
+    }
+  }
+
+  function clearLockout() {
+    if (lockoutIntervalId !== null) {
+      clearInterval(lockoutIntervalId);
+      lockoutIntervalId = null;
+    }
+    lockoutDeadlinePerf = 0;
+    isLockoutActive = false;
+    if (playChoices) {
+      playChoices.classList.remove("is-locked");
+    }
+    if (playLockoutBanner) {
+      playLockoutBanner.classList.add("hidden");
+      playLockoutBanner.textContent = "";
+    }
+  }
+
+  function startLockout(remainingLockMs, expectedRoundSeq) {
+    clearLockout();
+    if (!playChoices || remainingLockMs <= 0) return;
+
+    isLockoutActive = true;
+    lockoutDeadlinePerf = performance.now() + remainingLockMs;
+    playChoices.classList.add("is-locked");
+    playChoices.querySelectorAll(".choice-btn").forEach((btn) => {
+      btn.disabled = true;
+    });
+
+    function updateBanner(leftMs) {
+      if (!playLockoutBanner) return;
+      playLockoutBanner.textContent = `🔒 Locked out! Buttons unlock in ${(leftMs / 1000).toFixed(1)}s`;
+      playLockoutBanner.classList.remove("hidden");
+    }
+
+    updateBanner(remainingLockMs);
+    lockoutIntervalId = setInterval(() => {
+      const leftMs = Math.max(0, lockoutDeadlinePerf - performance.now());
+      if (
+        renderedRoundSeq !== expectedRoundSeq ||
+        localSelectedIdx >= 0 ||
+        lastPlayerPhase !== "PLAYING"
+      ) {
+        clearLockout();
+        return;
+      }
+      if (leftMs <= 0) {
+        clearLockout();
+        playChoices.querySelectorAll(".choice-btn").forEach((btn) => {
+          if (!btn.classList.contains("eliminated") && !btn.classList.contains("wrong-attempt")) {
+            btn.disabled = false;
+          }
+        });
+        return;
+      }
+      updateBanner(leftMs);
+    }, 80);
+  }
+
+  function resetStickyState() {
+    stickyChoiceIdx = -1;
+    stickyTapCount = 0;
+    if (!playChoices) return;
+    playChoices.querySelectorAll(".sticky-tap-badge").forEach((el) => el.remove());
+    playChoices.querySelectorAll(".is-sticky-tapped").forEach((el) => el.classList.remove("is-sticky-tapped"));
+  }
+
+  function hasUnusedSecondChance() {
+    const eff =
+      lastRenderedState && lastRenderedState.me && lastRenderedState.me.active_effects;
+    return Boolean(
+      eff && eff.second_chance && !eff.second_chance_used && localWrongAttempts.size === 0
+    );
+  }
+
+  function renderCardNotesBanner(el, notes) {
+    if (!el) return;
+    if (Array.isArray(notes) && notes.length > 0) {
+      el.textContent = notes.join(" · ");
+      el.classList.remove("hidden");
+    } else {
+      el.textContent = "";
+      el.classList.add("hidden");
+    }
+  }
+
+  function formatRevealRoundBadge(badgeEl, me, multSuffix, includeElapsed) {
+    badgeEl.classList.remove("correct", "wrong");
+    const pts = me.points || 0;
+    if (!me.answered) {
+      if (pts > 0) {
+        badgeEl.classList.add("correct");
+        badgeEl.textContent = `Time's Up! +${pts} pts`;
+      } else if (pts < 0) {
+        badgeEl.classList.add("wrong");
+        badgeEl.textContent = `Time's Up! ${pts} pts`;
+      } else {
+        badgeEl.classList.add("wrong");
+        badgeEl.textContent = "Time's Up! +0 pts";
+      }
+      return;
+    }
+    if (me.correct) {
+      badgeEl.classList.add("correct");
+      const ptsLabel = pts >= 0 ? `+${pts}` : String(pts);
+      const extra = includeElapsed
+        ? ` (${me.elapsed_sec.toFixed(2)}s)`
+        : multSuffix || "";
+      badgeEl.textContent = `Correct! ${ptsLabel} pts${extra}`;
+      return;
+    }
+    if (pts > 0) {
+      badgeEl.classList.add("correct");
+      badgeEl.textContent = `Missed, but +${pts} pts!`;
+    } else if (pts < 0) {
+      badgeEl.classList.add("wrong");
+      badgeEl.textContent = `Missed! ${pts} pts`;
+    } else {
+      badgeEl.classList.add("wrong");
+      badgeEl.textContent = "Missed! +0 pts";
+    }
+  }
+
   function applyLockState(selectedIdx, result) {
+    buttonShuffler.stop();
+    isButtonShuffleActive = false;
+    clearLockout();
+    resetStickyState();
+    awaitingSecondChance = false;
+    playChoices.classList.remove("is-upside-down");
+
     const buttons = playChoices.querySelectorAll(".choice-btn");
-    buttons.forEach((btn, idx) => {
+    buttons.forEach((btn) => {
+      const canonicalIdx = parseInt(btn.dataset.choice, 10);
       btn.disabled = true;
       btn.classList.remove("selected", "dimmed", "correct", "wrong");
       if (result) {
-        if (idx === selectedIdx) {
+        if (canonicalIdx === selectedIdx) {
           btn.classList.add(result.correct ? "correct" : "wrong");
         } else {
           btn.classList.add("dimmed");
         }
       } else {
-        btn.classList.add(idx === selectedIdx ? "selected" : "dimmed");
+        btn.classList.add(canonicalIdx === selectedIdx ? "selected" : "dimmed");
       }
     });
 
@@ -1013,10 +1404,15 @@
       playFeedback.classList.remove("hidden", "correct", "wrong");
       if (result.correct) {
         playFeedback.classList.add("correct");
-        playFeedback.textContent = `Correct! +${result.points} pts (${result.elapsed_sec.toFixed(2)}s)`;
+        const multText =
+          result.multiplier && result.multiplier !== 1 ? `${result.multiplier}×, ` : "";
+        playFeedback.textContent = `Correct! +${result.points} pts (${multText}${result.elapsed_sec.toFixed(2)}s)`;
       } else {
         playFeedback.classList.add("wrong");
-        playFeedback.textContent = `Wrong! +0 pts`;
+        playFeedback.textContent =
+          result.points < 0
+            ? `Wrong! ${result.points} pts (🎲 High Roller)`
+            : "Wrong! +0 pts";
       }
       hudScore.textContent = `${result.total_score} pts`;
     } else if (selectedIdx >= 0) {
@@ -1028,6 +1424,10 @@
   function renderPlayerState(state) {
     if (!state.me) {
       return;
+    }
+    lastRenderedState = state;
+    if (Array.isArray(state.card_catalog) && state.card_catalog.length > 0) {
+      lastKnownCatalog = state.card_catalog;
     }
     joined = true;
     joinError.textContent = "";
@@ -1048,11 +1448,29 @@
         playFinishedCard.classList.remove("winner-card");
       }
     }
+    if (phase !== "PLAYING") {
+      buttonShuffler.stop();
+      isButtonShuffleActive = false;
+      clearLockout();
+      resetStickyState();
+      localWrongAttempts.clear();
+      awaitingSecondChance = false;
+      playChoices.classList.remove("is-upside-down");
+    }
+    if (phase !== "REVEAL") {
+      stopCardBreakCountdown();
+      rollAnimator.reset();
+      activeRollKey = "";
+      rollAnimationDone = false;
+      selectedCardInstanceID = null;
+    }
 
     if (phase === "LOBBY") {
       playTimer.stop();
       hudRound.textContent = "Lobby";
-      waitingMsg.textContent = "Watch the host screen. The game will start soon!";
+      waitingMsg.textContent = state.cards_enabled
+        ? "Power Cards mode active! Watch the host screen."
+        : "Watch the host screen. The game will start soon!";
       showOnlyPlayerView(viewWaiting);
       renderedRoundSeq = -1;
       localSelectedIdx = -1;
@@ -1064,30 +1482,81 @@
       const rd = state.round_data || {};
       playPrompt.textContent = rd.prompt || "Listen & Tap!";
 
+      const badgesHTML = Cards.renderActiveEffectBadges(me.active_effects);
+      if (badgesHTML) {
+        playActiveEffects.innerHTML = badgesHTML;
+        playActiveEffects.classList.remove("hidden");
+      } else {
+        playActiveEffects.innerHTML = "";
+        playActiveEffects.classList.add("hidden");
+      }
+
       if (state.round_seq !== renderedRoundSeq) {
         renderedRoundSeq = state.round_seq;
         localSelectedIdx = me.answered ? me.choice_index : -1;
+        buttonShuffler.stop();
+        isButtonShuffleActive = false;
+        clearLockout();
+        resetStickyState();
+        awaitingSecondChance = false;
         playFeedback.classList.add("hidden");
         playFeedback.classList.remove("correct", "wrong");
 
-        playChoices.innerHTML = (rd.choices || [])
-          .map((c, idx) => `
-            <button type="button" class="choice-btn opt-${idx}" data-choice="${idx}">
-              <span class="choice-letter">${LETTERS[idx]}</span>
-              <span>${escapeHTML(c)}</span>
-            </button>`)
+        const rawChoices = rd.choices || [];
+        const eff = me.active_effects || {};
+        localWrongAttempts = new Set(Array.isArray(eff.wrong_attempts) ? eff.wrong_attempts : []);
+        playChoices.classList.toggle("is-upside-down", !me.answered && Boolean(eff.upside_down));
+        const displayOrder =
+          Array.isArray(eff.display_order) && eff.display_order.length === rawChoices.length
+            ? eff.display_order
+            : rawChoices.map((_, i) => i);
+        const hideLetters = Boolean(eff.hide_letters);
+        const eliminatedSet = new Set(Array.isArray(eff.eliminated_indices) ? eff.eliminated_indices : []);
+
+        playChoices.innerHTML = displayOrder
+          .map((canonicalIdx, visualIdx) => {
+            const c = rawChoices[canonicalIdx] || "";
+            const isElim = eliminatedSet.has(canonicalIdx);
+            const isWrongAttempt = localWrongAttempts.has(canonicalIdx);
+            const isDisabled = isElim || isWrongAttempt;
+            const colorIdx = hideLetters ? visualIdx : canonicalIdx;
+            const letter = hideLetters ? "?" : LETTERS[canonicalIdx];
+            const extraCls = `${isElim ? " eliminated" : ""}${isWrongAttempt ? " wrong-attempt" : ""}`;
+            return `
+              <button type="button" class="choice-btn opt-${colorIdx}${extraCls}" data-choice="${canonicalIdx}" style="order: ${visualIdx}"${isDisabled ? " disabled" : ""}>
+                <span class="choice-letter">${letter}</span>
+                <span>${escapeHTML(c)}</span>
+              </button>`;
+          })
           .join("");
+
+        if (!me.answered && eff.lockout) {
+          const elapsedMs = Math.max(0, ROUND_DURATION_MS - (state.remaining_ms || 0));
+          const lockoutLeftMs = Math.max(0, (eff.lockout_ms || 4000) - elapsedMs);
+          if (lockoutLeftMs > 0) {
+            startLockout(lockoutLeftMs + 80, state.round_seq);
+          }
+        }
       }
 
       if (me.answered) {
         applyLockState(me.choice_index, {
           correct: me.correct,
+          multiplier: me.round_multiplier || 1,
           points: me.points,
           elapsed_sec: me.elapsed_sec,
           total_score: me.score,
         });
       } else if (localSelectedIdx >= 0) {
         applyLockState(localSelectedIdx, null);
+      } else if (me.active_effects && me.active_effects.button_shuffle) {
+        if (!isButtonShuffleActive) {
+          isButtonShuffleActive = true;
+          buttonShuffler.start(me.active_effects.button_shuffle_ms || 200);
+        }
+      } else {
+        buttonShuffler.stop();
+        isButtonShuffleActive = false;
       }
     } else if (phase === "REVEAL") {
       playTimer.stop();
@@ -1095,28 +1564,71 @@
       showOnlyPlayerView(viewPlayReveal);
       const rd = state.round_data || {};
 
-      playRevealBadge.classList.remove("correct", "wrong");
-      if (!me.answered) {
-        playRevealBadge.classList.add("wrong");
-        playRevealBadge.textContent = "Time's Up! +0 pts";
-      } else if (me.correct) {
-        playRevealBadge.classList.add("correct");
-        playRevealBadge.textContent = `Correct! +${me.points} pts (${me.elapsed_sec.toFixed(2)}s)`;
-      } else {
-        playRevealBadge.classList.add("wrong");
-        playRevealBadge.textContent = "Missed! +0 pts";
-      }
+      if (state.card_break_active) {
+        playRevealClassic.classList.add("hidden");
+        playCardBreak.classList.remove("hidden");
 
-      if (rd.art_url) {
-        playRevealArt.src = rd.art_url;
-        playRevealArt.classList.remove("hidden");
+        if (state.round_seq !== cardBreakRoundSeq) {
+          cardBreakRoundSeq = state.round_seq;
+          selectedCardInstanceID = null;
+        }
+
+        const multSuffix =
+          me.round_multiplier && me.round_multiplier !== 1 ? ` (${me.round_multiplier}×)` : "";
+        formatRevealRoundBadge(cardBreakBadge, me, multSuffix, false);
+
+        cardBreakSong.textContent = `${rd.title || ""}${rd.artist ? " — " + rd.artist : ""}`;
+        renderCardNotesBanner(cardBreakNotes, me.card_notes);
+        startCardBreakCountdown(state.auto_advance, state.auto_next_remaining_ms);
+
+        if (me.pending_roll && !me.roll_resolved) {
+          cardRollStage.classList.remove("hidden");
+          cardPlayStage.classList.add("hidden");
+
+          const rollKey = `${state.round_seq}:${me.pending_roll.instance_id}`;
+          if (rollKey !== activeRollKey) {
+            activeRollKey = rollKey;
+            rollAnimationDone = false;
+            cardRollResult.classList.add("hidden");
+            rollAnimator.start(me.pending_roll, state.card_catalog || lastKnownCatalog, () => {
+              rollAnimationDone = true;
+              renderRollOutcome(lastRenderedState);
+            });
+          } else if (rollAnimationDone) {
+            renderRollOutcome(state);
+          }
+        } else {
+          if (activeRollKey !== "") {
+            rollAnimator.reset();
+            activeRollKey = "";
+            rollAnimationDone = false;
+          }
+          cardRollStage.classList.add("hidden");
+          cardPlayStage.classList.remove("hidden");
+          renderCardPlayStage(state);
+        }
       } else {
-        playRevealArt.classList.add("hidden");
+        stopCardBreakCountdown();
+        rollAnimator.reset();
+        activeRollKey = "";
+        rollAnimationDone = false;
+        playCardBreak.classList.add("hidden");
+        playRevealClassic.classList.remove("hidden");
+
+        formatRevealRoundBadge(playRevealBadge, me, "", true);
+
+        if (rd.art_url) {
+          playRevealArt.src = rd.art_url;
+          playRevealArt.classList.remove("hidden");
+        } else {
+          playRevealArt.classList.add("hidden");
+        }
+        playRevealTitle.textContent = rd.title || "";
+        playRevealArtist.textContent = `${rd.artist || ""}${rd.year ? " (" + rd.year + ")" : ""}`;
+        const totalPlayers = (state.players || []).length;
+        playRevealRank.textContent = me.rank ? `Current Rank: #${me.rank} of ${totalPlayers}` : "";
+        renderCardNotesBanner(playRevealNotes, me.card_notes);
       }
-      playRevealTitle.textContent = rd.title || "";
-      playRevealArtist.textContent = `${rd.artist || ""}${rd.year ? " (" + rd.year + ")" : ""}`;
-      const totalPlayers = (state.players || []).length;
-      playRevealRank.textContent = me.rank ? `Current Rank: #${me.rank} of ${totalPlayers}` : "";
     } else if (phase === "FINISHED") {
       playTimer.stop();
       hudRound.textContent = "Final";
@@ -1158,8 +1670,31 @@
         renderPlayerState(msg);
       } else if (msg.type === "ANSWER_RESULT") {
         if (msg.round === currentRound) {
-          localSelectedIdx = msg.choice_index;
-          applyLockState(msg.choice_index, msg);
+          awaitingSecondChance = false;
+          if (msg.retry_allowed) {
+            localSelectedIdx = -1;
+            resetStickyState();
+            localWrongAttempts.add(msg.choice_index);
+            playChoices.querySelectorAll(".choice-btn").forEach((btn) => {
+              const cIdx = parseInt(btn.dataset.choice, 10);
+              btn.classList.remove("selected", "dimmed", "wrong");
+              if (cIdx === msg.choice_index) {
+                btn.classList.add("wrong-attempt");
+                btn.disabled = true;
+              } else {
+                const keepDisabled =
+                  btn.classList.contains("eliminated") ||
+                  btn.classList.contains("wrong-attempt");
+                btn.disabled = keepDisabled;
+              }
+            });
+            playFeedback.classList.remove("hidden", "correct");
+            playFeedback.classList.add("wrong");
+            playFeedback.textContent = "🛟 Missed! Second Chance active — pick another answer!";
+          } else {
+            localSelectedIdx = msg.choice_index;
+            applyLockState(msg.choice_index, msg);
+          }
         }
       } else if (msg.type === "ERROR") {
         if (!joined) {
@@ -1187,17 +1722,147 @@
     nicknameInput.focus();
   });
 
-  playChoices.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-choice]");
-    if (!btn || btn.disabled || localSelectedIdx >= 0) return;
+  function submitChoiceButton(btn) {
+    if (isLockoutActive || awaitingSecondChance || !btn || btn.disabled || localSelectedIdx >= 0) return;
     const idx = parseInt(btn.dataset.choice, 10);
     if (Number.isNaN(idx)) return;
+
+    const eff =
+      lastRenderedState && lastRenderedState.me && lastRenderedState.me.active_effects;
+    if (eff && eff.sticky_buttons) {
+      const req = eff.sticky_taps || 3;
+      if (stickyChoiceIdx !== idx) {
+        stickyChoiceIdx = idx;
+        stickyTapCount = 1;
+      } else {
+        stickyTapCount++;
+      }
+      if (stickyTapCount < req) {
+        playChoices.querySelectorAll(".sticky-tap-badge").forEach((el) => el.remove());
+        const badge = document.createElement("span");
+        badge.className = "sticky-tap-badge";
+        badge.textContent = `${stickyTapCount}/${req}`;
+        btn.appendChild(badge);
+        btn.classList.remove("is-sticky-tapped");
+        void btn.offsetWidth;
+        btn.classList.add("is-sticky-tapped");
+        const remaining = req - stickyTapCount;
+        playFeedback.classList.remove("hidden", "correct", "wrong");
+        playFeedback.textContent = `👆 Sticky! Tap ${remaining} more time${remaining === 1 ? "" : "s"} to lock in`;
+        return;
+      }
+      resetStickyState();
+    }
+
     localSelectedIdx = idx;
-    applyLockState(idx, null);
+    if (hasUnusedSecondChance()) {
+      awaitingSecondChance = true;
+      playChoices.querySelectorAll(".choice-btn").forEach((b) => {
+        b.disabled = true;
+      });
+    } else {
+      applyLockState(idx, null);
+    }
     client.send({
       type: "SUBMIT_ANSWER",
       round: currentRound,
       choice_index: idx,
     });
+  }
+
+  playChoices.addEventListener("pointerdown", (e) => {
+    if (!isButtonShuffleActive) return;
+    if (typeof e.button === "number" && e.button !== 0) return;
+    const btn = e.target.closest("[data-choice]");
+    if (!btn || btn.disabled || localSelectedIdx >= 0 || isLockoutActive || awaitingSecondChance) return;
+    e.preventDefault();
+    suppressNextClick = true;
+    setTimeout(() => {
+      suppressNextClick = false;
+    }, 400);
+    submitChoiceButton(btn);
   });
+
+  playChoices.addEventListener("click", (e) => {
+    if (suppressNextClick) {
+      suppressNextClick = false;
+      return;
+    }
+    const btn = e.target.closest("[data-choice]");
+    submitChoiceButton(btn);
+  });
+
+  if (btnRollKeep) {
+    btnRollKeep.addEventListener("click", () => {
+      client.send({ type: "RESOLVE_ROLL", action: "keep" });
+    });
+  }
+
+  if (btnRollDiscard) {
+    btnRollDiscard.addEventListener("click", () => {
+      client.send({ type: "RESOLVE_ROLL", action: "discard" });
+    });
+  }
+
+  if (cardRollSwapHand) {
+    cardRollSwapHand.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-swap-id]");
+      if (!btn || btn.disabled) return;
+      client.send({
+        type: "RESOLVE_ROLL",
+        action: "swap",
+        replace_instance_id: btn.dataset.swapId,
+      });
+    });
+  }
+
+  if (cardHandList) {
+    cardHandList.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-hand-id]");
+      if (!btn || btn.disabled) return;
+      const id = btn.dataset.handId;
+      selectedCardInstanceID = selectedCardInstanceID === id ? null : id;
+      if (lastRenderedState) {
+        renderCardPlayStage(lastRenderedState);
+      }
+    });
+  }
+
+  if (btnCancelCardSelect) {
+    btnCancelCardSelect.addEventListener("click", () => {
+      selectedCardInstanceID = null;
+      if (lastRenderedState) {
+        renderCardPlayStage(lastRenderedState);
+      }
+    });
+  }
+
+  if (btnPlaySelfCard) {
+    btnPlaySelfCard.addEventListener("click", () => {
+      if (!selectedCardInstanceID) return;
+      const id = selectedCardInstanceID;
+      selectedCardInstanceID = null;
+      client.send({ type: "PLAY_CARD", card_instance_id: id });
+    });
+  }
+
+  if (cardTargetList) {
+    cardTargetList.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-target-id]");
+      if (!btn || !selectedCardInstanceID) return;
+      const id = selectedCardInstanceID;
+      selectedCardInstanceID = null;
+      client.send({
+        type: "PLAY_CARD",
+        card_instance_id: id,
+        target_player_id: btn.dataset.targetId,
+      });
+    });
+  }
+
+  if (btnCardReady) {
+    btnCardReady.addEventListener("click", () => {
+      client.send({ type: "CARD_READY" });
+    });
+  }
 })();

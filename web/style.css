@@ -747,6 +747,11 @@ body.host-layout {
   color: var(--muted);
 }
 
+.lb-delta.neg {
+  background: rgba(239, 68, 68, 0.18);
+  color: #fca5a5;
+}
+
 .lb-score {
   font-weight: 800;
   font-size: 1.15rem;
@@ -1064,4 +1069,497 @@ body.play-layout {
   .confetti-layer {
     display: none !important;
   }
+}
+
+/* ==================== POWER CARDS MODE ==================== */
+.mode-group-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.field-hint {
+  margin-top: 0.45rem;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.chip-effects {
+  font-size: 0.9rem;
+  margin-left: 0.15rem;
+}
+
+.host-card-break-panel {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.host-card-break-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.host-card-feed {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.6rem;
+}
+
+.host-feed-item {
+  padding: 0.65rem 0.9rem;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.host-feed-item.roll {
+  border-color: rgba(251, 191, 36, 0.45);
+  background: rgba(251, 191, 36, 0.1);
+  color: #fde68a;
+}
+
+.host-feed-item.play.buff {
+  border-color: rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.14);
+  color: #a7f3d0;
+}
+
+.host-feed-item.play.debuff {
+  border-color: rgba(244, 63, 142, 0.5);
+  background: rgba(244, 63, 142, 0.14);
+  color: #fbcfe8;
+}
+
+.lb-effect-icons {
+  font-size: 0.92rem;
+  flex-shrink: 0;
+}
+
+.lb-card-status {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.lb-card-status.ready {
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+}
+
+.lb-card-status.rolling {
+  background: rgba(251, 191, 36, 0.18);
+  color: #fde68a;
+}
+
+.lb-card-status.picking {
+  background: rgba(148, 163, 184, 0.16);
+  color: var(--muted);
+}
+
+/* Player active effects & 50/50 eliminated choice */
+.active-effects-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.effect-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+}
+
+.effect-pill.buff {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: rgba(16, 185, 129, 0.5);
+  color: #a7f3d0;
+}
+
+.effect-pill.debuff {
+  background: rgba(244, 63, 142, 0.18);
+  border-color: rgba(244, 63, 142, 0.5);
+  color: #fbcfe8;
+}
+
+.choice-btn.eliminated {
+  opacity: 0.22 !important;
+  filter: grayscale(0.8);
+  text-decoration: line-through;
+  box-shadow: none;
+}
+
+.choice-btn.wrong-attempt {
+  opacity: 0.35 !important;
+  filter: grayscale(0.5);
+  text-decoration: line-through;
+  outline: 2px solid rgba(239, 68, 68, 0.75);
+  box-shadow: none;
+}
+
+.choice-btn.is-sticky-tapped {
+  transform: scale(0.97);
+  outline: 3px solid rgba(251, 191, 36, 0.85);
+}
+
+.sticky-tap-badge {
+  margin-left: auto;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.38);
+  font-size: 0.82rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.card-notes-banner {
+  margin-top: 0.65rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  background: rgba(124, 92, 255, 0.16);
+  border: 1px solid rgba(124, 92, 255, 0.4);
+  color: #ddd6fe;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.play-choices.is-upside-down {
+  transform: rotate(180deg);
+}
+
+.play-choices.is-locked .choice-btn:not(.eliminated) {
+  opacity: 0.35;
+  filter: saturate(0.35);
+}
+
+.lockout-banner {
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
+  background: rgba(244, 63, 142, 0.18);
+  border: 1px solid rgba(244, 63, 142, 0.5);
+  color: #fbcfe8;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Player Card Break flow */
+.play-card-break {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.card-break-summary {
+  padding: 0.95rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.card-break-top-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.card-break-song {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #c4b5fd;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Roll Reel Animation */
+.card-roll-stage {
+  padding: 1.15rem;
+}
+
+.roll-reel-viewport {
+  position: relative;
+  width: 100%;
+  height: 106px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 2px solid rgba(124, 92, 255, 0.45);
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+}
+
+.roll-reel-viewport.is-landed {
+  border-color: var(--gold);
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.5), 0 0 22px rgba(251, 191, 36, 0.3);
+}
+
+.roll-reel-track {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  will-change: transform;
+}
+
+.roll-reel-slot {
+  width: 88px;
+  height: 82px;
+  flex: 0 0 88px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  text-align: center;
+  padding: 0.35rem;
+}
+
+.roll-reel-slot.buff {
+  border-color: rgba(16, 185, 129, 0.55);
+  background: rgba(16, 185, 129, 0.14);
+}
+
+.roll-reel-slot.debuff {
+  border-color: rgba(244, 63, 142, 0.55);
+  background: rgba(244, 63, 142, 0.14);
+}
+
+.roll-reel-viewport.is-landed .roll-reel-slot.is-winner-slot {
+  border-color: var(--gold);
+  box-shadow: 0 0 16px rgba(251, 191, 36, 0.45);
+  transform: scale(1.04);
+}
+
+.roll-slot-icon {
+  font-size: 1.65rem;
+  line-height: 1;
+}
+
+.roll-slot-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.roll-reel-needle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, var(--gold), rgba(251, 191, 36, 0.2), var(--gold));
+  pointer-events: none;
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.8);
+}
+
+.card-roll-result {
+  margin-top: 0.95rem;
+}
+
+.card-swap-hint {
+  font-size: 0.88rem;
+  color: #fde68a;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+  text-align: center;
+}
+
+/* Card Play & Deck */
+.card-play-stage {
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.card-incoming-warning {
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  background: rgba(251, 191, 36, 0.14);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #fde68a;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.card-hand-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-hand-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.card-empty-hint {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  padding: 0.75rem 0.5rem;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+}
+
+.power-card {
+  width: 100%;
+  text-align: left;
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 0.75rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.power-card.buff {
+  border-color: rgba(16, 185, 129, 0.42);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(30, 37, 64, 0.95));
+}
+
+.power-card.debuff {
+  border-color: rgba(244, 63, 142, 0.45);
+  background: linear-gradient(135deg, rgba(244, 63, 142, 0.15), rgba(30, 37, 64, 0.95));
+}
+
+.power-card.is-selected {
+  outline: 3px solid var(--gold);
+  outline-offset: 1px;
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.25);
+}
+
+.power-card.is-compact {
+  padding: 0.6rem 0.8rem;
+}
+
+.power-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.power-card-tag {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.power-card.buff .power-card-tag {
+  color: #6ee7b7;
+}
+
+.power-card.debuff .power-card-tag {
+  color: #f9a8d4;
+}
+
+.power-card-badge {
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.power-card-body {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.power-card-icon {
+  font-size: 1.7rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.power-card-text {
+  min-width: 0;
+}
+
+.power-card-name {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.power-card-desc {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.card-action-panel {
+  padding: 0.85rem;
+  border-radius: 12px;
+  background: rgba(124, 92, 255, 0.12);
+  border: 1px solid rgba(124, 92, 255, 0.35);
+}
+
+.card-selected-summary {
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 0.65rem;
+  text-align: center;
+}
+
+.card-target-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.target-row-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.68rem 0.85rem;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.target-row-btn:hover:not(:disabled) {
+  border-color: var(--accent-2);
+  background: rgba(244, 63, 142, 0.18);
+}
+
+.target-score {
+  font-size: 0.85rem;
+  color: #c4b5fd;
+  font-variant-numeric: tabular-nums;
+}
+
+.card-ready-footer {
+  margin-top: 0.25rem;
 }

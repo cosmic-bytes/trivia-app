@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Music Trivia — Join & Play</title>
-  <link rel="stylesheet" href="/style.css?v=4">
+  <link rel="stylesheet" href="/style.css?v=8">
 </head>
 <body class="play-layout" data-role="player">
   <div id="play-conn-banner" class="conn-banner hidden">Reconnecting to host...</div>
@@ -65,18 +65,78 @@
         <div id="play-timer-fill" class="timer-fill"></div>
       </div>
     </div>
+    <div id="play-active-effects" class="active-effects-bar hidden"></div>
+    <div id="play-lockout-banner" class="lockout-banner hidden"></div>
     <div id="play-choices" class="play-choices"></div>
     <div id="play-feedback" class="feedback-banner hidden"></div>
   </section>
 
   <!-- ROUND REVEAL -->
   <section id="view-play-reveal" class="play-card-center hidden">
-    <div class="card" style="text-align: center;">
+    <div id="play-reveal-classic" class="card" style="text-align: center;">
       <div id="play-reveal-badge" class="feedback-banner" style="margin-bottom: 1rem;">Round Over</div>
       <img id="play-reveal-art" class="play-reveal-art" src="" alt="Album Cover">
       <h2 id="play-reveal-title" style="font-size: 1.25rem; font-weight: 800;">Track</h2>
       <p id="play-reveal-artist" style="color: #c4b5fd; font-weight: 600; margin-bottom: 0.25rem;">Artist</p>
       <p id="play-reveal-rank" style="color: var(--muted); font-size: 0.95rem; margin-top: 0.8rem;"></p>
+      <div id="play-reveal-notes" class="card-notes-banner hidden"></div>
+    </div>
+
+    <div id="play-card-break" class="play-card-break hidden">
+      <div class="card card-break-summary">
+        <div class="card-break-top-row">
+          <div id="card-break-badge" class="feedback-banner" style="flex: 1; padding: 0.55rem 0.75rem; font-size: 0.92rem;">Round Over</div>
+          <span id="card-break-timer" class="pill">25s</span>
+        </div>
+        <div id="card-break-song" class="card-break-song">Track — Artist</div>
+        <div id="card-break-notes" class="card-notes-banner hidden"></div>
+      </div>
+
+      <div id="card-roll-stage" class="card card-roll-stage hidden">
+        <div class="prompt-kicker" style="text-align: center;">Bottom 50% Bonus</div>
+        <h2 class="section-title" style="text-align: center; margin-bottom: 0.65rem;">Rolling Power Card...</h2>
+        <div id="card-roll-viewport" class="roll-reel-viewport"></div>
+        <div id="card-roll-result" class="card-roll-result hidden">
+          <div id="card-roll-showcase"></div>
+          <div id="card-roll-keep-wrap" class="hidden" style="margin-top: 0.85rem;">
+            <button id="btn-roll-keep" class="btn-primary" type="button" style="width: 100%;">Collect Card</button>
+          </div>
+          <div id="card-roll-swap-wrap" class="hidden" style="margin-top: 0.85rem;">
+            <p class="card-swap-hint">Deck is full (3/3) — tap a card below to swap it out, or discard the roll:</p>
+            <div id="card-roll-swap-hand" class="card-hand-list" style="margin-bottom: 0.65rem;"></div>
+            <button id="btn-roll-discard" class="btn-secondary" type="button" style="width: 100%;">Discard Rolled Card</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="card-play-stage" class="card card-play-stage hidden">
+        <div id="card-incoming-warning" class="card-incoming-warning hidden"></div>
+        <div id="card-played-banner" class="feedback-banner correct hidden" style="margin-bottom: 0.85rem;"></div>
+
+        <div class="card-hand-header">
+          <span class="field-label" style="margin: 0;">Your Card Deck</span>
+          <span id="card-hand-count" class="pill">0 / 3</span>
+        </div>
+
+        <div id="card-hand-list" class="card-hand-list"></div>
+
+        <div id="card-action-panel" class="card-action-panel hidden">
+          <div id="card-selected-summary" class="card-selected-summary"></div>
+          <div id="card-self-confirm" class="hidden">
+            <button id="btn-play-self-card" class="btn-primary" type="button" style="width: 100%;">Activate for Next Round</button>
+          </div>
+          <div id="card-target-picker" class="hidden">
+            <span class="field-label" style="margin-bottom: 0.45rem;">Choose Target Player</span>
+            <div id="card-target-list" class="card-target-list"></div>
+          </div>
+          <button id="btn-cancel-card-select" class="btn-secondary btn-compact" type="button" style="margin-top: 0.6rem; width: 100%;">Cancel</button>
+        </div>
+
+        <div class="card-ready-footer">
+          <button id="btn-card-ready" class="btn-primary" type="button" style="width: 100%;">Ready for Next Song</button>
+          <div id="card-waiting-status" class="feedback-banner hidden">Ready! Waiting for other players...</div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -91,6 +151,7 @@
     </div>
   </section>
 
-  <script src="/app.js?v=5"></script>
+  <script src="/cards.js?v=8"></script>
+  <script src="/app.js?v=8"></script>
 </body>
 </html>

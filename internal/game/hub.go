@@ -1,0 +1,248 @@
+package game
+
+import (
+	"encoding/json"
+	"math/rand"
+	"sync"
+	"time"
+
+	"music-trivia/internal/cards"
+	"music-trivia/internal/playlist"
+)
+
+type outboundDelivery struct {
+	client *Client
+	data   []byte
+}
+
+// Hub manages WebSocket clients, playlists, and the server-authoritative game state.
+type Hub struct {
+	mu                 sync.Mutex
+	playlists          map[string]*playlist.Playlist
+	playlistOrder      []string
+	clients            map[*Client]struct{}
+	players            map[string]*Player
+	playerOrder        []string
+	sessionScores      map[string]*SessionScore
+	sessionOrder       []string
+	sessionGamesPlayed int
+	rng                *rand.Rand
+
+	phase              string
+	playlistID         string
+	mode               string
+	shuffle            bool
+	cardsEnabled       bool
+	cardSeq            int64
+	roundCardEvents    []cards.Event
+	autoAdvance        bool
+	autoAdvanceSec     int
+	queue              []playlist.Track
+	roundNumber        int
+	roundSeq           int64
+	roundStartedAt     time.Time
+	roundTimer         *time.Timer
+	revealTimer        *time.Timer
+	revealAutoDeadline time.Time
+	currentTrack       playlist.Track
+	questionType       string
+	choices            []string
+	correctIndex       int
+	fastest            *FastestInfo
+	choiceCounts       [4]int
+}
+
+// NewHub initializes a Hub with the loaded playlists and ordered playlist IDs.
+func NewHub(playlists map[string]*playlist.Playlist, order []string) *Hub {
+	defaultPlaylistID := ""
+	if len(order) > 0 {
+		defaultPlaylistID = order[0]
+	}
+	return &Hub{
+		playlists:      playlists,
+		playlistOrder:  order,
+		clients:        make(map[*Client]struct{}),
+		players:        make(map[string]*Player),
+		sessionScores:  make(map[string]*SessionScore),
+		rng:            rand.New(rand.NewSource(time.Now().UnixNano())),
+		phase:          PhaseLobby,
+		playlistID:     defaultPlaylistID,
+		mode:           ModeMix,
+		autoAdvance:    true,
+		autoAdvanceSec: 15,
+		correctIndex:   -1,
+	}
+}
+
+// PlaylistSummaries returns the ordered playlist summaries for GET /api/playlists.
+func (h *Hub) PlaylistSummaries() []playlist.Summary {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+
+	summaries := make([]playlist.Summary, 0, len(h.playlistOrder))
+	for _, id := range h.playlistOrder {
+		if pl := h.playlists[id]; pl != nil {
+			summaries = append(summaries, playlist.Summary{
+				ID:         pl.ID,
+				Title:      pl.Title,
+				TrackCount: len(pl.Tracks),
+			})
+		}
+	}
+	return summaries
+}
+
+func (h *Hub) registerClient(c *Client) {
+	h.mu.Lock()
+	h.clients[c] = struct{}{}
+	var initData []byte
+	if c.role == RoleHost {
+		initData = h.marshalStateLocked(c)
+	}
+	h.mu.Unlock()
+
+	if initData != nil {
+		c.enqueue(initData)
+	}
+}
+
+func (h *Hub) unregisterClient(c *Client) {
+	var deliveries []outboundDelivery
+	var drop bool
+
+	h.mu.Lock()
+	if _, ok := h.clients[c]; ok {
+		delete(h.clients, c)
+		drop = true
+	}
+	if c.role == RolePlayer && c.playerID != "" {
+		if p, exists := h.players[c.playerID]; exists {
+			if !h.hasOtherPlayerConnLocked(c.playerID, c) {
+				p.Connected = false
+			}
+		}
+		if h.phase == PhasePlaying && h.allConnectedAnsweredLocked() {
+			h.endRoundLocked()
+		} else if h.isCardBreakActiveLocked() && h.allConnectedCardReadyLocked() {
+			h.stopRevealTimerLocked()
+			h.startRoundLocked()
+		}
+		deliveries = h.prepareBroadcastLocked()
+	}
+	h.mu.Unlock()
+
+	if drop {
+		c.closeSend()
+	}
+	h.sendDeliveries(deliveries)
+}
+
+func (h *Hub) hasOtherPlayerConnLocked(playerID string, exclude *Client) bool {
+	for cl := range h.clients {
+		if cl != exclude && cl.role == RolePlayer && cl.playerID == playerID {
+			return true
+		}
+	}
+	return false
+}
+
+func (h *Hub) handleMessage(c *Client, raw []byte) {
+	var msg InboundMsg
+	if err := json.Unmarshal(raw, &msg); err != nil {
+		h.sendError(c, "Invalid JSON payload")
+		return
+	}
+
+	switch msg.Type {
+	case "JOIN":
+		if c.role != RolePlayer {
+			return
+		}
+		h.handleJoin(c, msg.PlayerID, msg.Name)
+	case "SUBMIT_ANSWER":
+		if c.role != RolePlayer {
+			return
+		}
+		h.handleSubmitAnswer(c, msg.Round, msg.ChoiceIndex)
+	case "START_GAME":
+		if c.role != RoleHost {
+			return
+		}
+		h.handleStartGame(c, msg.PlaylistID, msg.Mode, msg.Shuffle, msg.SongCount, msg.CardsEnabled)
+	case "SET_CARDS_MODE":
+		if c.role != RoleHost {
+			return
+		}
+		if msg.CardsEnabled != nil {
+			h.handleSetCardsMode(*msg.CardsEnabled)
+		}
+	case "RESOLVE_ROLL":
+		if c.role != RolePlayer {
+			return
+		}
+		h.handleResolveRoll(c, msg.Action, msg.ReplaceInstanceID)
+	case "PLAY_CARD":
+		if c.role != RolePlayer {
+			return
+		}
+		h.handlePlayCard(c, msg.CardInstanceID, msg.TargetPlayerID)
+	case "CARD_READY":
+		if c.role != RolePlayer {
+			return
+		}
+		h.handleCardReady(c)
+	case "NEXT_ROUND":
+		if c.role != RoleHost {
+			return
+		}
+		h.handleNextRound()
+	case "REVEAL_NOW":
+		if c.role != RoleHost {
+			return
+		}
+		h.handleRevealNow()
+	case "END_GAME":
+		if c.role != RoleHost {
+			return
+		}
+		h.handleEndGame()
+	case "BACK_TO_LOBBY":
+		if c.role != RoleHost {
+			return
+		}
+		h.handleBackToLobby()
+	case "KICK_PLAYER":
+		if c.role != RoleHost {
+			return
+		}
+		h.handleKickPlayer(msg.PlayerID)
+	case "SET_AUTO_ADVANCE":
+		if c.role != RoleHost {
+			return
+		}
+		h.handleSetAutoAdvance(msg.AutoAdvance, msg.AutoAdvanceSec)
+	case "SET_PLAYLIST":
+		if c.role != RoleHost {
+			return
+		}
+		h.handleSetPlaylist(msg.PlaylistID)
+	case "RESET_SCOREBOARD":
+		if c.role != RoleHost {
+			return
+		}
+		h.handleResetScoreboard()
+	}
+}
+
+func (h *Hub) sendDeliveries(deliveries []outboundDelivery) {
+	for _, d := range deliveries {
+		if !d.client.enqueue(d.data) {
+			h.unregisterClient(d.client)
+		}
+	}
+}
+
+func (h *Hub) sendError(c *Client, message string) {
+	b, _ := json.Marshal(ErrorMsg{Type: "ERROR", Message: message})
+	c.enqueue(b)
+}

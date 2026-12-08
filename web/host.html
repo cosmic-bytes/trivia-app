@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Music Trivia — Host Screen</title>
-  <link rel="stylesheet" href="/style.css?v=4">
+  <link rel="stylesheet" href="/style.css?v=8">
 </head>
 <body class="host-layout" data-role="host">
   <header class="host-header">
@@ -47,6 +47,17 @@
         <div class="field-group">
           <label class="field-label" for="song-count-select">Number of Songs</label>
           <select id="song-count-select" class="select-input"></select>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Game Mode</span>
+          <div class="mode-group mode-group-2" id="game-mode-group">
+            <button type="button" class="mode-btn active" data-cards="false">Classic</button>
+            <button type="button" class="mode-btn" data-cards="true">&#127183; Power Cards</button>
+          </div>
+          <p id="cards-mode-hint" class="field-hint">
+            Standard trivia. Switch to Power Cards for Mario Kart-style buffs &amp; attacks between rounds.
+          </p>
         </div>
 
         <div class="field-group">
@@ -166,6 +177,17 @@
           Next Round
         </button>
       </div>
+
+      <div id="host-card-break-panel" class="card host-card-break-panel hidden">
+        <div class="host-card-break-header">
+          <div>
+            <div class="prompt-kicker">Between-Round Power Play</div>
+            <h2 class="section-title" style="margin-bottom: 0;">Power Card Break</h2>
+          </div>
+          <span id="host-card-ready-pill" class="pill">0 / 0 ready</span>
+        </div>
+        <div id="host-card-feed" class="host-card-feed"></div>
+      </div>
     </section>
 
     <!-- FINISHED VIEW -->
@@ -181,6 +203,7 @@
   </main>
 
   <audio id="host-audio" preload="auto"></audio>
-  <script src="/app.js?v=5"></script>
+  <script src="/cards.js?v=8"></script>
+  <script src="/app.js?v=8"></script>
 </body>
 </html>
