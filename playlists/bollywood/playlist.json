@@ -1,0 +1,456 @@
+{
+  "id": "bollywood",
+  "title": "Bollywood Hits",
+  "tracks": [
+    {
+      "itunes_id": 1337334623,
+      "title": "Chura Liya Hai Tumne Jo Dil Ko",
+      "artist": "Yaadon Ki Baaraat",
+      "year": 1973,
+      "audio_file": "audio/1337334623.m4a",
+      "art_file": "art/1337334623.jpg",
+      "title_distractors": [
+        "Dum Maro Dum",
+        "Mere Sapnon Ki Rani",
+        "Lag Ja Gale"
+      ],
+      "artist_distractors": [
+        "Aradhana",
+        "Hare Rama Hare Krishna",
+        "Amar Prem"
+      ]
+    },
+    {
+      "itunes_id": 1443485685,
+      "title": "Yeh Dosti Hum Nahin",
+      "artist": "Sholay",
+      "year": 1975,
+      "audio_file": "audio/1443485685.m4a",
+      "art_file": "art/1443485685.jpg",
+      "title_distractors": [
+        "Mehbooba Mehbooba",
+        "Khaike Paan Banaraswala",
+        "Roop Tera Mastana"
+      ],
+      "artist_distractors": [
+        "Deewaar",
+        "Don",
+        "Zanjeer"
+      ]
+    },
+    {
+      "itunes_id": 1340749968,
+      "title": "Pehla Nasha",
+      "artist": "Jo Jeeta Wohi Sikandar",
+      "year": 1992,
+      "audio_file": "audio/1340749968.m4a",
+      "art_file": "art/1340749968.jpg",
+      "title_distractors": [
+        "Papa Kehte Hain",
+        "Ek Ladki Ko Dekha",
+        "Tip Tip Barsa Paani"
+      ],
+      "artist_distractors": [
+        "Qayamat Se Qayamat Tak",
+        "Hum Hain Rahi Pyar Ke",
+        "Andaz Apna Apna"
+      ]
+    },
+    {
+      "itunes_id": 1352484512,
+      "title": "Tujhe Dekha To",
+      "artist": "Dilwale Dulhania Le Jayenge",
+      "year": 1995,
+      "audio_file": "audio/1352484512.m4a",
+      "art_file": "art/1352484512.jpg",
+      "title_distractors": [
+        "Mehndi Laga Ke Rakhna",
+        "Mere Khwabon Mein",
+        "Ho Gaya Hai Tujhko To Pyar Sajna"
+      ],
+      "artist_distractors": [
+        "Dil To Pagal Hai",
+        "Kuch Kuch Hota Hai",
+        "Mohabbatein"
+      ]
+    },
+    {
+      "itunes_id": 1130322151,
+      "title": "Chaiyya Chaiyya",
+      "artist": "Dil Se",
+      "year": 1998,
+      "audio_file": "audio/1130322151.m4a",
+      "art_file": "art/1130322151.jpg",
+      "title_distractors": [
+        "Jiya Jale",
+        "Taal Se Taal",
+        "Muqabla"
+      ],
+      "artist_distractors": [
+        "Bombay",
+        "Roja",
+        "Taal"
+      ]
+    },
+    {
+      "itunes_id": 300388376,
+      "title": "Kuch Kuch Hota Hai",
+      "artist": "Kuch Kuch Hota Hai",
+      "year": 1998,
+      "audio_file": "audio/300388376.m4a",
+      "art_file": "art/300388376.jpg",
+      "title_distractors": [
+        "Ladki Badi Anjani Hai",
+        "Koi Mil Gaya",
+        "Yeh Ladka Hai Deewana"
+      ],
+      "artist_distractors": [
+        "Dilwale Dulhania Le Jayenge",
+        "Dil To Pagal Hai",
+        "Kabhi Khushi Kabhie Gham"
+      ]
+    },
+    {
+      "itunes_id": 300388195,
+      "title": "Bole Chudiyan",
+      "artist": "Kabhi Khushi Kabhie Gham",
+      "year": 2001,
+      "audio_file": "audio/300388195.m4a",
+      "art_file": "art/300388195.jpg",
+      "title_distractors": [
+        "Suraj Hua Maddham",
+        "Say Shava Shava",
+        "You Are My Soniya"
+      ],
+      "artist_distractors": [
+        "Mohabbatein",
+        "Kal Ho Naa Ho",
+        "Veer-Zaara"
+      ]
+    },
+    {
+      "itunes_id": 1442967166,
+      "title": "Dola Re Dola",
+      "artist": "Devdas",
+      "year": 2002,
+      "audio_file": "audio/1442967166.m4a",
+      "art_file": "art/1442967166.jpg",
+      "title_distractors": [
+        "Silsila Ye Chaahat Ka",
+        "Maar Daala",
+        "Nimbooda"
+      ],
+      "artist_distractors": [
+        "Hum Dil De Chuke Sanam",
+        "Lagaan",
+        "Jodhaa Akbar"
+      ]
+    },
+    {
+      "itunes_id": 300388792,
+      "title": "Kal Ho Naa Ho",
+      "artist": "Kal Ho Naa Ho",
+      "year": 2003,
+      "audio_file": "audio/300388792.m4a",
+      "art_file": "art/300388792.jpg",
+      "title_distractors": [
+        "Maahi Ve",
+        "Pretty Woman",
+        "It's the Time to Disco"
+      ],
+      "artist_distractors": [
+        "Kabhi Alvida Naa Kehna",
+        "Veer-Zaara",
+        "Main Hoon Na"
+      ]
+    },
+    {
+      "itunes_id": 673539855,
+      "title": "Kajra Re",
+      "artist": "Bunty Aur Babli",
+      "year": 2005,
+      "audio_file": "audio/673539855.m4a",
+      "art_file": "art/673539855.jpg",
+      "title_distractors": [
+        "Beedi",
+        "Dhoom Machale",
+        "Crazy Kiya Re"
+      ],
+      "artist_distractors": [
+        "Dhoom",
+        "Omkara",
+        "Guru"
+      ]
+    },
+    {
+      "itunes_id": 1134725346,
+      "title": "Mauja Hi Mauja",
+      "artist": "Jab We Met",
+      "year": 2007,
+      "audio_file": "audio/1134725346.m4a",
+      "art_file": "art/1134725346.jpg",
+      "title_distractors": [
+        "Nagada Nagada",
+        "Yeh Ishq Hai",
+        "Tum Se Hi"
+      ],
+      "artist_distractors": [
+        "Love Aaj Kal",
+        "Singh Is Kinng",
+        "Partner"
+      ]
+    },
+    {
+      "itunes_id": 1071079640,
+      "title": "Deewangi Deewangi",
+      "artist": "Om Shanti Om",
+      "year": 2007,
+      "audio_file": "audio/1071079640.m4a",
+      "art_file": "art/1071079640.jpg",
+      "title_distractors": [
+        "Dard-E-Disco",
+        "Ajab Si",
+        "Main Agar Kahoon"
+      ],
+      "artist_distractors": [
+        "Rab Ne Bana Di Jodi",
+        "Main Hoon Na",
+        "Chak De! India"
+      ]
+    },
+    {
+      "itunes_id": 293939865,
+      "title": "Desi Girl",
+      "artist": "Dostana",
+      "year": 2008,
+      "audio_file": "audio/293939865.m4a",
+      "art_file": "art/293939865.jpg",
+      "title_distractors": [
+        "Maa Da Laadla",
+        "Shut Up & Bounce",
+        "Jaane Kyun"
+      ],
+      "artist_distractors": [
+        "Bachna Ae Haseeno",
+        "Singh Is Kinng",
+        "Race"
+      ]
+    },
+    {
+      "itunes_id": 1562303432,
+      "title": "Aal Izz Well",
+      "artist": "3 Idiots",
+      "year": 2009,
+      "audio_file": "audio/1562303432.m4a",
+      "art_file": "art/1562303432.jpg",
+      "title_distractors": [
+        "Zoobi Doobi",
+        "Give Me Some Sunshine",
+        "Behti Hawa Sa Tha Woh"
+      ],
+      "artist_distractors": [
+        "PK",
+        "Munna Bhai M.B.B.S.",
+        "Taare Zameen Par"
+      ]
+    },
+    {
+      "itunes_id": 1123346653,
+      "title": "Munni Badnaam Hui",
+      "artist": "Dabangg",
+      "year": 2010,
+      "audio_file": "audio/1123346653.m4a",
+      "art_file": "art/1123346653.jpg",
+      "title_distractors": [
+        "Fevicol Se",
+        "Chikni Chameli",
+        "Character Dheela"
+      ],
+      "artist_distractors": [
+        "Ready",
+        "Bodyguard",
+        "Singham"
+      ]
+    },
+    {
+      "itunes_id": 1123140184,
+      "title": "Sheila Ki Jawani",
+      "artist": "Tees Maar Khan",
+      "year": 2010,
+      "audio_file": "audio/1123140184.m4a",
+      "art_file": "art/1123140184.jpg",
+      "title_distractors": [
+        "Chikni Chameli",
+        "Kamli",
+        "Ooh La La"
+      ],
+      "artist_distractors": [
+        "Agneepath",
+        "Dhoom 3",
+        "Bang Bang"
+      ]
+    },
+    {
+      "itunes_id": 1116365492,
+      "title": "Senorita",
+      "artist": "Zindagi Na Milegi Dobara",
+      "year": 2011,
+      "audio_file": "audio/1116365492.m4a",
+      "art_file": "art/1116365492.jpg",
+      "title_distractors": [
+        "Ik Junoon",
+        "Khwabon Ke Parindey",
+        "Dil Dhadakne Do"
+      ],
+      "artist_distractors": [
+        "Dil Chahta Hai",
+        "Rock On!!",
+        "Wake Up Sid"
+      ]
+    },
+    {
+      "itunes_id": 1070912803,
+      "title": "Badtameez Dil",
+      "artist": "Yeh Jawaani Hai Deewani",
+      "year": 2013,
+      "audio_file": "audio/1070912803.m4a",
+      "art_file": "art/1070912803.jpg",
+      "title_distractors": [
+        "Balam Pichkari",
+        "Dilliwaali Girlfriend",
+        "Ilahi"
+      ],
+      "artist_distractors": [
+        "Student of the Year",
+        "Cocktail",
+        "2 States"
+      ]
+    },
+    {
+      "itunes_id": 1073359419,
+      "title": "Tum Hi Ho",
+      "artist": "Aashiqui 2",
+      "year": 2013,
+      "audio_file": "audio/1073359419.m4a",
+      "art_file": "art/1073359419.jpg",
+      "title_distractors": [
+        "Sunn Raha Hai",
+        "Chahun Main Ya Naa",
+        "Galliyan"
+      ],
+      "artist_distractors": [
+        "Ek Villain",
+        "Half Girlfriend",
+        "Sanam Teri Kasam"
+      ]
+    },
+    {
+      "itunes_id": 1116194835,
+      "title": "London Thumakda",
+      "artist": "Queen",
+      "year": 2014,
+      "audio_file": "audio/1116194835.m4a",
+      "art_file": "art/1116194835.jpg",
+      "title_distractors": [
+        "Hungama Ho Gaya",
+        "Banno",
+        "Kar Gayi Chull"
+      ],
+      "artist_distractors": [
+        "Tanu Weds Manu Returns",
+        "Hasee Toh Phasee",
+        "Piku"
+      ]
+    },
+    {
+      "itunes_id": 1071192712,
+      "title": "Gallan Goodiyaan",
+      "artist": "Dil Dhadakne Do",
+      "year": 2015,
+      "audio_file": "audio/1071192712.m4a",
+      "art_file": "art/1071192712.jpg",
+      "title_distractors": [
+        "Pehli Baar",
+        "Girls Like to Swing",
+        "Morni Banke"
+      ],
+      "artist_distractors": [
+        "Kapoor & Sons",
+        "Zindagi Na Milegi Dobara",
+        "Badrinath Ki Dulhania"
+      ]
+    },
+    {
+      "itunes_id": 1842065694,
+      "title": "Deewani Mastani",
+      "artist": "Bajirao Mastani",
+      "year": 2015,
+      "audio_file": "audio/1842065694.m4a",
+      "art_file": "art/1842065694.jpg",
+      "title_distractors": [
+        "Pinga",
+        "Malhari",
+        "Ghoomar"
+      ],
+      "artist_distractors": [
+        "Padmaavat",
+        "Goliyon Ki Raasleela Ram-Leela",
+        "Jodhaa Akbar"
+      ]
+    },
+    {
+      "itunes_id": 1169015785,
+      "title": "Channa Mereya",
+      "artist": "Ae Dil Hai Mushkil",
+      "year": 2016,
+      "audio_file": "audio/1169015785.m4a",
+      "art_file": "art/1169015785.jpg",
+      "title_distractors": [
+        "Bulleya",
+        "The Breakup Song",
+        "Agar Tum Saath Ho"
+      ],
+      "artist_distractors": [
+        "Tamasha",
+        "Kabir Singh",
+        "Kalank"
+      ]
+    },
+    {
+      "itunes_id": 1529568809,
+      "title": "Kala Chashma",
+      "artist": "Baar Baar Dekho",
+      "year": 2016,
+      "audio_file": "audio/1529568809.m4a",
+      "art_file": "art/1529568809.jpg",
+      "title_distractors": [
+        "Nachde Ne Saare",
+        "Kar Gayi Chull",
+        "Aankh Marey"
+      ],
+      "artist_distractors": [
+        "Kapoor & Sons",
+        "Simmba",
+        "Badrinath Ki Dulhania"
+      ]
+    },
+    {
+      "itunes_id": 1635014240,
+      "title": "Kesariya",
+      "artist": "Brahmastra",
+      "year": 2022,
+      "audio_file": "audio/1635014240.m4a",
+      "art_file": "art/1635014240.jpg",
+      "title_distractors": [
+        "Deva Deva",
+        "Dance Ka Bhoot",
+        "Apna Bana Le"
+      ],
+      "artist_distractors": [
+        "Bhediya",
+        "Rocky Aur Rani Kii Prem Kahaani",
+        "Tu Jhoothi Main Makkaar"
+      ]
+    }
+  ]
+}
