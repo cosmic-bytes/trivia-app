@@ -416,3 +416,172 @@ func TestResolveQRPlayURL(t *testing.T) {
 		t.Fatalf("expected different QR PNG bytes for Tailscale Funnel vs localhost fallback")
 	}
 }
+
+func TestPlaylistAssetAllowlist(t *testing.T) {
+	tmp := t.TempDir()
+	plDir := filepath.Join(tmp, "test-pack")
+	if err := os.MkdirAll(filepath.Join(plDir, "audio"), 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.MkdirAll(filepath.Join(plDir, "art"), 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(plDir, "audio", "123.m4a"), []byte("audio"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(plDir, "art", "123.jpg"), []byte("art"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(plDir, "playlist.json"), []byte(`{"id":"test-pack"}`), 0644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(plDir, "secret.txt"), []byte("nope"), 0644); err != nil {
+		t.Fatal(err)
+	}
+
+	router := NewRouter(&stubGameHandler{}, fstest.MapFS{}, tmp, "http://127.0.0.1:8080/play")
+
+	for _, allowed := range []string{"/playlists/test-pack/audio/123.m4a", "/playlists/test-pack/art/123.jpg"} {
+		rec := httptest.NewRecorder()
+		router.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, allowed, nil))
+		if rec.Code != http.StatusOK {
+			t.Fatalf("GET %s = %d, want 200", allowed, rec.Code)
+		}
+	}
+
+	for _, blocked := range []string{
+		"/playlists/",
+		"/playlists/test-pack/",
+		"/playlists/test-pack/audio/",
+		"/playlists/test-pack/playlist.json",
+		"/playlists/test-pack/secret.txt",
+	} {
+		rec := httptest.NewRecorder()
+		router.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, blocked, nil))
+		if rec.Code != http.StatusNotFound {
+			t.Fatalf("GET %s = %d, want 404", blocked, rec.Code)
+		}
+	}
+}
+
+func TestHostPINAuthAndDisableDownloads(t *testing.T) {
+	tmp := t.TempDir()
+	stub := &stubGameHandler{}
+	router := NewRouterWithOptions(stub, fstest.MapFS{}, tmp, "http://127.0.0.1:8080/play", RouterOptions{
+		HostPIN: "4321",
+	})
+
+	// Unauthenticated GET /api/host-auth reports pin_required=true, authenticated=false.
+	rec := httptest.NewRecorder()
+	router.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/api/host-auth", nil))
+	if rec.Code != http.StatusOK {
+		t.Fatalf("GET /api/host-auth = %d, want 200", rec.Code)
+	}
+	var authState map[string]any
+	if err := json.Unmarshal(rec.Body.Bytes(), &authState); err != nil {
+		t.Fatal(err)
+	}
+	if authState["pin_required"] != true || authState["authenticated"] != false || authState["downloads_enabled"] != true {
+		t.Fatalf("unexpected /api/host-auth payload: %+v", authState)
+	}
+
+	// Unauthenticated /api/downloads, /api/downloads/cancel, and /ws?role=host -> 401.
+	for _, tc := range []struct {
+		method string
+		path   string
+	}{
+		{http.MethodGet, "/api/downloads"},
+		{http.MethodPost, "/api/downloads"},
+		{http.MethodPost, "/api/downloads/cancel"},
+		{http.MethodGet, "/ws?role=host"},
+	} {
+		rec = httptest.NewRecorder()
+		router.ServeHTTP(rec, httptest.NewRequest(tc.method, tc.path, nil))
+		if rec.Code != http.StatusUnauthorized {
+			t.Fatalf("%s %s without PIN = %d, want 401", tc.method, tc.path, rec.Code)
+		}
+	}
+
+	// Player WebSocket remains accessible without host PIN.
+	stub.wsCalled = false
+	rec = httptest.NewRecorder()
+	router.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/ws?role=player", nil))
+	if rec.Code != http.StatusOK || !stub.wsCalled {
+		t.Fatalf("GET /ws?role=player = %d (wsCalled=%v), want 200 and ServeWS", rec.Code, stub.wsCalled)
+	}
+
+	// Wrong PIN -> 401, then rate-limited -> 429 on 6th attempt.
+	for i := 0; i < defaultMaxPinAttempts; i++ {
+		rec = httptest.NewRecorder()
+		req := httptest.NewRequest(http.MethodPost, "/api/host-auth", strings.NewReader(`{"pin":"0000"}`))
+		req.RemoteAddr = "192.168.1.99:12345"
+		router.ServeHTTP(rec, req)
+		if rec.Code != http.StatusUnauthorized {
+			t.Fatalf("wrong PIN attempt %d = %d, want 401", i+1, rec.Code)
+		}
+	}
+	rec = httptest.NewRecorder()
+	req := httptest.NewRequest(http.MethodPost, "/api/host-auth", strings.NewReader(`{"pin":"4321"}`))
+	req.RemoteAddr = "192.168.1.99:12345"
+	router.ServeHTTP(rec, req)
+	if rec.Code != http.StatusTooManyRequests {
+		t.Fatalf("6th attempt = %d, want 429", rec.Code)
+	}
+
+	// Valid PIN from another IP sets cookie and unlocks /api/downloads + /ws?role=host.
+	rec = httptest.NewRecorder()
+	req = httptest.NewRequest(http.MethodPost, "/api/host-auth", strings.NewReader(`{"pin":"4321"}`))
+	req.RemoteAddr = "192.168.1.100:12345"
+	router.ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("valid PIN = %d (%s), want 200", rec.Code, rec.Body.String())
+	}
+	cookies := rec.Result().Cookies()
+	if len(cookies) == 0 {
+		t.Fatalf("expected session cookie after valid PIN")
+	}
+
+	dlReq := httptest.NewRequest(http.MethodGet, "/api/downloads", nil)
+	dlReq.AddCookie(cookies[0])
+	rec = httptest.NewRecorder()
+	router.ServeHTTP(rec, dlReq)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("authenticated GET /api/downloads = %d, want 200", rec.Code)
+	}
+
+	stub.wsCalled = false
+	wsReq := httptest.NewRequest(http.MethodGet, "/ws?role=host", nil)
+	wsReq.AddCookie(cookies[0])
+	rec = httptest.NewRecorder()
+	router.ServeHTTP(rec, wsReq)
+	if rec.Code != http.StatusOK || !stub.wsCalled {
+		t.Fatalf("authenticated GET /ws?role=host = %d (wsCalled=%v), want 200", rec.Code, stub.wsCalled)
+	}
+
+	// DisableDownloads: true -> 403 on /api/downloads and /api/downloads/cancel, downloads_enabled=false.
+	roRouter := NewRouterWithOptions(&stubGameHandler{}, fstest.MapFS{}, tmp, "http://127.0.0.1:8080/play", RouterOptions{
+		DisableDownloads: true,
+	})
+	rec = httptest.NewRecorder()
+	roRouter.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/api/host-auth", nil))
+	if err := json.Unmarshal(rec.Body.Bytes(), &authState); err != nil {
+		t.Fatal(err)
+	}
+	if authState["downloads_enabled"] != false {
+		t.Fatalf("expected downloads_enabled=false, got %+v", authState)
+	}
+	for _, tc := range []struct {
+		method string
+		path   string
+	}{
+		{http.MethodGet, "/api/downloads"},
+		{http.MethodPost, "/api/downloads"},
+		{http.MethodPost, "/api/downloads/cancel"},
+	} {
+		rec = httptest.NewRecorder()
+		roRouter.ServeHTTP(rec, httptest.NewRequest(tc.method, tc.path, nil))
+		if rec.Code != http.StatusForbidden {
+			t.Fatalf("%s %s with DisableDownloads = %d, want 403", tc.method, tc.path, rec.Code)
+		}
+	}
+}

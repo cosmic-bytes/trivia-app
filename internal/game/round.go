@@ -60,6 +60,11 @@ func (h *Hub) handleJoin(c *Client, playerID, name string) {
 			existing.Name = h.uniqueNameLocked(cleanName, cleanID)
 		}
 	} else {
+		if len(h.players) >= h.maxPlayersLimit() {
+			h.mu.Unlock()
+			h.sendError(c, "Lobby is full.")
+			return
+		}
 		unique := h.uniqueNameLocked(cleanName, cleanID)
 		p := &Player{
 			ID:              cleanID,

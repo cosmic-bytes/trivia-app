@@ -54,6 +54,9 @@ func (h *Hub) finishGameLocked(recordSession bool) {
 		}
 		entry, ok := h.sessionScores[pid]
 		if !ok {
+			if len(h.sessionScores) >= h.maxSessionScoresLimit() {
+				continue
+			}
 			entry = &SessionScore{
 				PlayerID: pid,
 			}

@@ -48,6 +48,8 @@ func main() {
 	port := flag.Int("port", 8080, "HTTP server port")
 	playlistsDir := flag.String("playlists", "./playlists", "Path to playlists directory")
 	hostOverride := flag.String("host", "", "Override detected LAN IP address")
+	hostPIN := flag.String("host-pin", "", "Optional PIN required for /host, host WebSocket, and /api/downloads (or set HOST_PIN env var)")
+	noDownloads := flag.Bool("no-downloads", false, "Disable HTTP playlist downloads (/api/downloads)")
 	flag.Usage = func() {
 		out := flag.CommandLine.Output()
 		fmt.Fprintf(out, "Usage: %s [flags]\n", os.Args[0])
@@ -78,8 +80,16 @@ func main() {
 	hostURL := fmt.Sprintf("http://%s:%d/host", lanIP, *port)
 	playURL := fmt.Sprintf("http://%s:%d/play", lanIP, *port)
 
+	effectivePIN := strings.TrimSpace(*hostPIN)
+	if effectivePIN == "" {
+		effectivePIN = strings.TrimSpace(os.Getenv("HOST_PIN"))
+	}
+
 	hub := game.NewHub(playlists, order)
-	router := server.NewRouter(hub, webFS, resolvedDir, playURL)
+	router := server.NewRouterWithOptions(hub, webFS, resolvedDir, playURL, server.RouterOptions{
+		HostPIN:          effectivePIN,
+		DisableDownloads: *noDownloads,
+	})
 
 	readyPlaylists := 0
 	missingPlaylists := 0
@@ -117,6 +127,12 @@ func main() {
 		fmt.Println("       or run: ./music-trivia fetch")
 	}
 	fmt.Println("----------------------------------------")
+	if effectivePIN != "" {
+		fmt.Println("  Host PIN:      enabled")
+	}
+	if *noDownloads {
+		fmt.Println("  HTTP Downloads: disabled (-no-downloads)")
+	}
 	fmt.Printf("  Host Screen:   %s\n", hostURL)
 	fmt.Printf("  Player Join:   %s\n", playURL)
 	fmt.Println("========================================")
@@ -126,6 +142,7 @@ func main() {
 		Addr:              addr,
 		Handler:           router,
 		ReadHeaderTimeout: 10 * time.Second,
+		IdleTimeout:       60 * time.Second,
 	}
 	if err := srv.ListenAndServe(); err != nil {
 		log.Fatalf("Server failed: %v", err)

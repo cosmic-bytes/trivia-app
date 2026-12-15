@@ -6,10 +6,12 @@ import (
 	"fmt"
 	"io"
 	"io/fs"
+	"math"
 	"mime"
 	"net"
 	"net/http"
 	"path"
+	"strconv"
 	"strings"
 	"time"
 
@@ -44,6 +46,17 @@ type startDownloadReq struct {
 	Force       bool     `json:"force"`
 }
 
+type hostAuthReq struct {
+	PIN string `json:"pin"`
+}
+
+// RouterOptions configures optional security and download features on the HTTP router.
+type RouterOptions struct {
+	Fetcher          *playlist.Fetcher
+	HostPIN          string
+	DisableDownloads bool
+}
+
 func writeJSON(w http.ResponseWriter, status int, v any) {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(status)
@@ -63,19 +76,25 @@ func serveEmbeddedFile(w http.ResponseWriter, r *http.Request, webFS fs.FS, path
 
 // NewRouter builds the HTTP mux serving embedded web assets, QR codes, playlists, and WebSockets.
 func NewRouter(hub GameHandler, webFS fs.FS, playlistsDir string, playURL string) http.Handler {
-	return NewRouterWithFetcher(hub, webFS, playlistsDir, playURL, playlist.NewFetcher())
+	return NewRouterWithOptions(hub, webFS, playlistsDir, playURL, RouterOptions{})
 }
 
 // NewRouterWithFetcher builds the HTTP mux using a custom playlist.Fetcher (for testing).
 func NewRouterWithFetcher(hub GameHandler, webFS fs.FS, playlistsDir string, playURL string, fetcher *playlist.Fetcher) http.Handler {
+	return NewRouterWithOptions(hub, webFS, playlistsDir, playURL, RouterOptions{Fetcher: fetcher})
+}
+
+// NewRouterWithOptions builds the HTTP mux with custom security, download, and fetcher options.
+func NewRouterWithOptions(hub GameHandler, webFS fs.FS, playlistsDir string, playURL string, opts RouterOptions) http.Handler {
 	mux := http.NewServeMux()
+	hostAuth := NewHostAuth(opts.HostPIN)
 
 	provider, hasProvider := hub.(PlaylistProvider)
 	var onUpdated func(string, []playlist.Track)
 	if hasProvider {
 		onUpdated = provider.UpdatePlaylistTracks
 	}
-	dlManager := playlist.NewDownloadManager(fetcher, onUpdated)
+	dlManager := playlist.NewDownloadManager(opts.Fetcher, onUpdated)
 
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/" {
@@ -118,12 +137,81 @@ func NewRouterWithFetcher(hub GameHandler, webFS fs.FS, playlistsDir string, pla
 		_, _ = w.Write(png)
 	})
 
+	mux.HandleFunc("/api/host-auth", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Cache-Control", "no-store")
+		switch r.Method {
+		case http.MethodGet:
+			writeJSON(w, http.StatusOK, map[string]any{
+				"pin_required":      hostAuth.Enabled(),
+				"authenticated":     hostAuth.IsAuthenticated(r),
+				"downloads_enabled": !opts.DisableDownloads,
+			})
+		case http.MethodPost:
+			var req hostAuthReq
+			if r.Body != nil {
+				body, err := io.ReadAll(io.LimitReader(r.Body, 4096))
+				if err != nil {
+					writeJSON(w, http.StatusBadRequest, map[string]string{"error": "failed reading request body"})
+					return
+				}
+				if len(strings.TrimSpace(string(body))) > 0 {
+					if err := json.Unmarshal(body, &req); err != nil {
+						writeJSON(w, http.StatusBadRequest, map[string]string{"error": "invalid JSON request body"})
+						return
+					}
+				}
+			}
+
+			ok, limited, retryAfter := hostAuth.VerifyPIN(r, req.PIN)
+			if limited {
+				secs := int(math.Ceil(retryAfter.Seconds()))
+				if secs < 1 {
+					secs = 1
+				}
+				w.Header().Set("Retry-After", strconv.Itoa(secs))
+				writeJSON(w, http.StatusTooManyRequests, map[string]any{
+					"error":           fmt.Sprintf("Too many PIN attempts. Try again in %ds.", secs),
+					"retry_after_sec": secs,
+				})
+				return
+			}
+			if !ok {
+				writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "Invalid host PIN."})
+				return
+			}
+
+			hostAuth.SetSessionCookie(w, r)
+			writeJSON(w, http.StatusOK, map[string]any{
+				"pin_required":      hostAuth.Enabled(),
+				"authenticated":     true,
+				"downloads_enabled": !opts.DisableDownloads,
+			})
+		default:
+			w.Header().Set("Allow", "GET, POST")
+			http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+		}
+	})
+
 	mux.HandleFunc("/api/playlists", func(w http.ResponseWriter, r *http.Request) {
 		summaries := hub.PlaylistSummaries()
 		writeJSON(w, http.StatusOK, summaries)
 	})
 
 	mux.HandleFunc("/api/downloads", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodGet && r.Method != http.MethodPost {
+			w.Header().Set("Allow", "GET, POST")
+			http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+			return
+		}
+		if !hostAuth.IsAuthenticated(r) {
+			writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "Host authentication required"})
+			return
+		}
+		if opts.DisableDownloads {
+			writeJSON(w, http.StatusForbidden, map[string]string{"error": "HTTP downloads are disabled (-no-downloads)"})
+			return
+		}
+
 		switch r.Method {
 		case http.MethodGet:
 			writeJSON(w, http.StatusOK, dlManager.Status())
@@ -167,9 +255,6 @@ func NewRouterWithFetcher(hub GameHandler, webFS fs.FS, playlistsDir string, pla
 				return
 			}
 			writeJSON(w, http.StatusAccepted, st)
-		default:
-			w.Header().Set("Allow", "GET, POST")
-			http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
 		}
 	})
 
@@ -179,19 +264,39 @@ func NewRouterWithFetcher(hub GameHandler, webFS fs.FS, playlistsDir string, pla
 			http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
 			return
 		}
+		if !hostAuth.IsAuthenticated(r) {
+			writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "Host authentication required"})
+			return
+		}
+		if opts.DisableDownloads {
+			writeJSON(w, http.StatusForbidden, map[string]string{"error": "HTTP downloads are disabled (-no-downloads)"})
+			return
+		}
 		writeJSON(w, http.StatusOK, dlManager.Cancel())
 	})
 
 	playlistFiles := http.StripPrefix("/playlists/", http.FileServer(http.Dir(playlistsDir)))
 	mux.Handle("/playlists/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		switch strings.ToLower(path.Ext(r.URL.Path)) {
-		case ".m4a", ".jpg", ".jpeg", ".png":
-			w.Header().Set("Cache-Control", "public, max-age=86400")
+		if r.Method != http.MethodGet && r.Method != http.MethodHead {
+			w.Header().Set("Allow", "GET, HEAD")
+			http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+			return
 		}
+		if !isAllowedPlaylistAsset(r.URL.Path) {
+			http.NotFound(w, r)
+			return
+		}
+		w.Header().Set("Cache-Control", "public, max-age=86400")
 		playlistFiles.ServeHTTP(w, r)
 	}))
 
-	mux.HandleFunc("/ws", hub.ServeWS)
+	mux.HandleFunc("/ws", func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Query().Get("role") == "host" && !hostAuth.IsAuthenticated(r) {
+			http.Error(w, "Host authentication required", http.StatusUnauthorized)
+			return
+		}
+		hub.ServeWS(w, r)
+	})
 
 	return mux
 }
@@ -309,4 +414,16 @@ func resolveQRPlayURL(r *http.Request, fallbackPlayURL string) string {
 	}
 
 	return fmt.Sprintf("%s://%s/play", scheme, host)
+}
+
+func isAllowedPlaylistAsset(urlPath string) bool {
+	if urlPath == "" || strings.HasSuffix(urlPath, "/") {
+		return false
+	}
+	switch strings.ToLower(path.Ext(urlPath)) {
+	case ".m4a", ".jpg", ".jpeg", ".png":
+		return true
+	default:
+		return false
+	}
 }

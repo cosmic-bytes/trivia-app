@@ -435,6 +435,11 @@
     const btnDownloadCancel = document.getElementById("btn-download-cancel");
     const playlistMediaFeedback = document.getElementById("playlist-media-feedback");
     const lobbyHint = document.getElementById("lobby-hint");
+    const hostPinOverlay = document.getElementById("host-pin-overlay");
+    const hostPinForm = document.getElementById("host-pin-form");
+    const hostPinInput = document.getElementById("host-pin-input");
+    const btnHostPinSubmit = document.getElementById("btn-host-pin-submit");
+    const hostPinError = document.getElementById("host-pin-error");
     const gameModeGroup = document.getElementById("game-mode-group");
     const modeGroup = document.getElementById("mode-group");
     const shuffleCheckbox = document.getElementById("shuffle-tracks");
@@ -522,10 +527,48 @@
     let lastDownloadPlaylistRefreshAt = 0;
     let downloadFeedbackMsg = "";
     let downloadFeedbackIsError = false;
+    let downloadsEnabled = true;
+    let hostSessionStarted = false;
+    let client = null;
     let autoAdvanceEnabled = true;
     let autoAdvanceSec = 15;
     let autoNextInterval = null;
     let lastHostPhase = null;
+
+    function sendHost(obj) {
+      if (client) {
+        return client.send(obj);
+      }
+      return false;
+    }
+
+    function showHostPinOverlay(message) {
+      if (!hostPinOverlay) return;
+      hostPinOverlay.classList.remove("hidden");
+      if (hostPinError) {
+        if (message) {
+          hostPinError.textContent = message;
+          hostPinError.classList.remove("hidden");
+        } else {
+          hostPinError.textContent = "";
+          hostPinError.classList.add("hidden");
+        }
+      }
+      if (hostPinInput) {
+        hostPinInput.value = "";
+        setTimeout(() => hostPinInput.focus(), 20);
+      }
+    }
+
+    function hideHostPinOverlay() {
+      if (hostPinOverlay) {
+        hostPinOverlay.classList.add("hidden");
+      }
+      if (hostPinError) {
+        hostPinError.textContent = "";
+        hostPinError.classList.add("hidden");
+      }
+    }
 
     function stopAutoNextCountdown() {
       if (autoNextInterval !== null) {
@@ -687,32 +730,44 @@
         playlistDownloadProgress.classList.add("hidden");
         playlistMediaActions.classList.remove("hidden");
 
-        if (selectedPL && missing > 0) {
-          btnDownloadPlaylist.classList.remove("hidden");
-          btnDownloadPlaylist.disabled = false;
-          btnDownloadPlaylist.textContent =
-            ready === 0 ? "Download Playlist" : `Download Missing (${missing})`;
-        } else if (selectedPL) {
-          btnDownloadPlaylist.classList.remove("hidden");
-          btnDownloadPlaylist.disabled = false;
-          btnDownloadPlaylist.textContent = "Re-download";
-        } else {
+        if (!downloadsEnabled) {
           btnDownloadPlaylist.classList.add("hidden");
-        }
-
-        if (missingPlaylists.length > 1 || (missing === 0 && missingPlaylists.length > 0)) {
-          btnDownloadAll.classList.remove("hidden");
-          btnDownloadAll.disabled = false;
-          btnDownloadAll.textContent = `Download All (${missingPlaylists.length} playlists)`;
-        } else {
           btnDownloadAll.classList.add("hidden");
+        } else {
+          if (selectedPL && missing > 0) {
+            btnDownloadPlaylist.classList.remove("hidden");
+            btnDownloadPlaylist.disabled = false;
+            btnDownloadPlaylist.textContent =
+              ready === 0 ? "Download Playlist" : `Download Missing (${missing})`;
+          } else if (selectedPL) {
+            btnDownloadPlaylist.classList.remove("hidden");
+            btnDownloadPlaylist.disabled = false;
+            btnDownloadPlaylist.textContent = "Re-download";
+          } else {
+            btnDownloadPlaylist.classList.add("hidden");
+          }
+
+          if (missingPlaylists.length > 1 || (missing === 0 && missingPlaylists.length > 0)) {
+            btnDownloadAll.classList.remove("hidden");
+            btnDownloadAll.disabled = false;
+            btnDownloadAll.textContent = `Download All (${missingPlaylists.length} playlists)`;
+          } else {
+            btnDownloadAll.classList.add("hidden");
+          }
         }
       }
 
-      if (downloadFeedbackMsg && !isDownloading) {
-        playlistMediaFeedback.textContent = downloadFeedbackMsg;
+      const effectiveFeedback =
+        downloadFeedbackMsg ||
+        (!downloadsEnabled && missing > 0
+          ? 'HTTP downloads disabled (-no-downloads). Run "./music-trivia fetch" on the host.'
+          : "");
+      const effectiveIsError = downloadFeedbackMsg ? downloadFeedbackIsError : false;
+
+      if (effectiveFeedback && !isDownloading) {
+        playlistMediaFeedback.textContent = effectiveFeedback;
         playlistMediaFeedback.classList.remove("hidden", "ok", "err");
-        playlistMediaFeedback.classList.add(downloadFeedbackIsError ? "err" : "ok");
+        playlistMediaFeedback.classList.add(effectiveIsError ? "err" : "ok");
       } else {
         playlistMediaFeedback.classList.add("hidden");
       }
@@ -733,8 +788,20 @@
     }
 
     async function pollDownloadStatus() {
+      if (!downloadsEnabled) return;
       try {
         const res = await fetch("/api/downloads");
+        if (res.status === 401) {
+          stopDownloadPolling();
+          showHostPinOverlay("Host session expired — enter PIN again.");
+          return;
+        }
+        if (res.status === 403) {
+          downloadsEnabled = false;
+          stopDownloadPolling();
+          renderPlaylistMediaBox();
+          return;
+        }
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const nextState = await res.json();
         const wasActive = Boolean(downloadState && downloadState.active);
@@ -788,6 +855,16 @@
           body: JSON.stringify({ playlist_ids: playlistIDs || [], force: Boolean(force) }),
         });
         const data = await res.json().catch(() => ({}));
+        if (res.status === 401) {
+          stopDownloadPolling();
+          showHostPinOverlay("Host session expired — enter PIN again.");
+          return;
+        }
+        if (res.status === 403) {
+          downloadsEnabled = false;
+          renderPlaylistMediaBox();
+          return;
+        }
         if (!res.ok) {
           downloadFeedbackMsg = data.error || `Download failed (HTTP ${res.status}).`;
           downloadFeedbackIsError = true;
@@ -866,8 +943,71 @@
         console.error("Failed loading playlists:", err);
       }
     }
-    loadPlaylists();
-    pollDownloadStatus();
+    function startHostSession() {
+      if (hostSessionStarted) return;
+      hostSessionStarted = true;
+      connectHostWS();
+      loadPlaylists();
+      if (downloadsEnabled) {
+        pollDownloadStatus();
+      }
+    }
+
+    async function initHostAuth() {
+      try {
+        const res = await fetch("/api/host-auth", { cache: "no-store" });
+        if (!res.ok) {
+          startHostSession();
+          return;
+        }
+        const data = await res.json();
+        if (typeof data.downloads_enabled === "boolean") {
+          downloadsEnabled = data.downloads_enabled;
+        }
+        if (data.pin_required && !data.authenticated) {
+          showHostPinOverlay("");
+          return;
+        }
+        hideHostPinOverlay();
+        startHostSession();
+      } catch (err) {
+        console.warn("Host auth check failed:", err);
+        startHostSession();
+      }
+    }
+
+    if (hostPinForm) {
+      hostPinForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const pin = hostPinInput ? hostPinInput.value.trim() : "";
+        if (!pin) return;
+        if (btnHostPinSubmit) btnHostPinSubmit.disabled = true;
+        if (hostPinError) hostPinError.classList.add("hidden");
+        try {
+          const res = await fetch("/api/host-auth", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ pin }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            showHostPinOverlay(data.error || "Invalid host PIN.");
+            return;
+          }
+          if (typeof data.downloads_enabled === "boolean") {
+            downloadsEnabled = data.downloads_enabled;
+          }
+          hideHostPinOverlay();
+          startHostSession();
+        } catch (err) {
+          showHostPinOverlay("Could not verify PIN. Check connection.");
+        } finally {
+          if (btnHostPinSubmit) btnHostPinSubmit.disabled = false;
+        }
+      });
+    }
+
+    initHostAuth();
 
     function syncGameModeButtons(enabled) {
       if (!gameModeGroup) return;
@@ -883,7 +1023,7 @@
         cardsEnabled = btn.dataset.cards === "true";
         pendingCardsEnabled = cardsEnabled;
         syncGameModeButtons(cardsEnabled);
-        client.send({ type: "SET_CARDS_MODE", cards_enabled: cardsEnabled });
+        sendHost({ type: "SET_CARDS_MODE", cards_enabled: cardsEnabled });
       });
     }
 
@@ -972,7 +1112,7 @@
         return;
       }
       lastNotifiedAudioRoundSeq = roundSeq;
-      client.send({ type: "AUDIO_STARTED", round_seq: roundSeq });
+      sendHost({ type: "AUDIO_STARTED", round_seq: roundSeq });
     }
 
     function pruneDecodedAudio(keepUrls) {
@@ -1592,39 +1732,42 @@
       lastHostPhase = phase;
     }
 
-    const client = createWSClient(
-      "host",
-      () => {
-        if (pendingPlaylistID) {
-          client.send({ type: "SET_PLAYLIST", playlist_id: pendingPlaylistID });
+    function connectHostWS() {
+      if (client) return;
+      client = createWSClient(
+        "host",
+        () => {
+          if (pendingPlaylistID) {
+            sendHost({ type: "SET_PLAYLIST", playlist_id: pendingPlaylistID });
+          }
+          if (pendingCardsEnabled !== null) {
+            sendHost({ type: "SET_CARDS_MODE", cards_enabled: pendingCardsEnabled });
+          }
+        },
+        (msg) => {
+          if (msg.type === "STATE") {
+            renderHostState(msg);
+          } else if (msg.type === "ERROR") {
+            alert(msg.message || "Action failed");
+          }
+        },
+        (connected) => {
+          hostConnPill.textContent = connected ? "Connected" : "Reconnecting...";
+          hostConnPill.classList.toggle("live", connected);
+          hostConnPill.classList.toggle("offline", !connected);
         }
-        if (pendingCardsEnabled !== null) {
-          client.send({ type: "SET_CARDS_MODE", cards_enabled: pendingCardsEnabled });
-        }
-      },
-      (msg) => {
-        if (msg.type === "STATE") {
-          renderHostState(msg);
-        } else if (msg.type === "ERROR") {
-          alert(msg.message || "Action failed");
-        }
-      },
-      (connected) => {
-        hostConnPill.textContent = connected ? "Connected" : "Reconnecting...";
-        hostConnPill.classList.toggle("live", connected);
-        hostConnPill.classList.toggle("offline", !connected);
-      }
-    );
+      );
+    }
 
     lobbyPlayers.addEventListener("click", (e) => {
       const kickBtn = e.target.closest("[data-kick]");
       if (!kickBtn) return;
-      client.send({ type: "KICK_PLAYER", player_id: kickBtn.dataset.kick });
+      sendHost({ type: "KICK_PLAYER", player_id: kickBtn.dataset.kick });
     });
 
     btnStartGame.addEventListener("click", () => {
       unlockAudioGesture();
-      client.send({
+      sendHost({
         type: "START_GAME",
         playlist_id: playlistSelect.value,
         mode: selectedMode,
@@ -1636,26 +1779,26 @@
     });
 
     btnRevealNow.addEventListener("click", () => {
-      client.send({ type: "REVEAL_NOW" });
+      sendHost({ type: "REVEAL_NOW" });
     });
 
     btnNextRound.addEventListener("click", () => {
       unlockAudioGesture();
-      client.send({ type: "NEXT_ROUND" });
+      sendHost({ type: "NEXT_ROUND" });
     });
 
     btnEndGame.addEventListener("click", () => {
-      client.send({ type: "END_GAME" });
+      sendHost({ type: "END_GAME" });
     });
 
     btnBackLobby.addEventListener("click", () => {
-      client.send({ type: "BACK_TO_LOBBY" });
+      sendHost({ type: "BACK_TO_LOBBY" });
     });
 
     btnAutoAdvance.addEventListener("click", () => {
       const nextEnabled = !autoAdvanceEnabled;
       const chosenSec = parseInt(autoAdvanceDelay.value, 10) || autoAdvanceSec || 15;
-      client.send({
+      sendHost({
         type: "SET_AUTO_ADVANCE",
         auto_advance: nextEnabled,
         auto_advance_sec: chosenSec,
@@ -1670,7 +1813,7 @@
       renderPlaylistMediaBox();
       if (nextPlaylistID) {
         pendingPlaylistID = nextPlaylistID;
-        client.send({ type: "SET_PLAYLIST", playlist_id: nextPlaylistID });
+        sendHost({ type: "SET_PLAYLIST", playlist_id: nextPlaylistID });
       }
     });
 
@@ -1699,7 +1842,7 @@
 
     autoAdvanceDelay.addEventListener("change", () => {
       const chosenSec = parseInt(autoAdvanceDelay.value, 10) || 15;
-      client.send({
+      sendHost({
         type: "SET_AUTO_ADVANCE",
         auto_advance: true,
         auto_advance_sec: chosenSec,
@@ -1708,7 +1851,7 @@
 
     btnResetScoreboard.addEventListener("click", () => {
       if (window.confirm("Reset the session scoreboard?")) {
-        client.send({ type: "RESET_SCOREBOARD" });
+        sendHost({ type: "RESET_SCOREBOARD" });
       }
     });
 

@@ -1684,3 +1684,27 @@ body.play-layout {
 .playlist-media-feedback.err {
   color: #fca5a5;
 }
+
+/* ==================== HOST PIN OVERLAY ==================== */
+.pin-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: rgba(11, 14, 26, 0.86);
+  backdrop-filter: blur(8px);
+}
+
+.pin-card {
+  width: 100%;
+  max-width: 400px;
+}
+
+.pin-error {
+  margin-top: 0.75rem;
+  font-size: 0.88rem;
+  color: #fca5a5;
+}

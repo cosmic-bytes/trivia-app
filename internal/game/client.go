@@ -2,6 +2,8 @@ package game
 
 import (
 	"net/http"
+	"net/url"
+	"strings"
 	"sync"
 	"time"
 
@@ -19,7 +21,59 @@ const (
 var upgrader = websocket.Upgrader{
 	ReadBufferSize:  1024,
 	WriteBufferSize: 4096,
-	CheckOrigin:     func(r *http.Request) bool { return true },
+	CheckOrigin:     checkWebSocketOrigin,
+}
+
+func checkWebSocketOrigin(r *http.Request) bool {
+	if r == nil {
+		return false
+	}
+	origin := strings.TrimSpace(r.Header.Get("Origin"))
+	if origin == "" {
+		return true
+	}
+	u, err := url.Parse(origin)
+	if err != nil {
+		return false
+	}
+	scheme := strings.ToLower(u.Scheme)
+	if scheme != "http" && scheme != "https" {
+		return false
+	}
+	originHost := normalizeOriginHost(u.Host, scheme)
+	if originHost == "" {
+		return false
+	}
+
+	if reqHost := normalizeOriginHost(r.Host, scheme); reqHost != "" && originHost == reqHost {
+		return true
+	}
+	if xfHost := firstForwardedHost(r.Header.Get("X-Forwarded-Host")); xfHost != "" {
+		if normXF := normalizeOriginHost(xfHost, scheme); normXF != "" && originHost == normXF {
+			return true
+		}
+	}
+	return false
+}
+
+func firstForwardedHost(val string) string {
+	if idx := strings.IndexByte(val, ','); idx >= 0 {
+		val = val[:idx]
+	}
+	return strings.TrimSpace(val)
+}
+
+func normalizeOriginHost(host, scheme string) string {
+	h := strings.ToLower(strings.TrimSpace(host))
+	if h == "" {
+		return ""
+	}
+	if scheme == "http" {
+		h = strings.TrimSuffix(h, ":80")
+	} else if scheme == "https" {
+		h = strings.TrimSuffix(h, ":443")
+	}
+	return h
 }
 
 // Client represents a connected WebSocket client (host or player).
@@ -108,6 +162,10 @@ func (h *Hub) ServeWS(w http.ResponseWriter, r *http.Request) {
 	if role != RoleHost && role != RolePlayer {
 		role = RolePlayer
 	}
+	if !h.canAcceptClient(role) {
+		http.Error(w, "Server connection limit reached", http.StatusServiceUnavailable)
+		return
+	}
 	conn, err := upgrader.Upgrade(w, r, nil)
 	if err != nil {
 		return
@@ -118,7 +176,10 @@ func (h *Hub) ServeWS(w http.ResponseWriter, r *http.Request) {
 		send: make(chan []byte, clientSendBuffer),
 		role: role,
 	}
-	h.registerClient(client)
+	if !h.registerClient(client) {
+		_ = conn.Close()
+		return
+	}
 	go client.writePump()
 	go client.readPump()
 }

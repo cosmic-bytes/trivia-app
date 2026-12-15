@@ -10,6 +10,13 @@ import (
 	"music-trivia/internal/playlist"
 )
 
+const (
+	DefaultMaxPlayerConns   = 100
+	DefaultMaxHostConns     = 10
+	DefaultMaxPlayers       = 50
+	DefaultMaxSessionScores = 200
+)
+
 type outboundDelivery struct {
 	client *Client
 	data   []byte
@@ -27,6 +34,11 @@ type Hub struct {
 	sessionOrder       []string
 	sessionGamesPlayed int
 	rng                *rand.Rand
+
+	maxPlayerConns   int
+	maxHostConns     int
+	maxPlayers       int
+	maxSessionScores int
 
 	phase              string
 	playlistID         string
@@ -66,9 +78,13 @@ func NewHub(playlists map[string]*playlist.Playlist, order []string) *Hub {
 		playlistOrder:  order,
 		clients:        make(map[*Client]struct{}),
 		players:        make(map[string]*Player),
-		sessionScores:  make(map[string]*SessionScore),
-		rng:            rand.New(rand.NewSource(time.Now().UnixNano())),
-		phase:          PhaseLobby,
+		sessionScores:    make(map[string]*SessionScore),
+		rng:              rand.New(rand.NewSource(time.Now().UnixNano())),
+		maxPlayerConns:   DefaultMaxPlayerConns,
+		maxHostConns:     DefaultMaxHostConns,
+		maxPlayers:       DefaultMaxPlayers,
+		maxSessionScores: DefaultMaxSessionScores,
+		phase:            PhaseLobby,
 		playlistID:     defaultPlaylistID,
 		mode:           ModeMix,
 		autoAdvance:    true,
@@ -147,8 +163,73 @@ func (h *Hub) UpdatePlaylistTracks(id string, tracks []playlist.Track) {
 	pl.Tracks = copied
 }
 
-func (h *Hub) registerClient(c *Client) {
+// SetLimits overrides the Hub's connection and player caps (values <= 0 keep defaults).
+func (h *Hub) SetLimits(maxPlayerConns, maxHostConns, maxPlayers, maxSessionScores int) {
 	h.mu.Lock()
+	defer h.mu.Unlock()
+	if maxPlayerConns > 0 {
+		h.maxPlayerConns = maxPlayerConns
+	}
+	if maxHostConns > 0 {
+		h.maxHostConns = maxHostConns
+	}
+	if maxPlayers > 0 {
+		h.maxPlayers = maxPlayers
+	}
+	if maxSessionScores > 0 {
+		h.maxSessionScores = maxSessionScores
+	}
+}
+
+func (h *Hub) maxPlayersLimit() int {
+	if h.maxPlayers > 0 {
+		return h.maxPlayers
+	}
+	return DefaultMaxPlayers
+}
+
+func (h *Hub) maxSessionScoresLimit() int {
+	if h.maxSessionScores > 0 {
+		return h.maxSessionScores
+	}
+	return DefaultMaxSessionScores
+}
+
+func (h *Hub) canAcceptClient(role string) bool {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	return h.canAcceptClientLocked(role)
+}
+
+func (h *Hub) canAcceptClientLocked(role string) bool {
+	hostConns, playerConns := 0, 0
+	for cl := range h.clients {
+		if cl.role == RoleHost {
+			hostConns++
+		} else {
+			playerConns++
+		}
+	}
+	if role == RoleHost {
+		limit := h.maxHostConns
+		if limit <= 0 {
+			limit = DefaultMaxHostConns
+		}
+		return hostConns < limit
+	}
+	limit := h.maxPlayerConns
+	if limit <= 0 {
+		limit = DefaultMaxPlayerConns
+	}
+	return playerConns < limit
+}
+
+func (h *Hub) registerClient(c *Client) bool {
+	h.mu.Lock()
+	if !h.canAcceptClientLocked(c.role) {
+		h.mu.Unlock()
+		return false
+	}
 	h.clients[c] = struct{}{}
 	var initData []byte
 	if c.role == RoleHost {
@@ -159,6 +240,7 @@ func (h *Hub) registerClient(c *Client) {
 	if initData != nil {
 		c.enqueue(initData)
 	}
+	return true
 }
 
 func (h *Hub) unregisterClient(c *Client) {

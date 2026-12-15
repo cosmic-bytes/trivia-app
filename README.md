@@ -77,6 +77,20 @@ Release archives bundle the `playlists/*/playlist.json` track manifests without 
 | `-port` | `8080` | HTTP server port |
 | `-playlists` | `./playlists` | Directory containing playlist folders |
 | `-host` | auto-detected | Optional LAN IPv4 override |
+| `-host-pin` | `""` | Optional PIN protecting `/host`, host WebSocket, and `/api/downloads` (also reads `HOST_PIN` env var) |
+| `-no-downloads` | `false` | Disable HTTP playlist downloads (`/api/downloads`) at runtime |
+
+### Public Hosting (Tailscale Funnel)
+
+When exposing the server publicly via Tailscale Funnel:
+
+```bash
+HOST_PIN=1234 ./music-trivia -no-downloads
+```
+
+- `/qr.png` automatically encodes the `https://<your-node>.ts.net/play` Funnel URL from forwarded headers.
+- `HOST_PIN` / `-host-pin` requires a PIN (with `HttpOnly` session cookies and rate limiting) before unlocking host controls, while players on `/play` can still join normally.
+- `-no-downloads` keeps `/playlists/` read-only over HTTP (only `.m4a`, `.jpg`, `.jpeg`, and `.png` assets are served; directory listings and `playlist.json` are blocked).
 
 ## Directory Structure
 

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Music Trivia — Host Screen</title>
-  <link rel="stylesheet" href="/style.css?v=9">
+  <link rel="stylesheet" href="/style.css?v=10">
 </head>
 <body class="host-layout" data-role="host">
   <header class="host-header">
@@ -227,8 +227,26 @@
     </section>
   </main>
 
+  <div id="host-pin-overlay" class="pin-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="host-pin-title">
+    <div class="card pin-card">
+      <div class="brand" style="margin-bottom: 1rem;">
+        <div class="brand-icon">&#128274;</div>
+        <div>
+          <h2 id="host-pin-title" style="font-size: 1.3rem;">Host PIN Required</h2>
+          <span style="color: var(--muted); font-size: 0.88rem;">Enter the host PIN to control the game.</span>
+        </div>
+      </div>
+      <form id="host-pin-form">
+        <label class="field-label" for="host-pin-input">Host PIN</label>
+        <input id="host-pin-input" class="text-input" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter host PIN" required>
+        <button id="btn-host-pin-submit" class="btn-primary" type="submit" style="width: 100%; margin-top: 0.75rem;">Unlock Host Screen</button>
+      </form>
+      <p id="host-pin-error" class="pin-error hidden"></p>
+    </div>
+  </div>
+
   <audio id="host-audio" preload="auto"></audio>
   <script src="/cards.js?v=12"></script>
-  <script src="/app.js?v=14"></script>
+  <script src="/app.js?v=15"></script>
 </body>
 </html>

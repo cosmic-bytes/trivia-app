@@ -990,3 +990,132 @@ func TestHostAudioSyncHandshakeAndFailsafe(t *testing.T) {
 		t.Fatalf("expected failsafe timeout to unlock round 2 choices, got %+v", r2Live.RoundData)
 	}
 }
+
+func TestCheckWebSocketOrigin(t *testing.T) {
+	cases := []struct {
+		name   string
+		host   string
+		xfHost string
+		origin string
+		want   bool
+	}{
+		{"empty_origin", "192.168.1.50:8080", "", "", true},
+		{"same_host_lan", "192.168.1.50:8080", "", "http://192.168.1.50:8080", true},
+		{"same_host_localhost", "localhost:8080", "", "http://localhost:8080", true},
+		{"tailscale_funnel_xf_host", "127.0.0.1:8080", "party.tail1234.ts.net", "https://party.tail1234.ts.net", true},
+		{"tailscale_funnel_explicit_443", "127.0.0.1:8080", "party.tail1234.ts.net", "https://party.tail1234.ts.net:443", true},
+		{"cross_site_rejected", "party.tail1234.ts.net", "", "https://evil.example.com", false},
+		{"invalid_scheme_rejected", "localhost:8080", "", "javascript://localhost:8080", false},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			req, _ := http.NewRequest(http.MethodGet, "/ws", nil)
+			req.Host = tc.host
+			if tc.xfHost != "" {
+				req.Header.Set("X-Forwarded-Host", tc.xfHost)
+			}
+			if tc.origin != "" {
+				req.Header.Set("Origin", tc.origin)
+			}
+			if got := checkWebSocketOrigin(req); got != tc.want {
+				t.Fatalf("checkWebSocketOrigin() = %v, want %v", got, tc.want)
+			}
+		})
+	}
+}
+
+func TestHubConnectionAndPlayerCaps(t *testing.T) {
+	hub := testFixtureHub(t)
+	hub.SetLimits(2, 1, 2, 2)
+
+	srv := newWSTestServer(hub)
+	defer srv.Close()
+	wsBase := "ws" + strings.TrimPrefix(srv.URL, "http")
+
+	// Fill player connection cap (2).
+	p1, _, err := websocket.DefaultDialer.Dial(wsBase+"/ws?role=player", nil)
+	if err != nil {
+		t.Fatalf("p1 dial failed: %v", err)
+	}
+	defer p1.Close()
+
+	p2, _, err := websocket.DefaultDialer.Dial(wsBase+"/ws?role=player", nil)
+	if err != nil {
+		t.Fatalf("p2 dial failed: %v", err)
+	}
+	defer p2.Close()
+
+	// 3rd player connection rejected with 503.
+	_, resp, err := websocket.DefaultDialer.Dial(wsBase+"/ws?role=player", nil)
+	if err == nil {
+		t.Fatalf("expected 3rd player connection to be rejected")
+	}
+	if resp == nil || resp.StatusCode != http.StatusServiceUnavailable {
+		t.Fatalf("expected 503 for excess player WS, got resp=%v err=%v", resp, err)
+	}
+
+	// Host connection uses separate cap and still succeeds.
+	host, _, err := websocket.DefaultDialer.Dial(wsBase+"/ws?role=host", nil)
+	if err != nil {
+		t.Fatalf("host dial failed despite separate host cap: %v", err)
+	}
+	defer host.Close()
+
+	// Fill maxPlayers (2) via JOIN on p1 and p2.
+	if err := p1.WriteJSON(InboundMsg{Type: "JOIN", PlayerID: "id-1", Name: "Alice"}); err != nil {
+		t.Fatal(err)
+	}
+	readWSStateMatching(t, p1, func(st StateMsg) bool {
+		return st.Me != nil && st.Me.Name == "Alice"
+	})
+	if err := p2.WriteJSON(InboundMsg{Type: "JOIN", PlayerID: "id-2", Name: "Bob"}); err != nil {
+		t.Fatal(err)
+	}
+	readWSStateMatching(t, p2, func(st StateMsg) bool {
+		return st.Me != nil && st.Me.Name == "Bob"
+	})
+
+	// Close p2 so a WS slot opens, then verify a brand-new id-3 is blocked by maxPlayers=2.
+	_ = p2.Close()
+	deadline := time.Now().Add(2 * time.Second)
+	for time.Now().Before(deadline) {
+		if hub.canAcceptClient(RolePlayer) {
+			break
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
+
+	p3, _, err := websocket.DefaultDialer.Dial(wsBase+"/ws?role=player", nil)
+	if err != nil {
+		t.Fatalf("p3 dial failed after p2 closed: %v", err)
+	}
+	defer p3.Close()
+
+	if err := p3.WriteJSON(InboundMsg{Type: "JOIN", PlayerID: "id-3", Name: "Carol"}); err != nil {
+		t.Fatal(err)
+	}
+	_ = p3.SetReadDeadline(time.Now().Add(2 * time.Second))
+	_, msgBytes, err := p3.ReadMessage()
+	if err != nil {
+		t.Fatalf("expected ERROR message on full lobby, got %v", err)
+	}
+	var errMsg ErrorMsg
+	if err := json.Unmarshal(msgBytes, &errMsg); err != nil {
+		t.Fatal(err)
+	}
+	if errMsg.Type != "ERROR" || !strings.Contains(errMsg.Message, "full") {
+		t.Fatalf("expected lobby full ERROR, got %+v", errMsg)
+	}
+
+	// Existing player id-2 can still reconnect despite lobby being at maxPlayers.
+	if err := p3.WriteJSON(InboundMsg{Type: "JOIN", PlayerID: "id-2", Name: "Bob"}); err != nil {
+		t.Fatal(err)
+	}
+	reconnected := readWSStateMatching(t, p3, func(st StateMsg) bool {
+		return st.Me != nil && st.Me.ID == "id-2"
+	})
+	if reconnected.Me == nil || reconnected.Me.Name != "Bob" {
+		t.Fatalf("expected existing player id-2 to reconnect, got %+v", reconnected.Me)
+	}
+}
