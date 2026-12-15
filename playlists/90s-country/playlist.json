@@ -1,0 +1,456 @@
+{
+  "id": "90s-country",
+  "title": "90s Country",
+  "tracks": [
+    {
+      "itunes_id": 260758659,
+      "title": "Chattahoochee",
+      "artist": "Alan Jackson",
+      "year": 1992,
+      "audio_file": "audio/260758659.m4a",
+      "art_file": "art/260758659.jpg",
+      "title_distractors": [
+        "Don't Rock the Jukebox",
+        "Livin' on Love",
+        "Gone Country"
+      ],
+      "artist_distractors": [
+        "George Strait",
+        "Clint Black",
+        "Randy Travis"
+      ]
+    },
+    {
+      "itunes_id": 291896531,
+      "title": "Neon Moon",
+      "artist": "Brooks & Dunn",
+      "year": 1991,
+      "audio_file": "audio/291896531.m4a",
+      "art_file": "art/291896531.jpg",
+      "title_distractors": [
+        "Boot Scootin' Boogie",
+        "My Maria",
+        "Brand New Man"
+      ],
+      "artist_distractors": [
+        "Alabama",
+        "Diamond Rio",
+        "Sawyer Brown"
+      ]
+    },
+    {
+      "itunes_id": 1445668856,
+      "title": "Man! I Feel Like a Woman!",
+      "artist": "Shania Twain",
+      "year": 1997,
+      "audio_file": "audio/1445668856.m4a",
+      "art_file": "art/1445668856.jpg",
+      "title_distractors": [
+        "That Don't Impress Me Much",
+        "Any Man of Mine",
+        "You're Still the One"
+      ],
+      "artist_distractors": [
+        "Faith Hill",
+        "Martina McBride",
+        "Reba McEntire"
+      ]
+    },
+    {
+      "itunes_id": 1445734001,
+      "title": "Check Yes or No",
+      "artist": "George Strait",
+      "year": 1995,
+      "audio_file": "audio/1445734001.m4a",
+      "art_file": "art/1445734001.jpg",
+      "title_distractors": [
+        "Carrying Your Love with Me",
+        "Write This Down",
+        "I Cross My Heart"
+      ],
+      "artist_distractors": [
+        "Alan Jackson",
+        "Clint Black",
+        "Vince Gill"
+      ]
+    },
+    {
+      "itunes_id": 724507730,
+      "title": "Strawberry Wine",
+      "artist": "Deana Carter",
+      "year": 1996,
+      "audio_file": "audio/724507730.m4a",
+      "art_file": "art/724507730.jpg",
+      "title_distractors": [
+        "We Danced Anyway",
+        "Did I Shave My Legs for This?",
+        "Wild One"
+      ],
+      "artist_distractors": [
+        "Jo Dee Messina",
+        "Trisha Yearwood",
+        "Patty Loveless"
+      ]
+    },
+    {
+      "itunes_id": 1440760892,
+      "title": "Fancy",
+      "artist": "Reba McEntire",
+      "year": 1990,
+      "audio_file": "audio/1440760892.m4a",
+      "art_file": "art/1440760892.jpg",
+      "title_distractors": [
+        "Consider Me Gone",
+        "The Night the Lights Went Out in Georgia",
+        "Why Haven't I Heard from You"
+      ],
+      "artist_distractors": [
+        "Wynonna Judd",
+        "Martina McBride",
+        "Dolly Parton"
+      ]
+    },
+    {
+      "itunes_id": 1440507126,
+      "title": "Dust on the Bottle",
+      "artist": "David Lee Murphy",
+      "year": 1994,
+      "audio_file": "audio/1440507126.m4a",
+      "art_file": "art/1440507126.jpg",
+      "title_distractors": [
+        "Party Crowd",
+        "John Deere Green",
+        "Watermelon Crawl"
+      ],
+      "artist_distractors": [
+        "Joe Diffie",
+        "Tracy Byrd",
+        "Mark Chesnutt"
+      ]
+    },
+    {
+      "itunes_id": 1436536526,
+      "title": "Should've Been a Cowboy",
+      "artist": "Toby Keith",
+      "year": 1993,
+      "audio_file": "audio/1436536526.m4a",
+      "art_file": "art/1436536526.jpg",
+      "title_distractors": [
+        "How Do You Like Me Now?!",
+        "He Ain't Worth Missing",
+        "Wish I Didn't Know Now"
+      ],
+      "artist_distractors": [
+        "Trace Adkins",
+        "Travis Tritt",
+        "Alan Jackson"
+      ]
+    },
+    {
+      "itunes_id": 1440756026,
+      "title": "Achy Breaky Heart",
+      "artist": "Billy Ray Cyrus",
+      "year": 1992,
+      "audio_file": "audio/1440756026.m4a",
+      "art_file": "art/1440756026.jpg",
+      "title_distractors": [
+        "Some Gave All",
+        "Boot Scootin' Boogie",
+        "Watermelon Crawl"
+      ],
+      "artist_distractors": [
+        "Travis Tritt",
+        "Tim McGraw",
+        "Sammy Kershaw"
+      ]
+    },
+    {
+      "itunes_id": 80604886,
+      "title": "I Like It, I Love It",
+      "artist": "Tim McGraw",
+      "year": 1995,
+      "audio_file": "audio/80604886.m4a",
+      "art_file": "art/80604886.jpg",
+      "title_distractors": [
+        "Indian Outlaw",
+        "Don't Take the Girl",
+        "Something Like That"
+      ],
+      "artist_distractors": [
+        "Kenny Chesney",
+        "Toby Keith",
+        "John Michael Montgomery"
+      ]
+    },
+    {
+      "itunes_id": 264603933,
+      "title": "This Kiss",
+      "artist": "Faith Hill",
+      "year": 1998,
+      "audio_file": "audio/264603933.m4a",
+      "art_file": "art/264603933.jpg",
+      "title_distractors": [
+        "Breathe",
+        "Wild One",
+        "It Matters to Me"
+      ],
+      "artist_distractors": [
+        "Shania Twain",
+        "LeAnn Rimes",
+        "Trisha Yearwood"
+      ]
+    },
+    {
+      "itunes_id": 260759996,
+      "title": "Meet in the Middle",
+      "artist": "Diamond Rio",
+      "year": 1991,
+      "audio_file": "audio/260759996.m4a",
+      "art_file": "art/260759996.jpg",
+      "title_distractors": [
+        "One More Day",
+        "Beautiful Mess",
+        "Norma Jean Riley"
+      ],
+      "artist_distractors": [
+        "Lonestar",
+        "Sawyer Brown",
+        "Little Texas"
+      ]
+    },
+    {
+      "itunes_id": 305123992,
+      "title": "Sold (The Grundy County Auction Incident)",
+      "artist": "John Michael Montgomery",
+      "year": 1995,
+      "audio_file": "audio/305123992.m4a",
+      "art_file": "art/305123992.jpg",
+      "title_distractors": [
+        "I Swear",
+        "Be My Baby Tonight",
+        "Life's a Dance"
+      ],
+      "artist_distractors": [
+        "Tracy Lawrence",
+        "Clay Walker",
+        "Tim McGraw"
+      ]
+    },
+    {
+      "itunes_id": 321974643,
+      "title": "Here's a Quarter (Call Someone Who Cares)",
+      "artist": "Travis Tritt",
+      "year": 1991,
+      "audio_file": "audio/321974643.m4a",
+      "art_file": "art/321974643.jpg",
+      "title_distractors": [
+        "T-R-O-U-B-L-E",
+        "Anymore",
+        "Country Club"
+      ],
+      "artist_distractors": [
+        "Dwight Yoakam",
+        "Toby Keith",
+        "Mark Chesnutt"
+      ]
+    },
+    {
+      "itunes_id": 169788107,
+      "title": "Pickup Man",
+      "artist": "Joe Diffie",
+      "year": 1994,
+      "audio_file": "audio/169788107.m4a",
+      "art_file": "art/169788107.jpg",
+      "title_distractors": [
+        "John Deere Green",
+        "Prop Me Up Beside the Jukebox",
+        "Third Rock from the Sun"
+      ],
+      "artist_distractors": [
+        "David Lee Murphy",
+        "Sammy Kershaw",
+        "Tracy Byrd"
+      ]
+    },
+    {
+      "itunes_id": 1139038342,
+      "title": "Time Marches On",
+      "artist": "Tracy Lawrence",
+      "year": 1996,
+      "audio_file": "audio/1139038342.m4a",
+      "art_file": "art/1139038342.jpg",
+      "title_distractors": [
+        "Paint Me a Birmingham",
+        "Alibis",
+        "Sticks and Stones"
+      ],
+      "artist_distractors": [
+        "Clay Walker",
+        "John Michael Montgomery",
+        "Mark Chesnutt"
+      ]
+    },
+    {
+      "itunes_id": 256344593,
+      "title": "Independence Day",
+      "artist": "Martina McBride",
+      "year": 1993,
+      "audio_file": "audio/256344593.m4a",
+      "art_file": "art/256344593.jpg",
+      "title_distractors": [
+        "A Broken Wing",
+        "Wild Angels",
+        "Concrete Angel"
+      ],
+      "artist_distractors": [
+        "Reba McEntire",
+        "Faith Hill",
+        "Trisha Yearwood"
+      ]
+    },
+    {
+      "itunes_id": 155682268,
+      "title": "Wide Open Spaces",
+      "artist": "The Chicks",
+      "year": 1998,
+      "audio_file": "audio/155682268.m4a",
+      "art_file": "art/155682268.jpg",
+      "title_distractors": [
+        "Cowboy Take Me Away",
+        "Goodbye Earl",
+        "Ready to Run"
+      ],
+      "artist_distractors": [
+        "Shania Twain",
+        "Faith Hill",
+        "Jo Dee Messina"
+      ]
+    },
+    {
+      "itunes_id": 298396538,
+      "title": "Amazed",
+      "artist": "Lonestar",
+      "year": 1999,
+      "audio_file": "audio/298396538.m4a",
+      "art_file": "art/298396538.jpg",
+      "title_distractors": [
+        "I'm Already There",
+        "No News",
+        "Come Cryin' to Me"
+      ],
+      "artist_distractors": [
+        "Diamond Rio",
+        "BlackHawk",
+        "Little Texas"
+      ]
+    },
+    {
+      "itunes_id": 68869554,
+      "title": "Heads Carolina, Tails California",
+      "artist": "Jo Dee Messina",
+      "year": 1996,
+      "audio_file": "audio/68869554.m4a",
+      "art_file": "art/68869554.jpg",
+      "title_distractors": [
+        "Bye, Bye",
+        "I'm Alright",
+        "Stand Beside Me"
+      ],
+      "artist_distractors": [
+        "Deana Carter",
+        "Martina McBride",
+        "Sara Evans"
+      ]
+    },
+    {
+      "itunes_id": 1440785838,
+      "title": "She's in Love with the Boy",
+      "artist": "Trisha Yearwood",
+      "year": 1991,
+      "audio_file": "audio/1440785838.m4a",
+      "art_file": "art/1440785838.jpg",
+      "title_distractors": [
+        "Walkaway Joe",
+        "XXX's and OOO's",
+        "How Do I Live"
+      ],
+      "artist_distractors": [
+        "Patty Loveless",
+        "Mary Chapin Carpenter",
+        "Pam Tillis"
+      ]
+    },
+    {
+      "itunes_id": 1444030589,
+      "title": "Watermelon Crawl",
+      "artist": "Tracy Byrd",
+      "year": 1994,
+      "audio_file": "audio/1444030589.m4a",
+      "art_file": "art/1444030589.jpg",
+      "title_distractors": [
+        "The Keeper of the Stars",
+        "I'm from the Country",
+        "Drinkin' Bone"
+      ],
+      "artist_distractors": [
+        "Joe Diffie",
+        "Mark Chesnutt",
+        "David Lee Murphy"
+      ]
+    },
+    {
+      "itunes_id": 68869944,
+      "title": "Blue",
+      "artist": "LeAnn Rimes",
+      "year": 1996,
+      "audio_file": "audio/68869944.m4a",
+      "art_file": "art/68869944.jpg",
+      "title_distractors": [
+        "How Do I Live",
+        "One Way Ticket",
+        "Can't Fight the Moonlight"
+      ],
+      "artist_distractors": [
+        "Faith Hill",
+        "Deana Carter",
+        "Shania Twain"
+      ]
+    },
+    {
+      "itunes_id": 254560485,
+      "title": "She Thinks My Tractor's Sexy",
+      "artist": "Kenny Chesney",
+      "year": 1999,
+      "audio_file": "audio/254560485.m4a",
+      "art_file": "art/254560485.jpg",
+      "title_distractors": [
+        "How Forever Feels",
+        "Me and You",
+        "You Had Me from Hello"
+      ],
+      "artist_distractors": [
+        "Tim McGraw",
+        "Toby Keith",
+        "Brad Paisley"
+      ]
+    },
+    {
+      "itunes_id": 250246292,
+      "title": "I'm in a Hurry (And Don't Know Why)",
+      "artist": "Alabama",
+      "year": 1992,
+      "audio_file": "audio/250246292.m4a",
+      "art_file": "art/250246292.jpg",
+      "title_distractors": [
+        "Song of the South",
+        "Dixieland Delight",
+        "Mountain Music"
+      ],
+      "artist_distractors": [
+        "Brooks & Dunn",
+        "Diamond Rio",
+        "Sawyer Brown"
+      ]
+    }
+  ]
+}

@@ -7,8 +7,9 @@ import (
 )
 
 const (
-	RoundDuration = 15 * time.Second
-	RoundSeconds  = 15.0
+	RoundDuration     = 15 * time.Second
+	RoundSeconds      = 15.0
+	AudioReadyTimeout = 3 * time.Second
 
 	PhaseLobby    = "LOBBY"
 	PhasePlaying  = "PLAYING"
@@ -30,6 +31,8 @@ type InboundMsg struct {
 	Mode              string `json:"mode,omitempty"`
 	Shuffle           bool   `json:"shuffle,omitempty"`
 	CardsEnabled      *bool  `json:"cards_enabled,omitempty"`
+	AudioSync         bool   `json:"audio_sync,omitempty"`
+	RoundSeq          int64  `json:"round_seq,omitempty"`
 	PlayerID          string `json:"player_id,omitempty"`
 	Name              string `json:"name,omitempty"`
 	Round             int    `json:"round,omitempty"`
@@ -85,7 +88,9 @@ type RoundPayload struct {
 	Prompt        string       `json:"prompt"`
 	Choices       []string     `json:"choices"`
 	AudioURL      string       `json:"audio_url,omitempty"`
+	NextAudioURL  string       `json:"next_audio_url,omitempty"`
 	ArtURL        string       `json:"art_url,omitempty"`
+	NextArtURL    string       `json:"next_art_url,omitempty"`
 	Title         string       `json:"title,omitempty"`
 	Artist        string       `json:"artist,omitempty"`
 	Year          int          `json:"year,omitempty"`
@@ -132,6 +137,7 @@ type StateMsg struct {
 	Round               int                       `json:"round"`
 	TotalRounds         int                       `json:"total_rounds"`
 	RoundSeq            int64                     `json:"round_seq"`
+	AudioPending        bool                      `json:"audio_pending,omitempty"`
 	RemainingMs         int64                     `json:"remaining_ms"`
 	AutoAdvance         bool                      `json:"auto_advance"`
 	AutoAdvanceSec      int                       `json:"auto_advance_sec"`

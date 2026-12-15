@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Music Trivia — Join & Play</title>
-  <link rel="stylesheet" href="/style.css?v=8">
+  <link rel="stylesheet" href="/style.css?v=9">
 </head>
+
 <body class="play-layout" data-role="player">
   <div id="play-conn-banner" class="conn-banner hidden">Reconnecting to host...</div>
 
@@ -30,15 +32,8 @@
 
       <form id="join-form">
         <label class="field-label" for="nickname-input">Your Nickname</label>
-        <input
-          id="nickname-input"
-          class="text-input"
-          type="text"
-          maxlength="20"
-          placeholder="e.g. DJ Alex"
-          autocomplete="nickname"
-          required
-        >
+        <input id="nickname-input" class="text-input" type="text" maxlength="20" placeholder="e.g. DJ Alex"
+          autocomplete="nickname" required>
         <button class="btn-primary" type="submit" style="width: 100%;">Join Party</button>
       </form>
       <p id="join-error" style="color: #fca5a5; font-size: 0.9rem; margin-top: 0.75rem;"></p>
@@ -85,7 +80,8 @@
     <div id="play-card-break" class="play-card-break hidden">
       <div class="card card-break-summary">
         <div class="card-break-top-row">
-          <div id="card-break-badge" class="feedback-banner" style="flex: 1; padding: 0.55rem 0.75rem; font-size: 0.92rem;">Round Over</div>
+          <div id="card-break-badge" class="feedback-banner"
+            style="flex: 1; padding: 0.55rem 0.75rem; font-size: 0.92rem;">Round Over</div>
           <span id="card-break-timer" class="pill">25s</span>
         </div>
         <div id="card-break-song" class="card-break-song">Track — Artist</div>
@@ -104,7 +100,8 @@
           <div id="card-roll-swap-wrap" class="hidden" style="margin-top: 0.85rem;">
             <p class="card-swap-hint">Deck is full (3/3) — tap a card below to swap it out, or discard the roll:</p>
             <div id="card-roll-swap-hand" class="card-hand-list" style="margin-bottom: 0.65rem;"></div>
-            <button id="btn-roll-discard" class="btn-secondary" type="button" style="width: 100%;">Discard Rolled Card</button>
+            <button id="btn-roll-discard" class="btn-secondary" type="button" style="width: 100%;">Discard Rolled
+              Card</button>
           </div>
         </div>
       </div>
@@ -123,17 +120,20 @@
         <div id="card-action-panel" class="card-action-panel hidden">
           <div id="card-selected-summary" class="card-selected-summary"></div>
           <div id="card-self-confirm" class="hidden">
-            <button id="btn-play-self-card" class="btn-primary" type="button" style="width: 100%;">Activate for Next Round</button>
+            <button id="btn-play-self-card" class="btn-primary" type="button" style="width: 100%;">Activate for Next
+              Round</button>
           </div>
           <div id="card-target-picker" class="hidden">
             <span class="field-label" style="margin-bottom: 0.45rem;">Choose Target Player</span>
             <div id="card-target-list" class="card-target-list"></div>
           </div>
-          <button id="btn-cancel-card-select" class="btn-secondary btn-compact" type="button" style="margin-top: 0.6rem; width: 100%;">Cancel</button>
+          <button id="btn-cancel-card-select" class="btn-secondary btn-compact" type="button"
+            style="margin-top: 0.6rem; width: 100%;">Cancel</button>
         </div>
 
         <div class="card-ready-footer">
-          <button id="btn-card-ready" class="btn-primary" type="button" style="width: 100%;">Ready for Next Song</button>
+          <button id="btn-card-ready" class="btn-primary" type="button" style="width: 100%;">Ready for Next
+            Song</button>
           <div id="card-waiting-status" class="feedback-banner hidden">Ready! Waiting for other players...</div>
         </div>
       </div>
@@ -144,14 +144,16 @@
   <section id="view-play-finished" class="play-card-center hidden">
     <div class="card" style="text-align: center;">
       <div style="font-size: 2.2rem; margin-bottom: 0.25rem;">&#127942;</div>
-      <div style="color: var(--muted); font-weight: 700; text-transform: uppercase; font-size: 0.8rem;">Final Place</div>
+      <div style="color: var(--muted); font-weight: 700; text-transform: uppercase; font-size: 0.8rem;">Final Place
+      </div>
       <div id="play-final-rank" class="big-rank">#1</div>
       <div id="play-final-score" style="font-size: 1.35rem; font-weight: 800; margin-bottom: 1rem;">0 pts</div>
       <div id="play-final-top3" class="leaderboard-list" style="text-align: left;"></div>
     </div>
   </section>
 
-  <script src="/cards.js?v=8"></script>
-  <script src="/app.js?v=8"></script>
+  <script src="/cards.js?v=12"></script>
+  <script src="/app.js?v=12"></script>
 </body>
+
 </html>

@@ -84,10 +84,99 @@ func TestLoadSubdirsTopLevelFallbacksAndOrdering(t *testing.T) {
 	if playlists["alpha-pack"].URLPrefix != "/playlists/alpha-pack/" {
 		t.Fatalf("unexpected subdir URLPrefix: %q", playlists["alpha-pack"].URLPrefix)
 	}
+	if playlists["alpha-pack"].BaseDir != subFallback || playlists["alpha-pack"].JSONPath != filepath.Join(subFallback, "playlist.json") {
+		t.Fatalf("unexpected BaseDir/JSONPath on alpha-pack: %q / %q", playlists["alpha-pack"].BaseDir, playlists["alpha-pack"].JSONPath)
+	}
 	if playlists["beta"].URLPrefix != "/playlists/" {
 		t.Fatalf("unexpected top-level URLPrefix: %q", playlists["beta"].URLPrefix)
 	}
+	if playlists["beta"].BaseDir != tmp || playlists["beta"].JSONPath != filepath.Join(tmp, "beta.json") {
+		t.Fatalf("unexpected BaseDir/JSONPath on beta: %q / %q", playlists["beta"].BaseDir, playlists["beta"].JSONPath)
+	}
 	if len(playlists["z-pack"].Tracks) != 1 || playlists["z-pack"].Tracks[0].Title != "T1" {
 		t.Fatalf("unexpected tracks on z-pack: %+v", playlists["z-pack"].Tracks)
+	}
+}
+
+func TestReadinessAndClone(t *testing.T) {
+	tmp := t.TempDir()
+	plDir := filepath.Join(tmp, "pack")
+	if err := os.MkdirAll(filepath.Join(plDir, "audio"), 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.MkdirAll(filepath.Join(plDir, "art"), 0755); err != nil {
+		t.Fatal(err)
+	}
+
+	pl := &Playlist{
+		ID:       "pack",
+		Title:    "Pack",
+		BaseDir:  plDir,
+		JSONPath: filepath.Join(plDir, "playlist.json"),
+		Tracks: []Track{
+			{
+				ITunesID:          1,
+				Title:             "One",
+				Artist:            "Artist 1",
+				AudioFile:         "audio/1.m4a",
+				ArtFile:           "art/1.jpg",
+				TitleDistractors:  []string{"A", "B", "C"},
+				ArtistDistractors: []string{"X", "Y", "Z"},
+			},
+			{
+				ITunesID:  2,
+				Title:     "Two",
+				Artist:    "Artist 2",
+				AudioFile: "audio/2.m4a",
+				ArtFile:   "art/2.jpg",
+			},
+		},
+	}
+
+	// 0 ready initially.
+	r := CheckReadiness(pl)
+	if r.Total != 2 || r.Ready != 0 || r.Missing != 2 {
+		t.Fatalf("expected 0/2 ready, got %+v", r)
+	}
+
+	// Track 1 audio exists, art is empty -> still not ready.
+	if err := os.WriteFile(filepath.Join(plDir, "audio", "1.m4a"), []byte("audio1"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(plDir, "art", "1.jpg"), []byte{}, 0644); err != nil {
+		t.Fatal(err)
+	}
+	r = CheckReadiness(pl)
+	if r.Total != 2 || r.Ready != 0 || r.Missing != 2 {
+		t.Fatalf("expected empty art file to count as not ready, got %+v", r)
+	}
+
+	// Fill Track 1 art -> partial ready (1/2).
+	if err := os.WriteFile(filepath.Join(plDir, "art", "1.jpg"), []byte("art1"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	r = CheckReadiness(pl)
+	if r.Total != 2 || r.Ready != 1 || r.Missing != 1 {
+		t.Fatalf("expected 1/2 ready, got %+v", r)
+	}
+
+	// Fill Track 2 audio & art -> all ready (2/2).
+	if err := os.WriteFile(filepath.Join(plDir, "audio", "2.m4a"), []byte("audio2"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(plDir, "art", "2.jpg"), []byte("art2"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	r = CheckReadiness(pl)
+	if r.Total != 2 || r.Ready != 2 || r.Missing != 0 {
+		t.Fatalf("expected 2/2 ready, got %+v", r)
+	}
+
+	// Clone deep-copies Tracks and distractors.
+	cloned := pl.Clone()
+	cloned.Tracks[0].Title = "Mutated"
+	cloned.Tracks[0].TitleDistractors[0] = "MutatedD"
+	if pl.Tracks[0].Title != "One" || pl.Tracks[0].TitleDistractors[0] != "A" {
+		t.Fatalf("Clone did not deep-copy tracks/distractors")
 	}
 }

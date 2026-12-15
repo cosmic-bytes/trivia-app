@@ -45,11 +45,17 @@ func (h *Hub) buildRoundPayloadLocked(c *Client, plPrefix string) *RoundPayload 
 		prompt = "Name the Artist / Band"
 	}
 
-	choicesCopy := make([]string, len(h.choices))
-	copy(choicesCopy, h.choices)
-	if h.phase == PhasePlaying && c.role == RolePlayer && c.playerID != "" {
-		if p, ok := h.players[c.playerID]; ok && p.ActiveEffects.Scramble && len(p.ActiveEffects.ScrambledChoices) == len(h.choices) {
-			copy(choicesCopy, p.ActiveEffects.ScrambledChoices)
+	var choicesCopy []string
+	if h.phase == PhasePlaying && h.audioPending {
+		prompt = "Get Ready..."
+		choicesCopy = []string{}
+	} else {
+		choicesCopy = make([]string, len(h.choices))
+		copy(choicesCopy, h.choices)
+		if h.phase == PhasePlaying && c.role == RolePlayer && c.playerID != "" {
+			if p, ok := h.players[c.playerID]; ok && p.ActiveEffects.Scramble && len(p.ActiveEffects.ScrambledChoices) == len(h.choices) {
+				copy(choicesCopy, p.ActiveEffects.ScrambledChoices)
+			}
 		}
 	}
 
@@ -58,8 +64,20 @@ func (h *Hub) buildRoundPayloadLocked(c *Client, plPrefix string) *RoundPayload 
 		Prompt:       prompt,
 		Choices:      choicesCopy,
 	}
-	if c.role == RoleHost && h.currentTrack.AudioFile != "" {
-		rp.AudioURL = plPrefix + strings.TrimPrefix(h.currentTrack.AudioFile, "/")
+	if c.role == RoleHost {
+		if h.currentTrack.AudioFile != "" {
+			rp.AudioURL = plPrefix + strings.TrimPrefix(h.currentTrack.AudioFile, "/")
+		}
+		// Expose the next round's media URLs only to the host so it can preload in the background.
+		if h.roundNumber >= 1 && h.roundNumber < len(h.queue) {
+			nextTrack := h.queue[h.roundNumber]
+			if nextTrack.AudioFile != "" {
+				rp.NextAudioURL = plPrefix + strings.TrimPrefix(nextTrack.AudioFile, "/")
+			}
+			if nextTrack.ArtFile != "" {
+				rp.NextArtURL = plPrefix + strings.TrimPrefix(nextTrack.ArtFile, "/")
+			}
+		}
 	}
 	if h.phase == PhaseReveal {
 		if h.currentTrack.ArtFile != "" {
@@ -145,9 +163,13 @@ func (h *Hub) marshalStateLocked(c *Client) []byte {
 
 	var remainingMs int64
 	if h.phase == PhasePlaying {
-		rem := RoundDuration - time.Since(h.roundStartedAt)
-		if rem > 0 {
-			remainingMs = rem.Milliseconds()
+		if h.audioPending {
+			remainingMs = RoundDuration.Milliseconds()
+		} else {
+			rem := RoundDuration - time.Since(h.roundStartedAt)
+			if rem > 0 {
+				remainingMs = rem.Milliseconds()
+			}
 		}
 	}
 
@@ -187,6 +209,7 @@ func (h *Hub) marshalStateLocked(c *Client) []byte {
 		Round:               h.roundNumber,
 		TotalRounds:         len(h.queue),
 		RoundSeq:            h.roundSeq,
+		AudioPending:        h.phase == PhasePlaying && h.audioPending,
 		RemainingMs:         remainingMs,
 		AutoAdvance:         h.autoAdvance,
 		AutoAdvanceSec:      h.autoAdvanceSec,

@@ -790,3 +790,203 @@ func TestSessionScoreboardPersistence(t *testing.T) {
 		t.Fatalf("expected non-nil empty SessionLeaderboard after reset")
 	}
 }
+
+func TestHostNextRoundPreloadURLs(t *testing.T) {
+	pl := &playlist.Playlist{
+		ID:        "preload-pack",
+		Title:     "Preload Pack",
+		URLPrefix: "/playlists/preload-pack/",
+		Tracks: []playlist.Track{
+			{
+				ITunesID:          101,
+				Title:             "Track 1",
+				Artist:            "Artist 1",
+				AudioFile:         "audio/101.m4a",
+				ArtFile:           "art/101.jpg",
+				TitleDistractors:  []string{"D1", "D2", "D3"},
+				ArtistDistractors: []string{"A1", "A2", "A3"},
+			},
+			{
+				ITunesID:          102,
+				Title:             "Track 2",
+				Artist:            "Artist 2",
+				AudioFile:         "audio/102.m4a",
+				ArtFile:           "art/102.jpg",
+				TitleDistractors:  []string{"D4", "D5", "D6"},
+				ArtistDistractors: []string{"A4", "A5", "A6"},
+			},
+		},
+	}
+	hub := NewHub(map[string]*playlist.Playlist{"preload-pack": pl}, []string{"preload-pack"})
+	hostClient := &Client{role: RoleHost}
+	playerClient := &Client{role: RolePlayer, playerID: "p1"}
+
+	hub.mu.Lock()
+	hub.playlistID = "preload-pack"
+	hub.queue = pl.Tracks
+	hub.startRoundLocked() // Round 1 of 2
+	hostR1 := hub.buildRoundPayloadLocked(hostClient, pl.URLPrefix)
+	playerR1 := hub.buildRoundPayloadLocked(playerClient, pl.URLPrefix)
+
+	if hostR1.AudioURL != "/playlists/preload-pack/audio/101.m4a" {
+		t.Fatalf("unexpected host R1 AudioURL: %q", hostR1.AudioURL)
+	}
+	if hostR1.NextAudioURL != "/playlists/preload-pack/audio/102.m4a" {
+		t.Fatalf("unexpected host R1 NextAudioURL: %q", hostR1.NextAudioURL)
+	}
+	if hostR1.NextArtURL != "/playlists/preload-pack/art/102.jpg" {
+		t.Fatalf("unexpected host R1 NextArtURL: %q", hostR1.NextArtURL)
+	}
+	if playerR1.AudioURL != "" || playerR1.NextAudioURL != "" || playerR1.NextArtURL != "" {
+		t.Fatalf("player should never receive host audio/preload URLs: %+v", playerR1)
+	}
+
+	// Advance to final round (Round 2 of 2) -> next URLs must be empty.
+	hub.stopRoundTimerLocked()
+	hub.startRoundLocked()
+	hostR2 := hub.buildRoundPayloadLocked(hostClient, pl.URLPrefix)
+	hub.stopRoundTimerLocked()
+	hub.mu.Unlock()
+
+	if hostR2.AudioURL != "/playlists/preload-pack/audio/102.m4a" {
+		t.Fatalf("unexpected host R2 AudioURL: %q", hostR2.AudioURL)
+	}
+	if hostR2.NextAudioURL != "" || hostR2.NextArtURL != "" {
+		t.Fatalf("expected empty NextAudioURL/NextArtURL on final round, got %+v", hostR2)
+	}
+}
+
+func TestHostAudioSyncHandshakeAndFailsafe(t *testing.T) {
+	pl := &playlist.Playlist{
+		ID:        "test-pack",
+		Title:     "Test Pack",
+		URLPrefix: "/playlists/test-pack/",
+		Tracks: []playlist.Track{
+			{
+				ITunesID:          123,
+				Title:             "Test Song 1",
+				Artist:            "Test Artist 1",
+				Year:              2001,
+				AudioFile:         "audio/123.m4a",
+				ArtFile:           "art/123.jpg",
+				TitleDistractors:  []string{"Wrong A", "Wrong B", "Wrong C"},
+				ArtistDistractors: []string{"Band A", "Band B", "Band C"},
+			},
+			{
+				ITunesID:          124,
+				Title:             "Test Song 2",
+				Artist:            "Test Artist 2",
+				Year:              2002,
+				AudioFile:         "audio/124.m4a",
+				ArtFile:           "art/124.jpg",
+				TitleDistractors:  []string{"Wrong D", "Wrong E", "Wrong F"},
+				ArtistDistractors: []string{"Band D", "Band E", "Band F"},
+			},
+		},
+	}
+	hub := NewHub(map[string]*playlist.Playlist{"test-pack": pl}, []string{"test-pack"})
+	srv := newWSTestServer(hub)
+	defer srv.Close()
+
+	wsBase := "ws" + strings.TrimPrefix(srv.URL, "http")
+
+	hostConn, _, err := websocket.DefaultDialer.Dial(wsBase+"/ws?role=host", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer hostConn.Close()
+	_ = readWSState(t, hostConn, PhaseLobby)
+
+	p1Conn, _, err := websocket.DefaultDialer.Dial(wsBase+"/ws?role=player", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer p1Conn.Close()
+	if err := p1Conn.WriteJSON(InboundMsg{Type: "JOIN", PlayerID: "p1", Name: "Alice"}); err != nil {
+		t.Fatal(err)
+	}
+	_ = readWSState(t, p1Conn, PhaseLobby)
+
+	// Start game with audio_sync enabled.
+	if err := hostConn.WriteJSON(InboundMsg{
+		Type:       "START_GAME",
+		PlaylistID: "test-pack",
+		Mode:       ModeTitle,
+		Shuffle:    false,
+		AudioSync:  true,
+	}); err != nil {
+		t.Fatal(err)
+	}
+
+	hostPending := readWSStateMatching(t, hostConn, func(st StateMsg) bool {
+		return st.Phase == PhasePlaying && st.AudioPending
+	})
+	if hostPending.RemainingMs != RoundDuration.Milliseconds() {
+		t.Fatalf("expected full 15000ms while audio_pending, got %d", hostPending.RemainingMs)
+	}
+	if hostPending.RoundData == nil || hostPending.RoundData.AudioURL == "" {
+		t.Fatalf("host must receive audio_url while audio_pending")
+	}
+	if len(hostPending.RoundData.Choices) != 0 {
+		t.Fatalf("choices should be hidden while audio_pending, got %v", hostPending.RoundData.Choices)
+	}
+
+	playerPending := readWSStateMatching(t, p1Conn, func(st StateMsg) bool {
+		return st.Phase == PhasePlaying && st.AudioPending
+	})
+	if playerPending.RoundData == nil || len(playerPending.RoundData.Choices) != 0 {
+		t.Fatalf("player should not see choices while audio_pending, got %+v", playerPending.RoundData)
+	}
+
+	// Player attempts to spoof AUDIO_STARTED or answer early -> both ignored.
+	if err := p1Conn.WriteJSON(InboundMsg{Type: "AUDIO_STARTED", RoundSeq: hostPending.RoundSeq}); err != nil {
+		t.Fatal(err)
+	}
+	if err := p1Conn.WriteJSON(InboundMsg{Type: "SUBMIT_ANSWER", Round: 1, ChoiceIndex: 0}); err != nil {
+		t.Fatal(err)
+	}
+	// Host sends wrong round_seq -> ignored.
+	if err := hostConn.WriteJSON(InboundMsg{Type: "AUDIO_STARTED", RoundSeq: hostPending.RoundSeq + 99}); err != nil {
+		t.Fatal(err)
+	}
+	time.Sleep(40 * time.Millisecond)
+	hub.mu.Lock()
+	stillPending := hub.audioPending
+	answered := hub.players["p1"].RoundAnswered
+	hub.mu.Unlock()
+	if !stillPending || answered {
+		t.Fatalf("expected round to remain pending and unanswered, got pending=%v answered=%v", stillPending, answered)
+	}
+
+	// Host sends matching AUDIO_STARTED -> timer starts and choices unlock.
+	if err := hostConn.WriteJSON(InboundMsg{Type: "AUDIO_STARTED", RoundSeq: hostPending.RoundSeq}); err != nil {
+		t.Fatal(err)
+	}
+	hostLive := readWSStateMatching(t, hostConn, func(st StateMsg) bool {
+		return st.Phase == PhasePlaying && !st.AudioPending
+	})
+	if hostLive.RoundData == nil || len(hostLive.RoundData.Choices) != 4 {
+		t.Fatalf("expected 4 choices once audio starts, got %+v", hostLive.RoundData)
+	}
+	p1Live := readWSStateMatching(t, p1Conn, func(st StateMsg) bool {
+		return st.Phase == PhasePlaying && !st.AudioPending
+	})
+	if p1Live.RoundData == nil || len(p1Live.RoundData.Choices) != 4 {
+		t.Fatalf("expected 4 choices on player once audio starts, got %+v", p1Live.RoundData)
+	}
+
+	// Advance to Round 2 and verify failsafe timeout unlocks audioPending cleanly.
+	if err := hostConn.WriteJSON(InboundMsg{Type: "NEXT_ROUND"}); err != nil {
+		t.Fatal(err)
+	}
+	r2Pending := readWSStateMatching(t, hostConn, func(st StateMsg) bool {
+		return st.Phase == PhasePlaying && st.Round == 2 && st.AudioPending
+	})
+	hub.onAudioReadyTimeout(r2Pending.RoundSeq)
+	r2Live := readWSStateMatching(t, hostConn, func(st StateMsg) bool {
+		return st.Phase == PhasePlaying && st.Round == 2 && !st.AudioPending
+	})
+	if r2Live.RoundData == nil || len(r2Live.RoundData.Choices) != 4 {
+		t.Fatalf("expected failsafe timeout to unlock round 2 choices, got %+v", r2Live.RoundData)
+	}
+}

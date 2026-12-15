@@ -33,6 +33,9 @@ type Hub struct {
 	mode               string
 	shuffle            bool
 	cardsEnabled       bool
+	audioSyncEnabled   bool
+	audioPending       bool
+	audioReadyTimer    *time.Timer
 	cardSeq            int64
 	roundCardEvents    []cards.Event
 	autoAdvance        bool
@@ -82,14 +85,66 @@ func (h *Hub) PlaylistSummaries() []playlist.Summary {
 	summaries := make([]playlist.Summary, 0, len(h.playlistOrder))
 	for _, id := range h.playlistOrder {
 		if pl := h.playlists[id]; pl != nil {
+			r := playlist.CheckReadiness(pl)
 			summaries = append(summaries, playlist.Summary{
-				ID:         pl.ID,
-				Title:      pl.Title,
-				TrackCount: len(pl.Tracks),
+				ID:            pl.ID,
+				Title:         pl.Title,
+				TrackCount:    r.Total,
+				ReadyTracks:   r.Ready,
+				MissingTracks: r.Missing,
+				Ready:         r.Total > 0 && r.Missing == 0,
 			})
 		}
 	}
 	return summaries
+}
+
+// GetPlaylistCopy returns a deep copy of the named playlist if it exists.
+func (h *Hub) GetPlaylistCopy(id string) (*playlist.Playlist, bool) {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+
+	pl, ok := h.playlists[id]
+	if !ok || pl == nil {
+		return nil, false
+	}
+	return pl.Clone(), true
+}
+
+// AllPlaylistCopies returns deep copies of all playlists in display order.
+func (h *Hub) AllPlaylistCopies() []*playlist.Playlist {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+
+	out := make([]*playlist.Playlist, 0, len(h.playlistOrder))
+	for _, id := range h.playlistOrder {
+		if pl := h.playlists[id]; pl != nil {
+			out = append(out, pl.Clone())
+		}
+	}
+	return out
+}
+
+// UpdatePlaylistTracks replaces the tracks slice on an existing playlist safely.
+func (h *Hub) UpdatePlaylistTracks(id string, tracks []playlist.Track) {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+
+	pl, ok := h.playlists[id]
+	if !ok || pl == nil {
+		return
+	}
+	copied := make([]playlist.Track, len(tracks))
+	for i, tr := range tracks {
+		copied[i] = tr
+		if len(tr.TitleDistractors) > 0 {
+			copied[i].TitleDistractors = append([]string(nil), tr.TitleDistractors...)
+		}
+		if len(tr.ArtistDistractors) > 0 {
+			copied[i].ArtistDistractors = append([]string(nil), tr.ArtistDistractors...)
+		}
+	}
+	pl.Tracks = copied
 }
 
 func (h *Hub) registerClient(c *Client) {
@@ -114,6 +169,10 @@ func (h *Hub) unregisterClient(c *Client) {
 	if _, ok := h.clients[c]; ok {
 		delete(h.clients, c)
 		drop = true
+	}
+	if c.role == RoleHost && h.phase == PhasePlaying && h.audioPending && !h.hasOtherHostConnLocked(c) {
+		h.beginPlayClockLocked()
+		deliveries = h.prepareBroadcastLocked()
 	}
 	if c.role == RolePlayer && c.playerID != "" {
 		if p, exists := h.players[c.playerID]; exists {
@@ -146,6 +205,15 @@ func (h *Hub) hasOtherPlayerConnLocked(playerID string, exclude *Client) bool {
 	return false
 }
 
+func (h *Hub) hasOtherHostConnLocked(exclude *Client) bool {
+	for cl := range h.clients {
+		if cl != exclude && cl.role == RoleHost {
+			return true
+		}
+	}
+	return false
+}
+
 func (h *Hub) handleMessage(c *Client, raw []byte) {
 	var msg InboundMsg
 	if err := json.Unmarshal(raw, &msg); err != nil {
@@ -168,7 +236,12 @@ func (h *Hub) handleMessage(c *Client, raw []byte) {
 		if c.role != RoleHost {
 			return
 		}
-		h.handleStartGame(c, msg.PlaylistID, msg.Mode, msg.Shuffle, msg.SongCount, msg.CardsEnabled)
+		h.handleStartGame(c, msg.PlaylistID, msg.Mode, msg.Shuffle, msg.SongCount, msg.CardsEnabled, msg.AudioSync)
+	case "AUDIO_STARTED":
+		if c.role != RoleHost {
+			return
+		}
+		h.handleAudioStarted(msg.RoundSeq)
 	case "SET_CARDS_MODE":
 		if c.role != RoleHost {
 			return

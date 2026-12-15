@@ -12,7 +12,16 @@ import (
 	"music-trivia/internal/playlist"
 )
 
+func (h *Hub) stopAudioReadyTimerLocked() {
+	if h.audioReadyTimer != nil {
+		h.audioReadyTimer.Stop()
+		h.audioReadyTimer = nil
+	}
+	h.audioPending = false
+}
+
 func (h *Hub) stopRoundTimerLocked() {
+	h.stopAudioReadyTimerLocked()
 	if h.roundTimer != nil {
 		h.roundTimer.Stop()
 		h.roundTimer = nil
@@ -98,7 +107,7 @@ func (h *Hub) uniqueNameLocked(base, selfID string) string {
 	return base
 }
 
-func (h *Hub) handleStartGame(c *Client, playlistID, mode string, shuffle bool, songCount int, cardsEnabled *bool) {
+func (h *Hub) handleStartGame(c *Client, playlistID, mode string, shuffle bool, songCount int, cardsEnabled *bool, audioSync bool) {
 	h.mu.Lock()
 	if playlistID == "" {
 		playlistID = h.playlistID
@@ -125,6 +134,7 @@ func (h *Hub) handleStartGame(c *Client, playlistID, mode string, shuffle bool, 
 	h.playlistID = pl.ID
 	h.mode = mode
 	h.shuffle = shuffle
+	h.audioSyncEnabled = audioSync
 	if cardsEnabled != nil {
 		h.cardsEnabled = *cardsEnabled
 	}
@@ -306,11 +316,65 @@ func (h *Hub) startRoundLocked() {
 		p.resetRound()
 	}
 
+	if h.audioSyncEnabled && h.currentTrack.AudioFile != "" && h.hasHostConnLocked() {
+		h.audioPending = true
+		h.roundStartedAt = time.Time{}
+		seq := h.roundSeq
+		h.audioReadyTimer = time.AfterFunc(AudioReadyTimeout, func() {
+			h.onAudioReadyTimeout(seq)
+		})
+		return
+	}
+
+	h.beginPlayClockLocked()
+}
+
+func (h *Hub) hasHostConnLocked() bool {
+	for cl := range h.clients {
+		if cl.role == RoleHost {
+			return true
+		}
+	}
+	return false
+}
+
+func (h *Hub) beginPlayClockLocked() {
+	h.stopAudioReadyTimerLocked()
+	if h.roundTimer != nil {
+		h.roundTimer.Stop()
+		h.roundTimer = nil
+	}
 	h.roundStartedAt = time.Now()
 	seq := h.roundSeq
 	h.roundTimer = time.AfterFunc(RoundDuration, func() {
 		h.onRoundTimeout(seq)
 	})
+}
+
+func (h *Hub) handleAudioStarted(seq int64) {
+	var deliveries []outboundDelivery
+
+	h.mu.Lock()
+	if h.phase == PhasePlaying && h.audioPending && h.roundSeq == seq {
+		h.beginPlayClockLocked()
+		deliveries = h.prepareBroadcastLocked()
+	}
+	h.mu.Unlock()
+
+	h.sendDeliveries(deliveries)
+}
+
+func (h *Hub) onAudioReadyTimeout(seq int64) {
+	var deliveries []outboundDelivery
+
+	h.mu.Lock()
+	if h.phase == PhasePlaying && h.audioPending && h.roundSeq == seq {
+		h.beginPlayClockLocked()
+		deliveries = h.prepareBroadcastLocked()
+	}
+	h.mu.Unlock()
+
+	h.sendDeliveries(deliveries)
 }
 
 func (h *Hub) buildChoicesLocked(correct string, distractors []string) ([]string, int) {
@@ -391,7 +455,7 @@ func (h *Hub) handleSubmitAnswer(c *Client, round int, choiceIndex int) {
 	var deliveries []outboundDelivery
 
 	h.mu.Lock()
-	if h.phase != PhasePlaying || round != h.roundNumber {
+	if h.phase != PhasePlaying || h.audioPending || round != h.roundNumber {
 		h.mu.Unlock()
 		return
 	}

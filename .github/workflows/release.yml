@@ -99,6 +99,19 @@ jobs:
 
           cp README.md "${STAGE_DIR}/README.md"
 
+          shopt -s nullglob
+          PLAYLIST_COUNT=0
+          for pl_json in playlists/*/playlist.json; do
+            pl_dir="$(dirname "$pl_json")"
+            mkdir -p "${STAGE_DIR}/${pl_dir}"
+            cp "$pl_json" "${STAGE_DIR}/${pl_json}"
+            PLAYLIST_COUNT=$((PLAYLIST_COUNT + 1))
+          done
+          if [ "$PLAYLIST_COUNT" -eq 0 ]; then
+            echo "No playlists/*/playlist.json files found to bundle" >&2
+            exit 1
+          fi
+
           if [ "$ARCHIVE_FORMAT" = "tar.gz" ]; then
             tar -C dist -czf "dist/${ARCHIVE_BASE}.tar.gz" "${ARCHIVE_BASE}"
           elif [ "$ARCHIVE_FORMAT" = "zip" ]; then

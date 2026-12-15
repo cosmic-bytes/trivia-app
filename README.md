@@ -57,6 +57,19 @@ The terminal prints the LAN URLs to open on the TV/laptop and phones:
   Player Join:   http://192.168.1.42:8080/play
 ```
 
+### Downloading Songs & Artwork (Prebuilt Releases)
+
+Release archives bundle the `playlists/*/playlist.json` track manifests without copyrighted `.m4a` audio or `.jpg` cover art. Before hosting a game offline, fetch the media locally while connected to the internet in either of two ways:
+
+1. **From the Host Lobby (`/host`):** Start `./music-trivia`, open the Host Screen, select a playlist, and click **Download Playlist** (or **Download All**). Live progress is shown right in the lobby.
+2. **From the CLI (no Go toolchain required):**
+   ```bash
+   ./music-trivia fetch -list              # Check which playlists are downloaded
+   ./music-trivia fetch                    # Download audio & art for all playlists
+   ./music-trivia fetch demo-90s-2000s     # Download one or more specific playlists
+   ./music-trivia fetch -force             # Re-download existing files
+   ```
+
 ### CLI Flags
 
 | Flag | Default | Description |

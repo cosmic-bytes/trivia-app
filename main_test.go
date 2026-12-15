@@ -132,3 +132,70 @@ func TestEndToEndEmbeddedApp(t *testing.T) {
 		t.Fatalf("unexpected initial WS state: %+v", st)
 	}
 }
+
+func TestResolveDefaultPlaylistsDir(t *testing.T) {
+	tmp := t.TempDir()
+	existing := filepath.Join(tmp, "playlists")
+	if err := os.MkdirAll(existing, 0755); err != nil {
+		t.Fatal(err)
+	}
+
+	if got := resolveDefaultPlaylistsDir(existing, false); got != existing {
+		t.Fatalf("expected existing dir %q, got %q", existing, got)
+	}
+	explicitMissing := filepath.Join(tmp, "custom-missing")
+	if got := resolveDefaultPlaylistsDir(explicitMissing, true); got != explicitMissing {
+		t.Fatalf("expected explicit missing dir %q to be preserved, got %q", explicitMissing, got)
+	}
+}
+
+func TestRunFetchCLIListAndValidation(t *testing.T) {
+	tmp := t.TempDir()
+	plDir := filepath.Join(tmp, "demo-pack")
+	if err := os.MkdirAll(filepath.Join(plDir, "audio"), 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.MkdirAll(filepath.Join(plDir, "art"), 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(plDir, "audio", "1.m4a"), []byte("a"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(plDir, "art", "1.jpg"), []byte("b"), 0644); err != nil {
+		t.Fatal(err)
+	}
+
+	pl := playlist.Playlist{
+		ID:    "demo-pack",
+		Title: "Demo Pack",
+		Tracks: []playlist.Track{
+			{ITunesID: 1, Title: "Ready Track", Artist: "Artist 1", AudioFile: "audio/1.m4a", ArtFile: "art/1.jpg"},
+			{ITunesID: 2, Title: "Missing Track", Artist: "Artist 2", AudioFile: "audio/2.m4a", ArtFile: "art/2.jpg"},
+		},
+	}
+	raw, _ := json.MarshalIndent(pl, "", "  ")
+	if err := os.WriteFile(filepath.Join(plDir, "playlist.json"), raw, 0644); err != nil {
+		t.Fatal(err)
+	}
+
+	var stdout, stderr bytes.Buffer
+	code := runFetchCLI([]string{"-playlists", tmp, "-list"}, &stdout, &stderr)
+	if code != 0 {
+		t.Fatalf("expected exit 0 for -list, got %d (stderr: %s)", code, stderr.String())
+	}
+	out := stdout.String()
+	if !strings.Contains(out, "demo-pack") || !strings.Contains(out, "1/2 ready") {
+		t.Fatalf("unexpected -list output: %s", out)
+	}
+
+	// Unknown playlist ID -> exit 1 with helpful available IDs list.
+	stdout.Reset()
+	stderr.Reset()
+	code = runFetchCLI([]string{"-playlists", tmp, "nonexistent-id"}, &stdout, &stderr)
+	if code != 1 {
+		t.Fatalf("expected exit 1 for unknown playlist ID, got %d", code)
+	}
+	if !strings.Contains(stderr.String(), "demo-pack") {
+		t.Fatalf("expected available IDs in error output, got: %s", stderr.String())
+	}
+}

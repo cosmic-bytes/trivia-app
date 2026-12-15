@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Music Trivia — Host Screen</title>
-  <link rel="stylesheet" href="/style.css?v=8">
+  <link rel="stylesheet" href="/style.css?v=9">
 </head>
 <body class="host-layout" data-role="host">
   <header class="host-header">
@@ -42,6 +42,31 @@
         <div class="field-group">
           <label class="field-label" for="playlist-select">Playlist</label>
           <select id="playlist-select" class="select-input"></select>
+
+          <div id="playlist-media-box" class="playlist-media-box hidden">
+            <div class="playlist-media-row">
+              <span id="playlist-media-status" class="playlist-media-status">Checking media...</span>
+              <span id="playlist-media-badge" class="pill">0 / 0</span>
+            </div>
+            <div id="playlist-media-actions" class="playlist-media-actions">
+              <button id="btn-download-playlist" class="btn-secondary btn-compact" type="button">Download Playlist</button>
+              <button id="btn-download-all" class="btn-secondary btn-compact hidden" type="button">Download All</button>
+            </div>
+            <div id="playlist-download-progress" class="playlist-download-progress hidden">
+              <div class="download-progress-meta">
+                <span id="download-progress-title" class="download-progress-title">Downloading...</span>
+                <span id="download-progress-count" class="download-progress-count">0 / 0</span>
+              </div>
+              <div class="download-progress-track">
+                <div id="download-progress-fill" class="download-progress-fill"></div>
+              </div>
+              <div class="download-progress-footer">
+                <span id="download-progress-detail" class="download-progress-detail">Preparing...</span>
+                <button id="btn-download-cancel" class="btn-danger btn-compact" type="button">Cancel</button>
+              </div>
+            </div>
+            <p id="playlist-media-feedback" class="playlist-media-feedback hidden"></p>
+          </div>
         </div>
 
         <div class="field-group">
@@ -203,7 +228,7 @@
   </main>
 
   <audio id="host-audio" preload="auto"></audio>
-  <script src="/cards.js?v=8"></script>
-  <script src="/app.js?v=8"></script>
+  <script src="/cards.js?v=12"></script>
+  <script src="/app.js?v=14"></script>
 </body>
 </html>
