@@ -22,9 +22,12 @@ import (
 
 func init() {
 	_ = mime.AddExtensionType(".m4a", "audio/mp4")
+	_ = mime.AddExtensionType(".mp3", "audio/mpeg")
 	_ = mime.AddExtensionType(".jpg", "image/jpeg")
 	_ = mime.AddExtensionType(".jpeg", "image/jpeg")
 	_ = mime.AddExtensionType(".png", "image/png")
+	_ = mime.AddExtensionType(".webp", "image/webp")
+	_ = mime.AddExtensionType(".gif", "image/gif")
 }
 
 // GameHandler defines the game operations required by the HTTP/WebSocket router.
@@ -353,6 +356,9 @@ func resolveDownloadTargets(
 			if !ok {
 				return nil, fmt.Errorf("playlist %q not found", clean)
 			}
+			if pl.EffectiveKind() != playlist.KindMusic {
+				continue
+			}
 			targets = append(targets, pl)
 		}
 		return targets, nil
@@ -360,10 +366,19 @@ func resolveDownloadTargets(
 
 	all := getAll()
 	if force {
-		return all, nil
+		targets := make([]*playlist.Playlist, 0, len(all))
+		for _, pl := range all {
+			if pl.EffectiveKind() == playlist.KindMusic {
+				targets = append(targets, pl)
+			}
+		}
+		return targets, nil
 	}
 	targets := make([]*playlist.Playlist, 0, len(all))
 	for _, pl := range all {
+		if pl.EffectiveKind() != playlist.KindMusic {
+			continue
+		}
 		if playlist.CheckReadiness(pl).Missing > 0 {
 			targets = append(targets, pl)
 		}
@@ -421,7 +436,7 @@ func isAllowedPlaylistAsset(urlPath string) bool {
 		return false
 	}
 	switch strings.ToLower(path.Ext(urlPath)) {
-	case ".m4a", ".jpg", ".jpeg", ".png":
+	case ".m4a", ".mp3", ".jpg", ".jpeg", ".png", ".webp", ".gif":
 		return true
 	default:
 		return false

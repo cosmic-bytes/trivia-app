@@ -41,7 +41,7 @@ func makeCardTestHub(trackCount int, playerNames []string) *Hub {
 	hub.rng = rand.New(rand.NewSource(42))
 	hub.cardsEnabled = true
 	hub.mode = ModeTitle
-	hub.queue = append([]playlist.Track(nil), tracks...)
+	hub.queue = hub.buildRoundItemsLocked(pl, ModeTitle, false, 0)
 
 	for i, name := range playerNames {
 		pid := "p" + string(rune('1'+i))
@@ -1239,4 +1239,77 @@ func TestPiggybackSettlementAndMutualNoCascade(t *testing.T) {
 			wantA, wantB, hub.players["p1"].Score, hub.players["p2"].Score)
 	}
 	hub.mu.Unlock()
+}
+
+func TestCardRollEveryoneMode(t *testing.T) {
+	// Unit check: all 4 connected players receive a roll when CardRollEveryone is set.
+	hub := makeCardTestHub(2, []string{"Alice", "Bob", "Carol", "Dave"})
+	hub.mu.Lock()
+	hub.cardRollMode = CardRollEveryone
+	hub.startRoundLocked()
+	hub.players["p1"].RoundAnswered = true
+	hub.players["p1"].RoundCorrect = true
+	hub.players["p1"].RoundPoints = 950
+	hub.players["p2"].RoundAnswered = true
+	hub.players["p2"].RoundCorrect = true
+	hub.players["p2"].RoundPoints = 800
+	hub.endRoundLocked()
+
+	rolled := 0
+	for _, pid := range hub.playerOrder {
+		p := hub.players[pid]
+		if p.PendingRoll != nil && !p.RollResolved {
+			rolled++
+		}
+	}
+	if rolled != 4 || len(hub.roundCardEvents) != 4 {
+		hub.stopRevealTimerLocked()
+		hub.mu.Unlock()
+		t.Fatalf("expected all 4 players to roll in everyone mode, got rolled=%d events=%d", rolled, len(hub.roundCardEvents))
+	}
+	hub.stopRevealTimerLocked()
+	hub.mu.Unlock()
+
+	// WebSocket check: SET_CARDS_MODE & START_GAME propagate card_roll_mode in StateMsg.
+	wsHub := makeCardTestHub(2, nil)
+	srv := newWSTestServer(wsHub)
+	defer srv.Close()
+
+	wsBase := "ws" + strings.TrimPrefix(srv.URL, "http")
+	hostConn, _, err := websocket.DefaultDialer.Dial(wsBase+"/ws?role=host", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer hostConn.Close()
+	initLobby := readWSState(t, hostConn, PhaseLobby)
+	if initLobby.CardRollMode != CardRollBottomHalf {
+		t.Fatalf("expected default CardRollMode=%q, got %q", CardRollBottomHalf, initLobby.CardRollMode)
+	}
+
+	if err := hostConn.WriteJSON(InboundMsg{
+		Type:         "SET_CARDS_MODE",
+		CardsEnabled: boolPtr(true),
+		CardRollMode: CardRollEveryone,
+	}); err != nil {
+		t.Fatal(err)
+	}
+	updatedLobby := readWSStateMatching(t, hostConn, func(st StateMsg) bool {
+		return st.CardsEnabled && st.CardRollMode == CardRollEveryone
+	})
+	if updatedLobby.CardRollMode != CardRollEveryone {
+		t.Fatalf("expected updated CardRollMode=%q", CardRollEveryone)
+	}
+
+	if err := hostConn.WriteJSON(InboundMsg{
+		Type:         "START_GAME",
+		PlaylistID:   "cards-pack",
+		CardsEnabled: boolPtr(true),
+		CardRollMode: CardRollEveryone,
+	}); err != nil {
+		t.Fatal(err)
+	}
+	playing := readWSState(t, hostConn, PhasePlaying)
+	if playing.CardRollMode != CardRollEveryone {
+		t.Fatalf("expected PLAYING StateMsg CardRollMode=%q, got %q", CardRollEveryone, playing.CardRollMode)
+	}
 }

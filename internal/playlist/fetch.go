@@ -160,6 +160,9 @@ func (f *Fetcher) FetchPlaylist(ctx context.Context, pl *Playlist, opts FetchOpt
 		return res
 	}
 	res.PlaylistID = pl.ID
+	if pl.EffectiveKind() != KindMusic {
+		return res
+	}
 	res.Total = len(pl.Tracks)
 	tracks := make([]Track, len(pl.Tracks))
 	copy(tracks, pl.Tracks)

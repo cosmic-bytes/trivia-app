@@ -1,0 +1,248 @@
+{
+  "id": "general-knowledge",
+  "title": "General Knowledge",
+  "kind": "trivia",
+  "round_seconds": 20,
+  "questions": [
+    {
+      "prompt": "Which country has the longest coastline in the world?",
+      "category": "Geography",
+      "difficulty": "easy",
+      "answer": "Canada",
+      "distractors": [
+        "Russia",
+        "Indonesia",
+        "Australia"
+      ],
+      "explanation": "Canada's vast Arctic archipelago gives it over 202,000 kilometers of coastline, far more than any other nation."
+    },
+    {
+      "prompt": "In what year did the Titanic sink on its maiden voyage?",
+      "category": "History",
+      "difficulty": "easy",
+      "answer": "1912",
+      "distractors": [
+        "1908",
+        "1915",
+        "1918"
+      ],
+      "explanation": "RMS Titanic struck an iceberg in the North Atlantic and sank in the early hours of April 15, 1912."
+    },
+    {
+      "prompt": "Which chemical element has the symbol 'Au' on the periodic table?",
+      "category": "Science",
+      "difficulty": "easy",
+      "answer": "Gold",
+      "distractors": [
+        "Silver",
+        "Aluminum",
+        "Argon"
+      ],
+      "explanation": "The symbol 'Au' comes from 'aurum', the Latin word for gold."
+    },
+    {
+      "prompt": "Who wrote the classic dystopian novel '1984'?",
+      "category": "Literature",
+      "difficulty": "easy",
+      "answer": "George Orwell",
+      "distractors": [
+        "Aldous Huxley",
+        "Ray Bradbury",
+        "H.G. Wells"
+      ],
+      "explanation": "George Orwell published '1984' in 1949, introducing terms like 'Big Brother' and 'Thoughtcrime'."
+    },
+    {
+      "prompt": "Which Italian city is the traditional birthplace of modern pizza?",
+      "category": "Food & Drink",
+      "difficulty": "easy",
+      "answer": "Naples",
+      "distractors": [
+        "Rome",
+        "Florence",
+        "Bologna"
+      ],
+      "explanation": "Neapolitan pizza evolved in Naples in the 18th and 19th centuries and is recognized by UNESCO."
+    },
+    {
+      "prompt": "How many regulation players are on a soccer field per team?",
+      "category": "Sports",
+      "difficulty": "easy",
+      "answer": "11",
+      "distractors": [
+        "9",
+        "10",
+        "12"
+      ],
+      "explanation": "Each soccer team fields 11 players at a time, consisting of 10 outfield players and 1 goalkeeper."
+    },
+    {
+      "prompt": "Which river flows through the city of Cairo?",
+      "category": "Geography",
+      "difficulty": "easy",
+      "answer": "Nile",
+      "distractors": [
+        "Tigris",
+        "Euphrates",
+        "Zambezi"
+      ],
+      "explanation": "Cairo sits near the Nile Delta, where the Nile River fans out toward the Mediterranean Sea."
+    },
+    {
+      "prompt": "Which Studio Ghibli film won the Academy Award for Best Animated Feature in 2003?",
+      "category": "Pop Culture",
+      "difficulty": "medium",
+      "answer": "Spirited Away",
+      "distractors": [
+        "Princess Mononoke",
+        "Howl's Moving Castle",
+        "My Neighbor Totoro"
+      ],
+      "explanation": "Hayao Miyazaki's 'Spirited Away' won Best Animated Feature at the 75th Academy Awards."
+    },
+    {
+      "prompt": "What is the hardest naturally occurring mineral on Earth?",
+      "category": "Science",
+      "difficulty": "easy",
+      "answer": "Diamond",
+      "distractors": [
+        "Quartz",
+        "Corundum",
+        "Topaz"
+      ],
+      "explanation": "Diamond scores a 10 out of 10 on the Mohs scale of mineral hardness."
+    },
+    {
+      "prompt": "Which ancient wonder was located in the city of Alexandria, Egypt?",
+      "category": "History",
+      "difficulty": "medium",
+      "answer": "The Great Lighthouse",
+      "distractors": [
+        "The Hanging Gardens",
+        "The Colossus",
+        "The Temple of Artemis"
+      ],
+      "explanation": "The Lighthouse of Alexandria guided sailors into the harbor for centuries after its construction around 280 BCE."
+    },
+    {
+      "prompt": "Which spice is derived from the dried stigmas of the Crocus sativus flower?",
+      "category": "Food & Drink",
+      "difficulty": "medium",
+      "answer": "Saffron",
+      "distractors": [
+        "Turmeric",
+        "Cardamom",
+        "Paprika"
+      ],
+      "explanation": "Each crocus flower produces only three tiny crimson stigmas, making saffron the world's most expensive spice by weight."
+    },
+    {
+      "prompt": "In Shakespeare's 'Hamlet', what is the name of the Danish castle where the story takes place?",
+      "category": "Literature",
+      "difficulty": "medium",
+      "answer": "Elsinore",
+      "distractors": [
+        "Camelot",
+        "Dunsinane",
+        "Verona"
+      ],
+      "explanation": "Elsinore is the English spelling of Helsingor, home to the real-life Kronborg Castle in Denmark."
+    },
+    {
+      "prompt": "Which Grand Slam tennis tournament is played on grass courts?",
+      "category": "Sports",
+      "difficulty": "easy",
+      "answer": "Wimbledon",
+      "distractors": [
+        "French Open",
+        "US Open",
+        "Australian Open"
+      ],
+      "explanation": "Wimbledon is the oldest tennis tournament in the world and the only Grand Slam still contested on grass."
+    },
+    {
+      "prompt": "What is the capital city of Australia?",
+      "category": "Geography",
+      "difficulty": "easy",
+      "answer": "Canberra",
+      "distractors": [
+        "Sydney",
+        "Melbourne",
+        "Brisbane"
+      ],
+      "explanation": "Canberra was chosen in 1908 as a compromise between rivals Sydney and Melbourne."
+    },
+    {
+      "prompt": "Which 1994 Quentin Tarantino film won the Palme d'Or at the Cannes Film Festival?",
+      "category": "Pop Culture",
+      "difficulty": "medium",
+      "answer": "Pulp Fiction",
+      "distractors": [
+        "Reservoir Dogs",
+        "Jackie Brown",
+        "Kill Bill"
+      ],
+      "explanation": "'Pulp Fiction' took home the top prize at Cannes in 1994 and reshaped independent cinema."
+    },
+    {
+      "prompt": "Who was the first woman to win a Nobel Prize?",
+      "category": "History",
+      "difficulty": "medium",
+      "answer": "Marie Curie",
+      "distractors": [
+        "Rosalind Franklin",
+        "Ada Lovelace",
+        "Jane Addams"
+      ],
+      "explanation": "Marie Curie shared the 1903 Nobel Prize in Physics and later won the 1911 Nobel Prize in Chemistry."
+    },
+    {
+      "prompt": "What type of pastry dough is traditionally used to make profiteroles and eclairs?",
+      "category": "Food & Drink",
+      "difficulty": "hard",
+      "answer": "Choux pastry",
+      "distractors": [
+        "Puff pastry",
+        "Filo dough",
+        "Shortcrust pastry"
+      ],
+      "explanation": "Choux pastry uses high moisture content to create steam in the oven, puffing up into a hollow shell."
+    },
+    {
+      "prompt": "Which mountain range separates Europe from Asia?",
+      "category": "Geography",
+      "difficulty": "medium",
+      "answer": "Ural Mountains",
+      "distractors": [
+        "Carpathian Mountains",
+        "Pyrenees",
+        "Alps"
+      ],
+      "explanation": "The Ural Mountains run roughly north-to-south through western Russia, forming a traditional boundary between continents."
+    },
+    {
+      "prompt": "Which video game character debuted in the 1981 arcade game 'Donkey Kong' under the name Jumpman?",
+      "category": "Pop Culture",
+      "difficulty": "medium",
+      "answer": "Mario",
+      "distractors": [
+        "Sonic",
+        "Link",
+        "Pac-Man"
+      ],
+      "explanation": "Nintendo's iconic plumber started as a carpenter called Jumpman before being renamed Mario."
+    },
+    {
+      "prompt": "Which country won the very first FIFA World Cup in 1930?",
+      "category": "Sports",
+      "difficulty": "hard",
+      "answer": "Uruguay",
+      "distractors": [
+        "Brazil",
+        "Argentina",
+        "Italy"
+      ],
+      "explanation": "Host nation Uruguay defeated Argentina 4-2 in Montevideo to win the inaugural 1930 World Cup."
+    }
+  ]
+}

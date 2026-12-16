@@ -103,20 +103,24 @@ func main() {
 	}
 
 	fmt.Println("========================================")
-	fmt.Println("  Party Music Trivia (LAN Server)")
+	fmt.Println("  Party Trivia (LAN Server)")
 	fmt.Println("========================================")
 	if len(order) == 0 {
-		fmt.Printf("  Playlists loaded: 0 (checked %s)\n", resolvedDir)
+		fmt.Printf("  Packs loaded: 0 (checked %s)\n", resolvedDir)
 	} else if missingPlaylists == 0 {
-		fmt.Printf("  Playlists loaded: %d (all ready)\n", len(order))
+		fmt.Printf("  Packs loaded: %d (all ready)\n", len(order))
 	} else {
-		fmt.Printf("  Playlists loaded: %d (%d ready, %d need download)\n", len(order), readyPlaylists, missingPlaylists)
+		fmt.Printf("  Packs loaded: %d (%d ready, %d need download)\n", len(order), readyPlaylists, missingPlaylists)
 	}
 	for _, id := range order {
 		pl := playlists[id]
 		r := playlist.CheckReadiness(pl)
+		unit := "tracks"
+		if pl.EffectiveKind() == playlist.KindTrivia {
+			unit = "questions"
+		}
 		if r.Missing == 0 && r.Total > 0 {
-			fmt.Printf("    - %s (%s, %d tracks)\n", pl.Title, pl.ID, r.Total)
+			fmt.Printf("    - %s (%s, %d %s)\n", pl.Title, pl.ID, r.Total, unit)
 		} else {
 			fmt.Printf("    - %s (%s, %d/%d ready)\n", pl.Title, pl.ID, r.Ready, r.Total)
 		}
@@ -202,7 +206,8 @@ func runFetchCLIWithFetcher(args []string, stdout, stderr io.Writer, customFetch
 			} else if r.Missing > 0 {
 				status = fmt.Sprintf("%d/%d ready", r.Ready, r.Total)
 			}
-			fmt.Fprintf(stdout, "  %-28s %-34s [%s]\n", pl.ID, pl.Title, status)
+			kindTag := pl.EffectiveKind()
+			fmt.Fprintf(stdout, "  %-28s %-34s %-8s [%s]\n", pl.ID, pl.Title, kindTag, status)
 		}
 		return 0
 	}
@@ -212,7 +217,10 @@ func runFetchCLIWithFetcher(args []string, stdout, stderr io.Writer, customFetch
 	if len(reqIDs) == 0 || (len(reqIDs) == 1 && reqIDs[0] == "all") {
 		targets = make([]*playlist.Playlist, 0, len(order))
 		for _, id := range order {
-			targets = append(targets, playlists[id])
+			pl := playlists[id]
+			if pl.EffectiveKind() == playlist.KindMusic {
+				targets = append(targets, pl)
+			}
 		}
 	} else {
 		seen := make(map[string]struct{}, len(reqIDs))

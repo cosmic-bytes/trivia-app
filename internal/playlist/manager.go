@@ -66,7 +66,7 @@ func (m *DownloadManager) Start(playlists []*Playlist, force bool) (DownloadStat
 	targetIDs := make([]string, 0, len(playlists))
 	totalTracks := 0
 	for _, pl := range playlists {
-		if pl == nil {
+		if pl == nil || pl.EffectiveKind() != KindMusic {
 			continue
 		}
 		cp := pl.Clone()

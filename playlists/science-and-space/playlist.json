@@ -1,0 +1,188 @@
+{
+  "id": "science-and-space",
+  "title": "Science & Space",
+  "kind": "trivia",
+  "round_seconds": 20,
+  "questions": [
+    {
+      "prompt": "Which planet in our solar system rotates on its side with an axial tilt near 98 degrees?",
+      "category": "Astronomy",
+      "difficulty": "medium",
+      "answer": "Uranus",
+      "distractors": [
+        "Neptune",
+        "Saturn",
+        "Venus"
+      ],
+      "explanation": "Scientists think a massive ancient collision knocked Uranus onto its side, giving it extreme 42-year seasons."
+    },
+    {
+      "prompt": "What is the powerhouse organelle responsible for producing most of a cell's ATP energy?",
+      "category": "Biology",
+      "difficulty": "easy",
+      "answer": "Mitochondrion",
+      "distractors": [
+        "Ribosome",
+        "Golgi apparatus",
+        "Lysosome"
+      ],
+      "explanation": "Mitochondria convert nutrients into ATP through cellular respiration and even carry their own DNA."
+    },
+    {
+      "prompt": "Which gas makes up roughly 78 percent of Earth's atmosphere?",
+      "category": "Earth Science",
+      "difficulty": "easy",
+      "answer": "Nitrogen",
+      "distractors": [
+        "Oxygen",
+        "Carbon dioxide",
+        "Argon"
+      ],
+      "explanation": "Dry air is about 78% nitrogen, 21% oxygen, and 1% argon and trace gases."
+    },
+    {
+      "prompt": "About how long does light from the Sun take to reach Earth?",
+      "category": "Physics",
+      "difficulty": "medium",
+      "answer": "8 minutes",
+      "distractors": [
+        "8 seconds",
+        "45 minutes",
+        "4 hours"
+      ],
+      "explanation": "Traveling at roughly 300,000 km per second across 150 million km, sunlight reaches Earth in about 8 minutes and 20 seconds."
+    },
+    {
+      "prompt": "What is the pH of pure neutral water at 25 degrees Celsius?",
+      "category": "Chemistry",
+      "difficulty": "easy",
+      "answer": "7",
+      "distractors": [
+        "0",
+        "5",
+        "14"
+      ],
+      "explanation": "A pH of 7 sits at the exact midpoint between acidic (below 7) and basic (above 7) solutions."
+    },
+    {
+      "prompt": "Which moon of Saturn has thick nitrogen clouds and liquid methane lakes on its surface?",
+      "category": "Astronomy",
+      "difficulty": "medium",
+      "answer": "Titan",
+      "distractors": [
+        "Europa",
+        "Io",
+        "Ganymede"
+      ],
+      "explanation": "Titan is the only moon in the solar system known to have a dense atmosphere and stable surface liquids."
+    },
+    {
+      "prompt": "Which metal is liquid at standard room temperature?",
+      "category": "Chemistry",
+      "difficulty": "easy",
+      "answer": "Mercury",
+      "distractors": [
+        "Gallium",
+        "Lead",
+        "Sodium"
+      ],
+      "explanation": "Mercury melts at minus 38.8 degrees Celsius, making it the only metallic element liquid at room temperature."
+    },
+    {
+      "prompt": "What is the largest known volcano in our solar system?",
+      "category": "Astronomy",
+      "difficulty": "medium",
+      "answer": "Olympus Mons",
+      "distractors": [
+        "Mauna Loa",
+        "Maxwell Montes",
+        "Mount Erebus"
+      ],
+      "explanation": "Located on Mars, Olympus Mons rises nearly 22 kilometers high—roughly two and a half times Everest's height above sea level."
+    },
+    {
+      "prompt": "Which subatomic particle carries a negative electric charge?",
+      "category": "Physics",
+      "difficulty": "easy",
+      "answer": "Electron",
+      "distractors": [
+        "Proton",
+        "Neutron",
+        "Positron"
+      ],
+      "explanation": "Electrons carry a negative charge equal in magnitude to the positive charge of a proton."
+    },
+    {
+      "prompt": "How many hearts does an octopus have?",
+      "category": "Biology",
+      "difficulty": "medium",
+      "answer": "3",
+      "distractors": [
+        "1",
+        "2",
+        "4"
+      ],
+      "explanation": "An octopus uses two branchial hearts to pump blood through its gills and one systemic heart for the rest of its body."
+    },
+    {
+      "prompt": "Which planet in our solar system has the hottest average surface temperature?",
+      "category": "Astronomy",
+      "difficulty": "medium",
+      "answer": "Venus",
+      "distractors": [
+        "Mercury",
+        "Mars",
+        "Jupiter"
+      ],
+      "explanation": "Even though Mercury is closer to the Sun, Venus's runaway CO2 greenhouse effect heats its surface above 460 degrees Celsius."
+    },
+    {
+      "prompt": "What boundary around a black hole marks the point of no return for light?",
+      "category": "Physics",
+      "difficulty": "easy",
+      "answer": "Event horizon",
+      "distractors": [
+        "Roche limit",
+        "Oort cloud",
+        "Lagrange point"
+      ],
+      "explanation": "Inside a black hole's event horizon, the escape velocity exceeds the speed of light."
+    },
+    {
+      "prompt": "What tectonic process occurs when one Earth plate slides beneath another into the mantle?",
+      "category": "Earth Science",
+      "difficulty": "medium",
+      "answer": "Subduction",
+      "distractors": [
+        "Convection",
+        "Erosion",
+        "Lithification"
+      ],
+      "explanation": "Subduction zones form the deepest ocean trenches on Earth and fuel explosive volcanic arcs."
+    },
+    {
+      "prompt": "Which blood type is known as the universal red-cell donor in emergencies?",
+      "category": "Biology",
+      "difficulty": "medium",
+      "answer": "O-negative",
+      "distractors": [
+        "AB-positive",
+        "A-negative",
+        "B-positive"
+      ],
+      "explanation": "O-negative red blood cells lack A, B, and Rh antigens, minimizing the risk of an immune reaction."
+    },
+    {
+      "prompt": "Which telescope launched on December 25, 2021 to observe the early universe in infrared light?",
+      "category": "Astronomy",
+      "difficulty": "easy",
+      "answer": "James Webb Space Telescope",
+      "distractors": [
+        "Hubble Space Telescope",
+        "Chandra X-ray Observatory",
+        "Kepler Space Telescope"
+      ],
+      "explanation": "The James Webb Space Telescope orbits near the Sun-Earth L2 point roughly 1.5 million kilometers from Earth."
+    }
+  ]
+}

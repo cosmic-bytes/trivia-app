@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Music Trivia — Join & Play</title>
-  <link rel="stylesheet" href="/style.css?v=10">
+  <title>Party Trivia — Join & Play</title>
+  <link rel="stylesheet" href="/style.css?v=11">
 </head>
 
 <body class="play-layout" data-role="player">
@@ -25,8 +25,8 @@
       <div class="brand" style="margin-bottom: 1rem;">
         <div class="brand-icon">&#9835;</div>
         <div>
-          <h1 style="font-size: 1.35rem;">Party Music Trivia</h1>
-          <span style="color: var(--muted); font-size: 0.9rem;">Listen to the TV &amp; tap fast!</span>
+          <h1 style="font-size: 1.35rem;">Party Trivia</h1>
+          <span style="color: var(--muted); font-size: 0.9rem;">Watch the host screen &amp; tap fast!</span>
         </div>
       </div>
 
@@ -55,7 +55,9 @@
   <!-- ACTIVE QUESTION -->
   <section id="view-play-playing" class="play-playing-wrap hidden">
     <div class="card play-question-card">
+      <div id="play-category" class="play-category hidden"></div>
       <div id="play-prompt" class="play-prompt">Name the Song Title</div>
+      <img id="play-question-image" class="play-question-image hidden" src="" alt="Question Image">
       <div class="timer-track play-timer-track">
         <div id="play-timer-fill" class="timer-fill"></div>
       </div>
@@ -73,6 +75,7 @@
       <img id="play-reveal-art" class="play-reveal-art" src="" alt="Album Cover">
       <h2 id="play-reveal-title" style="font-size: 1.25rem; font-weight: 800;">Track</h2>
       <p id="play-reveal-artist" style="color: #c4b5fd; font-weight: 600; margin-bottom: 0.25rem;">Artist</p>
+      <p id="play-reveal-explanation" class="play-reveal-explanation hidden"></p>
       <p id="play-reveal-rank" style="color: var(--muted); font-size: 0.95rem; margin-top: 0.8rem;"></p>
       <div id="play-reveal-notes" class="card-notes-banner hidden"></div>
     </div>
@@ -89,7 +92,7 @@
       </div>
 
       <div id="card-roll-stage" class="card card-roll-stage hidden">
-        <div class="prompt-kicker" style="text-align: center;">Bottom 50% Bonus</div>
+        <div id="card-roll-kicker" class="prompt-kicker" style="text-align: center;">Bottom 50% Bonus</div>
         <h2 class="section-title" style="text-align: center; margin-bottom: 0.65rem;">Rolling Power Card...</h2>
         <div id="card-roll-viewport" class="roll-reel-viewport"></div>
         <div id="card-roll-result" class="card-roll-result hidden">
@@ -133,7 +136,7 @@
 
         <div class="card-ready-footer">
           <button id="btn-card-ready" class="btn-primary" type="button" style="width: 100%;">Ready for Next
-            Song</button>
+            Round</button>
           <div id="card-waiting-status" class="feedback-banner hidden">Ready! Waiting for other players...</div>
         </div>
       </div>
@@ -153,7 +156,7 @@
   </section>
 
   <script src="/cards.js?v=12"></script>
-  <script src="/app.js?v=12"></script>
+  <script src="/app.js?v=17"></script>
 </body>
 
 </html>

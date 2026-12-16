@@ -58,7 +58,7 @@
       ws.addEventListener("error", () => {
         try {
           ws.close();
-        } catch (_) {}
+        } catch (_) { }
       });
     }
 
@@ -93,14 +93,15 @@
       }
     }
 
-    function start(remainingMs) {
+    function start(remainingMs, durationMs) {
       stop();
+      const totalMs = Math.max(1, durationMs || ROUND_DURATION_MS);
       const clamped = Math.max(0, remainingMs || 0);
       deadlinePerf = performance.now() + clamped;
 
       function tick() {
         const leftMs = Math.max(0, deadlinePerf - performance.now());
-        const pct = Math.max(0, Math.min(1, leftMs / ROUND_DURATION_MS));
+        const pct = Math.max(0, Math.min(1, leftMs / totalMs));
         if (fillEl) {
           fillEl.style.transform = `scaleX(${pct})`;
         }
@@ -116,10 +117,11 @@
       tick();
     }
 
-    function hold(remainingMs) {
+    function hold(remainingMs, durationMs) {
       stop();
+      const totalMs = Math.max(1, durationMs || ROUND_DURATION_MS);
       const clamped = Math.max(0, remainingMs || 0);
-      const pct = Math.max(0, Math.min(1, clamped / ROUND_DURATION_MS));
+      const pct = Math.max(0, Math.min(1, clamped / totalMs));
       if (fillEl) {
         fillEl.style.transform = `scaleX(${pct})`;
       }
@@ -420,6 +422,7 @@
     const btnEndGame = document.getElementById("btn-end-game");
 
     const playlistSelect = document.getElementById("playlist-select");
+    const itemCountLabel = document.getElementById("item-count-label");
     const songCountSelect = document.getElementById("song-count-select");
     const playlistMediaBox = document.getElementById("playlist-media-box");
     const playlistMediaStatus = document.getElementById("playlist-media-status");
@@ -441,8 +444,13 @@
     const btnHostPinSubmit = document.getElementById("btn-host-pin-submit");
     const hostPinError = document.getElementById("host-pin-error");
     const gameModeGroup = document.getElementById("game-mode-group");
+    const cardRollModeField = document.getElementById("card-roll-mode-field");
+    const cardRollModeGroup = document.getElementById("card-roll-mode-group");
+    const cardRollModeHint = document.getElementById("card-roll-mode-hint");
+    const questionModeField = document.getElementById("question-mode-field");
     const modeGroup = document.getElementById("mode-group");
     const shuffleCheckbox = document.getElementById("shuffle-tracks");
+    const shuffleLabel = document.getElementById("shuffle-label");
     const btnStartGame = document.getElementById("btn-start-game");
     const joinUrlDisplay = document.getElementById("join-url-display");
     const lobbyPlayerCount = document.getElementById("lobby-player-count");
@@ -453,6 +461,9 @@
 
     const playingKicker = document.getElementById("playing-kicker");
     const playingPrompt = document.getElementById("playing-prompt");
+    const playingEqBadge = document.getElementById("playing-eq-badge");
+    const playingImageWrap = document.getElementById("playing-image-wrap");
+    const playingImage = document.getElementById("playing-image");
     const audioStatusLabel = document.getElementById("audio-status-label");
     const hostChoicesGrid = document.getElementById("host-choices-grid");
     const answeredProgress = document.getElementById("answered-progress");
@@ -464,6 +475,7 @@
     const revealTitle = document.getElementById("reveal-title");
     const revealArtist = document.getElementById("reveal-artist");
     const revealYear = document.getElementById("reveal-year");
+    const revealExplanation = document.getElementById("reveal-explanation");
     const revealFastest = document.getElementById("reveal-fastest");
     const revealChoices = document.getElementById("reveal-choices");
     const revealLeaderboard = document.getElementById("reveal-leaderboard");
@@ -492,7 +504,7 @@
     if (navigator.audioSession && "type" in navigator.audioSession) {
       try {
         navigator.audioSession.type = "playback";
-      } catch (_) {}
+      } catch (_) { }
     }
     let audioCtx = null;
     let gainNode = null;
@@ -501,6 +513,8 @@
     let selectedMode = "mix";
     let cardsEnabled = false;
     let pendingCardsEnabled = null;
+    let cardRollMode = "bottom_50";
+    let pendingCardRollMode = null;
     let isMuted = false;
     let lastAudioRoundSeq = -1;
     let lastNotifiedAudioRoundSeq = -1;
@@ -515,6 +529,8 @@
     const decodingAudioInFlight = new Map();
     let lastPreloadedArtUrl = "";
     let preloadArtImg = null;
+    let lastPreloadedQuestionUrl = "";
+    let preloadQuestionImg = null;
     const SILENT_WAV_DATA_URI =
       "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
     let playlistsLoaded = false;
@@ -602,43 +618,64 @@
 
     joinUrlDisplay.textContent = `${window.location.origin}/play`;
 
-    function populateSongCountOptions(trackCount) {
+    function syncLobbyPackUI() {
+      const pl = playlistMap[playlistSelect.value] || null;
+      const isTrivia = Boolean(pl && pl.kind === "trivia");
+      if (questionModeField) {
+        questionModeField.classList.toggle("hidden", isTrivia);
+      }
+      if (itemCountLabel) {
+        itemCountLabel.textContent = isTrivia ? "Number of Questions" : "Number of Songs";
+      }
+      if (shuffleLabel) {
+        shuffleLabel.textContent = isTrivia ? "Shuffle question order" : "Shuffle track order";
+      }
+    }
+
+    function populateSongCountOptions(itemCount, isTrivia) {
       const prevVal = parseInt(songCountSelect.value, 10);
+      const unitPlural = isTrivia ? "questions" : "songs";
       songCountSelect.innerHTML = "";
-      if (!trackCount || trackCount <= 0) {
+      if (!itemCount || itemCount <= 0) {
         const opt = document.createElement("option");
         opt.value = "0";
-        opt.textContent = "0 songs";
+        opt.textContent = `0 ${unitPlural}`;
         songCountSelect.appendChild(opt);
         return;
       }
       const counts = [];
-      for (let n = 5; n < trackCount; n += 5) {
+      for (let n = 5; n < itemCount; n += 5) {
         counts.push(n);
       }
       counts.forEach((n) => {
         const opt = document.createElement("option");
         opt.value = String(n);
-        opt.textContent = `${n} songs`;
+        opt.textContent = `${n} ${unitPlural}`;
         songCountSelect.appendChild(opt);
       });
       const allOpt = document.createElement("option");
-      allOpt.value = String(trackCount);
-      allOpt.textContent = `All (${trackCount} songs)`;
+      allOpt.value = String(itemCount);
+      allOpt.textContent = `All (${itemCount} ${unitPlural})`;
       songCountSelect.appendChild(allOpt);
 
-      if (prevVal && (counts.includes(prevVal) || prevVal === trackCount)) {
+      if (prevVal && (counts.includes(prevVal) || prevVal === itemCount)) {
         songCountSelect.value = String(prevVal);
-      } else if (trackCount >= 10) {
+      } else if (itemCount >= 10) {
         songCountSelect.value = "10";
       } else {
-        songCountSelect.value = String(trackCount);
+        songCountSelect.value = String(itemCount);
       }
     }
 
     function formatPlaylistOptionLabel(pl) {
       const total = pl.track_count || 0;
       const ready = typeof pl.ready_tracks === "number" ? pl.ready_tracks : total;
+      if (pl.kind === "trivia") {
+        if (pl.ready || (total > 0 && ready >= total)) {
+          return `${pl.title} (${total} questions)`;
+        }
+        return `${pl.title} (${ready}/${total} ready)`;
+      }
       if (pl.ready || (total > 0 && ready >= total)) {
         return `${pl.title} (${total} tracks)`;
       }
@@ -654,7 +691,7 @@
       if (!pl || !pl.track_count) {
         btnStartGame.disabled = true;
         if (lobbyHint) {
-          lobbyHint.textContent = "Add a playlist under ./playlists/ to get started.";
+          lobbyHint.textContent = "Add a pack or playlist under ./playlists/ to get started.";
         }
         return;
       }
@@ -662,7 +699,10 @@
       if (ready <= 0) {
         btnStartGame.disabled = true;
         if (lobbyHint) {
-          lobbyHint.textContent = "Download audio & artwork for this playlist while online before starting.";
+          lobbyHint.textContent =
+            pl.kind === "trivia"
+              ? "Ensure local media files for this trivia pack are present before starting."
+              : "Download audio & artwork for this playlist while online before starting.";
         }
         return;
       }
@@ -673,17 +713,21 @@
     }
 
     function renderPlaylistMediaBox() {
+      syncLobbyPackUI();
       if (!playlistMediaBox) return;
 
       const selectedID = playlistSelect.value;
       const selectedPL = playlistMap[selectedID] || null;
+      const isTrivia = Boolean(selectedPL && selectedPL.kind === "trivia");
       const allPlaylists = Object.values(playlistMap);
-      const missingPlaylists = allPlaylists.filter((pl) => (pl.missing_tracks || 0) > 0);
+      const missingPlaylists = allPlaylists.filter(
+        (pl) => pl.needs_download !== false && pl.kind !== "trivia" && (pl.missing_tracks || 0) > 0
+      );
       const isDownloading = Boolean(downloadState && downloadState.active);
 
       playlistMediaBox.classList.remove("needs-download", "ready");
 
-      if (!selectedPL && !isDownloading && !downloadFeedbackMsg) {
+      if ((!selectedPL || (isTrivia && (selectedPL.missing_tracks || 0) === 0)) && !isDownloading && !downloadFeedbackMsg) {
         playlistMediaBox.classList.add("hidden");
         updateStartButtonReadiness();
         return;
@@ -697,7 +741,15 @@
 
       if (selectedPL) {
         playlistMediaBadge.textContent = `${ready} / ${total} ready`;
-        if (missing > 0) {
+        if (isTrivia) {
+          if (missing > 0) {
+            playlistMediaBox.classList.add("needs-download");
+            playlistMediaStatus.textContent = `Missing ${missing} of ${total} question media file(s)`;
+          } else {
+            playlistMediaBox.classList.add("ready");
+            playlistMediaStatus.textContent = `Ready for offline play (${total} questions)`;
+          }
+        } else if (missing > 0) {
           playlistMediaBox.classList.add("needs-download");
           playlistMediaStatus.textContent =
             ready === 0
@@ -734,12 +786,12 @@
           btnDownloadPlaylist.classList.add("hidden");
           btnDownloadAll.classList.add("hidden");
         } else {
-          if (selectedPL && missing > 0) {
+          if (selectedPL && !isTrivia && missing > 0) {
             btnDownloadPlaylist.classList.remove("hidden");
             btnDownloadPlaylist.disabled = false;
             btnDownloadPlaylist.textContent =
               ready === 0 ? "Download Playlist" : `Download Missing (${missing})`;
-          } else if (selectedPL) {
+          } else if (selectedPL && !isTrivia) {
             btnDownloadPlaylist.classList.remove("hidden");
             btnDownloadPlaylist.disabled = false;
             btnDownloadPlaylist.textContent = "Re-download";
@@ -747,7 +799,7 @@
             btnDownloadPlaylist.classList.add("hidden");
           }
 
-          if (missingPlaylists.length > 1 || (missing === 0 && missingPlaylists.length > 0)) {
+          if (missingPlaylists.length > 1 || (!isTrivia && missing === 0 && missingPlaylists.length > 0)) {
             btnDownloadAll.classList.remove("hidden");
             btnDownloadAll.disabled = false;
             btnDownloadAll.textContent = `Download All (${missingPlaylists.length} playlists)`;
@@ -759,7 +811,7 @@
 
       const effectiveFeedback =
         downloadFeedbackMsg ||
-        (!downloadsEnabled && missing > 0
+        (!downloadsEnabled && !isTrivia && missing > 0
           ? 'HTTP downloads disabled (-no-downloads). Run "./music-trivia fetch" on the host.'
           : "");
       const effectiveIsError = downloadFeedbackMsg ? downloadFeedbackIsError : false;
@@ -913,19 +965,45 @@
         if (!Array.isArray(list) || list.length === 0) {
           const opt = document.createElement("option");
           opt.value = "";
-          opt.textContent = "No playlists found in ./playlists/";
+          opt.textContent = "No packs found in ./playlists/";
           playlistSelect.appendChild(opt);
           btnStartGame.disabled = true;
-          populateSongCountOptions(0);
+          populateSongCountOptions(0, false);
         } else {
+          const triviaList = [];
+          const musicList = [];
           list.forEach((pl) => {
             playlistMap[pl.id] = pl;
             playlistTrackCounts[pl.id] = pl.track_count || 0;
-            const opt = document.createElement("option");
-            opt.value = pl.id;
-            opt.textContent = formatPlaylistOptionLabel(pl);
-            playlistSelect.appendChild(opt);
+            if (pl.kind === "trivia") {
+              triviaList.push(pl);
+            } else {
+              musicList.push(pl);
+            }
           });
+          const appendGroup = (label, items) => {
+            if (!items.length) return;
+            const grp = document.createElement("optgroup");
+            grp.label = label;
+            items.forEach((pl) => {
+              const opt = document.createElement("option");
+              opt.value = pl.id;
+              opt.textContent = formatPlaylistOptionLabel(pl);
+              grp.appendChild(opt);
+            });
+            playlistSelect.appendChild(grp);
+          };
+          if (triviaList.length > 0 && musicList.length > 0) {
+            appendGroup("Trivia Packs", triviaList);
+            appendGroup("Music Playlists", musicList);
+          } else {
+            list.forEach((pl) => {
+              const opt = document.createElement("option");
+              opt.value = pl.id;
+              opt.textContent = formatPlaylistOptionLabel(pl);
+              playlistSelect.appendChild(opt);
+            });
+          }
           playlistsLoaded = true;
           const targetPlaylistID =
             pendingPlaylistID ||
@@ -935,7 +1013,8 @@
           if (targetPlaylistID && Object.prototype.hasOwnProperty.call(playlistTrackCounts, targetPlaylistID)) {
             playlistSelect.value = targetPlaylistID;
           }
-          populateSongCountOptions(playlistTrackCounts[playlistSelect.value] || 0);
+          const selPL = playlistMap[playlistSelect.value] || null;
+          populateSongCountOptions(playlistTrackCounts[playlistSelect.value] || 0, Boolean(selPL && selPL.kind === "trivia"));
         }
         playlistsLoaded = true;
         renderPlaylistMediaBox();
@@ -1014,6 +1093,24 @@
       gameModeGroup.querySelectorAll(".mode-btn").forEach((b) => {
         b.classList.toggle("active", (b.dataset.cards === "true") === Boolean(enabled));
       });
+      if (cardRollModeField) {
+        cardRollModeField.classList.toggle("hidden", !enabled);
+      }
+    }
+
+    function syncCardRollModeButtons(mode) {
+      const normalized = mode === "everyone" ? "everyone" : "bottom_50";
+      if (cardRollModeGroup) {
+        cardRollModeGroup.querySelectorAll(".mode-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.cardRoll === normalized);
+        });
+      }
+      if (cardRollModeHint) {
+        cardRollModeHint.textContent =
+          normalized === "everyone"
+            ? "Every player rolls a random power card after each round."
+            : "Bottom half of each round rolls a random power card.";
+      }
     }
 
     if (gameModeGroup) {
@@ -1023,7 +1120,18 @@
         cardsEnabled = btn.dataset.cards === "true";
         pendingCardsEnabled = cardsEnabled;
         syncGameModeButtons(cardsEnabled);
-        sendHost({ type: "SET_CARDS_MODE", cards_enabled: cardsEnabled });
+        sendHost({ type: "SET_CARDS_MODE", cards_enabled: cardsEnabled, card_roll_mode: cardRollMode });
+      });
+    }
+
+    if (cardRollModeGroup) {
+      cardRollModeGroup.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-card-roll]");
+        if (!btn) return;
+        cardRollMode = btn.dataset.cardRoll === "everyone" ? "everyone" : "bottom_50";
+        pendingCardRollMode = cardRollMode;
+        syncCardRollModeButtons(cardRollMode);
+        sendHost({ type: "SET_CARDS_MODE", cards_enabled: cardsEnabled, card_roll_mode: cardRollMode });
       });
     }
 
@@ -1092,10 +1200,10 @@
         try {
           activeBufferSource.onended = null;
           activeBufferSource.stop(0);
-        } catch (_) {}
+        } catch (_) { }
         try {
           activeBufferSource.disconnect();
-        } catch (_) {}
+        } catch (_) { }
         activeBufferSource = null;
       }
     }
@@ -1121,7 +1229,7 @@
         if (!keep.has(url)) {
           try {
             if (entry.controller) entry.controller.abort();
-          } catch (_) {}
+          } catch (_) { }
           decodingAudioInFlight.delete(url);
         }
       }
@@ -1191,7 +1299,7 @@
       return promise;
     }
 
-    function preloadNextMedia(nextAudioUrl, nextArtUrl) {
+    function preloadNextMedia(nextAudioUrl, nextArtUrl, nextImageUrl) {
       if (nextAudioUrl && nextAudioUrl !== currentAudioOriginalUrl) {
         pruneDecodedAudio([currentAudioOriginalUrl, nextAudioUrl]);
         if (AudioCtxClass) {
@@ -1226,6 +1334,11 @@
         preloadArtImg = new Image();
         preloadArtImg.src = nextArtUrl;
       }
+      if (nextImageUrl && nextImageUrl !== lastPreloadedQuestionUrl) {
+        lastPreloadedQuestionUrl = nextImageUrl;
+        preloadQuestionImg = new Image();
+        preloadQuestionImg.src = nextImageUrl;
+      }
     }
 
     function unlockAudioGesture() {
@@ -1233,7 +1346,7 @@
       const ctx = ensureAudioContext();
       if (ctx) {
         if (ctx.state === "suspended") {
-          ctx.resume().catch(() => {});
+          ctx.resume().catch(() => { });
         }
         try {
           const silentBuf = ctx.createBuffer(1, 1, 22050);
@@ -1241,7 +1354,7 @@
           silentSrc.buffer = silentBuf;
           silentSrc.connect(ctx.destination);
           silentSrc.start(0);
-        } catch (_) {}
+        } catch (_) { }
       }
       // Prime <audio> unmuted with a silent WAV inside user click so iOS unlocks unmuted playback across rounds.
       if (!fallbackAudioUnlocked && !fallbackAudioEl.dataset.realUrl) {
@@ -1281,6 +1394,8 @@
       btnAudioUnlock.classList.add("hidden");
       lastPreloadedArtUrl = "";
       preloadArtImg = null;
+      lastPreloadedQuestionUrl = "";
+      preloadQuestionImg = null;
     }
 
     function scheduleFallbackRetry(originalUrl, roundSeq, token, attempt) {
@@ -1400,7 +1515,7 @@
         if (ctx.state === "suspended") {
           await ctx.resume();
         }
-      } catch (_) {}
+      } catch (_) { }
 
       if (token !== audioLoadToken) {
         return;
@@ -1410,7 +1525,7 @@
         // Autoplay policy blocked resume without a user gesture; warm decode cache and show Play button.
         btnAudioUnlock.classList.remove("hidden");
         audioStatusLabel.textContent = "Click 'Play Audio'";
-        fetchAndDecodeAudio(audioUrl).catch(() => {});
+        fetchAndDecodeAudio(audioUrl).catch(() => { });
         return;
       }
 
@@ -1467,8 +1582,8 @@
             ? p.round_points > 0
               ? `<span class="lb-delta pos">+${p.round_points}</span>`
               : p.round_points < 0
-              ? `<span class="lb-delta neg">${p.round_points}</span>`
-              : `<span class="lb-delta zero">+0</span>`
+                ? `<span class="lb-delta neg">${p.round_points}</span>`
+                : `<span class="lb-delta zero">+0</span>`
             : "";
           const cardIconsHTML =
             showCardBreak && Array.isArray(p.incoming_effect_icons) && p.incoming_effect_icons.length > 0
@@ -1479,8 +1594,8 @@
               ? p.card_break_ready
                 ? `<span class="lb-card-status ready">Ready</span>`
                 : p.has_pending_roll
-                ? `<span class="lb-card-status rolling">Rolling</span>`
-                : `<span class="lb-card-status picking">Picking</span>`
+                  ? `<span class="lb-card-status rolling">Rolling</span>`
+                  : `<span class="lb-card-status picking">Picking</span>`
               : "";
           return `
             <div class="lb-row ${rankClass}">
@@ -1545,6 +1660,15 @@
           syncGameModeButtons(cardsEnabled);
         }
       }
+      if (state.card_roll_mode) {
+        if (phase !== "LOBBY" || (pendingCardRollMode !== null && state.card_roll_mode === pendingCardRollMode)) {
+          pendingCardRollMode = null;
+        }
+        if (pendingCardRollMode === null) {
+          cardRollMode = state.card_roll_mode;
+          syncCardRollModeButtons(cardRollMode);
+        }
+      }
       if (state.playlist_id) {
         lastServerPlaylistID = state.playlist_id;
       }
@@ -1578,7 +1702,8 @@
         ) {
           if (playlistSelect.value !== state.playlist_id) {
             playlistSelect.value = state.playlist_id;
-            populateSongCountOptions(playlistTrackCounts[playlistSelect.value] || 0);
+            const selPL = playlistMap[playlistSelect.value] || null;
+            populateSongCountOptions(playlistTrackCounts[playlistSelect.value] || 0, Boolean(selPL && selPL.kind === "trivia"));
             renderPlaylistMediaBox();
           }
         }
@@ -1599,19 +1724,43 @@
         }
       } else if (phase === "PLAYING") {
         const rd = state.round_data || {};
+        const roundDurationMs = state.round_duration_ms || ROUND_DURATION_MS;
+        const hasAudio = Boolean(rd.audio_url);
         hostSubline.textContent = `${state.playlist_title || "Playing"} — Round ${state.round} / ${state.total_rounds}`;
-        playingKicker.textContent = `Round ${state.round} of ${state.total_rounds}`;
-        playingPrompt.textContent = rd.prompt || "Guess the Track";
+        playingKicker.textContent = rd.category
+          ? `Round ${state.round} of ${state.total_rounds} · ${rd.category}`
+          : `Round ${state.round} of ${state.total_rounds}`;
+        playingPrompt.textContent = rd.prompt || "Answer the Question";
+        playingPrompt.classList.toggle("is-trivia-prompt", rd.kind === "trivia");
+        if (playingEqBadge) {
+          playingEqBadge.classList.toggle("hidden", !hasAudio);
+        }
 
         if (state.round_seq !== lastAudioRoundSeq) {
           lastAudioRoundSeq = state.round_seq;
-          startHostAudio(rd.audio_url, state.round_seq);
+          if (hasAudio) {
+            startHostAudio(rd.audio_url, state.round_seq);
+          } else {
+            stopHostAudio();
+          }
         }
-        preloadNextMedia(rd.next_audio_url, rd.next_art_url);
+        if (playingImageWrap && playingImage) {
+          if (rd.image_url && !state.audio_pending) {
+            if (playingImage.dataset.imgUrl !== rd.image_url) {
+              playingImage.dataset.imgUrl = rd.image_url;
+              playingImage.src = rd.image_url;
+            }
+            playingImageWrap.classList.remove("hidden");
+          } else {
+            playingImage.dataset.imgUrl = "";
+            playingImageWrap.classList.add("hidden");
+          }
+        }
+        preloadNextMedia(rd.next_audio_url, rd.next_art_url, rd.next_image_url);
         if (state.audio_pending) {
-          hostTimer.hold(state.remaining_ms);
+          hostTimer.hold(state.remaining_ms, roundDurationMs);
         } else {
-          hostTimer.start(state.remaining_ms);
+          hostTimer.start(state.remaining_ms, roundDurationMs);
         }
 
         const choices = rd.choices || [];
@@ -1647,7 +1796,14 @@
         revealRoundLabel.textContent = `Round ${state.round} of ${state.total_rounds}`;
         revealTitle.textContent = rd.title || "";
         revealArtist.textContent = rd.artist || "";
-        revealYear.textContent = rd.year ? String(rd.year) : "";
+        revealArtist.classList.toggle("hidden", !rd.artist);
+        const badgeText = rd.year ? String(rd.year) : rd.badge || "";
+        revealYear.textContent = badgeText;
+        revealYear.classList.toggle("hidden", !badgeText);
+        if (revealExplanation) {
+          revealExplanation.textContent = rd.explanation || "";
+          revealExplanation.classList.toggle("hidden", !rd.explanation);
+        }
         if (rd.art_url) {
           if (revealArt.dataset.artUrl !== rd.art_url) {
             revealArt.dataset.artUrl = rd.art_url;
@@ -1659,7 +1815,7 @@
           revealArt.dataset.artUrl = "";
           revealArt.classList.add("hidden");
         }
-        preloadNextMedia(rd.next_audio_url, rd.next_art_url);
+        preloadNextMedia(rd.next_audio_url, rd.next_art_url, rd.next_image_url);
 
         if (rd.fastest) {
           revealFastest.textContent = `Fastest Answer: ${rd.fastest.Name || rd.fastest.name} (${rd.fastest.elapsed_sec.toFixed(2)}s, +${rd.fastest.points} pts)`;
@@ -1715,13 +1871,13 @@
         const top3 = players.slice(0, 3);
         finalPodium.innerHTML = top3.length
           ? top3
-              .map((p, i) => `
+            .map((p, i) => `
                 <div class="podium-card place-${i + 1}">
                   <div class="podium-medal">${medals[i]}</div>
                   <div class="podium-name">${escapeHTML(p.name)}</div>
                   <div class="podium-pts">${p.score} pts</div>
                 </div>`)
-              .join("")
+            .join("")
           : `<p style="color: var(--muted);">No players scored.</p>`;
 
         renderLeaderboard(finalLeaderboard, players, false, false);
@@ -1740,22 +1896,26 @@
           if (pendingPlaylistID) {
             sendHost({ type: "SET_PLAYLIST", playlist_id: pendingPlaylistID });
           }
-          if (pendingCardsEnabled !== null) {
-            sendHost({ type: "SET_CARDS_MODE", cards_enabled: pendingCardsEnabled });
-          }
-        },
-        (msg) => {
-          if (msg.type === "STATE") {
-            renderHostState(msg);
-          } else if (msg.type === "ERROR") {
-            alert(msg.message || "Action failed");
-          }
-        },
-        (connected) => {
-          hostConnPill.textContent = connected ? "Connected" : "Reconnecting...";
-          hostConnPill.classList.toggle("live", connected);
-          hostConnPill.classList.toggle("offline", !connected);
-        }
+            if (pendingCardsEnabled !== null || pendingCardRollMode !== null) {
+              sendHost({
+                type: "SET_CARDS_MODE",
+                cards_enabled: cardsEnabled,
+                card_roll_mode: cardRollMode,
+              });
+            }
+          },
+          (msg) => {
+            if (msg.type === "STATE") {
+              renderHostState(msg);
+            } else if (msg.type === "ERROR") {
+              alert(msg.message || "Action failed");
+            }
+          },
+            (connected) => {
+              hostConnPill.textContent = connected ? "Connected" : "Reconnecting...";
+              hostConnPill.classList.toggle("live", connected);
+              hostConnPill.classList.toggle("offline", !connected);
+            }
       );
     }
 
@@ -1774,6 +1934,7 @@
         shuffle: shuffleCheckbox.checked,
         song_count: parseInt(songCountSelect.value, 10) || 0,
         cards_enabled: cardsEnabled,
+        card_roll_mode: cardRollMode,
         audio_sync: true,
       });
     });
@@ -1809,7 +1970,8 @@
       const nextPlaylistID = playlistSelect.value;
       downloadFeedbackMsg = "";
       downloadFeedbackIsError = false;
-      populateSongCountOptions(playlistTrackCounts[nextPlaylistID] || 0);
+      const selPL = playlistMap[nextPlaylistID] || null;
+      populateSongCountOptions(playlistTrackCounts[nextPlaylistID] || 0, Boolean(selPL && selPL.kind === "trivia"));
       renderPlaylistMediaBox();
       if (nextPlaylistID) {
         pendingPlaylistID = nextPlaylistID;
@@ -1887,7 +2049,9 @@
   const waitingMsg = document.getElementById("waiting-msg");
   const btnChangeName = document.getElementById("btn-change-name");
 
+  const playCategory = document.getElementById("play-category");
   const playPrompt = document.getElementById("play-prompt");
+  const playQuestionImage = document.getElementById("play-question-image");
   const playActiveEffects = document.getElementById("play-active-effects");
   const playLockoutBanner = document.getElementById("play-lockout-banner");
   const playChoices = document.getElementById("play-choices");
@@ -1898,6 +2062,7 @@
   const playRevealArt = document.getElementById("play-reveal-art");
   const playRevealTitle = document.getElementById("play-reveal-title");
   const playRevealArtist = document.getElementById("play-reveal-artist");
+  const playRevealExplanation = document.getElementById("play-reveal-explanation");
   const playRevealRank = document.getElementById("play-reveal-rank");
   const playRevealNotes = document.getElementById("play-reveal-notes");
 
@@ -1907,6 +2072,7 @@
   const cardBreakSong = document.getElementById("card-break-song");
   const cardBreakNotes = document.getElementById("card-break-notes");
   const cardRollStage = document.getElementById("card-roll-stage");
+  const cardRollKicker = document.getElementById("card-roll-kicker");
   const cardRollViewport = document.getElementById("card-roll-viewport");
   const cardRollResult = document.getElementById("card-roll-result");
   const cardRollShowcase = document.getElementById("card-roll-showcase");
@@ -2055,7 +2221,10 @@
     }
 
     if (hand.length === 0) {
-      cardHandList.innerHTML = `<p class="card-empty-hint">No cards in deck yet. Bottom 50% each round roll a card!</p>`;
+      cardHandList.innerHTML =
+        state.card_roll_mode === "everyone"
+          ? `<p class="card-empty-hint">No cards in deck yet. Everyone rolls a card after each round!</p>`
+          : `<p class="card-empty-hint">No cards in deck yet. Bottom 50% each round roll a card!</p>`;
     } else {
       const canSelect = !me.card_played_this_break && !me.card_break_ready;
       cardHandList.innerHTML = hand
@@ -2338,7 +2507,30 @@
       showOnlyPlayerView(viewPlayPlaying);
 
       const rd = state.round_data || {};
+      const roundDurationMs = state.round_duration_ms || ROUND_DURATION_MS;
+      if (playCategory) {
+        if (rd.category && !state.audio_pending) {
+          playCategory.textContent = rd.category;
+          playCategory.classList.remove("hidden");
+        } else {
+          playCategory.textContent = "";
+          playCategory.classList.add("hidden");
+        }
+      }
       playPrompt.textContent = rd.prompt || "Listen & Tap!";
+      playPrompt.classList.toggle("is-trivia-prompt", rd.kind === "trivia");
+      if (playQuestionImage) {
+        if (rd.image_url && !state.audio_pending) {
+          if (playQuestionImage.dataset.imgUrl !== rd.image_url) {
+            playQuestionImage.dataset.imgUrl = rd.image_url;
+            playQuestionImage.src = rd.image_url;
+          }
+          playQuestionImage.classList.remove("hidden");
+        } else {
+          playQuestionImage.dataset.imgUrl = "";
+          playQuestionImage.classList.add("hidden");
+        }
+      }
 
       const badgesHTML = Cards.renderActiveEffectBadges(me.active_effects);
       if (badgesHTML) {
@@ -2350,7 +2542,7 @@
       }
 
       if (state.audio_pending) {
-        playTimer.hold(state.remaining_ms);
+        playTimer.hold(state.remaining_ms, roundDurationMs);
         buttonShuffler.stop();
         isButtonShuffleActive = false;
         clearLockout();
@@ -2363,7 +2555,7 @@
         return;
       }
 
-      playTimer.start(state.remaining_ms);
+      playTimer.start(state.remaining_ms, roundDurationMs);
 
       if (state.round_seq !== renderedRoundSeq) {
         renderedRoundSeq = state.round_seq;
@@ -2405,7 +2597,7 @@
           .join("");
 
         if (!me.answered && eff.lockout) {
-          const elapsedMs = Math.max(0, ROUND_DURATION_MS - (state.remaining_ms || 0));
+          const elapsedMs = Math.max(0, roundDurationMs - (state.remaining_ms || 0));
           const lockoutLeftMs = Math.max(0, (eff.lockout_ms || 4000) - elapsedMs);
           if (lockoutLeftMs > 0) {
             startLockout(lockoutLeftMs + 80, state.round_seq);
@@ -2451,13 +2643,20 @@
           me.round_multiplier && me.round_multiplier !== 1 ? ` (${me.round_multiplier}×)` : "";
         formatRevealRoundBadge(cardBreakBadge, me, multSuffix, false);
 
-        cardBreakSong.textContent = `${rd.title || ""}${rd.artist ? " — " + rd.artist : ""}`;
+        cardBreakSong.textContent =
+          rd.kind === "trivia"
+            ? `Answer: ${rd.title || ""}${rd.artist ? " (" + rd.artist + ")" : ""}`
+            : `${rd.title || ""}${rd.artist ? " — " + rd.artist : ""}`;
         renderCardNotesBanner(cardBreakNotes, me.card_notes);
         startCardBreakCountdown(state.auto_advance, state.auto_next_remaining_ms);
 
         if (me.pending_roll && !me.roll_resolved) {
           cardRollStage.classList.remove("hidden");
           cardPlayStage.classList.add("hidden");
+          if (cardRollKicker) {
+            cardRollKicker.textContent =
+              state.card_roll_mode === "everyone" ? "Round Card Roll" : "Bottom 50% Bonus";
+          }
 
           const rollKey = `${state.round_seq}:${me.pending_roll.instance_id}`;
           if (rollKey !== activeRollKey) {
@@ -2498,7 +2697,13 @@
           playRevealArt.classList.add("hidden");
         }
         playRevealTitle.textContent = rd.title || "";
-        playRevealArtist.textContent = `${rd.artist || ""}${rd.year ? " (" + rd.year + ")" : ""}`;
+        const subText = `${rd.artist || ""}${rd.year ? " (" + rd.year + ")" : ""}`;
+        playRevealArtist.textContent = subText;
+        playRevealArtist.classList.toggle("hidden", !subText);
+        if (playRevealExplanation) {
+          playRevealExplanation.textContent = rd.explanation || "";
+          playRevealExplanation.classList.toggle("hidden", !rd.explanation);
+        }
         const totalPlayers = (state.players || []).length;
         playRevealRank.textContent = me.rank ? `Current Rank: #${me.rank} of ${totalPlayers}` : "";
         renderCardNotesBanner(playRevealNotes, me.card_notes);

@@ -585,3 +585,69 @@ func TestHostPINAuthAndDisableDownloads(t *testing.T) {
 		}
 	}
 }
+
+func TestTriviaPackSummariesDownloadSkipAndAllowedAssets(t *testing.T) {
+	tmp := t.TempDir()
+	triviaDir := filepath.Join(tmp, "gk-trivia")
+	if err := os.MkdirAll(filepath.Join(triviaDir, "images"), 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(triviaDir, "images", "flag.webp"), []byte("webp"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(triviaDir, "images", "icon.svg"), []byte("<svg></svg>"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(triviaDir, "playlist.json"), []byte(`{
+		"id": "gk-trivia",
+		"title": "GK Trivia",
+		"kind": "trivia",
+		"questions": [
+			{"prompt": "Q1", "answer": "A1", "distractors": ["B", "C", "D"], "image_file": "images/flag.webp"}
+		]
+	}`), 0644); err != nil {
+		t.Fatal(err)
+	}
+
+	stub := &stubGameHandler{
+		summaries: []playlist.Summary{
+			{ID: "gk-trivia", Title: "GK Trivia", Kind: playlist.KindTrivia, NeedsDownload: false, TrackCount: 1, ReadyTracks: 1, Ready: true},
+		},
+	}
+	router := NewRouter(stub, fstest.MapFS{}, tmp, "http://127.0.0.1:8080/play")
+
+	// /api/playlists includes kind and needs_download.
+	rec := httptest.NewRecorder()
+	router.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/api/playlists", nil))
+	if rec.Code != http.StatusOK {
+		t.Fatalf("GET /api/playlists = %d, want 200", rec.Code)
+	}
+	var summaries []playlist.Summary
+	if err := json.Unmarshal(rec.Body.Bytes(), &summaries); err != nil {
+		t.Fatal(err)
+	}
+	if len(summaries) != 1 || summaries[0].Kind != playlist.KindTrivia || summaries[0].NeedsDownload {
+		t.Fatalf("unexpected trivia summary: %+v", summaries)
+	}
+
+	// POST /api/downloads skips trivia packs and returns completed no-op.
+	rec = httptest.NewRecorder()
+	router.ServeHTTP(rec, httptest.NewRequest(http.MethodPost, "/api/downloads", strings.NewReader(`{}`)))
+	if rec.Code != http.StatusOK {
+		t.Fatalf("POST /api/downloads with only trivia packs = %d (%s), want 200", rec.Code, rec.Body.String())
+	}
+
+	// .webp allowed, .svg and .json blocked.
+	if !isAllowedPlaylistAsset("/playlists/gk-trivia/images/flag.webp") {
+		t.Fatalf("expected .webp to be allowed")
+	}
+	if !isAllowedPlaylistAsset("/playlists/gk-trivia/audio/clip.mp3") {
+		t.Fatalf("expected .mp3 to be allowed")
+	}
+	if isAllowedPlaylistAsset("/playlists/gk-trivia/images/icon.svg") {
+		t.Fatalf("expected .svg to be blocked")
+	}
+	if isAllowedPlaylistAsset("/playlists/gk-trivia/playlist.json") {
+		t.Fatalf("expected .json to be blocked")
+	}
+}

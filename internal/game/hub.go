@@ -42,9 +42,11 @@ type Hub struct {
 
 	phase              string
 	playlistID         string
+	playlistKind       string
 	mode               string
 	shuffle            bool
 	cardsEnabled       bool
+	cardRollMode       string
 	audioSyncEnabled   bool
 	audioPending       bool
 	audioReadyTimer    *time.Timer
@@ -52,14 +54,15 @@ type Hub struct {
 	roundCardEvents    []cards.Event
 	autoAdvance        bool
 	autoAdvanceSec     int
-	queue              []playlist.Track
+	queue              []RoundItem
 	roundNumber        int
 	roundSeq           int64
+	roundDuration      time.Duration
 	roundStartedAt     time.Time
 	roundTimer         *time.Timer
 	revealTimer        *time.Timer
 	revealAutoDeadline time.Time
-	currentTrack       playlist.Track
+	currentItem        RoundItem
 	questionType       string
 	choices            []string
 	correctIndex       int
@@ -70,8 +73,12 @@ type Hub struct {
 // NewHub initializes a Hub with the loaded playlists and ordered playlist IDs.
 func NewHub(playlists map[string]*playlist.Playlist, order []string) *Hub {
 	defaultPlaylistID := ""
+	defaultKind := playlist.KindMusic
 	if len(order) > 0 {
 		defaultPlaylistID = order[0]
+		if pl := playlists[defaultPlaylistID]; pl != nil {
+			defaultKind = pl.EffectiveKind()
+		}
 	}
 	return &Hub{
 		playlists:      playlists,
@@ -86,9 +93,12 @@ func NewHub(playlists map[string]*playlist.Playlist, order []string) *Hub {
 		maxSessionScores: DefaultMaxSessionScores,
 		phase:            PhaseLobby,
 		playlistID:     defaultPlaylistID,
+		playlistKind:   defaultKind,
 		mode:           ModeMix,
+		cardRollMode:   CardRollBottomHalf,
 		autoAdvance:    true,
 		autoAdvanceSec: 15,
+		roundDuration:  RoundDuration,
 		correctIndex:   -1,
 	}
 }
@@ -102,9 +112,13 @@ func (h *Hub) PlaylistSummaries() []playlist.Summary {
 	for _, id := range h.playlistOrder {
 		if pl := h.playlists[id]; pl != nil {
 			r := playlist.CheckReadiness(pl)
+			kind := pl.EffectiveKind()
 			summaries = append(summaries, playlist.Summary{
 				ID:            pl.ID,
 				Title:         pl.Title,
+				Kind:          kind,
+				NeedsDownload: kind == playlist.KindMusic,
+				RoundSeconds:  pl.RoundSeconds,
 				TrackCount:    r.Total,
 				ReadyTracks:   r.Ready,
 				MissingTracks: r.Missing,
@@ -318,7 +332,7 @@ func (h *Hub) handleMessage(c *Client, raw []byte) {
 		if c.role != RoleHost {
 			return
 		}
-		h.handleStartGame(c, msg.PlaylistID, msg.Mode, msg.Shuffle, msg.SongCount, msg.CardsEnabled, msg.AudioSync)
+		h.handleStartGame(c, msg.PlaylistID, msg.Mode, msg.Shuffle, msg.SongCount, msg.CardsEnabled, msg.CardRollMode, msg.AudioSync)
 	case "AUDIO_STARTED":
 		if c.role != RoleHost {
 			return
@@ -328,8 +342,8 @@ func (h *Hub) handleMessage(c *Client, raw []byte) {
 		if c.role != RoleHost {
 			return
 		}
-		if msg.CardsEnabled != nil {
-			h.handleSetCardsMode(*msg.CardsEnabled)
+		if msg.CardsEnabled != nil || msg.CardRollMode != "" {
+			h.handleSetCardsMode(msg.CardsEnabled, msg.CardRollMode)
 		}
 	case "RESOLVE_ROLL":
 		if c.role != RolePlayer {

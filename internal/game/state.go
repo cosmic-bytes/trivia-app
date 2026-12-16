@@ -40,9 +40,9 @@ func (h *Hub) buildRoundPayloadLocked(c *Client, plPrefix string) *RoundPayload 
 		return nil
 	}
 
-	prompt := "Name the Song Title"
-	if h.questionType == ModeArtist {
-		prompt = "Name the Artist / Band"
+	prompt := h.currentItem.Prompt
+	if prompt == "" {
+		prompt = "Answer the Question"
 	}
 
 	var choicesCopy []string
@@ -60,32 +60,42 @@ func (h *Hub) buildRoundPayloadLocked(c *Client, plPrefix string) *RoundPayload 
 	}
 
 	rp := &RoundPayload{
+		Kind:         h.currentItem.Kind,
 		QuestionType: h.questionType,
+		Category:     h.currentItem.Category,
 		Prompt:       prompt,
 		Choices:      choicesCopy,
 	}
+	if h.currentItem.ImageFile != "" && !(h.phase == PhasePlaying && h.audioPending) {
+		rp.ImageURL = plPrefix + strings.TrimPrefix(h.currentItem.ImageFile, "/")
+	}
 	if c.role == RoleHost {
-		if h.currentTrack.AudioFile != "" {
-			rp.AudioURL = plPrefix + strings.TrimPrefix(h.currentTrack.AudioFile, "/")
+		if h.currentItem.AudioFile != "" {
+			rp.AudioURL = plPrefix + strings.TrimPrefix(h.currentItem.AudioFile, "/")
 		}
 		// Expose the next round's media URLs only to the host so it can preload in the background.
 		if h.roundNumber >= 1 && h.roundNumber < len(h.queue) {
-			nextTrack := h.queue[h.roundNumber]
-			if nextTrack.AudioFile != "" {
-				rp.NextAudioURL = plPrefix + strings.TrimPrefix(nextTrack.AudioFile, "/")
+			nextItem := h.queue[h.roundNumber]
+			if nextItem.AudioFile != "" {
+				rp.NextAudioURL = plPrefix + strings.TrimPrefix(nextItem.AudioFile, "/")
 			}
-			if nextTrack.ArtFile != "" {
-				rp.NextArtURL = plPrefix + strings.TrimPrefix(nextTrack.ArtFile, "/")
+			if nextItem.RevealImageFile != "" {
+				rp.NextArtURL = plPrefix + strings.TrimPrefix(nextItem.RevealImageFile, "/")
+			}
+			if nextItem.ImageFile != "" {
+				rp.NextImageURL = plPrefix + strings.TrimPrefix(nextItem.ImageFile, "/")
 			}
 		}
 	}
 	if h.phase == PhaseReveal {
-		if h.currentTrack.ArtFile != "" {
-			rp.ArtURL = plPrefix + strings.TrimPrefix(h.currentTrack.ArtFile, "/")
+		if h.currentItem.RevealImageFile != "" {
+			rp.ArtURL = plPrefix + strings.TrimPrefix(h.currentItem.RevealImageFile, "/")
 		}
-		rp.Title = h.currentTrack.Title
-		rp.Artist = h.currentTrack.Artist
-		rp.Year = h.currentTrack.Year
+		rp.Title = h.currentItem.RevealTitle
+		rp.Artist = h.currentItem.RevealSubline
+		rp.Year = h.currentItem.RevealYear
+		rp.Badge = h.currentItem.RevealBadge
+		rp.Explanation = h.currentItem.Explanation
 		idx := h.correctIndex
 		rp.CorrectIndex = &idx
 		if idx >= 0 && idx < len(h.choices) {
@@ -154,19 +164,22 @@ func (h *Hub) buildPlayerSelfStateLocked(c *Client, leaderboard []LeaderboardEnt
 func (h *Hub) marshalStateLocked(c *Client) []byte {
 	plTitle := ""
 	plPrefix := ""
+	plKind := h.playlistKind
 	if pl := h.playlists[h.playlistID]; pl != nil {
 		plTitle = pl.Title
 		plPrefix = pl.URLPrefix
+		plKind = pl.EffectiveKind()
 	}
 
 	connectedCount, answeredCount, cardReadyCount := h.playerCountsLocked()
 
+	roundDur := h.effectiveRoundDurationLocked()
 	var remainingMs int64
 	if h.phase == PhasePlaying {
 		if h.audioPending {
-			remainingMs = RoundDuration.Milliseconds()
+			remainingMs = roundDur.Milliseconds()
 		} else {
-			rem := RoundDuration - time.Since(h.roundStartedAt)
+			rem := roundDur - time.Since(h.roundStartedAt)
 			if rem > 0 {
 				remainingMs = rem.Milliseconds()
 			}
@@ -200,8 +213,10 @@ func (h *Hub) marshalStateLocked(c *Client) []byte {
 		Phase:               h.phase,
 		PlaylistID:          h.playlistID,
 		PlaylistTitle:       plTitle,
+		PlaylistKind:        plKind,
 		Mode:                h.mode,
 		CardsEnabled:        h.cardsEnabled,
+		CardRollMode:        normalizeCardRollMode(h.cardRollMode),
 		CardBreakActive:     cardBreakActive,
 		CardReadyCount:      cardReadyCount,
 		CardEvents:          cardEventsCopy,
@@ -209,6 +224,7 @@ func (h *Hub) marshalStateLocked(c *Client) []byte {
 		Round:               h.roundNumber,
 		TotalRounds:         len(h.queue),
 		RoundSeq:            h.roundSeq,
+		RoundDurationMs:     roundDur.Milliseconds(),
 		AudioPending:        h.phase == PhasePlaying && h.audioPending,
 		RemainingMs:         remainingMs,
 		AutoAdvance:         h.autoAdvance,

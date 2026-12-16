@@ -72,6 +72,9 @@ func (h *Hub) startCardBreakLocked() {
 	})
 
 	rollCount := len(connected) / 2
+	if h.cardRollMode == CardRollEveryone {
+		rollCount = len(connected)
+	}
 	pool := cards.Catalog()
 	if len(connected) == 1 {
 		rollCount = 1
@@ -133,13 +136,25 @@ func (h *Hub) allConnectedCardReadyLocked() bool {
 	return connected > 0
 }
 
-func (h *Hub) handleSetCardsMode(enabled bool) {
+func normalizeCardRollMode(mode string) string {
+	if mode == CardRollEveryone {
+		return CardRollEveryone
+	}
+	return CardRollBottomHalf
+}
+
+func (h *Hub) handleSetCardsMode(enabled *bool, rollMode string) {
 	h.mu.Lock()
 	if h.phase != PhaseLobby {
 		h.mu.Unlock()
 		return
 	}
-	h.cardsEnabled = enabled
+	if enabled != nil {
+		h.cardsEnabled = *enabled
+	}
+	if rollMode != "" {
+		h.cardRollMode = normalizeCardRollMode(rollMode)
+	}
 	deliveries := h.prepareBroadcastLocked()
 	h.mu.Unlock()
 

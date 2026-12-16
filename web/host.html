@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Music Trivia — Host Screen</title>
-  <link rel="stylesheet" href="/style.css?v=10">
+  <title>Party Trivia — Host Screen</title>
+  <link rel="stylesheet" href="/style.css?v=11">
 </head>
 <body class="host-layout" data-role="host">
   <header class="host-header">
     <div class="brand">
       <div class="brand-icon">&#9835;</div>
       <div>
-        <h1>Party Music Trivia</h1>
+        <h1>Party Trivia</h1>
         <span id="host-subline" class="pill">Lobby</span>
       </div>
     </div>
@@ -40,7 +40,7 @@
         <h2 class="section-title">Game Setup</h2>
 
         <div class="field-group">
-          <label class="field-label" for="playlist-select">Playlist</label>
+          <label class="field-label" for="playlist-select">Pack / Playlist</label>
           <select id="playlist-select" class="select-input"></select>
 
           <div id="playlist-media-box" class="playlist-media-box hidden">
@@ -70,7 +70,7 @@
         </div>
 
         <div class="field-group">
-          <label class="field-label" for="song-count-select">Number of Songs</label>
+          <label id="item-count-label" class="field-label" for="song-count-select">Number of Songs</label>
           <select id="song-count-select" class="select-input"></select>
         </div>
 
@@ -85,7 +85,18 @@
           </p>
         </div>
 
-        <div class="field-group">
+        <div id="card-roll-mode-field" class="field-group hidden">
+          <span class="field-label">Card Rolls</span>
+          <div class="mode-group mode-group-2" id="card-roll-mode-group">
+            <button type="button" class="mode-btn active" data-card-roll="bottom_50">Bottom 50%</button>
+            <button type="button" class="mode-btn" data-card-roll="everyone">Everyone</button>
+          </div>
+          <p id="card-roll-mode-hint" class="field-hint">
+            Bottom half of each round rolls a random power card.
+          </p>
+        </div>
+
+        <div id="question-mode-field" class="field-group">
           <span class="field-label">Question Mode</span>
           <div class="mode-group" id="mode-group">
             <button type="button" class="mode-btn" data-mode="title">Song Title</button>
@@ -97,7 +108,7 @@
         <div class="field-group">
           <label class="checkbox-row">
             <input type="checkbox" id="shuffle-tracks" checked>
-            <span>Shuffle track order</span>
+            <span id="shuffle-label">Shuffle track order</span>
           </label>
         </div>
 
@@ -145,12 +156,16 @@
             <div id="playing-kicker" class="prompt-kicker">Round 1 of 10</div>
             <h2 id="playing-prompt" class="prompt-title">Name the Song Title</h2>
           </div>
-          <div class="eq-badge">
+          <div id="playing-eq-badge" class="eq-badge">
             <div class="eq-bars" aria-hidden="true">
               <span></span><span></span><span></span><span></span>
             </div>
             <span id="audio-status-label">Playing 30s Clip</span>
           </div>
+        </div>
+
+        <div id="playing-image-wrap" class="playing-image-wrap hidden">
+          <img id="playing-image" class="playing-image" src="" alt="Question Image">
         </div>
 
         <div class="timer-wrap" style="margin-top: 1.25rem;">
@@ -184,6 +199,8 @@
             <span id="reveal-year" class="year-badge">2003</span>
           </div>
         </div>
+
+        <p id="reveal-explanation" class="reveal-explanation hidden"></p>
 
         <div id="reveal-fastest" class="fastest-callout hidden"></div>
 
@@ -247,6 +264,6 @@
 
   <audio id="host-audio" preload="auto"></audio>
   <script src="/cards.js?v=12"></script>
-  <script src="/app.js?v=15"></script>
+  <script src="/app.js?v=17"></script>
 </body>
 </html>

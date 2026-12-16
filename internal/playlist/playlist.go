@@ -9,17 +9,25 @@ import (
 	"strings"
 )
 
-// Playlist represents a loaded trivia playlist matching playlists/<id>/playlist.json.
+const (
+	KindMusic  = "music"
+	KindTrivia = "trivia"
+)
+
+// Playlist represents a loaded music playlist or trivia pack matching playlists/<id>/playlist.json (or pack.json).
 type Playlist struct {
-	ID        string  `json:"id"`
-	Title     string  `json:"title"`
-	Tracks    []Track `json:"tracks"`
-	URLPrefix string  `json:"-"`
-	BaseDir   string  `json:"-"`
-	JSONPath  string  `json:"-"`
+	ID           string     `json:"id"`
+	Title        string     `json:"title"`
+	Kind         string     `json:"kind,omitempty"`
+	RoundSeconds int        `json:"round_seconds,omitempty"`
+	Tracks       []Track    `json:"tracks,omitempty"`
+	Questions    []Question `json:"questions,omitempty"`
+	URLPrefix    string     `json:"-"`
+	BaseDir      string     `json:"-"`
+	JSONPath     string     `json:"-"`
 }
 
-// Track represents a single song entry inside a playlist.
+// Track represents a single song entry inside a music playlist.
 type Track struct {
 	ITunesID          int64    `json:"itunes_id"`
 	Title             string   `json:"title"`
@@ -31,10 +39,52 @@ type Track struct {
 	ArtistDistractors []string `json:"artist_distractors"`
 }
 
+// Question represents a single trivia question inside a trivia pack.
+type Question struct {
+	Prompt          string   `json:"prompt"`
+	Category        string   `json:"category,omitempty"`
+	Difficulty      string   `json:"difficulty,omitempty"`
+	Answer          string   `json:"answer"`
+	Distractors     []string `json:"distractors"`
+	Explanation     string   `json:"explanation,omitempty"`
+	AudioFile       string   `json:"audio_file,omitempty"`
+	ImageFile       string   `json:"image_file,omitempty"`
+	RevealImageFile string   `json:"reveal_image_file,omitempty"`
+}
+
+// EffectiveKind returns the normalized pack kind ("music" or "trivia").
+func (p *Playlist) EffectiveKind() string {
+	if p == nil {
+		return KindMusic
+	}
+	trimmed := strings.TrimSpace(p.Kind)
+	if strings.EqualFold(trimmed, KindTrivia) {
+		return KindTrivia
+	}
+	if trimmed == "" && len(p.Tracks) == 0 && len(p.Questions) > 0 {
+		return KindTrivia
+	}
+	return KindMusic
+}
+
+// ItemCount returns the number of playable tracks or questions in the pack.
+func (p *Playlist) ItemCount() int {
+	if p == nil {
+		return 0
+	}
+	if p.EffectiveKind() == KindTrivia {
+		return len(p.Questions)
+	}
+	return len(p.Tracks)
+}
+
 // Summary is returned by GET /api/playlists.
 type Summary struct {
 	ID            string `json:"id"`
 	Title         string `json:"title"`
+	Kind          string `json:"kind"`
+	NeedsDownload bool   `json:"needs_download"`
+	RoundSeconds  int    `json:"round_seconds,omitempty"`
 	TrackCount    int    `json:"track_count"`
 	ReadyTracks   int    `json:"ready_tracks"`
 	MissingTracks int    `json:"missing_tracks"`
@@ -48,7 +98,7 @@ type Readiness struct {
 	Missing int
 }
 
-// Clone returns a deep copy of the Playlist and its track slices.
+// Clone returns a deep copy of the Playlist and its track/question slices.
 func (p *Playlist) Clone() *Playlist {
 	if p == nil {
 		return nil
@@ -63,6 +113,15 @@ func (p *Playlist) Clone() *Playlist {
 			}
 			if len(tr.ArtistDistractors) > 0 {
 				cp.Tracks[i].ArtistDistractors = append([]string(nil), tr.ArtistDistractors...)
+			}
+		}
+	}
+	if len(p.Questions) > 0 {
+		cp.Questions = make([]Question, len(p.Questions))
+		for i, q := range p.Questions {
+			cp.Questions[i] = q
+			if len(q.Distractors) > 0 {
+				cp.Questions[i].Distractors = append([]string(nil), q.Distractors...)
 			}
 		}
 	}
@@ -98,10 +157,45 @@ func IsTrackReady(baseDir string, tr Track) bool {
 	return FileNonEmpty(audioPath) && FileNonEmpty(artPath)
 }
 
-// CheckReadiness counts how many tracks in pl have both audio and artwork ready locally.
+// IsQuestionReady reports whether a trivia question has valid prompt/answer text and any referenced local media files.
+func IsQuestionReady(baseDir string, q Question) bool {
+	if strings.TrimSpace(q.Prompt) == "" || strings.TrimSpace(q.Answer) == "" {
+		return false
+	}
+	for _, rel := range []string{q.AudioFile, q.ImageFile, q.RevealImageFile} {
+		trimmed := strings.TrimSpace(rel)
+		if trimmed == "" {
+			continue
+		}
+		if baseDir == "" {
+			return false
+		}
+		fullPath := filepath.Join(baseDir, filepath.FromSlash(strings.TrimPrefix(trimmed, "/")))
+		if !FileNonEmpty(fullPath) {
+			return false
+		}
+	}
+	return true
+}
+
+// CheckReadiness counts how many items in pl are ready locally.
 func CheckReadiness(pl *Playlist) Readiness {
 	if pl == nil {
 		return Readiness{}
+	}
+	if pl.EffectiveKind() == KindTrivia {
+		total := len(pl.Questions)
+		ready := 0
+		for _, q := range pl.Questions {
+			if IsQuestionReady(pl.BaseDir, q) {
+				ready++
+			}
+		}
+		return Readiness{
+			Total:   total,
+			Ready:   ready,
+			Missing: total - ready,
+		}
 	}
 	total := len(pl.Tracks)
 	ready := 0
@@ -146,6 +240,7 @@ func Load(dir string) (map[string]*Playlist, []string, error) {
 		if pl.Title == "" {
 			pl.Title = pl.ID
 		}
+		pl.Kind = pl.EffectiveKind()
 		pl.URLPrefix = urlPrefix
 		pl.BaseDir = filepath.Dir(path)
 		pl.JSONPath = path
@@ -154,7 +249,7 @@ func Load(dir string) (map[string]*Playlist, []string, error) {
 		}
 	}
 
-	// First scan subdirectories for playlist.json.
+	// First scan subdirectories for playlist.json (or pack.json fallback).
 	for _, entry := range entries {
 		if !entry.IsDir() || strings.HasPrefix(entry.Name(), ".") {
 			continue
@@ -162,6 +257,11 @@ func Load(dir string) (map[string]*Playlist, []string, error) {
 		subPath := filepath.Join(dir, entry.Name(), "playlist.json")
 		if _, statErr := os.Stat(subPath); statErr == nil {
 			readOne(subPath, "/playlists/"+entry.Name()+"/", entry.Name())
+			continue
+		}
+		packPath := filepath.Join(dir, entry.Name(), "pack.json")
+		if _, statErr := os.Stat(packPath); statErr == nil {
+			readOne(packPath, "/playlists/"+entry.Name()+"/", entry.Name())
 		}
 	}
 

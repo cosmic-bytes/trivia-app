@@ -1708,3 +1708,75 @@ body.play-layout {
   font-size: 0.88rem;
   color: #fca5a5;
 }
+
+/* ==================== GENERAL TRIVIA ENHANCEMENTS ==================== */
+.prompt-title.is-trivia-prompt {
+  font-size: clamp(1.35rem, 2.3vw, 2rem);
+  line-height: 1.28;
+  max-width: 56ch;
+}
+
+.playing-image-wrap {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+.playing-image {
+  max-width: 100%;
+  max-height: 260px;
+  border-radius: 14px;
+  object-fit: contain;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+}
+
+.reveal-explanation {
+  background: rgba(124, 92, 255, 0.12);
+  border: 1px solid rgba(124, 92, 255, 0.35);
+  border-radius: 12px;
+  padding: 0.85rem 1.05rem;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: #e2e8f0;
+}
+
+.play-category {
+  align-self: center;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #c4b5fd;
+  background: rgba(124, 92, 255, 0.18);
+  border: 1px solid rgba(124, 92, 255, 0.35);
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+}
+
+.play-prompt.is-trivia-prompt {
+  font-size: 1.06rem;
+  line-height: 1.35;
+}
+
+.play-question-image {
+  max-width: 100%;
+  max-height: 165px;
+  margin: 0 auto;
+  border-radius: 12px;
+  object-fit: contain;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.play-reveal-explanation {
+  margin-top: 0.65rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  background: rgba(124, 92, 255, 0.12);
+  border: 1px solid rgba(124, 92, 255, 0.3);
+  color: #e2e8f0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}

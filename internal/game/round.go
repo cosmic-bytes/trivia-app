@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"math"
 	"math/rand"
+	"strconv"
 	"strings"
 	"time"
 
@@ -112,7 +113,125 @@ func (h *Hub) uniqueNameLocked(base, selfID string) string {
 	return base
 }
 
-func (h *Hub) handleStartGame(c *Client, playlistID, mode string, shuffle bool, songCount int, cardsEnabled *bool, audioSync bool) {
+func resolveRoundSeconds(pl *playlist.Playlist) float64 {
+	if pl != nil && pl.RoundSeconds > 0 {
+		sec := float64(pl.RoundSeconds)
+		if sec < MinRoundSeconds {
+			return MinRoundSeconds
+		}
+		if sec > MaxRoundSeconds {
+			return MaxRoundSeconds
+		}
+		return sec
+	}
+	if pl != nil && pl.EffectiveKind() == playlist.KindTrivia {
+		return DefaultTriviaRoundSeconds
+	}
+	return RoundSeconds
+}
+
+func (h *Hub) effectiveRoundDurationLocked() time.Duration {
+	if h.roundDuration > 0 {
+		return h.roundDuration
+	}
+	return RoundDuration
+}
+
+func (h *Hub) buildRoundItemsLocked(pl *playlist.Playlist, mode string, shuffle bool, count int) []RoundItem {
+	if pl == nil {
+		return nil
+	}
+	durSec := resolveRoundSeconds(pl)
+
+	if pl.EffectiveKind() == playlist.KindTrivia {
+		qs := make([]playlist.Question, len(pl.Questions))
+		copy(qs, pl.Questions)
+		if shuffle {
+			h.rng.Shuffle(len(qs), func(i, j int) {
+				qs[i], qs[j] = qs[j], qs[i]
+			})
+		}
+		if count > 0 && count < len(qs) {
+			qs = qs[:count]
+		}
+		items := make([]RoundItem, 0, len(qs))
+		for _, q := range qs {
+			img := strings.TrimSpace(q.ImageFile)
+			revImg := strings.TrimSpace(q.RevealImageFile)
+			if revImg == "" {
+				revImg = img
+			}
+			items = append(items, RoundItem{
+				Kind:            playlist.KindTrivia,
+				QuestionType:    ModeTrivia,
+				Category:        strings.TrimSpace(q.Category),
+				Prompt:          strings.TrimSpace(q.Prompt),
+				CorrectAnswer:   strings.TrimSpace(q.Answer),
+				Distractors:     append([]string(nil), q.Distractors...),
+				DurationSec:     durSec,
+				AudioFile:       strings.TrimSpace(q.AudioFile),
+				ImageFile:       img,
+				RevealImageFile: revImg,
+				RevealTitle:     strings.TrimSpace(q.Answer),
+				RevealSubline:   strings.TrimSpace(q.Category),
+				RevealBadge:     strings.TrimSpace(q.Difficulty),
+				Explanation:     strings.TrimSpace(q.Explanation),
+			})
+		}
+		return items
+	}
+
+	tracks := make([]playlist.Track, len(pl.Tracks))
+	copy(tracks, pl.Tracks)
+	if shuffle {
+		h.rng.Shuffle(len(tracks), func(i, j int) {
+			tracks[i], tracks[j] = tracks[j], tracks[i]
+		})
+	}
+	if count > 0 && count < len(tracks) {
+		tracks = tracks[:count]
+	}
+	items := make([]RoundItem, 0, len(tracks))
+	for i, tr := range tracks {
+		qType := mode
+		if qType != ModeTitle && qType != ModeArtist {
+			if (i+1)%2 == 1 {
+				qType = ModeTitle
+			} else {
+				qType = ModeArtist
+			}
+		}
+		prompt := "Name the Song Title"
+		correct := tr.Title
+		distractors := tr.TitleDistractors
+		if qType == ModeArtist {
+			prompt = "Name the Artist / Band"
+			correct = tr.Artist
+			distractors = tr.ArtistDistractors
+		}
+		badge := ""
+		if tr.Year > 0 {
+			badge = strconv.Itoa(tr.Year)
+		}
+		items = append(items, RoundItem{
+			Kind:            playlist.KindMusic,
+			QuestionType:    qType,
+			Prompt:          prompt,
+			CorrectAnswer:   correct,
+			Distractors:     append([]string(nil), distractors...),
+			DurationSec:     durSec,
+			AudioFile:       tr.AudioFile,
+			RevealImageFile: tr.ArtFile,
+			RevealTitle:     tr.Title,
+			RevealSubline:   tr.Artist,
+			RevealYear:      tr.Year,
+			RevealBadge:     badge,
+		})
+	}
+	return items
+}
+
+func (h *Hub) handleStartGame(c *Client, playlistID, mode string, shuffle bool, songCount int, cardsEnabled *bool, cardRollMode string, audioSync bool) {
 	h.mu.Lock()
 	if playlistID == "" {
 		playlistID = h.playlistID
@@ -123,13 +242,16 @@ func (h *Hub) handleStartGame(c *Client, playlistID, mode string, shuffle bool, 
 		h.sendError(c, "Selected playlist not found.")
 		return
 	}
-	if len(pl.Tracks) == 0 {
+	if pl.ItemCount() == 0 {
 		h.mu.Unlock()
-		h.sendError(c, "Selected playlist has no tracks.")
+		h.sendError(c, "Selected pack has no playable items.")
 		return
 	}
 
-	if mode != ModeTitle && mode != ModeArtist && mode != ModeMix {
+	kind := pl.EffectiveKind()
+	if kind == playlist.KindTrivia {
+		mode = ModeTrivia
+	} else if mode != ModeTitle && mode != ModeArtist && mode != ModeMix {
 		mode = ModeMix
 	}
 
@@ -137,24 +259,18 @@ func (h *Hub) handleStartGame(c *Client, playlistID, mode string, shuffle bool, 
 	h.stopRevealTimerLocked()
 
 	h.playlistID = pl.ID
+	h.playlistKind = kind
 	h.mode = mode
 	h.shuffle = shuffle
 	h.audioSyncEnabled = audioSync
 	if cardsEnabled != nil {
 		h.cardsEnabled = *cardsEnabled
 	}
+	if cardRollMode != "" {
+		h.cardRollMode = normalizeCardRollMode(cardRollMode)
+	}
 
-	tracks := make([]playlist.Track, len(pl.Tracks))
-	copy(tracks, pl.Tracks)
-	if shuffle {
-		h.rng.Shuffle(len(tracks), func(i, j int) {
-			tracks[i], tracks[j] = tracks[j], tracks[i]
-		})
-	}
-	if songCount > 0 && songCount < len(tracks) {
-		tracks = tracks[:songCount]
-	}
-	h.queue = tracks
+	h.queue = h.buildRoundItemsLocked(pl, mode, shuffle, songCount)
 	h.roundNumber = 0
 
 	// Drop disconnected players at game start; reset connected scores.
@@ -287,41 +403,24 @@ func (h *Hub) startRoundLocked() {
 	h.roundNumber++
 	h.roundSeq++
 	h.phase = PhasePlaying
-	h.currentTrack = h.queue[h.roundNumber-1]
+	h.currentItem = h.queue[h.roundNumber-1]
+	h.questionType = h.currentItem.QuestionType
+	if h.currentItem.DurationSec > 0 {
+		h.roundDuration = time.Duration(math.Round(h.currentItem.DurationSec * float64(time.Second)))
+	} else {
+		h.roundDuration = RoundDuration
+	}
 	h.fastest = nil
 	h.choiceCounts = [4]int{}
 
-	switch h.mode {
-	case ModeTitle:
-		h.questionType = ModeTitle
-	case ModeArtist:
-		h.questionType = ModeArtist
-	default:
-		if h.roundNumber%2 == 1 {
-			h.questionType = ModeTitle
-		} else {
-			h.questionType = ModeArtist
-		}
-	}
-
-	var correctAnswer string
-	var distractors []string
-	if h.questionType == ModeArtist {
-		correctAnswer = h.currentTrack.Artist
-		distractors = h.currentTrack.ArtistDistractors
-	} else {
-		correctAnswer = h.currentTrack.Title
-		distractors = h.currentTrack.TitleDistractors
-	}
-
-	h.choices, h.correctIndex = h.buildChoicesLocked(correctAnswer, distractors)
+	h.choices, h.correctIndex = h.buildChoicesLocked(h.currentItem.CorrectAnswer, h.currentItem.Distractors)
 	h.promoteCardsForRoundLocked()
 
 	for _, p := range h.players {
 		p.resetRound()
 	}
 
-	if h.audioSyncEnabled && h.currentTrack.AudioFile != "" && h.hasHostConnLocked() {
+	if h.audioSyncEnabled && h.currentItem.AudioFile != "" && h.hasHostConnLocked() {
 		h.audioPending = true
 		h.roundStartedAt = time.Time{}
 		seq := h.roundSeq
@@ -351,7 +450,8 @@ func (h *Hub) beginPlayClockLocked() {
 	}
 	h.roundStartedAt = time.Now()
 	seq := h.roundSeq
-	h.roundTimer = time.AfterFunc(RoundDuration, func() {
+	dur := h.effectiveRoundDurationLocked()
+	h.roundTimer = time.AfterFunc(dur, func() {
 		h.onRoundTimeout(seq)
 	})
 }
@@ -400,12 +500,12 @@ func (h *Hub) buildChoicesLocked(correct string, distractors []string) ([]string
 		}
 	}
 
-	// Fallback pool from other tracks in the playlist if fewer than 3 unique distractors exist.
-	if len(opts) < 4 {
-		for _, t := range h.queue {
-			cand := t.Title
+	// Fallback pool from other tracks in the music playlist if fewer than 3 unique distractors exist.
+	if len(opts) < 4 && h.currentItem.Kind == playlist.KindMusic {
+		for _, item := range h.queue {
+			cand := item.RevealTitle
 			if h.questionType == ModeArtist {
-				cand = t.Artist
+				cand = item.RevealSubline
 			}
 			key := strings.ToLower(strings.TrimSpace(cand))
 			if cand != "" && !seen[key] {
@@ -474,8 +574,9 @@ func (h *Hub) handleSubmitAnswer(c *Client, round int, choiceIndex int) {
 		return
 	}
 
+	roundSec := h.effectiveRoundDurationLocked().Seconds()
 	elapsed := time.Since(h.roundStartedAt).Seconds()
-	if elapsed > RoundSeconds {
+	if elapsed > roundSec {
 		// Round window has expired; trigger reveal.
 		h.endRoundLocked()
 		deliveries = h.prepareBroadcastLocked()
@@ -521,7 +622,7 @@ func (h *Hub) handleSubmitAnswer(c *Client, round int, choiceIndex int) {
 	if h.cardsEnabled {
 		scoringElapsed = cards.EffectiveScoringElapsed(elapsed, p.ActiveEffects)
 	}
-	basePts := CalculatePoints(correct, scoringElapsed)
+	basePts := CalculatePointsForDuration(correct, scoringElapsed, roundSec)
 	mult := 1.0
 	if h.cardsEnabled && p.ActiveEffects.Multiplier > 0 {
 		mult = p.ActiveEffects.Multiplier
@@ -609,11 +710,15 @@ func (h *Hub) handleSetPlaylist(playlistID string) {
 		h.mu.Unlock()
 		return
 	}
-	if _, ok := h.playlists[playlistID]; !ok {
+	pl, ok := h.playlists[playlistID]
+	if !ok {
 		h.mu.Unlock()
 		return
 	}
 	h.playlistID = playlistID
+	if pl != nil {
+		h.playlistKind = pl.EffectiveKind()
+	}
 	deliveries := h.prepareBroadcastLocked()
 	h.mu.Unlock()
 

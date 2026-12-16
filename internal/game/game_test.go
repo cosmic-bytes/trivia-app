@@ -823,7 +823,7 @@ func TestHostNextRoundPreloadURLs(t *testing.T) {
 
 	hub.mu.Lock()
 	hub.playlistID = "preload-pack"
-	hub.queue = pl.Tracks
+	hub.queue = hub.buildRoundItemsLocked(pl, ModeTitle, false, 0)
 	hub.startRoundLocked() // Round 1 of 2
 	hostR1 := hub.buildRoundPayloadLocked(hostClient, pl.URLPrefix)
 	playerR1 := hub.buildRoundPayloadLocked(playerClient, pl.URLPrefix)
@@ -1117,5 +1117,211 @@ func TestHubConnectionAndPlayerCaps(t *testing.T) {
 	})
 	if reconnected.Me == nil || reconnected.Me.Name != "Bob" {
 		t.Fatalf("expected existing player id-2 to reconnect, got %+v", reconnected.Me)
+	}
+}
+
+func TestCalculatePointsForDuration(t *testing.T) {
+	cases := []struct {
+		name     string
+		correct  bool
+		elapsed  float64
+		duration float64
+		want     int
+	}{
+		{"20s_instant", true, 0.0, 20.0, 1000},
+		{"20s_halfway", true, 10.0, 20.0, 500},
+		{"20s_end", true, 20.0, 20.0, 100},
+		{"20s_timeout", true, 20.1, 20.0, 0},
+		{"20s_wrong", false, 2.0, 20.0, 0},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			got := CalculatePointsForDuration(tc.correct, tc.elapsed, tc.duration)
+			if got != tc.want {
+				t.Fatalf("CalculatePointsForDuration(%v, %v, %v) = %d, want %d", tc.correct, tc.elapsed, tc.duration, got, tc.want)
+			}
+		})
+	}
+}
+
+func TestTriviaPackWebSocketGameLoopAndCards(t *testing.T) {
+	tmp := t.TempDir()
+	packDir := filepath.Join(tmp, "gk-pack")
+	if err := os.MkdirAll(filepath.Join(packDir, "images"), 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(packDir, "images", "q1.jpg"), []byte("img1"), 0644); err != nil {
+		t.Fatal(err)
+	}
+
+	pl := playlist.Playlist{
+		ID:           "gk-pack",
+		Title:        "General Knowledge Test",
+		Kind:         playlist.KindTrivia,
+		RoundSeconds: 20,
+		Questions: []playlist.Question{
+			{
+				Prompt:      "Which planet is closest to the Sun?",
+				Category:    "Astronomy",
+				Difficulty:  "easy",
+				Answer:      "Mercury",
+				Distractors: []string{"Venus", "Mars", "Earth"},
+				Explanation: "Mercury orbits closer to the Sun than any other planet.",
+				ImageFile:   "images/q1.jpg",
+			},
+			{
+				Prompt:      "What is the capital of Canada?",
+				Category:    "Geography",
+				Difficulty:  "easy",
+				Answer:      "Ottawa",
+				Distractors: []string{"Toronto", "Vancouver", "Montreal"},
+				Explanation: "Ottawa was chosen as Canada's capital in 1857.",
+			},
+		},
+	}
+	raw, _ := json.MarshalIndent(pl, "", "  ")
+	if err := os.WriteFile(filepath.Join(packDir, "playlist.json"), raw, 0644); err != nil {
+		t.Fatal(err)
+	}
+
+	playlists, order, err := playlist.Load(tmp)
+	if err != nil {
+		t.Fatal(err)
+	}
+	hub := NewHub(playlists, order)
+	srv := newWSTestServer(hub)
+	defer srv.Close()
+
+	wsBase := "ws" + strings.TrimPrefix(srv.URL, "http")
+	hostConn, _, err := websocket.DefaultDialer.Dial(wsBase+"/ws?role=host", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer hostConn.Close()
+	lobbyState := readWSState(t, hostConn, PhaseLobby)
+	if lobbyState.PlaylistKind != playlist.KindTrivia {
+		t.Fatalf("expected lobby PlaylistKind=trivia, got %q", lobbyState.PlaylistKind)
+	}
+
+	p1Conn, _, err := websocket.DefaultDialer.Dial(wsBase+"/ws?role=player", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer p1Conn.Close()
+	if err := p1Conn.WriteJSON(InboundMsg{Type: "JOIN", PlayerID: "p1", Name: "Alice"}); err != nil {
+		t.Fatal(err)
+	}
+	_ = readWSState(t, p1Conn, PhaseLobby)
+
+	// Start trivia game in Power Cards mode.
+	if err := hostConn.WriteJSON(InboundMsg{
+		Type:         "START_GAME",
+		PlaylistID:   "gk-pack",
+		Shuffle:      false,
+		CardsEnabled: boolPtr(true),
+		AudioSync:    true,
+	}); err != nil {
+		t.Fatal(err)
+	}
+
+	hostPlaying := readWSState(t, hostConn, PhasePlaying)
+	if hostPlaying.AudioPending {
+		t.Fatalf("trivia round without audio_file must not enter audio_pending")
+	}
+	if hostPlaying.RoundDurationMs != 20000 {
+		t.Fatalf("expected RoundDurationMs=20000, got %d", hostPlaying.RoundDurationMs)
+	}
+	if hostPlaying.RoundData == nil || hostPlaying.RoundData.Kind != playlist.KindTrivia {
+		t.Fatalf("expected trivia RoundData, got %+v", hostPlaying.RoundData)
+	}
+	if hostPlaying.RoundData.AudioURL != "" {
+		t.Fatalf("expected empty AudioURL on text/image trivia round, got %q", hostPlaying.RoundData.AudioURL)
+	}
+	if hostPlaying.RoundData.ImageURL != "/playlists/gk-pack/images/q1.jpg" {
+		t.Fatalf("expected host ImageURL, got %q", hostPlaying.RoundData.ImageURL)
+	}
+	if hostPlaying.RoundData.CorrectIndex != nil {
+		t.Fatalf("correct_index must not leak during PLAYING")
+	}
+
+	p1Playing := readWSState(t, p1Conn, PhasePlaying)
+	if p1Playing.RoundData == nil || p1Playing.RoundData.Prompt != "Which planet is closest to the Sun?" {
+		t.Fatalf("unexpected player trivia prompt: %+v", p1Playing.RoundData)
+	}
+	if p1Playing.RoundData.Category != "Astronomy" {
+		t.Fatalf("expected Category=Astronomy, got %q", p1Playing.RoundData.Category)
+	}
+	if p1Playing.RoundData.ImageURL != "/playlists/gk-pack/images/q1.jpg" {
+		t.Fatalf("expected player ImageURL, got %q", p1Playing.RoundData.ImageURL)
+	}
+
+	correctIdx := -1
+	for i, ch := range p1Playing.RoundData.Choices {
+		if ch == "Mercury" {
+			correctIdx = i
+			break
+		}
+	}
+	if correctIdx < 0 {
+		t.Fatalf("correct answer Mercury not found in choices %v", p1Playing.RoundData.Choices)
+	}
+
+	if err := p1Conn.WriteJSON(InboundMsg{
+		Type:        "SUBMIT_ANSWER",
+		Round:       1,
+		ChoiceIndex: correctIdx,
+	}); err != nil {
+		t.Fatal(err)
+	}
+
+	// Because only Alice is connected, submitting transitions to REVEAL + card break.
+	hostReveal := readWSState(t, hostConn, PhaseReveal)
+	if hostReveal.RoundData == nil || hostReveal.RoundData.CorrectIndex == nil || *hostReveal.RoundData.CorrectIndex != correctIdx {
+		t.Fatalf("unexpected reveal CorrectIndex: %+v", hostReveal.RoundData)
+	}
+	if hostReveal.RoundData.Explanation == "" || hostReveal.RoundData.Title != "Mercury" {
+		t.Fatalf("expected reveal explanation and answer title, got %+v", hostReveal.RoundData)
+	}
+	if hostReveal.RoundData.ArtURL != "/playlists/gk-pack/images/q1.jpg" {
+		t.Fatalf("expected reveal ArtURL fallback to question ImageFile, got %q", hostReveal.RoundData.ArtURL)
+	}
+	if !hostReveal.CardBreakActive {
+		t.Fatalf("expected CardBreakActive during Round 1 reveal of 2-round trivia game")
+	}
+
+	p1Reveal := readWSState(t, p1Conn, PhaseReveal)
+	if p1Reveal.Me == nil || !p1Reveal.Me.Correct || p1Reveal.Me.Points < 900 {
+		t.Fatalf("expected fast correct trivia answer points >= 900, got %+v", p1Reveal.Me)
+	}
+	if p1Reveal.Me.PendingRoll == nil {
+		t.Fatalf("expected solo player to receive a self-buff card roll during trivia card break")
+	}
+
+	// Keep the rolled card and play it; with 1 player, playing marks ready and advances into Round 2.
+	if err := p1Conn.WriteJSON(InboundMsg{Type: "RESOLVE_ROLL", Action: "keep"}); err != nil {
+		t.Fatal(err)
+	}
+	p1Kept := readWSStateMatching(t, p1Conn, func(st StateMsg) bool {
+		return st.Me != nil && st.Me.RollResolved && len(st.Me.Hand) == 1
+	})
+	if err := p1Conn.WriteJSON(InboundMsg{
+		Type:           "PLAY_CARD",
+		CardInstanceID: p1Kept.Me.Hand[0].InstanceID,
+	}); err != nil {
+		t.Fatal(err)
+	}
+
+	p1Round2 := readWSStateMatching(t, p1Conn, func(st StateMsg) bool {
+		return st.Phase == PhasePlaying && st.Round == 2
+	})
+	if p1Round2.RoundData == nil || p1Round2.RoundData.Prompt != "What is the capital of Canada?" {
+		t.Fatalf("expected Round 2 trivia prompt, got %+v", p1Round2.RoundData)
+	}
+	if p1Round2.RoundData.ImageURL != "" {
+		t.Fatalf("expected empty ImageURL for text-only Round 2, got %q", p1Round2.RoundData.ImageURL)
+	}
+	if p1Round2.Me == nil || p1Round2.Me.ActiveEffects == nil {
+		t.Fatalf("expected active card effect on Round 2 after playing rolled self-buff")
 	}
 }

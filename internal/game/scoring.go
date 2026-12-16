@@ -23,13 +23,21 @@ func NormalizeAutoAdvanceSec(sec int) int {
 // Wrong or >15s: 0 points.
 // Correct at elapsed t in [0, 15]: round(max(100, 1000 * (1 - t/15))).
 func CalculatePoints(correct bool, elapsedSec float64) int {
-	if !correct || elapsedSec > RoundSeconds {
+	return CalculatePointsForDuration(correct, elapsedSec, RoundSeconds)
+}
+
+// CalculatePointsForDuration scales speed scoring over the given round duration in seconds.
+func CalculatePointsForDuration(correct bool, elapsedSec, roundSeconds float64) int {
+	if roundSeconds <= 0 {
+		roundSeconds = RoundSeconds
+	}
+	if !correct || elapsedSec > roundSeconds {
 		return 0
 	}
 	if elapsedSec < 0 {
 		elapsedSec = 0
 	}
-	pts := 1000.0 * (1.0 - elapsedSec/RoundSeconds)
+	pts := 1000.0 * (1.0 - elapsedSec/roundSeconds)
 	if pts < 100.0 {
 		pts = 100.0
 	}

@@ -1,6 +1,7 @@
 package playlist
 
 import (
+	"context"
 	"os"
 	"path/filepath"
 	"testing"
@@ -178,5 +179,108 @@ func TestReadinessAndClone(t *testing.T) {
 	cloned.Tracks[0].TitleDistractors[0] = "MutatedD"
 	if pl.Tracks[0].Title != "One" || pl.Tracks[0].TitleDistractors[0] != "A" {
 		t.Fatalf("Clone did not deep-copy tracks/distractors")
+	}
+}
+
+func TestTriviaPackLoadReadinessCloneAndFetchSkip(t *testing.T) {
+	tmp := t.TempDir()
+
+	// Explicit trivia pack via pack.json fallback, with one text-only and one image question.
+	packDir := filepath.Join(tmp, "science-pack")
+	if err := os.MkdirAll(filepath.Join(packDir, "images"), 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(packDir, "pack.json"), []byte(`{
+		"id": "science-pack",
+		"title": "Science Trivia",
+		"kind": "trivia",
+		"round_seconds": 22,
+		"questions": [
+			{
+				"prompt": "What is H2O?",
+				"category": "Chemistry",
+				"difficulty": "easy",
+				"answer": "Water",
+				"distractors": ["Oxygen", "Hydrogen", "Salt"],
+				"explanation": "Water consists of two hydrogen atoms and one oxygen atom."
+			},
+			{
+				"prompt": "Identify this planet.",
+				"category": "Astronomy",
+				"answer": "Saturn",
+				"distractors": ["Jupiter", "Mars", "Venus"],
+				"image_file": "images/saturn.webp"
+			}
+		]
+	}`), 0644); err != nil {
+		t.Fatal(err)
+	}
+
+	// Inferred trivia pack omitting kind, using playlist.json.
+	inferredDir := filepath.Join(tmp, "inferred-trivia")
+	if err := os.MkdirAll(inferredDir, 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(inferredDir, "playlist.json"), []byte(`{
+		"title": "Inferred Trivia",
+		"questions": [
+			{
+				"prompt": "Capital of Japan?",
+				"answer": "Tokyo",
+				"distractors": ["Osaka", "Kyoto", "Nagoya"]
+			}
+		]
+	}`), 0644); err != nil {
+		t.Fatal(err)
+	}
+
+	playlists, order, err := Load(tmp)
+	if err != nil {
+		t.Fatalf("Load failed: %v", err)
+	}
+	if len(order) != 2 {
+		t.Fatalf("expected 2 packs, got %v", order)
+	}
+
+	inferred := playlists["inferred-trivia"]
+	if inferred == nil || inferred.EffectiveKind() != KindTrivia || inferred.Kind != KindTrivia {
+		t.Fatalf("expected inferred trivia kind, got %+v", inferred)
+	}
+	if r := CheckReadiness(inferred); r.Total != 1 || r.Ready != 1 || r.Missing != 0 {
+		t.Fatalf("expected text-only trivia pack to be 1/1 ready, got %+v", r)
+	}
+
+	sci := playlists["science-pack"]
+	if sci == nil || sci.EffectiveKind() != KindTrivia || sci.RoundSeconds != 22 {
+		t.Fatalf("unexpected science pack metadata: %+v", sci)
+	}
+	if r := CheckReadiness(sci); r.Total != 2 || r.Ready != 1 || r.Missing != 1 {
+		t.Fatalf("expected 1/2 ready while saturn.webp is missing, got %+v", r)
+	}
+
+	// Create image file -> 2/2 ready.
+	if err := os.WriteFile(filepath.Join(packDir, "images", "saturn.webp"), []byte("webp-bytes"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	if r := CheckReadiness(sci); r.Total != 2 || r.Ready != 2 || r.Missing != 0 {
+		t.Fatalf("expected 2/2 ready once image exists, got %+v", r)
+	}
+
+	// Clone deep-copies Questions and Distractors.
+	cloned := sci.Clone()
+	cloned.Questions[0].Answer = "Changed"
+	cloned.Questions[0].Distractors[0] = "ChangedD"
+	if sci.Questions[0].Answer != "Water" || sci.Questions[0].Distractors[0] != "Oxygen" {
+		t.Fatalf("Clone did not deep-copy questions/distractors")
+	}
+
+	// FetchPlaylist should skip trivia packs without creating audio/ or art/ dirs.
+	fetcher := NewFetcher()
+	res := fetcher.FetchPlaylist(context.Background(), sci, FetchOptions{}, nil)
+	if res.Downloaded != 0 || res.Failed != 0 || res.Cached != 0 || res.Total != 0 {
+		t.Fatalf("expected FetchPlaylist to no-op on trivia pack, got %+v", res)
+	}
+	if _, err := os.Stat(filepath.Join(packDir, "audio")); !os.IsNotExist(err) {
+		t.Fatalf("expected FetchPlaylist not to create audio dir for trivia pack")
 	}
 }

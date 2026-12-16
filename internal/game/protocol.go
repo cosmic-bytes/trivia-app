@@ -7,9 +7,12 @@ import (
 )
 
 const (
-	RoundDuration     = 15 * time.Second
-	RoundSeconds      = 15.0
-	AudioReadyTimeout = 3 * time.Second
+	RoundDuration             = 15 * time.Second
+	RoundSeconds              = 15.0
+	DefaultTriviaRoundSeconds = 20.0
+	MinRoundSeconds           = 10.0
+	MaxRoundSeconds           = 45.0
+	AudioReadyTimeout         = 3 * time.Second
 
 	PhaseLobby    = "LOBBY"
 	PhasePlaying  = "PLAYING"
@@ -19,10 +22,33 @@ const (
 	ModeTitle  = "title"
 	ModeArtist = "artist"
 	ModeMix    = "mix"
+	ModeTrivia = "trivia"
+
+	CardRollBottomHalf = "bottom_50"
+	CardRollEveryone   = "everyone"
 
 	RoleHost   = "host"
 	RolePlayer = "player"
 )
+
+// RoundItem is the normalized per-round model used by Hub for both music and trivia packs.
+type RoundItem struct {
+	Kind            string
+	QuestionType    string
+	Category        string
+	Prompt          string
+	CorrectAnswer   string
+	Distractors     []string
+	DurationSec     float64
+	AudioFile       string
+	ImageFile       string
+	RevealImageFile string
+	RevealTitle     string
+	RevealSubline   string
+	RevealYear      int
+	RevealBadge     string
+	Explanation     string
+}
 
 // InboundMsg models JSON commands sent over WebSocket from host or player.
 type InboundMsg struct {
@@ -31,6 +57,7 @@ type InboundMsg struct {
 	Mode              string `json:"mode,omitempty"`
 	Shuffle           bool   `json:"shuffle,omitempty"`
 	CardsEnabled      *bool  `json:"cards_enabled,omitempty"`
+	CardRollMode      string `json:"card_roll_mode,omitempty"`
 	AudioSync         bool   `json:"audio_sync,omitempty"`
 	RoundSeq          int64  `json:"round_seq,omitempty"`
 	PlayerID          string `json:"player_id,omitempty"`
@@ -84,16 +111,22 @@ type FastestInfo struct {
 
 // RoundPayload carries round details tailored to host vs player and PLAYING vs REVEAL.
 type RoundPayload struct {
+	Kind          string       `json:"kind,omitempty"`
 	QuestionType  string       `json:"question_type"`
+	Category      string       `json:"category,omitempty"`
 	Prompt        string       `json:"prompt"`
 	Choices       []string     `json:"choices"`
 	AudioURL      string       `json:"audio_url,omitempty"`
 	NextAudioURL  string       `json:"next_audio_url,omitempty"`
+	ImageURL      string       `json:"image_url,omitempty"`
+	NextImageURL  string       `json:"next_image_url,omitempty"`
 	ArtURL        string       `json:"art_url,omitempty"`
 	NextArtURL    string       `json:"next_art_url,omitempty"`
 	Title         string       `json:"title,omitempty"`
 	Artist        string       `json:"artist,omitempty"`
 	Year          int          `json:"year,omitempty"`
+	Badge         string       `json:"badge,omitempty"`
+	Explanation   string       `json:"explanation,omitempty"`
 	CorrectIndex  *int         `json:"correct_index,omitempty"`
 	CorrectAnswer string       `json:"correct_answer,omitempty"`
 	ChoiceCounts  [4]int       `json:"choice_counts,omitempty"`
@@ -128,8 +161,10 @@ type StateMsg struct {
 	Phase               string                    `json:"phase"`
 	PlaylistID          string                    `json:"playlist_id"`
 	PlaylistTitle       string                    `json:"playlist_title"`
+	PlaylistKind        string                    `json:"playlist_kind,omitempty"`
 	Mode                string                    `json:"mode"`
 	CardsEnabled        bool                      `json:"cards_enabled"`
+	CardRollMode        string                    `json:"card_roll_mode,omitempty"`
 	CardBreakActive     bool                      `json:"card_break_active"`
 	CardReadyCount      int                       `json:"card_ready_count"`
 	CardEvents          []cards.Event             `json:"card_events,omitempty"`
@@ -137,6 +172,7 @@ type StateMsg struct {
 	Round               int                       `json:"round"`
 	TotalRounds         int                       `json:"total_rounds"`
 	RoundSeq            int64                     `json:"round_seq"`
+	RoundDurationMs     int64                     `json:"round_duration_ms,omitempty"`
 	AudioPending        bool                      `json:"audio_pending,omitempty"`
 	RemainingMs         int64                     `json:"remaining_ms"`
 	AutoAdvance         bool                      `json:"auto_advance"`
