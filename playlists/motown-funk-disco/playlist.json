@@ -1,0 +1,456 @@
+{
+  "id": "motown-funk-disco",
+  "title": "Motown, Funk & Disco",
+  "tracks": [
+    {
+      "itunes_id": 1423301921,
+      "title": "My Girl",
+      "artist": "The Temptations",
+      "year": 1964,
+      "audio_file": "audio/1423301921.m4a",
+      "art_file": "art/1423301921.jpg",
+      "title_distractors": [
+        "Ain't Too Proud to Beg",
+        "Papa Was a Rollin' Stone",
+        "Get Ready"
+      ],
+      "artist_distractors": [
+        "Four Tops",
+        "The Miracles",
+        "The Isley Brothers"
+      ]
+    },
+    {
+      "itunes_id": 1440739750,
+      "title": "Stop! In the Name of Love",
+      "artist": "The Supremes",
+      "year": 1965,
+      "audio_file": "audio/1440739750.m4a",
+      "art_file": "art/1440739750.jpg",
+      "title_distractors": [
+        "You Can't Hurry Love",
+        "Baby Love",
+        "Where Did Our Love Go"
+      ],
+      "artist_distractors": [
+        "Martha & The Vandellas",
+        "The Marvelettes",
+        "The Ronettes"
+      ]
+    },
+    {
+      "itunes_id": 1443096422,
+      "title": "I Can't Help Myself (Sugar Pie Honey Bunch)",
+      "artist": "Four Tops",
+      "year": 1965,
+      "audio_file": "audio/1443096422.m4a",
+      "art_file": "art/1443096422.jpg",
+      "title_distractors": [
+        "Reach Out I'll Be There",
+        "Bernadette",
+        "Standing in the Shadows of Love"
+      ],
+      "artist_distractors": [
+        "The Temptations",
+        "The Spinners",
+        "The O'Jays"
+      ]
+    },
+    {
+      "itunes_id": 1442267432,
+      "title": "Dancing in the Street",
+      "artist": "Martha & The Vandellas",
+      "year": 1964,
+      "audio_file": "audio/1442267432.m4a",
+      "art_file": "art/1442267432.jpg",
+      "title_distractors": [
+        "Heat Wave",
+        "Nowhere to Run",
+        "Jimmy Mack"
+      ],
+      "artist_distractors": [
+        "The Supremes",
+        "The Marvelettes",
+        "The Shirelles"
+      ]
+    },
+    {
+      "itunes_id": 1440912105,
+      "title": "I Want You Back",
+      "artist": "Jackson 5",
+      "year": 1969,
+      "audio_file": "audio/1440912105.m4a",
+      "art_file": "art/1440912105.jpg",
+      "title_distractors": [
+        "ABC",
+        "The Love You Save",
+        "I'll Be There"
+      ],
+      "artist_distractors": [
+        "The Osmonds",
+        "The Temptations",
+        "Stevie Wonder"
+      ]
+    },
+    {
+      "itunes_id": 1538081594,
+      "title": "What's Going On",
+      "artist": "Marvin Gaye",
+      "year": 1971,
+      "audio_file": "audio/1538081594.m4a",
+      "art_file": "art/1538081594.jpg",
+      "title_distractors": [
+        "Mercy Mercy Me (The Ecology)",
+        "Let's Get It On",
+        "Inner City Blues"
+      ],
+      "artist_distractors": [
+        "Stevie Wonder",
+        "Curtis Mayfield",
+        "Al Green"
+      ]
+    },
+    {
+      "itunes_id": 1426017462,
+      "title": "I Heard It Through the Grapevine",
+      "artist": "Marvin Gaye",
+      "year": 1968,
+      "audio_file": "audio/1426017462.m4a",
+      "art_file": "art/1426017462.jpg",
+      "title_distractors": [
+        "Sexual Healing",
+        "Got to Give It Up",
+        "How Sweet It Is (To Be Loved by You)"
+      ],
+      "artist_distractors": [
+        "Smokey Robinson",
+        "Otis Redding",
+        "Gladys Knight & The Pips"
+      ]
+    },
+    {
+      "itunes_id": 1440808985,
+      "title": "Superstition",
+      "artist": "Stevie Wonder",
+      "year": 1972,
+      "audio_file": "audio/1440808985.m4a",
+      "art_file": "art/1440808985.jpg",
+      "title_distractors": [
+        "Higher Ground",
+        "Sir Duke",
+        "Living for the City"
+      ],
+      "artist_distractors": [
+        "Marvin Gaye",
+        "Earth, Wind & Fire",
+        "Sly and the Family Stone"
+      ]
+    },
+    {
+      "itunes_id": 1469582277,
+      "title": "Signed, Sealed, Delivered (I'm Yours)",
+      "artist": "Stevie Wonder",
+      "year": 1970,
+      "audio_file": "audio/1469582277.m4a",
+      "art_file": "art/1469582277.jpg",
+      "title_distractors": [
+        "My Cherie Amour",
+        "For Once in My Life",
+        "Uptight (Everything's Alright)"
+      ],
+      "artist_distractors": [
+        "Jackson 5",
+        "Four Tops",
+        "Smokey Robinson & The Miracles"
+      ]
+    },
+    {
+      "itunes_id": 1443160111,
+      "title": "I'm Coming Out",
+      "artist": "Diana Ross",
+      "year": 1980,
+      "audio_file": "audio/1443160111.m4a",
+      "art_file": "art/1443160111.jpg",
+      "title_distractors": [
+        "Upside Down",
+        "Ain't No Mountain High Enough",
+        "Love Hangover"
+      ],
+      "artist_distractors": [
+        "Donna Summer",
+        "Gloria Gaynor",
+        "Chaka Khan"
+      ]
+    },
+    {
+      "itunes_id": 1463251666,
+      "title": "I Got You (I Feel Good)",
+      "artist": "James Brown",
+      "year": 1965,
+      "audio_file": "audio/1463251666.m4a",
+      "art_file": "art/1463251666.jpg",
+      "title_distractors": [
+        "Papa's Got a Brand New Bag",
+        "Get Up Offa That Thing",
+        "Living in America"
+      ],
+      "artist_distractors": [
+        "Wilson Pickett",
+        "Otis Redding",
+        "Parliament"
+      ]
+    },
+    {
+      "itunes_id": 216553760,
+      "title": "Everyday People",
+      "artist": "Sly and the Family Stone",
+      "year": 1968,
+      "audio_file": "audio/216553760.m4a",
+      "art_file": "art/216553760.jpg",
+      "title_distractors": [
+        "Dance to the Music",
+        "Thank You (Falettinme Be Mice Elf Agin)",
+        "Family Affair"
+      ],
+      "artist_distractors": [
+        "Parliament",
+        "Earth, Wind & Fire",
+        "The Isley Brothers"
+      ]
+    },
+    {
+      "itunes_id": 1440925912,
+      "title": "Give Up the Funk (Tear the Roof off the Sucker)",
+      "artist": "Parliament",
+      "year": 1976,
+      "audio_file": "audio/1440925912.m4a",
+      "art_file": "art/1440925912.jpg",
+      "title_distractors": [
+        "Flash Light",
+        "Mothership Connection (Star Child)",
+        "Aqua Boogie"
+      ],
+      "artist_distractors": [
+        "Funkadelic",
+        "Ohio Players",
+        "Kool & The Gang"
+      ]
+    },
+    {
+      "itunes_id": 198226129,
+      "title": "Play That Funky Music",
+      "artist": "Wild Cherry",
+      "year": 1976,
+      "audio_file": "audio/198226129.m4a",
+      "art_file": "art/198226129.jpg",
+      "title_distractors": [
+        "Brick House",
+        "Pick Up the Pieces",
+        "Boogie Oogie Oogie"
+      ],
+      "artist_distractors": [
+        "Average White Band",
+        "Commodores",
+        "KC and the Sunshine Band"
+      ]
+    },
+    {
+      "itunes_id": 1442972077,
+      "title": "Brick House",
+      "artist": "Commodores",
+      "year": 1977,
+      "audio_file": "audio/1442972077.m4a",
+      "art_file": "art/1442972077.jpg",
+      "title_distractors": [
+        "Easy",
+        "Three Times a Lady",
+        "Nightshift"
+      ],
+      "artist_distractors": [
+        "Kool & The Gang",
+        "Earth, Wind & Fire",
+        "The Gap Band"
+      ]
+    },
+    {
+      "itunes_id": 1444533175,
+      "title": "Jungle Boogie",
+      "artist": "Kool & The Gang",
+      "year": 1973,
+      "audio_file": "audio/1444533175.m4a",
+      "art_file": "art/1444533175.jpg",
+      "title_distractors": [
+        "Celebration",
+        "Get Down on It",
+        "Ladies Night"
+      ],
+      "artist_distractors": [
+        "Ohio Players",
+        "Commodores",
+        "The Bar-Kays"
+      ]
+    },
+    {
+      "itunes_id": 1440805227,
+      "title": "Super Freak",
+      "artist": "Rick James",
+      "year": 1981,
+      "audio_file": "audio/1440805227.m4a",
+      "art_file": "art/1440805227.jpg",
+      "title_distractors": [
+        "Give It to Me Baby",
+        "Mary Jane",
+        "You and I"
+      ],
+      "artist_distractors": [
+        "Prince",
+        "Parliament",
+        "Cameo"
+      ]
+    },
+    {
+      "itunes_id": 1067474759,
+      "title": "Move On Up",
+      "artist": "Curtis Mayfield",
+      "year": 1970,
+      "audio_file": "audio/1067474759.m4a",
+      "art_file": "art/1067474759.jpg",
+      "title_distractors": [
+        "Superfly",
+        "Freddie's Dead",
+        "Pusherman"
+      ],
+      "artist_distractors": [
+        "Marvin Gaye",
+        "Isaac Hayes",
+        "Bill Withers"
+      ]
+    },
+    {
+      "itunes_id": 1456623340,
+      "title": "September",
+      "artist": "Earth, Wind & Fire",
+      "year": 1978,
+      "audio_file": "audio/1456623340.m4a",
+      "art_file": "art/1456623340.jpg",
+      "title_distractors": [
+        "Boogie Wonderland",
+        "Let's Groove",
+        "Shining Star"
+      ],
+      "artist_distractors": [
+        "Kool & The Gang",
+        "Chic",
+        "Commodores"
+      ]
+    },
+    {
+      "itunes_id": 1440900114,
+      "title": "Stayin' Alive",
+      "artist": "Bee Gees",
+      "year": 1977,
+      "audio_file": "audio/1440900114.m4a",
+      "art_file": "art/1440900114.jpg",
+      "title_distractors": [
+        "Night Fever",
+        "How Deep Is Your Love",
+        "You Should Be Dancing"
+      ],
+      "artist_distractors": [
+        "KC and the Sunshine Band",
+        "ABBA",
+        "The Trammps"
+      ]
+    },
+    {
+      "itunes_id": 6793735690,
+      "title": "Hot Stuff",
+      "artist": "Donna Summer",
+      "year": 1979,
+      "audio_file": "audio/6793735690.m4a",
+      "art_file": "art/6793735690.jpg",
+      "title_distractors": [
+        "I Feel Love",
+        "Last Dance",
+        "Bad Girls"
+      ],
+      "artist_distractors": [
+        "Gloria Gaynor",
+        "Diana Ross",
+        "Chaka Khan"
+      ]
+    },
+    {
+      "itunes_id": 1442990560,
+      "title": "Le Freak",
+      "artist": "Chic",
+      "year": 1978,
+      "audio_file": "audio/1442990560.m4a",
+      "art_file": "art/1442990560.jpg",
+      "title_distractors": [
+        "Good Times",
+        "I Want Your Love",
+        "Everybody Dance"
+      ],
+      "artist_distractors": [
+        "Sister Sledge",
+        "Earth, Wind & Fire",
+        "Kool & The Gang"
+      ]
+    },
+    {
+      "itunes_id": 1443818368,
+      "title": "I Will Survive",
+      "artist": "Gloria Gaynor",
+      "year": 1978,
+      "audio_file": "audio/1443818368.m4a",
+      "art_file": "art/1443818368.jpg",
+      "title_distractors": [
+        "Never Can Say Goodbye",
+        "I Am What I Am",
+        "Reach Out, I'll Be There"
+      ],
+      "artist_distractors": [
+        "Donna Summer",
+        "Diana Ross",
+        "The Pointer Sisters"
+      ]
+    },
+    {
+      "itunes_id": 814050537,
+      "title": "That's the Way (I Like It)",
+      "artist": "KC and the Sunshine Band",
+      "year": 1975,
+      "audio_file": "audio/814050537.m4a",
+      "art_file": "art/814050537.jpg",
+      "title_distractors": [
+        "Get Down Tonight",
+        "(Shake, Shake, Shake) Shake Your Booty",
+        "Boogie Shoes"
+      ],
+      "artist_distractors": [
+        "Bee Gees",
+        "The O'Jays",
+        "Wild Cherry"
+      ]
+    },
+    {
+      "itunes_id": 121052796,
+      "title": "We Are Family",
+      "artist": "Sister Sledge",
+      "year": 1979,
+      "audio_file": "audio/121052796.m4a",
+      "art_file": "art/121052796.jpg",
+      "title_distractors": [
+        "He's the Greatest Dancer",
+        "Lost in Music",
+        "Thinking of You"
+      ],
+      "artist_distractors": [
+        "Chic",
+        "The Pointer Sisters",
+        "Labelle"
+      ]
+    }
+  ]
+}

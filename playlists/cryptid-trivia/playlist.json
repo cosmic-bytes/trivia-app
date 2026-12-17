@@ -1,0 +1,308 @@
+{
+  "id": "cryptid-trivia",
+  "title": "Cryptid Trivia",
+  "kind": "trivia",
+  "round_seconds": 20,
+  "questions": [
+    {
+      "prompt": "In what year was the famous Patterson-Gimlin film, purporting to show Bigfoot walking through a creek bed in Northern California, shot?",
+      "category": "North American Lore",
+      "difficulty": "easy",
+      "answer": "1967",
+      "distractors": [
+        "1958",
+        "1974",
+        "1981"
+      ],
+      "explanation": "Shot by Roger Patterson and Bob Gimlin at Bluff Creek in October 1967, the 59-second clip remains the most famous and debated piece of Bigfoot footage."
+    },
+    {
+      "prompt": "Which West Virginia town is famous for a wave of Mothman sightings in 1966 and 1967?",
+      "category": "North American Lore",
+      "difficulty": "easy",
+      "answer": "Point Pleasant",
+      "distractors": [
+        "Flatwoods",
+        "Grafton",
+        "Morgantown"
+      ],
+      "explanation": "Residents of Point Pleasant reported a winged, red-eyed humanoid near a former World War II munitions site known as the TNT area."
+    },
+    {
+      "prompt": "Which tragic December 1967 disaster became linked in folklore to the Mothman sightings in West Virginia?",
+      "category": "Sightings & Encounters",
+      "difficulty": "medium",
+      "answer": "The collapse of the Silver Bridge",
+      "distractors": [
+        "The Farmington mine disaster",
+        "The Buffalo Creek flood",
+        "The Point Pleasant train derailment"
+      ],
+      "explanation": "The Silver Bridge connecting Point Pleasant, West Virginia and Gallipolis, Ohio collapsed on December 15, 1967, killing 46 people; author John Keel later popularized the lore linking it to Mothman."
+    },
+    {
+      "prompt": "What is the famous 1934 photograph of the Loch Ness Monster, later revealed to be a hoax built on a toy submarine, commonly called?",
+      "category": "Aquatic Monsters",
+      "difficulty": "easy",
+      "answer": "The Surgeon's Photograph",
+      "distractors": [
+        "The Inverness Plate",
+        "The Highland Frame",
+        "The Urquhart Negative"
+      ],
+      "explanation": "Published by the Daily Mail in April 1934 and attributed to gynecologist Robert Kenneth Wilson, the iconic photo was later exposed as a staged model mounted on a toy submarine."
+    },
+    {
+      "prompt": "Where were the first widely reported sightings of the Chupacabra recorded in 1995?",
+      "category": "Global Folklore",
+      "difficulty": "easy",
+      "answer": "Puerto Rico",
+      "distractors": [
+        "Northern Mexico",
+        "New Mexico",
+        "Chile"
+      ],
+      "explanation": "The legend began in Puerto Rico in March 1995 after livestock were found drained of blood, with the creature's name meaning 'goat-sucker' in Spanish."
+    },
+    {
+      "prompt": "According to folklore, the Jersey Devil was born in 1735 as the 13th child of which local woman?",
+      "category": "North American Lore",
+      "difficulty": "easy",
+      "answer": "Mother Leeds",
+      "distractors": [
+        "Mother Shipton",
+        "Goody Cole",
+        "Moll Dyer"
+      ],
+      "explanation": "Legend says Jane 'Mother' Leeds of New Jersey's Pine Barrens cursed her 13th child during labor, only for the infant to transform into a winged, hoofed creature and fly up the chimney."
+    },
+    {
+      "prompt": "Which mountain range is the legendary home of the Yeti, also known as the Abominable Snowman?",
+      "category": "Global Folklore",
+      "difficulty": "easy",
+      "answer": "The Himalayas",
+      "distractors": [
+        "The Andes",
+        "The Ural Mountains",
+        "The Caucasus Mountains"
+      ],
+      "explanation": "Tales of the Yeti come from the folklore of Nepal, Tibet, and Bhutan across the Himalayan mountains, popularized in the West by 20th-century mountaineering expeditions."
+    },
+    {
+      "prompt": "In which British Columbia lake is the serpentine Canadian cryptid known as Ogopogo said to live?",
+      "category": "Aquatic Monsters",
+      "difficulty": "medium",
+      "answer": "Okanagan Lake",
+      "distractors": [
+        "Lake Winnipeg",
+        "Great Bear Lake",
+        "Lake Louise"
+      ],
+      "explanation": "Known to the Indigenous Syilx people as N'ha-a-itk, the legendary lake spirit of Okanagan Lake gained the popular nickname 'Ogopogo' from a 1924 British music hall song."
+    },
+    {
+      "prompt": "Which body of water bordering New York, Vermont, and Quebec is the reputed home of the lake monster 'Champ'?",
+      "category": "Aquatic Monsters",
+      "difficulty": "medium",
+      "answer": "Lake Champlain",
+      "distractors": [
+        "Lake Ontario",
+        "Lake George",
+        "Seneca Lake"
+      ],
+      "explanation": "Sightings of Champ in Lake Champlain date back centuries, and a famous 1977 photograph taken by Sandra Mansi brought the cryptid international attention."
+    },
+    {
+      "prompt": "Tales of the Kraken, a colossal tentacled sea monster capable of dragging ships underwater, originated in the folklore of which region?",
+      "category": "Aquatic Monsters",
+      "difficulty": "easy",
+      "answer": "Scandinavia",
+      "distractors": [
+        "The Caribbean",
+        "Polynesia",
+        "Ancient Greece"
+      ],
+      "explanation": "Early accounts of the Kraken came from Norwegian and Icelandic sailors, with giant squid later recognized as a likely biological inspiration."
+    },
+    {
+      "prompt": "Mokele-mbembe, a cryptid often described as resembling a living sauropod dinosaur, is rumored to inhabit the river basin of which African region?",
+      "category": "Global Folklore",
+      "difficulty": "medium",
+      "answer": "The Congo River basin",
+      "distractors": [
+        "The Nile Delta",
+        "The Zambezi Valley",
+        "The Okavango Delta"
+      ],
+      "explanation": "Meaning 'one who stops the flow of rivers' in Lingala, Mokele-mbembe has inspired numerous cryptozoological expeditions into the swamps of the Congo basin since the early 20th century."
+    },
+    {
+      "prompt": "Which vast Asian desert is the legendary habitat of the venomous Mongolian Death Worm (Olgoi-Khorkhoi)?",
+      "category": "Global Folklore",
+      "difficulty": "medium",
+      "answer": "The Gobi Desert",
+      "distractors": [
+        "The Taklamakan Desert",
+        "The Karakum Desert",
+        "The Thar Desert"
+      ],
+      "explanation": "Described as a bright red, intestine-like worm living beneath the sands of the Gobi Desert, folklore claims it can kill with corrosive acid or electric discharges."
+    },
+    {
+      "prompt": "In Australian Aboriginal folklore, what type of creature is the Bunyip?",
+      "category": "Aquatic Monsters",
+      "difficulty": "medium",
+      "answer": "A water-dwelling monster of swamps and billabongs",
+      "distractors": [
+        "A giant flightless desert bird",
+        "A glowing winged serpent of the Outback",
+        "A tree-dwelling ape of the rainforest"
+      ],
+      "explanation": "Though descriptions vary widely across Indigenous traditions, the bunyip is consistently associated with inland waterways, creeks, swamps, and billabongs across southeastern Australia."
+    },
+    {
+      "prompt": "What is the name of the tall, spade-headed cryptid reportedly seen in Braxton County, West Virginia in 1952 after a glowing object streaked across the sky?",
+      "category": "Sightings & Encounters",
+      "difficulty": "medium",
+      "answer": "The Flatwoods Monster",
+      "distractors": [
+        "The Grafton Monster",
+        "The Braxton Banshee",
+        "The Snallygaster"
+      ],
+      "explanation": "The September 12, 1952 sighting near Flatwoods, West Virginia—complete with glowing eyes and a foul metallic mist—is widely attributed to a meteor and a startled barn owl perched in a tree."
+    },
+    {
+      "prompt": "In 1955, a farmhouse family in Kentucky reported being besieged overnight by small, glowing, large-eared creatures in a famous case known as what?",
+      "category": "Sightings & Encounters",
+      "difficulty": "hard",
+      "answer": "The Kelly-Hopkinsville encounter",
+      "distractors": [
+        "The Pascagoula incident",
+        "The Rendlesham encounter",
+        "The Lovelock siege"
+      ],
+      "explanation": "The Sutton family's 1955 report near Kelly and Hopkinsville, Kentucky popularized the phrase 'little green men' in the press, even though witnesses described the beings as silvery."
+    },
+    {
+      "prompt": "Which whimsical American folklore cryptid combines the body of a jackrabbit with the horns of an antelope?",
+      "category": "North American Lore",
+      "difficulty": "easy",
+      "answer": "Jackalope",
+      "distractors": [
+        "Wolpertinger",
+        "Hodag",
+        "Skvader"
+      ],
+      "explanation": "Popularized in the 1930s by Wyoming taxidermist Douglas Herrick, the jackalope may have been inspired by wild rabbits infected with the Shope papilloma virus, which causes horn-like growths."
+    },
+    {
+      "prompt": "Which horned, spine-backed beast became the official mascot of Rhinelander, Wisconsin after timber cruiser Eugene Shepard staged its 'capture' in 1896?",
+      "category": "Cryptozoology & Hoaxes",
+      "difficulty": "hard",
+      "answer": "The Hodag",
+      "distractors": [
+        "The Snallygaster",
+        "The Beast of Bray Road",
+        "The Hidebehind"
+      ],
+      "explanation": "Shepard exhibited a sculpted wooden-and-oxhide Hodag at the Oneida County Fair before confessing to the hoax, turning the creature into Rhinelander's beloved civic symbol."
+    },
+    {
+      "prompt": "During the 1760s, a ferocious wolf-like creature known as the Beast of Gévaudan terrorized rural villages in which European country?",
+      "category": "Global Folklore",
+      "difficulty": "medium",
+      "answer": "France",
+      "distractors": [
+        "Germany",
+        "Scotland",
+        "Romania"
+      ],
+      "explanation": "Between 1764 and 1767, attacks attributed to the Beast of Gévaudan in south-central France killed dozens of people and prompted royal hunts ordered by King Louis XV."
+    },
+    {
+      "prompt": "In Amazonian folklore, what unusual anatomical feature is the giant, foul-smelling forest cryptid called the Mapinguari said to possess?",
+      "category": "Global Folklore",
+      "difficulty": "hard",
+      "answer": "A second mouth on its belly",
+      "distractors": [
+        "Transparent crystal wings",
+        "Six glowing eyes on its back",
+        "Antlers made of iron"
+      ],
+      "explanation": "Tales from Brazil and Bolivia describe the Mapinguari as a shaggy giant with backward feet and a gaping mouth on its abdomen; some paleontologists speculate the legend echoes folk memories of extinct giant ground sloths."
+    },
+    {
+      "prompt": "What is the name of the towering, ape-like humanoid cryptid rumored to roam the Australian Outback and bushland?",
+      "category": "Global Folklore",
+      "difficulty": "easy",
+      "answer": "Yowie",
+      "distractors": [
+        "Yeren",
+        "Almas",
+        "Skunk Ape"
+      ],
+      "explanation": "Often called Australia's counterpart to Bigfoot, the Yowie has roots in Indigenous stories and entered wider Australian folklore in the late 19th and 20th centuries."
+    },
+    {
+      "prompt": "Which U.S. state is the reputed habitat of the 'Skunk Ape', a foul-smelling swamp cousin of Bigfoot?",
+      "category": "North American Lore",
+      "difficulty": "medium",
+      "answer": "Florida",
+      "distractors": [
+        "Louisiana",
+        "Oregon",
+        "Arkansas"
+      ],
+      "explanation": "Sightings of the Skunk Ape center on the Florida Everglades and Big Cypress Swamp, where witnesses describe a reddish-brown ape with an overpowering rotten-egg stench."
+    },
+    {
+      "prompt": "Which Belgian-French zoologist wrote the 1955 classic 'On the Track of Unknown Animals' and is widely regarded as the father of cryptozoology?",
+      "category": "Cryptozoology & Hoaxes",
+      "difficulty": "hard",
+      "answer": "Bernard Heuvelmans",
+      "distractors": [
+        "Loren Coleman",
+        "Ivan T. Sanderson",
+        "Roy Mackal"
+      ],
+      "explanation": "Bernard Heuvelmans helped establish cryptozoology as an organized field of inquiry into hidden or unverified animals, though Ivan T. Sanderson is often credited with coining the term."
+    },
+    {
+      "prompt": "Once dismissed by European naturalists as the 'African unicorn', which real forest mammal was officially confirmed by Western science in 1901?",
+      "category": "Cryptozoology & Hoaxes",
+      "difficulty": "medium",
+      "answer": "Okapi",
+      "distractors": [
+        "Saola",
+        "Tapir",
+        "Pangolin"
+      ],
+      "explanation": "Native to the dense rainforests of the Democratic Republic of the Congo, the giraffe-related okapi became the official emblem of the International Society of Cryptozoology."
+    },
+    {
+      "prompt": "Captured on home security footage in California in 2007, the 'Fresno Nightcrawlers' are famously described as looking like what?",
+      "category": "Sightings & Encounters",
+      "difficulty": "medium",
+      "answer": "Walking pairs of white pants with no arms or torso",
+      "distractors": [
+        "Glowing eight-legged spiders the size of deer",
+        "Shadowy humanoids wearing wide-brimmed hats",
+        "Winged frogs hopping across rooftops"
+      ],
+      "explanation": "The eerie CCTV clips from Fresno and later Yosemite National Park depict pale, stilt-legged figures gliding smoothly across lawns, making them an internet-era cryptid icon."
+    },
+    {
+      "prompt": "Which Ohio town near Cincinnati is famous for 1955 and 1972 sightings—including reports by local police officers—of four-foot-tall humanoid amphibians?",
+      "category": "Sightings & Encounters",
+      "difficulty": "hard",
+      "answer": "Loveland",
+      "distractors": [
+        "Chillicothe",
+        "Sandusky",
+        "Athens"
+      ],
+      "explanation": "Known as the Loveland Frogman, the legend began in 1955 and resurfaced in 1972 when two police officers reported seeing a large frog-like creature near the Little Miami River—later thought by one officer to have been a large pet iguana."
+    }
+  ]
+}

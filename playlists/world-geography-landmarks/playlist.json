@@ -1,0 +1,308 @@
+{
+  "id": "world-geography-landmarks",
+  "title": "World Geography & Landmarks",
+  "kind": "trivia",
+  "round_seconds": 20,
+  "questions": [
+    {
+      "prompt": "What is the capital city of Australia?",
+      "category": "Capitals & Nations",
+      "difficulty": "easy",
+      "answer": "Canberra",
+      "distractors": [
+        "Sydney",
+        "Melbourne",
+        "Brisbane"
+      ],
+      "explanation": "Canberra was selected in 1908 as a planned capital to settle the rivalry between Sydney and Melbourne, Australia's two largest cities."
+    },
+    {
+      "prompt": "In which country is the ancient Inca citadel of Machu Picchu located?",
+      "category": "Famous Landmarks",
+      "difficulty": "easy",
+      "answer": "Peru",
+      "distractors": [
+        "Chile",
+        "Bolivia",
+        "Ecuador"
+      ],
+      "explanation": "Perched high in the Andes Mountains above the Sacred Valley, Machu Picchu sits in southern Peru near Cusco."
+    },
+    {
+      "prompt": "Which is the largest ocean on Earth by surface area?",
+      "category": "Rivers & Oceans",
+      "difficulty": "easy",
+      "answer": "Pacific Ocean",
+      "distractors": [
+        "Atlantic Ocean",
+        "Indian Ocean",
+        "Arctic Ocean"
+      ],
+      "explanation": "The Pacific Ocean covers roughly 165 million square kilometers—about one-third of Earth's total surface area."
+    },
+    {
+      "prompt": "Mount Everest lies on the border between Nepal and which other country?",
+      "category": "Natural Wonders",
+      "difficulty": "easy",
+      "answer": "China",
+      "distractors": [
+        "India",
+        "Bhutan",
+        "Pakistan"
+      ],
+      "explanation": "Earth's highest mountain sits in the Mahalangur Himal sub-range of the Himalayas on the border between Nepal and China's Tibet Autonomous Region."
+    },
+    {
+      "prompt": "Which iconic white-marble mausoleum in Agra, India, was commissioned in 1632 by Mughal Emperor Shah Jahan?",
+      "category": "Famous Landmarks",
+      "difficulty": "easy",
+      "answer": "Taj Mahal",
+      "distractors": [
+        "Red Fort",
+        "Hawa Mahal",
+        "Qutub Minar"
+      ],
+      "explanation": "Shah Jahan built the Taj Mahal on the southern bank of the Yamuna River to house the tomb of his wife, Mumtaz Mahal."
+    },
+    {
+      "prompt": "Which country is the smallest independent state in the world by both land area and population?",
+      "category": "Capitals & Nations",
+      "difficulty": "easy",
+      "answer": "Vatican City",
+      "distractors": [
+        "Monaco",
+        "San Marino",
+        "Liechtenstein"
+      ],
+      "explanation": "An enclave within Rome, Vatican City covers only about 0.49 square kilometers and serves as the headquarters of the Roman Catholic Church."
+    },
+    {
+      "prompt": "Which river flows northward through the heart of Cairo, Egypt?",
+      "category": "Rivers & Oceans",
+      "difficulty": "easy",
+      "answer": "Nile River",
+      "distractors": [
+        "Congo River",
+        "Niger River",
+        "Tigris River"
+      ],
+      "explanation": "Stretching roughly 6,650 kilometers through northeastern Africa, the Nile sustains Cairo and empties into the Mediterranean Sea."
+    },
+    {
+      "prompt": "On which continent is the Sahara, the world's largest hot desert, located?",
+      "category": "Natural Wonders",
+      "difficulty": "easy",
+      "answer": "Africa",
+      "distractors": [
+        "Asia",
+        "Australia",
+        "South America"
+      ],
+      "explanation": "Spanning roughly 9.2 million square kilometers across North Africa, the Sahara stretches from the Atlantic Ocean to the Red Sea."
+    },
+    {
+      "prompt": "In which city would you find the Colosseum, the largest ancient amphitheatre ever built?",
+      "category": "Famous Landmarks",
+      "difficulty": "easy",
+      "answer": "Rome",
+      "distractors": [
+        "Athens",
+        "Naples",
+        "Florence"
+      ],
+      "explanation": "Completed in 80 CE under Emperor Titus, the Flavian Amphitheatre—known as the Colosseum—stands in the center of Rome."
+    },
+    {
+      "prompt": "What is the capital city of Canada?",
+      "category": "Capitals & Nations",
+      "difficulty": "medium",
+      "answer": "Ottawa",
+      "distractors": [
+        "Toronto",
+        "Montreal",
+        "Vancouver"
+      ],
+      "explanation": "Queen Victoria chose Ottawa in 1857 as the capital of the Province of Canada, partly because its inland location made it more defensible than cities closer to the U.S. border."
+    },
+    {
+      "prompt": "Petra, the ancient Nabataean city carved into rose-red sandstone cliffs, is located in which country?",
+      "category": "Famous Landmarks",
+      "difficulty": "medium",
+      "answer": "Jordan",
+      "distractors": [
+        "Egypt",
+        "Lebanon",
+        "Syria"
+      ],
+      "explanation": "Located in southern Jordan, Petra served as a thriving caravan-trade capital from the 4th century BCE into the Roman era."
+    },
+    {
+      "prompt": "Which South American waterfall system on the border of Argentina and Brazil is the largest waterfall system in the world?",
+      "category": "Natural Wonders",
+      "difficulty": "medium",
+      "answer": "Iguazu Falls",
+      "distractors": [
+        "Angel Falls",
+        "Victoria Falls",
+        "Kaieteur Falls"
+      ],
+      "explanation": "Iguazu Falls consists of roughly 275 individual drops spanning 2.7 kilometers along the Iguazu River, while Angel Falls is the tallest single uninterrupted drop."
+    },
+    {
+      "prompt": "Which European river flows through or borders ten countries—more nations than any other river on Earth?",
+      "category": "Rivers & Oceans",
+      "difficulty": "medium",
+      "answer": "Danube",
+      "distractors": [
+        "Rhine",
+        "Volga",
+        "Elbe"
+      ],
+      "explanation": "Originating in Germany's Black Forest, the Danube flows eastward past four national capitals—Vienna, Bratislava, Budapest, and Belgrade—before reaching the Black Sea."
+    },
+    {
+      "prompt": "Which narrow waterway separates Spain in Europe from Morocco in North Africa?",
+      "category": "Capitals & Nations",
+      "difficulty": "medium",
+      "answer": "Strait of Gibraltar",
+      "distractors": [
+        "Bosphorus Strait",
+        "Strait of Hormuz",
+        "Strait of Messina"
+      ],
+      "explanation": "Only about 14 kilometers wide at its narrowest point, the Strait of Gibraltar links the Atlantic Ocean to the Mediterranean Sea."
+    },
+    {
+      "prompt": "In which Southeast Asian country is the 12th-century temple complex of Angkor Wat located?",
+      "category": "Famous Landmarks",
+      "difficulty": "medium",
+      "answer": "Cambodia",
+      "distractors": [
+        "Thailand",
+        "Laos",
+        "Vietnam"
+      ],
+      "explanation": "Built under Khmer King Suryavarman II in the early 12th century, Angkor Wat in northern Cambodia is the largest religious monument in the world."
+    },
+    {
+      "prompt": "What is the deepest oceanic trench on Earth, located in the western Pacific Ocean?",
+      "category": "Natural Wonders",
+      "difficulty": "medium",
+      "answer": "Mariana Trench",
+      "distractors": [
+        "Puerto Rico Trench",
+        "Java Trench",
+        "Tonga Trench"
+      ],
+      "explanation": "Crescent-shaped and over 2,500 kilometers long, the Mariana Trench reaches nearly 11,000 meters deep at its lowest point, Challenger Deep."
+    },
+    {
+      "prompt": "Which country spans the most time zones when including its overseas departments and territories?",
+      "category": "Capitals & Nations",
+      "difficulty": "medium",
+      "answer": "France",
+      "distractors": [
+        "Russia",
+        "United States",
+        "United Kingdom"
+      ],
+      "explanation": "Because of territories scattered across the Caribbean, Indian Ocean, and Pacific, France observes 12 standard time zones—one more than Russia or the United States."
+    },
+    {
+      "prompt": "Which major city straddles both Europe and Asia across the Bosphorus Strait?",
+      "category": "Famous Landmarks",
+      "difficulty": "medium",
+      "answer": "Istanbul",
+      "distractors": [
+        "Ankara",
+        "Baku",
+        "Tbilisi"
+      ],
+      "explanation": "Formerly known as Byzantium and Constantinople, Istanbul spans both the European Thrace side and the Asian Anatolian side of Turkey."
+    },
+    {
+      "prompt": "Which mountain range traditionally forms the physiographic boundary between Europe and Asia across western Russia?",
+      "category": "Natural Wonders",
+      "difficulty": "medium",
+      "answer": "Ural Mountains",
+      "distractors": [
+        "Caucasus Mountains",
+        "Carpathian Mountains",
+        "Altai Mountains"
+      ],
+      "explanation": "Running roughly north-to-south for about 2,500 kilometers from the Arctic coast to Kazakhstan, the Urals divide the Eurasian landmass."
+    },
+    {
+      "prompt": "Which lake on the border of Peru and Bolivia is the highest commercially navigable lake in the world?",
+      "category": "Rivers & Oceans",
+      "difficulty": "medium",
+      "answer": "Lake Titicaca",
+      "distractors": [
+        "Lake Maracaibo",
+        "Lake Poopó",
+        "Lake Nicaragua"
+      ],
+      "explanation": "Sitting at an elevation of roughly 3,812 meters in the Andes, Lake Titicaca is also South America's largest freshwater lake by volume."
+    },
+    {
+      "prompt": "Which landlocked country in southern Africa is an enclave completely surrounded by South Africa?",
+      "category": "Capitals & Nations",
+      "difficulty": "hard",
+      "answer": "Lesotho",
+      "distractors": [
+        "Eswatini",
+        "Botswana",
+        "Malawi"
+      ],
+      "explanation": "Known as the 'Kingdom in the Sky' because its entire territory lies above 1,000 meters in elevation, Lesotho shares its border solely with South Africa."
+    },
+    {
+      "prompt": "What is the name of the northern Ethiopian town famous for its 12th- and 13th-century monolithic rock-hewn churches?",
+      "category": "Famous Landmarks",
+      "difficulty": "hard",
+      "answer": "Lalibela",
+      "distractors": [
+        "Axum",
+        "Gondar",
+        "Harar"
+      ],
+      "explanation": "Eleven medieval churches in Lalibela—including the cross-shaped Bete Giyorgis—were carved downward from single blocks of volcanic tuff."
+    },
+    {
+      "prompt": "Which North Atlantic sea is the only sea on Earth defined solely by ocean currents rather than land boundaries?",
+      "category": "Rivers & Oceans",
+      "difficulty": "hard",
+      "answer": "Sargasso Sea",
+      "distractors": [
+        "Coral Sea",
+        "Tasman Sea",
+        "Weddell Sea"
+      ],
+      "explanation": "Bounded by four circulating currents of the North Atlantic Gyre, the Sargasso Sea is named for its free-floating Sargassum seaweed."
+    },
+    {
+      "prompt": "Mount Chimborazo, whose summit is the farthest point on Earth from the planet's center due to the equatorial bulge, is in which country?",
+      "category": "Natural Wonders",
+      "difficulty": "hard",
+      "answer": "Ecuador",
+      "distractors": [
+        "Colombia",
+        "Peru",
+        "Bolivia"
+      ],
+      "explanation": "Although Chimborazo rises 6,263 meters above sea level, its location near the equator puts its peak farther from Earth's core than Mount Everest."
+    },
+    {
+      "prompt": "What is the capital city of Kazakhstan, which reverted from the name Nur-Sultan in September 2022?",
+      "category": "Capitals & Nations",
+      "difficulty": "hard",
+      "answer": "Astana",
+      "distractors": [
+        "Almaty",
+        "Tashkent",
+        "Bishkek"
+      ],
+      "explanation": "Astana replaced Almaty as Kazakhstan's capital in 1997, was briefly named Nur-Sultan from 2019 to 2022, and then returned to Astana."
+    }
+  ]
+}

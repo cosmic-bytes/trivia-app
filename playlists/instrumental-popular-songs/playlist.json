@@ -451,6 +451,456 @@
         "Katy Perry",
         "Lorde"
       ]
+    },
+    {
+      "itunes_id": 1566236532,
+      "title": "Take On Me",
+      "artist": "a-ha",
+      "year": 1985,
+      "audio_file": "audio/1566236532.m4a",
+      "art_file": "art/1566236532.jpg",
+      "title_distractors": [
+        "The Sun Always Shines on T.V.",
+        "Hunting High and Low",
+        "Cry Wolf"
+      ],
+      "artist_distractors": [
+        "Duran Duran",
+        "Tears for Fears",
+        "Depeche Mode"
+      ]
+    },
+    {
+      "itunes_id": 1224933478,
+      "title": "Sweet Dreams (Are Made of This)",
+      "artist": "Eurythmics",
+      "year": 1983,
+      "audio_file": "audio/1224933478.m4a",
+      "art_file": "art/1224933478.jpg",
+      "title_distractors": [
+        "Here Comes the Rain Again",
+        "Would I Lie to You?",
+        "Love Is a Stranger"
+      ],
+      "artist_distractors": [
+        "Blondie",
+        "Depeche Mode",
+        "Soft Cell"
+      ]
+    },
+    {
+      "itunes_id": 573301531,
+      "title": "Every Breath You Take",
+      "artist": "The Police",
+      "year": 1983,
+      "audio_file": "audio/573301531.m4a",
+      "art_file": "art/573301531.jpg",
+      "title_distractors": [
+        "Roxanne",
+        "Message in a Bottle",
+        "Every Little Thing She Does Is Magic"
+      ],
+      "artist_distractors": [
+        "Dire Straits",
+        "Talking Heads",
+        "Phil Collins"
+      ]
+    },
+    {
+      "itunes_id": 367174678,
+      "title": "Don't Stop Believin'",
+      "artist": "Journey",
+      "year": 1981,
+      "audio_file": "audio/367174678.m4a",
+      "art_file": "art/367174678.jpg",
+      "title_distractors": [
+        "Separate Ways",
+        "Open Arms",
+        "Any Way You Want It"
+      ],
+      "artist_distractors": [
+        "Foreigner",
+        "Boston",
+        "REO Speedwagon"
+      ]
+    },
+    {
+      "itunes_id": 990681507,
+      "title": "Hotel California",
+      "artist": "Eagles",
+      "year": 1976,
+      "audio_file": "audio/990681507.m4a",
+      "art_file": "art/990681507.jpg",
+      "title_distractors": [
+        "Take It Easy",
+        "Desperado",
+        "Life in the Fast Lane"
+      ],
+      "artist_distractors": [
+        "Fleetwood Mac",
+        "Lynyrd Skynyrd",
+        "Tom Petty"
+      ]
+    },
+    {
+      "itunes_id": 990427027,
+      "title": "Dreams",
+      "artist": "Fleetwood Mac",
+      "year": 1977,
+      "audio_file": "audio/990427027.m4a",
+      "art_file": "art/990427027.jpg",
+      "title_distractors": [
+        "The Chain",
+        "Go Your Own Way",
+        "Landslide"
+      ],
+      "artist_distractors": [
+        "Eagles",
+        "Heart",
+        "Steely Dan"
+      ]
+    },
+    {
+      "itunes_id": 953660502,
+      "title": "Wonderwall",
+      "artist": "Oasis",
+      "year": 1995,
+      "audio_file": "audio/953660502.m4a",
+      "art_file": "art/953660502.jpg",
+      "title_distractors": [
+        "Don't Look Back in Anger",
+        "Champagne Supernova",
+        "Live Forever"
+      ],
+      "artist_distractors": [
+        "Blur",
+        "Radiohead",
+        "Pulp"
+      ]
+    },
+    {
+      "itunes_id": 982284267,
+      "title": "Mr. Brightside",
+      "artist": "The Killers",
+      "year": 2003,
+      "audio_file": "audio/982284267.m4a",
+      "art_file": "art/982284267.jpg",
+      "title_distractors": [
+        "Somebody Told Me",
+        "When You Were Young",
+        "Human"
+      ],
+      "artist_distractors": [
+        "Franz Ferdinand",
+        "Interpol",
+        "Kings of Leon"
+      ]
+    },
+    {
+      "itunes_id": 271606744,
+      "title": "Chasing Cars",
+      "artist": "Snow Patrol",
+      "year": 2006,
+      "audio_file": "audio/271606744.m4a",
+      "art_file": "art/271606744.jpg",
+      "title_distractors": [
+        "Run",
+        "Open Your Eyes",
+        "Signal Fire"
+      ],
+      "artist_distractors": [
+        "Keane",
+        "The Fray",
+        "Coldplay"
+      ]
+    },
+    {
+      "itunes_id": 1128079851,
+      "title": "Creep",
+      "artist": "Radiohead",
+      "year": 1992,
+      "audio_file": "audio/1128079851.m4a",
+      "art_file": "art/1128079851.jpg",
+      "title_distractors": [
+        "Karma Police",
+        "No Surprises",
+        "Paranoid Android"
+      ],
+      "artist_distractors": [
+        "Muse",
+        "Blur",
+        "Smashing Pumpkins"
+      ]
+    },
+    {
+      "itunes_id": 461553277,
+      "title": "Zombie",
+      "artist": "The Cranberries",
+      "year": 1994,
+      "audio_file": "audio/461553277.m4a",
+      "art_file": "art/461553277.jpg",
+      "title_distractors": [
+        "Linger",
+        "Dreams",
+        "Ode to My Family"
+      ],
+      "artist_distractors": [
+        "No Doubt",
+        "Alanis Morissette",
+        "Garbage"
+      ]
+    },
+    {
+      "itunes_id": 988178291,
+      "title": "Numb",
+      "artist": "Linkin Park",
+      "year": 2003,
+      "audio_file": "audio/988178291.m4a",
+      "art_file": "art/988178291.jpg",
+      "title_distractors": [
+        "In the End",
+        "Crawling",
+        "Breaking the Habit"
+      ],
+      "artist_distractors": [
+        "Evanescence",
+        "Green Day",
+        "Three Days Grace"
+      ]
+    },
+    {
+      "itunes_id": 278950833,
+      "title": "Boulevard of Broken Dreams",
+      "artist": "Green Day",
+      "year": 2004,
+      "audio_file": "audio/278950833.m4a",
+      "art_file": "art/278950833.jpg",
+      "title_distractors": [
+        "American Idiot",
+        "Wake Me Up When September Ends",
+        "Basket Case"
+      ],
+      "artist_distractors": [
+        "Blink-182",
+        "My Chemical Romance",
+        "Weezer"
+      ]
+    },
+    {
+      "itunes_id": 380215826,
+      "title": "Bad Romance",
+      "artist": "Lady Gaga",
+      "year": 2009,
+      "audio_file": "audio/380215826.m4a",
+      "art_file": "art/380215826.jpg",
+      "title_distractors": [
+        "Poker Face",
+        "Just Dance",
+        "Shallow"
+      ],
+      "artist_distractors": [
+        "Katy Perry",
+        "Rihanna",
+        "Kesha"
+      ]
+    },
+    {
+      "itunes_id": 1111808378,
+      "title": "Diamonds",
+      "artist": "Rihanna",
+      "year": 2012,
+      "audio_file": "audio/1111808378.m4a",
+      "art_file": "art/1111808378.jpg",
+      "title_distractors": [
+        "Umbrella",
+        "We Found Love",
+        "Stay"
+      ],
+      "artist_distractors": [
+        "Beyoncé",
+        "Alicia Keys",
+        "Sia"
+      ]
+    },
+    {
+      "itunes_id": 1780835836,
+      "title": "All of Me",
+      "artist": "John Legend",
+      "year": 2013,
+      "audio_file": "audio/1780835836.m4a",
+      "art_file": "art/1780835836.jpg",
+      "title_distractors": [
+        "Ordinary People",
+        "Green Light",
+        "Love Me Now"
+      ],
+      "artist_distractors": [
+        "Sam Smith",
+        "Bruno Mars",
+        "Alicia Keys"
+      ]
+    },
+    {
+      "itunes_id": 637836987,
+      "title": "Just the Way You Are",
+      "artist": "Bruno Mars",
+      "year": 2010,
+      "audio_file": "audio/637836987.m4a",
+      "art_file": "art/637836987.jpg",
+      "title_distractors": [
+        "Grenade",
+        "Locked Out of Heaven",
+        "When I Was Your Man"
+      ],
+      "artist_distractors": [
+        "Justin Timberlake",
+        "The Weeknd",
+        "Jason Mraz"
+      ]
+    },
+    {
+      "itunes_id": 1615473508,
+      "title": "Material Girl",
+      "artist": "Madonna",
+      "year": 1984,
+      "audio_file": "audio/1615473508.m4a",
+      "art_file": "art/1615473508.jpg",
+      "title_distractors": [
+        "Like a Virgin",
+        "Like a Prayer",
+        "Vogue"
+      ],
+      "artist_distractors": [
+        "Cyndi Lauper",
+        "Whitney Houston",
+        "Janet Jackson"
+      ]
+    },
+    {
+      "itunes_id": 1615474004,
+      "title": "Wrecking Ball",
+      "artist": "Miley Cyrus",
+      "year": 2013,
+      "audio_file": "audio/1615474004.m4a",
+      "art_file": "art/1615474004.jpg",
+      "title_distractors": [
+        "Flowers",
+        "Party in the U.S.A.",
+        "The Climb"
+      ],
+      "artist_distractors": [
+        "Katy Perry",
+        "Demi Lovato",
+        "Selena Gomez"
+      ]
+    },
+    {
+      "itunes_id": 1581019983,
+      "title": "Levitating",
+      "artist": "Dua Lipa",
+      "year": 2020,
+      "audio_file": "audio/1581019983.m4a",
+      "art_file": "art/1581019983.jpg",
+      "title_distractors": [
+        "Don't Start Now",
+        "New Rules",
+        "Physical"
+      ],
+      "artist_distractors": [
+        "Doja Cat",
+        "Ariana Grande",
+        "Miley Cyrus"
+      ]
+    },
+    {
+      "itunes_id": 1643177208,
+      "title": "As It Was",
+      "artist": "Harry Styles",
+      "year": 2022,
+      "audio_file": "audio/1643177208.m4a",
+      "art_file": "art/1643177208.jpg",
+      "title_distractors": [
+        "Watermelon Sugar",
+        "Sign of the Times",
+        "Adore You"
+      ],
+      "artist_distractors": [
+        "Shawn Mendes",
+        "The Weeknd",
+        "Charlie Puth"
+      ]
+    },
+    {
+      "itunes_id": 1538231348,
+      "title": "Someone You Loved",
+      "artist": "Lewis Capaldi",
+      "year": 2018,
+      "audio_file": "audio/1538231348.m4a",
+      "art_file": "art/1538231348.jpg",
+      "title_distractors": [
+        "Before You Go",
+        "Bruises",
+        "Hold Me While You Wait"
+      ],
+      "artist_distractors": [
+        "Sam Smith",
+        "James Arthur",
+        "Ed Sheeran"
+      ]
+    },
+    {
+      "itunes_id": 1261427980,
+      "title": "Despacito",
+      "artist": "Luis Fonsi",
+      "year": 2017,
+      "audio_file": "audio/1261427980.m4a",
+      "art_file": "art/1261427980.jpg",
+      "title_distractors": [
+        "Échame la Culpa",
+        "Bailando",
+        "Mi Gente"
+      ],
+      "artist_distractors": [
+        "Enrique Iglesias",
+        "J Balvin",
+        "Bad Bunny"
+      ]
+    },
+    {
+      "itunes_id": 1646532607,
+      "title": "Enter Sandman",
+      "artist": "Metallica",
+      "year": 1991,
+      "audio_file": "audio/1646532607.m4a",
+      "art_file": "art/1646532607.jpg",
+      "title_distractors": [
+        "Nothing Else Matters",
+        "Master of Puppets",
+        "One"
+      ],
+      "artist_distractors": [
+        "Megadeth",
+        "Iron Maiden",
+        "Black Sabbath"
+      ]
+    },
+    {
+      "itunes_id": 292378971,
+      "title": "Dancing Queen",
+      "artist": "ABBA",
+      "year": 1976,
+      "audio_file": "audio/292378971.m4a",
+      "art_file": "art/292378971.jpg",
+      "title_distractors": [
+        "Mamma Mia",
+        "Gimme! Gimme! Gimme!",
+        "Take a Chance on Me"
+      ],
+      "artist_distractors": [
+        "Bee Gees",
+        "Boney M.",
+        "Fleetwood Mac"
+      ]
     }
   ]
 }

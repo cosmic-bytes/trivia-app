@@ -1,0 +1,608 @@
+{
+  "id": "dinosaur-trivia",
+  "title": "Dinosaur Trivia",
+  "kind": "trivia",
+  "round_seconds": 20,
+  "questions": [
+    {
+      "prompt": "Which group of living animals is scientifically classified as modern theropod dinosaurs?",
+      "category": "Evolution & Extinction",
+      "difficulty": "easy",
+      "answer": "Birds",
+      "distractors": [
+        "Crocodilians",
+        "Komodo dragons",
+        "Tuataras"
+      ],
+      "explanation": "Birds evolved directly from small, feathered maniraptoran theropod dinosaurs during the Jurassic Period and are the sole surviving clade of dinosaurs."
+    },
+    {
+      "prompt": "Roughly how many million years ago did the Chicxulub asteroid impact end the reign of non-avian dinosaurs?",
+      "category": "Evolution & Extinction",
+      "difficulty": "easy",
+      "answer": "66 million years ago",
+      "distractors": [
+        "25 million years ago",
+        "145 million years ago",
+        "200 million years ago"
+      ],
+      "explanation": "High-precision radiometric dating places the Cretaceous–Paleogene (K–Pg) asteroid impact and mass extinction at approximately 66.0 million years ago."
+    },
+    {
+      "prompt": "Where is the Chicxulub impact crater linked to the end-Cretaceous mass extinction located?",
+      "category": "Evolution & Extinction",
+      "difficulty": "easy",
+      "answer": "Mexico's Yucatán Peninsula",
+      "distractors": [
+        "Siberia, Russia",
+        "Western Australia",
+        "Arizona, USA"
+      ],
+      "explanation": "The roughly 180-kilometer-wide Chicxulub crater lies buried beneath sediment and shallow sea along the northern coast of Mexico's Yucatán Peninsula."
+    },
+    {
+      "prompt": "What is the correct chronological order (oldest to youngest) of the three geological periods of the Mesozoic Era?",
+      "category": "Evolution & Extinction",
+      "difficulty": "easy",
+      "answer": "Triassic, Jurassic, Cretaceous",
+      "distractors": [
+        "Jurassic, Triassic, Cretaceous",
+        "Cretaceous, Jurassic, Triassic",
+        "Triassic, Cretaceous, Jurassic"
+      ],
+      "explanation": "The Mesozoic Era spans from about 252 to 66 million years ago, progressing through the Triassic, Jurassic, and Cretaceous periods."
+    },
+    {
+      "prompt": "Which massive volcanic province in modern-day India erupted extensively around the time of the end-Cretaceous extinction?",
+      "category": "Evolution & Extinction",
+      "difficulty": "medium",
+      "answer": "The Deccan Traps",
+      "distractors": [
+        "The Siberian Traps",
+        "The Columbia River Basalts",
+        "The Yellowstone Caldera"
+      ],
+      "explanation": "The Deccan Traps released enormous volumes of lava and greenhouse gases near the end of the Cretaceous, though studies indicate the Chicxulub impact was the primary extinction trigger."
+    },
+    {
+      "prompt": "According to 2022 analyses of fossilized fish growth rings at North Dakota's Tanis site, in which Northern Hemisphere season did the Chicxulub asteroid strike?",
+      "category": "Evolution & Extinction",
+      "difficulty": "medium",
+      "answer": "Spring",
+      "distractors": [
+        "Mid-winter",
+        "Late autumn",
+        "Mid-summer"
+      ],
+      "explanation": "Seasonal bone growth patterns and isotopic signatures in sturgeon and paddlefish killed by impact-triggered surges point to boreal spring."
+    },
+    {
+      "prompt": "Which rare metallic element forms a thin global clay layer at the K–Pg boundary, providing key evidence of a giant asteroid impact?",
+      "category": "Evolution & Extinction",
+      "difficulty": "medium",
+      "answer": "Iridium",
+      "distractors": [
+        "Uranium",
+        "Titanium",
+        "Tungsten"
+      ],
+      "explanation": "Iridium is scarce in Earth's crust but abundant in asteroids; its worldwide spike at the K–Pg boundary helped Luis and Walter Alvarez propose the impact hypothesis."
+    },
+    {
+      "prompt": "What are the two traditional major clades of dinosaurs, historically divided by the shape of their hip bones?",
+      "category": "Evolution & Extinction",
+      "difficulty": "hard",
+      "answer": "Saurischia and Ornithischia",
+      "distractors": [
+        "Archosauria and Lepidosauria",
+        "Synapsida and Diapsida",
+        "Pterosauria and Plesiosauria"
+      ],
+      "explanation": "Saurischians ('lizard-hipped', including theropods and sauropods) and Ornithischians ('bird-hipped', including ceratopsians and stegosaurs) form the classic two-part division of Dinosauria."
+    },
+    {
+      "prompt": "Which famous prehistoric flying reptile was a pterosaur rather than a true dinosaur?",
+      "category": "Myths vs. Science",
+      "difficulty": "easy",
+      "answer": "Pteranodon",
+      "distractors": [
+        "Archaeopteryx",
+        "Microraptor",
+        "Velociraptor"
+      ],
+      "explanation": "Pteranodon belonged to Pterosauria—close archosaur cousins of dinosaurs that evolved powered flight independently—rather than Dinosauria."
+    },
+    {
+      "prompt": "Which sail-backed Permian predator lived tens of millions of years before the first dinosaurs and was a synapsid more closely related to mammals?",
+      "category": "Myths vs. Science",
+      "difficulty": "easy",
+      "answer": "Dimetrodon",
+      "distractors": [
+        "Spinosaurus",
+        "Stegosaurus",
+        "Allosaurus"
+      ],
+      "explanation": "Often packaged in dinosaur toy sets, Dimetrodon lived during the Early Permian (~295–272 Ma) on the mammalian side of the amniote family tree."
+    },
+    {
+      "prompt": "How large was the real Velociraptor mongoliensis compared to its human-sized portrayal in movies?",
+      "category": "Myths vs. Science",
+      "difficulty": "easy",
+      "answer": "Roughly the size of a turkey",
+      "distractors": [
+        "Roughly the size of a polar bear",
+        "Roughly the size of a giraffe",
+        "Roughly the size of a house sparrow"
+      ],
+      "explanation": "Velociraptor measured about 2 meters long including its tail, stood around knee-high at the hip, and weighed roughly 15–20 kilograms."
+    },
+    {
+      "prompt": "Which larger North American dromaeosaur served as the main anatomical inspiration for the 'raptors' in 'Jurassic Park'?",
+      "category": "Myths vs. Science",
+      "difficulty": "easy",
+      "answer": "Deinonychus",
+      "distractors": [
+        "Compsognathus",
+        "Coelophysis",
+        "Dilophosaurus"
+      ],
+      "explanation": "Michael Crichton modeled his Velociraptor after Deinonychus antirrhopus, following a then-current taxonomy proposal that lumped the two genera together."
+    },
+    {
+      "prompt": "Which iconic dinosaur actually lived during the Late Cretaceous rather than the Jurassic Period?",
+      "category": "Myths vs. Science",
+      "difficulty": "easy",
+      "answer": "Tyrannosaurus rex",
+      "distractors": [
+        "Stegosaurus",
+        "Allosaurus",
+        "Diplodocus"
+      ],
+      "explanation": "Tyrannosaurus rex lived around 68–66 million years ago at the very end of the Cretaceous—closer in time to humans than to Late Jurassic dinosaurs like Stegosaurus."
+    },
+    {
+      "prompt": "Which giant Late Cretaceous marine reptile was closely related to modern monitor lizards and snakes rather than dinosaurs?",
+      "category": "Myths vs. Science",
+      "difficulty": "medium",
+      "answer": "Mosasaurus",
+      "distractors": [
+        "Baryonyx",
+        "Giganotosaurus",
+        "Carnotaurus"
+      ],
+      "explanation": "Mosasaurus was a squamate marine reptile, not a dinosaur, dominating Late Cretaceous oceans alongside plesiosaurs."
+    },
+    {
+      "prompt": "Although its name means 'egg thief,' skeletons discovered atop fossilized nests proved Oviraptor was actually doing what?",
+      "category": "Myths vs. Science",
+      "difficulty": "medium",
+      "answer": "Brooding and protecting its own eggs",
+      "distractors": [
+        "Burying eggs in hot volcanic ash",
+        "Stealing eggs from Protoceratops",
+        "Storing seeds inside hollow nests"
+      ],
+      "explanation": "When the first Oviraptor skeleton was found over a nest in 1923, researchers assumed the eggs belonged to Protoceratops; later embryo fossils proved they were Oviraptor's own."
+    },
+    {
+      "prompt": "Where did early 19th-century reconstructions of Iguanodon mistakenly place its conical thumb spike?",
+      "category": "Myths vs. Science",
+      "difficulty": "medium",
+      "answer": "Its nose",
+      "distractors": [
+        "The tip of its tail",
+        "Its forehead",
+        "Its ankle"
+      ],
+      "explanation": "Gideon Mantell initially placed the isolated spike on Iguanodon's snout like a rhinoceros horn until complete Belgian skeletons revealed it belonged on the thumb."
+    },
+    {
+      "prompt": "Which classic sauropod was reinstated in 2015 by a comprehensive anatomical study as a valid genus separate from Apatosaurus?",
+      "category": "Myths vs. Science",
+      "difficulty": "medium",
+      "answer": "Brontosaurus",
+      "distractors": [
+        "Trachodon",
+        "Monoclonius",
+        "Anatosaurus"
+      ],
+      "explanation": "For over a century Brontosaurus was considered a junior synonym of Apatosaurus, until a 2015 specimen-level analysis found enough skeletal differences to restore it."
+    },
+    {
+      "prompt": "What microscopic pigment-bearing structures preserved in fossilized feathers and skin allow paleontologists to reconstruct dinosaur colors?",
+      "category": "Anatomy & Feathers",
+      "difficulty": "easy",
+      "answer": "Melanosomes",
+      "distractors": [
+        "Chloroplasts",
+        "Mitochondria",
+        "Osteoderms"
+      ],
+      "explanation": "Different melanosome shapes correspond to black, brown, rufous-red, or iridescent hues, letting scientists infer coloration in exceptionally preserved fossils."
+    },
+    {
+      "prompt": "What informal paleontological term—coined by cartoonist Gary Larson in 'The Far Side'—refers to the four tail spikes of a Stegosaurus?",
+      "category": "Anatomy & Feathers",
+      "difficulty": "easy",
+      "answer": "Thagomizer",
+      "distractors": [
+        "Spikometer",
+        "Osteoclub",
+        "Stegopike"
+      ],
+      "explanation": "In a 1982 comic, a caveman lectures that the spikes are named 'after the late Thag Simmons'; paleontologists adopted the term because no formal name existed."
+    },
+    {
+      "prompt": "What did a landmark 2023 'Science' study of tooth enamel wear and jaw anatomy conclude Tyrannosaurus rex likely had covering its teeth when its mouth was closed?",
+      "category": "Anatomy & Feathers",
+      "difficulty": "medium",
+      "answer": "Scaly, lizard-like lips",
+      "distractors": [
+        "Fleshy, flexible mammalian cheeks",
+        "A keratinized bird-like beak",
+        "Exposed crocodile-style fangs"
+      ],
+      "explanation": "Theropod teeth show little of the enamel wear caused by chronic drying in lipless crocodiles, and their jaw bone channels resemble those of modern lizards."
+    },
+    {
+      "prompt": "What direct skeletal evidence on a Velociraptor forearm bone from Mongolia confirmed that the predator possessed wing feathers?",
+      "category": "Anatomy & Feathers",
+      "difficulty": "medium",
+      "answer": "Quill knobs",
+      "distractors": [
+        "A keeled breastbone",
+        "Fused wishbone talons",
+        "Hollow air-filled claws"
+      ],
+      "explanation": "A 2007 study identified evenly spaced bumps—quill knobs—along a Velociraptor ulna, where large secondary feathers anchor via ligaments just as in modern birds."
+    },
+    {
+      "prompt": "What tail color pattern did melanosome analysis reveal for Sinosauropteryx, the first non-avian dinosaur discovered with feather impressions?",
+      "category": "Anatomy & Feathers",
+      "difficulty": "medium",
+      "answer": "Ginger-orange and white rings",
+      "distractors": [
+        "Iridescent blue and emerald stripes",
+        "Solid jet-black camouflage",
+        "Bright yellow with purple spots"
+      ],
+      "explanation": "Sinosauropteryx had a countershaded body, a bandit-like facial mask, and alternating ginger-orange and white rings down its long tail."
+    },
+    {
+      "prompt": "What feather coloration did scientists reconstruct for the four-winged dromaeosaur Microraptor?",
+      "category": "Anatomy & Feathers",
+      "difficulty": "medium",
+      "answer": "Iridescent glossy black",
+      "distractors": [
+        "Snowy Arctic white",
+        "Mottled forest green",
+        "Bright crimson and gold"
+      ],
+      "explanation": "Melanosome arrangement in Microraptor feathers indicates a dark, glossy iridescence similar to a modern crow or grackle."
+    },
+    {
+      "prompt": "Which roughly 9-meter-long Early Cretaceous tyrannosauroid from China is the largest dinosaur known from direct fossil evidence to have been covered in feathers?",
+      "category": "Anatomy & Feathers",
+      "difficulty": "medium",
+      "answer": "Yutyrannus",
+      "distractors": [
+        "Giganotosaurus",
+        "Carcharodontosaurus",
+        "Spinosaurus"
+      ],
+      "explanation": "Described in 2012, Yutyrannus huali preserved filamentous feathers across multiple body regions, showing even multi-ton theropods could be feathered."
+    },
+    {
+      "prompt": "What bizarre aerial adaptation set the small Jurassic dinosaur Yi qi apart from feathered gliding dinosaurs?",
+      "category": "Anatomy & Feathers",
+      "difficulty": "hard",
+      "answer": "Bat-like membranous wings",
+      "distractors": [
+        "Webbed gliding feet",
+        "Inflatable neck air sacs",
+        "Propeller-like tail fans"
+      ],
+      "explanation": "Yi qi possessed a long rod-like wrist bone supporting leathery membranes, showing scansoriopterygid dinosaurs experimented with bat-like gliding wings."
+    },
+    {
+      "prompt": "Why was the 2014 discovery of Kulindadromeus in Siberia a major breakthrough for understanding feather evolution?",
+      "category": "Anatomy & Feathers",
+      "difficulty": "hard",
+      "answer": "It was an ornithischian with feather-like filaments",
+      "distractors": [
+        "It was a sauropod with flight feathers",
+        "It was the first dinosaur with true mammal hair",
+        "It preserved feathers from the Early Triassic"
+      ],
+      "explanation": "Finding complex branched filaments on an ornithischian dinosaur suggested fuzzy integument may date back to the common ancestor of all dinosaurs—or even earlier archosaurs."
+    },
+    {
+      "prompt": "What unusual tail anatomy revealed by a 2020 fossil discovery in Morocco transformed scientists' view of Spinosaurus?",
+      "category": "Modern Paleontology",
+      "difficulty": "medium",
+      "answer": "A tall, fin-like paddle tail",
+      "distractors": [
+        "A heavy ankylosaur-style bone club",
+        "A razor-sharp whip tip",
+        "A short, stubby pygostyle"
+      ],
+      "explanation": "Tall neural spines along its caudal vertebrae gave Spinosaurus a flexible, fin-like tail suited for propulsion in river habitats, though debates continue over how deeply it swam."
+    },
+    {
+      "prompt": "What distinctive headgear characterized Lokiceratops rangiformis, named in 2024 from Montana fossils after the Norse trickster god Loki?",
+      "category": "Modern Paleontology",
+      "difficulty": "medium",
+      "answer": "Enormous, asymmetrical blade-like frill horns",
+      "distractors": [
+        "Three spiral horns growing from its chin",
+        "A completely hornless, smooth circular frill",
+        "Hollow horns used to spray venom"
+      ],
+      "explanation": "Lacking a nose horn, Lokiceratops sported massive curved horns sweeping off the top of its frill, including an asymmetrical middle spike reminiscent of caribou antlers."
+    },
+    {
+      "prompt": "Described in 2025 from Mongolia's Gobi Desert, Duonychus tsogtbaatari surprised paleontologists as the first known therizinosaur to have how many fingers on each hand?",
+      "category": "Modern Paleontology",
+      "difficulty": "medium",
+      "answer": "Two",
+      "distractors": [
+        "One",
+        "Four",
+        "Five"
+      ],
+      "explanation": "While all previously known therizinosaurs had three-fingered hands, Duonychus evolved two digits tipped with foot-long keratin-sheathed claws for grasping plants."
+    },
+    {
+      "prompt": "What does the Mongolian name Khankhuuluu—given in 2025 to an 86-million-year-old evolutionary bridge to giant tyrannosaurids like T. rex—mean in English?",
+      "category": "Modern Paleontology",
+      "difficulty": "medium",
+      "answer": "Dragon Prince",
+      "distractors": [
+        "Desert King",
+        "Swift Hunter",
+        "Thunder Jaw"
+      ],
+      "explanation": "Khankhuuluu mongoliensis ('Dragon Prince of Mongolia') filled a 20-million-year fossil gap between small early tyrannosauroids and apex predators like Tyrannosaurus."
+    },
+    {
+      "prompt": "Which famous sauropod's juvenile skin from Montana's Mother's Day Quarry yielded the first direct evidence of melanosomes and color patterning in sauropods in late 2025?",
+      "category": "Modern Paleontology",
+      "difficulty": "medium",
+      "answer": "Diplodocus",
+      "distractors": [
+        "Argentinosaurus",
+        "Brachiosaurus",
+        "Camarasaurus"
+      ],
+      "explanation": "Scanning electron microscopy of 3D-preserved juvenile Diplodocus scales revealed diverse melanosome shapes, challenging the old trope of uniformly gray sauropods."
+    },
+    {
+      "prompt": "What specialized lifestyle was indicated by skeletal adaptations in Fona herzogae, a small ornithischian announced in 2024 from Utah's Cedar Mountain Formation?",
+      "category": "Modern Paleontology",
+      "difficulty": "medium",
+      "answer": "Burrowing underground",
+      "distractors": [
+        "Gliding between conifer trees",
+        "Diving in deep oceans",
+        "Scaling vertical cliffs"
+      ],
+      "explanation": "Powerful forelimb muscle attachments, a fused pelvis, and fossils preserved inside burrows point to Fona spending much of its time digging underground."
+    },
+    {
+      "prompt": "Which controversial Hell Creek predator has been bolstered as a distinct genus from juvenile T. rex by recent studies of the 'Dueling Dinosaurs' fossil and throat-bone growth rings?",
+      "category": "Modern Paleontology",
+      "difficulty": "hard",
+      "answer": "Nanotyrannus",
+      "distractors": [
+        "Albertosaurus",
+        "Tarbosaurus",
+        "Daspletosaurus"
+      ],
+      "explanation": "Detailed bone histology and anatomical comparisons—including hyoid growth rings, sturdier arms, and higher tooth counts—supported Nanotyrannus reaching maturity at a smaller size."
+    },
+    {
+      "prompt": "Which giant close relative of Tyrannosaurus rex was named in January 2024 from New Mexico's Hall Lake Formation and lived 6 to 7 million years earlier?",
+      "category": "Modern Paleontology",
+      "difficulty": "hard",
+      "answer": "Tyrannosaurus mcraeensis",
+      "distractors": [
+        "Tyrannosaurus imperator",
+        "Tyrannosaurus bataar",
+        "Tyrannosaurus regina"
+      ],
+      "explanation": "Tyrannosaurus mcraeensis rivaled T. rex in size around 73–71 million years ago, suggesting giant tyrannosaurines may have originated in southern North America."
+    },
+    {
+      "prompt": "For which dinosaur group is Zavacephale rinpoche (announced September 2025 from Mongolia's Gobi Desert, ~108 Ma) both the oldest definitive and most skeletally complete example?",
+      "category": "Modern Paleontology",
+      "difficulty": "hard",
+      "answer": "Pachycephalosaurs",
+      "distractors": [
+        "Stegosaurs",
+        "Hadrosaurs",
+        "Therizinosaurs"
+      ],
+      "explanation": "Zavacephale pushed the definitive fossil record of dome-headed pachycephalosaurs back by millions of years and preserved rare hand, tail, and stomach-stone anatomy."
+    },
+    {
+      "prompt": "What bizarre armor feature was confirmed by August 2025 fossils of the Moroccan Middle Jurassic ankylosaur Spicomellus afer, the oldest definitive ankylosaur?",
+      "category": "Modern Paleontology",
+      "difficulty": "hard",
+      "answer": "Spikes fused directly to its ribs and neck",
+      "distractors": [
+        "Flexible overlapping turtle-like shell plates",
+        "A hinged bony visor covering its eyes",
+        "Hollow acoustic spines along its tail"
+      ],
+      "explanation": "Unlike later ankylosaurs with skin-embedded plates, Spicomellus grew long spikes fused directly onto its ribs and massive collars of bone spikes around its neck and hips."
+    },
+    {
+      "prompt": "Which heavily armored Late Cretaceous dinosaur wielded a heavy club of fused bone at the end of its tail?",
+      "category": "Species & Giants",
+      "difficulty": "easy",
+      "answer": "Ankylosaurus",
+      "distractors": [
+        "Parasaurolophus",
+        "Triceratops",
+        "Pachycephalosaurus"
+      ],
+      "explanation": "Ankylosaurus had reinforced tail vertebrae acting as a stiff handle for a massive bony tail club capable of delivering bone-crushing blows."
+    },
+    {
+      "prompt": "Which duck-billed dinosaur is famous for its long, hollow, backward-sweeping head crest thought to amplify vocal calls?",
+      "category": "Species & Giants",
+      "difficulty": "easy",
+      "answer": "Parasaurolophus",
+      "distractors": [
+        "Edmontosaurus",
+        "Iguanodon",
+        "Corythosaurus"
+      ],
+      "explanation": "CT scans and acoustic modeling show air passing through the looping nasal tubes of Parasaurolophus's crest could resonate like a deep trombone."
+    },
+    {
+      "prompt": "What is the literal Greek meaning of the word 'dinosaur,' coined by anatomist Richard Owen in 1842?",
+      "category": "Species & Giants",
+      "difficulty": "easy",
+      "answer": "Terrible lizard",
+      "distractors": [
+        "Giant dragon",
+        "Ancient beast",
+        "Thunder reptile"
+      ],
+      "explanation": "Owen combined the Greek words 'deinos' (fearfully great or terrible) and 'sauros' (lizard or reptile) to name Dinosauria."
+    },
+    {
+      "prompt": "Which massive South American titanosaur, named in 2017 from Argentina's Chubut Province, ranks among the largest land animals ever discovered?",
+      "category": "Species & Giants",
+      "difficulty": "medium",
+      "answer": "Patagotitan mayorum",
+      "distractors": [
+        "Saltasaurus loricatus",
+        "Plateosaurus engelhardti",
+        "Amargasaurus cazaui"
+      ],
+      "explanation": "Known from multiple well-preserved individuals, Patagotitan mayorum measured roughly 37 meters long and weighed on the order of 60–70 metric tons."
+    },
+    {
+      "prompt": "Known for decades only from giant 2.4-meter arms, what did complete skeletons announced in 2014 reveal Deinocheirus to be?",
+      "category": "Species & Giants",
+      "difficulty": "medium",
+      "answer": "A humped, duck-billed giant ornithomimosaur",
+      "distractors": [
+        "A giant swimming spinosaurid",
+        "An armored, quadrupedal ankylosaur",
+        "A winged dromaeosaur predator"
+      ],
+      "explanation": "Instead of a towering meat-eater, Deinocheirus turned out to be an 11-meter-long, sail-backed omnivorous 'ostrich dinosaur' with a broad toothless bill."
+    },
+    {
+      "prompt": "Which remarkably preserved 110-million-year-old armored nodosaur 'mummy' from Alberta had its reddish-brown countershaded skin analyzed in 2017?",
+      "category": "Species & Giants",
+      "difficulty": "medium",
+      "answer": "Borealopelta",
+      "distractors": [
+        "Edmontonia",
+        "Minmi",
+        "Sauropelta"
+      ],
+      "explanation": "Borealopelta markmitchelli was preserved in three dimensions in marine oil-sands rock, revealing both countershading camouflage and its last meal of ferns."
+    },
+    {
+      "prompt": "Which large Late Cretaceous predator from Argentina is famous for its bull-like brow horns and extraordinarily tiny, stubby arms?",
+      "category": "Species & Giants",
+      "difficulty": "hard",
+      "answer": "Carnotaurus",
+      "distractors": [
+        "Ceratosaurus",
+        "Allosaurus",
+        "Concavenator"
+      ],
+      "explanation": "Carnotaurus sastrei was a fast-running abelisaurid theropod whose vestigial forelimbs were proportionally even shorter than those of T. rex."
+    },
+    {
+      "prompt": "What do paleontologists call fossilized dung that preserves direct clues about ancient dinosaur diets and parasites?",
+      "category": "Behavior & Ecology",
+      "difficulty": "easy",
+      "answer": "Coprolites",
+      "distractors": [
+        "Gastroliths",
+        "Stromatolites",
+        "Belemnites"
+      ],
+      "explanation": "Coprolites often trap crushed bone fragments, plant fibers, pollen, and even fossilized beetle burrows, offering direct snapshots of food webs."
+    },
+    {
+      "prompt": "Why did some dinosaurs—including Psittacosaurus and feathered theropods like Caudipteryx—intentionally swallow smooth stones called gastroliths?",
+      "category": "Behavior & Ecology",
+      "difficulty": "easy",
+      "answer": "To help grind up tough food in their stomachs",
+      "distractors": [
+        "To sharpen their front teeth",
+        "To weigh themselves down while swimming",
+        "To build reinforced nests"
+      ],
+      "explanation": "Just like modern birds with muscular gizzards, these dinosaurs used swallowed stomach stones to mechanically crush fibrous vegetation."
+    },
+    {
+      "prompt": "Which North American duck-billed dinosaur's name means 'good mother lizard' after vast nesting colonies showed it cared for its hatchlings?",
+      "category": "Behavior & Ecology",
+      "difficulty": "easy",
+      "answer": "Maiasaura",
+      "distractors": [
+        "Triceratops",
+        "Gallimimus",
+        "Pachyrhinosaurus"
+      ],
+      "explanation": "Discovered at Montana's Egg Mountain, Maiasaura nests held babies of different ages alongside crushed eggshells, indicating prolonged parental care."
+    },
+    {
+      "prompt": "How do modern paleontologists most reliably determine the age at death and growth rate of a fossilized dinosaur?",
+      "category": "Behavior & Ecology",
+      "difficulty": "medium",
+      "answer": "Counting annual growth rings inside sliced limb bones",
+      "distractors": [
+        "Measuring the thickness of tooth enamel layers",
+        "Counting the total number of tail vertebrae",
+        "Measuring carbon-14 decay inside the skull"
+      ],
+      "explanation": "Lines of arrested growth (LAGs) preserved inside bone cross-sections act much like tree rings, recording seasonal slowdowns year by year."
+    },
+    {
+      "prompt": "Which geological epoch is preserved by the massive Oxfordshire 'Dinosaur Highway' footprint excavations in England?",
+      "category": "Behavior & Ecology",
+      "difficulty": "medium",
+      "answer": "Middle Jurassic",
+      "distractors": [
+        "Early Triassic",
+        "Late Cretaceous",
+        "Early Permian"
+      ],
+      "explanation": "Roughly 166 million years old, the Oxfordshire quarry trackways capture both giant sauropods like Cetiosaurus and large theropods like Megalosaurus."
+    },
+    {
+      "prompt": "What unusual soft-tissue structure was preserved for the first time in a non-avian dinosaur on an exceptionally complete Psittacosaurus specimen from China?",
+      "category": "Behavior & Ecology",
+      "difficulty": "hard",
+      "answer": "Its cloacal vent",
+      "distractors": [
+        "Its four-chambered heart",
+        "Its vocal syrinx",
+        "Its muscular tongue"
+      ],
+      "explanation": "Described in 2021, the pigmented cloacal opening of Psittacosaurus resembled those of modern crocodilians and birds, hinting at visual signaling."
+    },
+    {
+      "prompt": "Why can scientists NOT use radiocarbon (carbon-14) dating to determine the age of non-avian dinosaur fossils?",
+      "category": "Behavior & Ecology",
+      "difficulty": "hard",
+      "answer": "Carbon-14 decays too quickly, working only up to about 50,000 years",
+      "distractors": [
+        "Dinosaurs lacked carbon atoms in their bones",
+        "Mesozoic rocks contain too much liquid water",
+        "Carbon-14 only forms in volcanic lava"
+      ],
+      "explanation": "With a half-life of ~5,730 years, virtually all original carbon-14 vanishes long before 100,000 years, so paleontologists date surrounding volcanic ash layers using isotopes like uranium-lead or argon-argon."
+    }
+  ]
+}

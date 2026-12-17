@@ -1,0 +1,308 @@
+{
+  "id": "movies-tv-pop-culture",
+  "title": "Movies & TV Pop Culture",
+  "kind": "trivia",
+  "round_seconds": 20,
+  "questions": [
+    {
+      "prompt": "Which 1994 film stars Tim Robbins as Andy Dufresne, a banker wrongly convicted of murder?",
+      "category": "Cinema Classics",
+      "difficulty": "easy",
+      "answer": "The Shawshank Redemption",
+      "distractors": [
+        "The Green Mile",
+        "Goodfellas",
+        "Pulp Fiction"
+      ],
+      "explanation": "Frank Darabont adapted Stephen King's novella into 'The Shawshank Redemption', following Andy Dufresne's decades in Shawshank State Penitentiary."
+    },
+    {
+      "prompt": "In the sitcom 'Friends', what is the name of the coffeehouse where the main characters frequently hang out?",
+      "category": "Television Hits",
+      "difficulty": "easy",
+      "answer": "Central Perk",
+      "distractors": [
+        "Monk's Café",
+        "Café Nervosa",
+        "Luke's Diner"
+      ],
+      "explanation": "Located in Greenwich Village, Central Perk served as the main gathering spot for the six characters throughout all ten seasons of 'Friends'."
+    },
+    {
+      "prompt": "What is the first name of the boy who owns Woody and Buzz Lightyear in Pixar's 'Toy Story'?",
+      "category": "Animation & Sci-Fi",
+      "difficulty": "easy",
+      "answer": "Andy",
+      "distractors": [
+        "Sid",
+        "Billy",
+        "Tommy"
+      ],
+      "explanation": "Andy Davis is the original owner of Woody, Buzz, and the rest of the toys before passing them on to Bonnie in 'Toy Story 3'."
+    },
+    {
+      "prompt": "Which South Korean film became the first non-English-language movie to win the Academy Award for Best Picture?",
+      "category": "Awards & Pop Culture",
+      "difficulty": "easy",
+      "answer": "Parasite",
+      "distractors": [
+        "Minari",
+        "Oldboy",
+        "Crouching Tiger, Hidden Dragon"
+      ],
+      "explanation": "Directed by Bong Joon-ho, 'Parasite' won four Oscars at the 92nd Academy Awards in 2020, including Best Picture and Best Director."
+    },
+    {
+      "prompt": "In 'Breaking Bad', what street alias does chemistry teacher Walter White adopt in the drug trade?",
+      "category": "Television Hits",
+      "difficulty": "easy",
+      "answer": "Heisenberg",
+      "distractors": [
+        "Saul Goodman",
+        "Gus Fring",
+        "Cap'n Cook"
+      ],
+      "explanation": "Walter White takes the alias 'Heisenberg' in reference to Nobel Prize-winning German physicist Werner Heisenberg."
+    },
+    {
+      "prompt": "Which actress starred as Clarice Starling opposite Anthony Hopkins's Hannibal Lecter in 'The Silence of the Lambs'?",
+      "category": "Cinema Classics",
+      "difficulty": "easy",
+      "answer": "Jodie Foster",
+      "distractors": [
+        "Julianne Moore",
+        "Sigourney Weaver",
+        "Meryl Streep"
+      ],
+      "explanation": "Jodie Foster won her second Academy Award for Best Actress for portraying FBI trainee Clarice Starling in the 1991 thriller."
+    },
+    {
+      "prompt": "What is the name of the fictional African nation that serves as T'Challa's homeland in Marvel's 'Black Panther'?",
+      "category": "Animation & Sci-Fi",
+      "difficulty": "easy",
+      "answer": "Wakanda",
+      "distractors": [
+        "Sokovia",
+        "Genosha",
+        "Latveria"
+      ],
+      "explanation": "Wakanda is depicted as a technologically advanced, isolationist East African nation rich in the fictional metal vibranium."
+    },
+    {
+      "prompt": "Which pop singer performed the James Bond theme song 'Skyfall' for the 2012 film of the same name?",
+      "category": "Awards & Pop Culture",
+      "difficulty": "easy",
+      "answer": "Adele",
+      "distractors": [
+        "Sam Smith",
+        "Billie Eilish",
+        "Amy Winehouse"
+      ],
+      "explanation": "Adele co-wrote and performed 'Skyfall', which won the Academy Award for Best Original Song at the 85th Oscars."
+    },
+    {
+      "prompt": "Which HBO fantasy series features the Iron Throne and noble houses such as the Starks and Lannisters?",
+      "category": "Television Hits",
+      "difficulty": "easy",
+      "answer": "Game of Thrones",
+      "distractors": [
+        "The Witcher",
+        "The Wheel of Time",
+        "Shadow and Bone"
+      ],
+      "explanation": "Adapted from George R. R. Martin's 'A Song of Ice and Fire' novels, 'Game of Thrones' aired for eight seasons from 2011 to 2019."
+    },
+    {
+      "prompt": "Which Alfred Hitchcock thriller features the famous shower scene at the Bates Motel?",
+      "category": "Cinema Classics",
+      "difficulty": "medium",
+      "answer": "Psycho",
+      "distractors": [
+        "Vertigo",
+        "Rear Window",
+        "The Birds"
+      ],
+      "explanation": "Released in 1960, 'Psycho' starred Anthony Perkins as Norman Bates and Janet Leigh as Marion Crane."
+    },
+    {
+      "prompt": "What is the name of the fictional paper company where Michael Scott works in the U.S. version of 'The Office'?",
+      "category": "Television Hits",
+      "difficulty": "medium",
+      "answer": "Dunder Mifflin",
+      "distractors": [
+        "Wernham Hogg",
+        "Vance Refrigeration",
+        "Sterling Cooper"
+      ],
+      "explanation": "The Scranton branch of the Dunder Mifflin Paper Company serves as the primary setting for the American adaptation of 'The Office'."
+    },
+    {
+      "prompt": "Which Studio Ghibli film won the Academy Award for Best Animated Feature at the 75th Oscars?",
+      "category": "Animation & Sci-Fi",
+      "difficulty": "medium",
+      "answer": "Spirited Away",
+      "distractors": [
+        "My Neighbor Totoro",
+        "Princess Mononoke",
+        "Howl's Moving Castle"
+      ],
+      "explanation": "Written and directed by Hayao Miyazaki, 'Spirited Away' won Best Animated Feature in 2003 and remains the only hand-drawn non-English film to win the category."
+    },
+    {
+      "prompt": "In 'The Godfather' (1972), which actor portrayed Michael Corleone?",
+      "category": "Cinema Classics",
+      "difficulty": "medium",
+      "answer": "Al Pacino",
+      "distractors": [
+        "Robert De Niro",
+        "James Caan",
+        "Marlon Brando"
+      ],
+      "explanation": "Al Pacino played the reluctant youngest son Michael Corleone, while Marlon Brando played his father Vito and James Caan played Sonny."
+    },
+    {
+      "prompt": "Who became the first woman to win the Academy Award for Best Director, winning for 'The Hurt Locker'?",
+      "category": "Awards & Pop Culture",
+      "difficulty": "medium",
+      "answer": "Kathryn Bigelow",
+      "distractors": [
+        "Chloé Zhao",
+        "Jane Campion",
+        "Greta Gerwig"
+      ],
+      "explanation": "Kathryn Bigelow won Best Director at the 82nd Academy Awards in 2010 for the Iraq War thriller 'The Hurt Locker'."
+    },
+    {
+      "prompt": "In the Netflix series 'Stranger Things', what is the name of the Indiana town where the story takes place?",
+      "category": "Television Hits",
+      "difficulty": "medium",
+      "answer": "Hawkins",
+      "distractors": [
+        "Derry",
+        "Castle Rock",
+        "Twin Peaks"
+      ],
+      "explanation": "Set in the 1980s, 'Stranger Things' centers on supernatural events radiating from Hawkins National Laboratory in Hawkins, Indiana."
+    },
+    {
+      "prompt": "In 'Star Wars: The Empire Strikes Back', on which swamp planet does Luke Skywalker train with Yoda?",
+      "category": "Animation & Sci-Fi",
+      "difficulty": "medium",
+      "answer": "Dagobah",
+      "distractors": [
+        "Tatooine",
+        "Endor",
+        "Hoth"
+      ],
+      "explanation": "Following Obi-Wan Kenobi's guidance, Luke travels to the remote swamp world of Dagobah to learn the ways of the Force from Master Yoda."
+    },
+    {
+      "prompt": "Which 1979 science-fiction horror film introduced Warrant Officer Ellen Ripley, played by Sigourney Weaver?",
+      "category": "Cinema Classics",
+      "difficulty": "medium",
+      "answer": "Alien",
+      "distractors": [
+        "Blade Runner",
+        "The Thing",
+        "Predator"
+      ],
+      "explanation": "Directed by Ridley Scott, 'Alien' follows the crew of the commercial space tug Nostromo after encountering a deadly extraterrestrial organism."
+    },
+    {
+      "prompt": "Which animated sitcom holds the record as the longest-running American scripted primetime television series?",
+      "category": "Television Hits",
+      "difficulty": "medium",
+      "answer": "The Simpsons",
+      "distractors": [
+        "South Park",
+        "Family Guy",
+        "Law & Order"
+      ],
+      "explanation": "Created by Matt Groening, 'The Simpsons' debuted as a series in December 1989 and surpassed 'Gunsmoke' in 2018 for total episodes aired."
+    },
+    {
+      "prompt": "Which 2019 debut studio album by Billie Eilish won Album of the Year at the 62nd Annual Grammy Awards?",
+      "category": "Awards & Pop Culture",
+      "difficulty": "medium",
+      "answer": "When We All Fall Asleep, Where Do We Go?",
+      "distractors": [
+        "Happier Than Ever",
+        "Thank U, Next",
+        "Lover"
+      ],
+      "explanation": "At age 18, Billie Eilish swept the four major general-field Grammy categories in 2020 with her debut album and its lead hit 'Bad Guy'."
+    },
+    {
+      "prompt": "Which actor voices the title character in DreamWorks Animation's 'Shrek' film series?",
+      "category": "Animation & Sci-Fi",
+      "difficulty": "medium",
+      "answer": "Mike Myers",
+      "distractors": [
+        "Eddie Murphy",
+        "Jack Black",
+        "Robin Williams"
+      ],
+      "explanation": "Mike Myers voiced the Scottish-accented ogre Shrek, alongside Eddie Murphy as Donkey and Cameron Diaz as Princess Fiona."
+    },
+    {
+      "prompt": "Which 1934 screwball comedy starring Clark Gable and Claudette Colbert was the first film to sweep the 'Big Five' Academy Awards?",
+      "category": "Cinema Classics",
+      "difficulty": "hard",
+      "answer": "It Happened One Night",
+      "distractors": [
+        "Gone with the Wind",
+        "The Philadelphia Story",
+        "His Girl Friday"
+      ],
+      "explanation": "Frank Capra's 'It Happened One Night' won Picture, Director, Actor, Actress, and Adapted Screenplay—a feat only matched later by two other films."
+    },
+    {
+      "prompt": "In 'Twin Peaks', what is the name of the FBI Special Agent who investigates the murder of Laura Palmer?",
+      "category": "Television Hits",
+      "difficulty": "hard",
+      "answer": "Dale Cooper",
+      "distractors": [
+        "Harry Truman",
+        "Gordon Cole",
+        "Albert Rosenfield"
+      ],
+      "explanation": "Portrayed by Kyle MacLachlan, Special Agent Dale Cooper is famed for his love of black coffee, cherry pie, and dictating notes to 'Diane'."
+    },
+    {
+      "prompt": "Who directed the 2001 surrealist neo-noir mystery film 'Mulholland Drive'?",
+      "category": "Awards & Pop Culture",
+      "difficulty": "hard",
+      "answer": "David Lynch",
+      "distractors": [
+        "David Cronenberg",
+        "Christopher Nolan",
+        "Darren Aronofsky"
+      ],
+      "explanation": "Originally shot as a television pilot before being expanded into a feature film, 'Mulholland Drive' earned David Lynch the Best Director prize at Cannes."
+    },
+    {
+      "prompt": "In Katsuhiro Otomo's 1988 anime film 'Akira', what rebuilt futuristic metropolis serves as the setting?",
+      "category": "Animation & Sci-Fi",
+      "difficulty": "hard",
+      "answer": "Neo-Tokyo",
+      "distractors": [
+        "New Port City",
+        "Mega-City One",
+        "Midgar"
+      ],
+      "explanation": "Set in 2019 thirty-one years after Tokyo's destruction, 'Akira' unfolds in the sprawling cyberpunk city of Neo-Tokyo."
+    },
+    {
+      "prompt": "Which cinematographer won his first Academy Award on his 14th nomination for 'Blade Runner 2049'?",
+      "category": "Cinema Classics",
+      "difficulty": "hard",
+      "answer": "Roger Deakins",
+      "distractors": [
+        "Emmanuel Lubezki",
+        "Janusz Kamiński",
+        "Hoyte van Hoytema"
+      ],
+      "explanation": "After 13 prior nominations without a win, British cinematographer Roger Deakins finally won Best Cinematography for 'Blade Runner 2049' and later won a second for '1917'."
+    }
+  ]
+}

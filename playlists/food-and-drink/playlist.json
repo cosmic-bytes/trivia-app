@@ -1,0 +1,308 @@
+{
+  "id": "food-and-drink",
+  "title": "Food & Drink",
+  "kind": "trivia",
+  "round_seconds": 20,
+  "questions": [
+    {
+      "prompt": "Which creamy green fruit is the primary ingredient in traditional Mexican guacamole?",
+      "category": "World Cuisines",
+      "difficulty": "easy",
+      "answer": "Avocado",
+      "distractors": [
+        "Tomatillo",
+        "Jalapeño",
+        "Chayote"
+      ],
+      "explanation": "Avocados were domesticated in Mesoamerica thousands of years ago and form the mashed base of guacamole alongside lime juice, salt, and chiles."
+    },
+    {
+      "prompt": "Which country is the birthplace of the espresso-based coffee drink known as the cappuccino?",
+      "category": "Beverages & Brewing",
+      "difficulty": "easy",
+      "answer": "Italy",
+      "distractors": [
+        "France",
+        "Austria",
+        "Colombia"
+      ],
+      "explanation": "Combining equal parts espresso, steamed milk, and milk foam, the modern cappuccino developed in Italy in the early 20th century."
+    },
+    {
+      "prompt": "Which spice, harvested from the dried stigmas of a crocus flower, is the world's most expensive spice by weight?",
+      "category": "Baking & Ingredients",
+      "difficulty": "easy",
+      "answer": "Saffron",
+      "distractors": [
+        "Vanilla",
+        "Cardamom",
+        "Turmeric"
+      ],
+      "explanation": "Each Crocus sativus blossom yields only three delicate crimson threads, which must be picked by hand."
+    },
+    {
+      "prompt": "What is the main base ingredient of traditional Japanese miso paste?",
+      "category": "World Cuisines",
+      "difficulty": "easy",
+      "answer": "Soybeans",
+      "distractors": [
+        "Rice flour",
+        "Black beans",
+        "Chickpeas"
+      ],
+      "explanation": "Traditional miso is made by fermenting soybeans with salt and the fungus Aspergillus oryzae (koji), sometimes alongside rice or barley."
+    },
+    {
+      "prompt": "Which rich Italian cream cheese is traditionally used to make tiramisu?",
+      "category": "Baking & Ingredients",
+      "difficulty": "easy",
+      "answer": "Mascarpone",
+      "distractors": [
+        "Ricotta",
+        "Mozzarella",
+        "Parmigiano-Reggiano"
+      ],
+      "explanation": "Originating in Lombardy, mascarpone is whipped with egg yolks and sugar to create the velvety layers between espresso-soaked ladyfingers."
+    },
+    {
+      "prompt": "In traditional Champagne production, which fruit is fermented to make the sparkling wine?",
+      "category": "Beverages & Brewing",
+      "difficulty": "easy",
+      "answer": "Grapes",
+      "distractors": [
+        "Apples",
+        "Pears",
+        "Plums"
+      ],
+      "explanation": "Authentic Champagne from France's Champagne region is made primarily from Chardonnay, Pinot Noir, and Pinot Meunier grapes."
+    },
+    {
+      "prompt": "Pho, an aromatic noodle soup made with simmered broth, fresh herbs, and rice noodles, originated in which country?",
+      "category": "World Cuisines",
+      "difficulty": "easy",
+      "answer": "Vietnam",
+      "distractors": [
+        "Thailand",
+        "Cambodia",
+        "Malaysia"
+      ],
+      "explanation": "Pho emerged in northern Vietnam in the early 20th century before spreading southward and becoming one of the nation's signature dishes."
+    },
+    {
+      "prompt": "Which leavening agent reacts immediately upon contact with acidic ingredients like buttermilk or lemon juice?",
+      "category": "Baking & Ingredients",
+      "difficulty": "easy",
+      "answer": "Baking soda",
+      "distractors": [
+        "Cornstarch",
+        "Cream of tartar",
+        "Gelatin"
+      ],
+      "explanation": "Pure sodium bicarbonate (baking soda) releases carbon dioxide bubbles as soon as it meets moisture and an acid."
+    },
+    {
+      "prompt": "What sweet syrup is made by collecting and boiling down the sap of sugar maple trees?",
+      "category": "Beverages & Brewing",
+      "difficulty": "easy",
+      "answer": "Maple syrup",
+      "distractors": [
+        "Agave nectar",
+        "Molasses",
+        "Sorghum syrup"
+      ],
+      "explanation": "It takes roughly 40 gallons of raw maple sap to produce a single gallon of pure maple syrup through evaporation."
+    },
+    {
+      "prompt": "What French culinary term describes the classic aromatic vegetable base of diced onions, carrots, and celery?",
+      "category": "Culinary Techniques & Origins",
+      "difficulty": "medium",
+      "answer": "Mirepoix",
+      "distractors": [
+        "Roux",
+        "Bouquet garni",
+        "Beurre blanc"
+      ],
+      "explanation": "Traditionally composed in a 2:1:1 ratio of onions, carrots, and celery, mirepoix forms the flavor foundation of French stocks, soups, and sauces."
+    },
+    {
+      "prompt": "Which fermented napa cabbage and radish dish is a staple condiment and side dish in Korean cuisine?",
+      "category": "World Cuisines",
+      "difficulty": "medium",
+      "answer": "Kimchi",
+      "distractors": [
+        "Sauerkraut",
+        "Natto",
+        "Tsukemono"
+      ],
+      "explanation": "Seasoned with gochugaru chili flakes, garlic, ginger, and fermented seafood, kimchi exists in hundreds of regional Korean varieties."
+    },
+    {
+      "prompt": "Under Bavaria's 1516 Reinheitsgebot (Beer Purity Law), which three ingredients were originally permitted in brewing beer?",
+      "category": "Beverages & Brewing",
+      "difficulty": "medium",
+      "answer": "Water, barley, and hops",
+      "distractors": [
+        "Water, wheat, and yeast",
+        "Barley, oats, and sugar",
+        "Malt, honey, and yeast"
+      ],
+      "explanation": "Issued in 1516, the decree restricted brewers to water, barley, and hops; yeast was added later once microorganisms were scientifically understood."
+    },
+    {
+      "prompt": "What composite protein network in wheat flour gives bread dough its elasticity and chewy structure?",
+      "category": "Baking & Ingredients",
+      "difficulty": "medium",
+      "answer": "Gluten",
+      "distractors": [
+        "Casein",
+        "Albumin",
+        "Gelatin"
+      ],
+      "explanation": "When wheat flour is hydrated and kneaded, gliadin and glutenin proteins link together into gluten strands that trap fermentation gases."
+    },
+    {
+      "prompt": "Which traditional Spanish rice dish gets its golden hue from saffron and is cooked in a wide, shallow pan?",
+      "category": "World Cuisines",
+      "difficulty": "medium",
+      "answer": "Paella",
+      "distractors": [
+        "Risotto",
+        "Biryani",
+        "Jollof rice"
+      ],
+      "explanation": "Originating in Spain's Valencia region, paella is named after the wide two-handled pan in which it is cooked over an open fire or burner."
+    },
+    {
+      "prompt": "Which specific plant is the sole permitted agave species used to produce authentic Mexican tequila?",
+      "category": "Beverages & Brewing",
+      "difficulty": "medium",
+      "answer": "Blue agave",
+      "distractors": [
+        "Espadín agave",
+        "Aloe vera",
+        "Yucca"
+      ],
+      "explanation": "By Mexican denomination-of-origin law, tequila may only be distilled from Agave tequilana Weber Azul (blue agave) grown in designated states."
+    },
+    {
+      "prompt": "What classic sauce thickener is made by cooking equal parts by weight of fat and flour together?",
+      "category": "Culinary Techniques & Origins",
+      "difficulty": "medium",
+      "answer": "Roux",
+      "distractors": [
+        "Slurry",
+        "Emulsion",
+        "Reduction"
+      ],
+      "explanation": "Depending on cooking time, a roux ranges from white for béchamel to dark brown for Louisiana gumbo."
+    },
+    {
+      "prompt": "Which nut is finely ground with sugar or honey to create traditional marzipan?",
+      "category": "Baking & Ingredients",
+      "difficulty": "medium",
+      "answer": "Almond",
+      "distractors": [
+        "Hazelnut",
+        "Pistachio",
+        "Walnut"
+      ],
+      "explanation": "Sweet almond paste forms the base of marzipan, widely shaped into confections and used to cover fruitcakes across Europe and the Middle East."
+    },
+    {
+      "prompt": "In Ethiopian and Eritrean cuisine, what spongy sourdough flatbread made from teff flour serves as both plate and utensil?",
+      "category": "World Cuisines",
+      "difficulty": "medium",
+      "answer": "Injera",
+      "distractors": [
+        "Lavash",
+        "Chapati",
+        "Arepa"
+      ],
+      "explanation": "Fermented teff batter is poured onto a hot clay griddle (mitad) to create injera, whose tangy, porous texture scoops up stews and curries."
+    },
+    {
+      "prompt": "Which bitter Italian apéritif makes up one-third of a classic Negroni alongside gin and sweet vermouth?",
+      "category": "Beverages & Brewing",
+      "difficulty": "medium",
+      "answer": "Campari",
+      "distractors": [
+        "Aperol",
+        "Amaretto",
+        "Sambuca"
+      ],
+      "explanation": "Created in Florence around 1919 for Count Camillo Negroni, the cocktail pairs equal parts gin, sweet red vermouth, and Campari over ice."
+    },
+    {
+      "prompt": "Which cooking method seals food in an airtight pouch and cooks it in a precisely temperature-controlled water bath?",
+      "category": "Culinary Techniques & Origins",
+      "difficulty": "medium",
+      "answer": "Sous vide",
+      "distractors": [
+        "Braising",
+        "Poaching",
+        "Confit"
+      ],
+      "explanation": "French for 'under vacuum', sous vide lets chefs cook proteins and vegetables evenly to exact target internal temperatures."
+    },
+    {
+      "prompt": "All true teas—green, black, oolong, white, and pu-erh—are made from the leaves of which plant species?",
+      "category": "Beverages & Brewing",
+      "difficulty": "hard",
+      "answer": "Camellia sinensis",
+      "distractors": [
+        "Coffea arabica",
+        "Ilex paraguariensis",
+        "Aspalathus linearis"
+      ],
+      "explanation": "The distinct tea types differ not by plant species but by how Camellia sinensis leaves are withered, rolled, oxidized, and dried."
+    },
+    {
+      "prompt": "What chemical reaction between amino acids and reducing sugars gives seared and roasted foods their browned crust and savory aroma?",
+      "category": "Culinary Techniques & Origins",
+      "difficulty": "hard",
+      "answer": "Maillard reaction",
+      "distractors": [
+        "Caramelization",
+        "Emulsification",
+        "Fermentation"
+      ],
+      "explanation": "Named after French chemist Louis-Camille Maillard in 1912, the Maillard reaction differs from caramelization because it involves proteins as well as sugars."
+    },
+    {
+      "prompt": "In traditional Neapolitan pizza certification, plum tomatoes grown in the volcanic soil near Mount Vesuvius are typically of which cultivar?",
+      "category": "World Cuisines",
+      "difficulty": "hard",
+      "answer": "San Marzano",
+      "distractors": [
+        "Roma",
+        "Beefsteak",
+        "Early Girl"
+      ],
+      "explanation": "Prized for their low seed count, thick flesh, and balanced sweetness, San Marzano DOP tomatoes are grown in Italy's Sarno River valley."
+    },
+    {
+      "prompt": "Which chemical compound is primarily responsible for the pungent heat of chili peppers measured on the Scoville scale?",
+      "category": "Baking & Ingredients",
+      "difficulty": "hard",
+      "answer": "Capsaicin",
+      "distractors": [
+        "Piperine",
+        "Allicin",
+        "Vanillin"
+      ],
+      "explanation": "Capsaicin binds to heat-sensing TRPV1 pain receptors in the mouth, triggering a burning sensation even without an actual temperature rise."
+    },
+    {
+      "prompt": "Which fermented fish sauce, made from salted anchovies or mackerel aged in barrels, was an essential condiment in ancient Roman cuisine?",
+      "category": "World Cuisines",
+      "difficulty": "hard",
+      "answer": "Garum",
+      "distractors": [
+        "Posca",
+        "Defrutum",
+        "Silphium"
+      ],
+      "explanation": "Mass-produced in coastal vats across the Mediterranean, garum added savory umami depth to Roman dishes in much the same way modern fish sauce does."
+    }
+  ]
+}

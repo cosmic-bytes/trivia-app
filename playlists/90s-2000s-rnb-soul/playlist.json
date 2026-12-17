@@ -1,0 +1,456 @@
+{
+  "id": "90s-2000s-rnb-soul",
+  "title": "90s & 2000s R&B & Soul",
+  "tracks": [
+    {
+      "itunes_id": 388151901,
+      "title": "I Will Always Love You",
+      "artist": "Whitney Houston",
+      "year": 1992,
+      "audio_file": "audio/388151901.m4a",
+      "art_file": "art/388151901.jpg",
+      "title_distractors": [
+        "I Have Nothing",
+        "Run to You",
+        "Exhale (Shoop Shoop)"
+      ],
+      "artist_distractors": [
+        "Mariah Carey",
+        "Toni Braxton",
+        "Celine Dion"
+      ]
+    },
+    {
+      "itunes_id": 1476731889,
+      "title": "We Belong Together",
+      "artist": "Mariah Carey",
+      "year": 2005,
+      "audio_file": "audio/1476731889.m4a",
+      "art_file": "art/1476731889.jpg",
+      "title_distractors": [
+        "Always Be My Baby",
+        "Shake It Off",
+        "Fantasy"
+      ],
+      "artist_distractors": [
+        "Whitney Houston",
+        "Mary J. Blige",
+        "Toni Braxton"
+      ]
+    },
+    {
+      "itunes_id": 1388413850,
+      "title": "That's the Way Love Goes",
+      "artist": "Janet Jackson",
+      "year": 1993,
+      "audio_file": "audio/1388413850.m4a",
+      "art_file": "art/1388413850.jpg",
+      "title_distractors": [
+        "Again",
+        "If",
+        "Together Again"
+      ],
+      "artist_distractors": [
+        "Whitney Houston",
+        "Toni Braxton",
+        "Aaliyah"
+      ]
+    },
+    {
+      "itunes_id": 270246724,
+      "title": "Waterfalls",
+      "artist": "TLC",
+      "year": 1994,
+      "audio_file": "audio/270246724.m4a",
+      "art_file": "art/270246724.jpg",
+      "title_distractors": [
+        "Creep",
+        "Red Light Special",
+        "Unpretty"
+      ],
+      "artist_distractors": [
+        "En Vogue",
+        "SWV",
+        "Destiny's Child"
+      ]
+    },
+    {
+      "itunes_id": 298575248,
+      "title": "No Scrubs",
+      "artist": "TLC",
+      "year": 1999,
+      "audio_file": "audio/298575248.m4a",
+      "art_file": "art/298575248.jpg",
+      "title_distractors": [
+        "Unpretty",
+        "Creep",
+        "Diggin' on You"
+      ],
+      "artist_distractors": [
+        "Destiny's Child",
+        "702",
+        "Total"
+      ]
+    },
+    {
+      "itunes_id": 266809802,
+      "title": "Say My Name",
+      "artist": "Destiny's Child",
+      "year": 1999,
+      "audio_file": "audio/266809802.m4a",
+      "art_file": "art/266809802.jpg",
+      "title_distractors": [
+        "Bills, Bills, Bills",
+        "Jumpin', Jumpin'",
+        "Survivor"
+      ],
+      "artist_distractors": [
+        "TLC",
+        "En Vogue",
+        "3LW"
+      ]
+    },
+    {
+      "itunes_id": 201274644,
+      "title": "Crazy in Love",
+      "artist": "Beyoncé",
+      "year": 2003,
+      "audio_file": "audio/201274644.m4a",
+      "art_file": "art/201274644.jpg",
+      "title_distractors": [
+        "Baby Boy",
+        "Naughty Girl",
+        "Irreplaceable"
+      ],
+      "artist_distractors": [
+        "Alicia Keys",
+        "Ciara",
+        "Amerie"
+      ]
+    },
+    {
+      "itunes_id": 256937038,
+      "title": "Fallin'",
+      "artist": "Alicia Keys",
+      "year": 2001,
+      "audio_file": "audio/256937038.m4a",
+      "art_file": "art/256937038.jpg",
+      "title_distractors": [
+        "If I Ain't Got You",
+        "You Don't Know My Name",
+        "No One"
+      ],
+      "artist_distractors": [
+        "Lauryn Hill",
+        "India.Arie",
+        "Jill Scott"
+      ]
+    },
+    {
+      "itunes_id": 1276760748,
+      "title": "Doo Wop (That Thing)",
+      "artist": "Lauryn Hill",
+      "year": 1998,
+      "audio_file": "audio/1276760748.m4a",
+      "art_file": "art/1276760748.jpg",
+      "title_distractors": [
+        "Ex-Factor",
+        "Everything Is Everything",
+        "To Zion"
+      ],
+      "artist_distractors": [
+        "Erykah Badu",
+        "Mary J. Blige",
+        "Alicia Keys"
+      ]
+    },
+    {
+      "itunes_id": 1440817530,
+      "title": "Family Affair",
+      "artist": "Mary J. Blige",
+      "year": 2001,
+      "audio_file": "audio/1440817530.m4a",
+      "art_file": "art/1440817530.jpg",
+      "title_distractors": [
+        "No More Drama",
+        "Real Love",
+        "Be Without You"
+      ],
+      "artist_distractors": [
+        "Faith Evans",
+        "Mariah Carey",
+        "Ashanti"
+      ]
+    },
+    {
+      "itunes_id": 1440776985,
+      "title": "End of the Road",
+      "artist": "Boyz II Men",
+      "year": 1992,
+      "audio_file": "audio/1440776985.m4a",
+      "art_file": "art/1440776985.jpg",
+      "title_distractors": [
+        "I'll Make Love to You",
+        "On Bended Knee",
+        "Motownphilly"
+      ],
+      "artist_distractors": [
+        "Jodeci",
+        "112",
+        "Dru Hill"
+      ]
+    },
+    {
+      "itunes_id": 386153478,
+      "title": "Yeah!",
+      "artist": "Usher",
+      "year": 2004,
+      "audio_file": "audio/386153478.m4a",
+      "art_file": "art/386153478.jpg",
+      "title_distractors": [
+        "Burn",
+        "Confessions Part II",
+        "My Boo"
+      ],
+      "artist_distractors": [
+        "Ne-Yo",
+        "Justin Timberlake",
+        "Mario"
+      ]
+    },
+    {
+      "itunes_id": 268532564,
+      "title": "U Got It Bad",
+      "artist": "Usher",
+      "year": 2001,
+      "audio_file": "audio/268532564.m4a",
+      "art_file": "art/268532564.jpg",
+      "title_distractors": [
+        "U Remind Me",
+        "Nice & Slow",
+        "Burn"
+      ],
+      "artist_distractors": [
+        "Ginuwine",
+        "Brian McKnight",
+        "Joe"
+      ]
+    },
+    {
+      "itunes_id": 157465470,
+      "title": "Pony",
+      "artist": "Ginuwine",
+      "year": 1996,
+      "audio_file": "audio/157465470.m4a",
+      "art_file": "art/157465470.jpg",
+      "title_distractors": [
+        "Differences",
+        "So Anxious",
+        "In Those Jeans"
+      ],
+      "artist_distractors": [
+        "Usher",
+        "Maxwell",
+        "Tank"
+      ]
+    },
+    {
+      "itunes_id": 302986599,
+      "title": "Un-Break My Heart",
+      "artist": "Toni Braxton",
+      "year": 1996,
+      "audio_file": "audio/302986599.m4a",
+      "art_file": "art/302986599.jpg",
+      "title_distractors": [
+        "Breathe Again",
+        "You're Makin' Me High",
+        "He Wasn't Man Enough"
+      ],
+      "artist_distractors": [
+        "Monica",
+        "Brandy",
+        "Whitney Houston"
+      ]
+    },
+    {
+      "itunes_id": 414127602,
+      "title": "My Lovin' (You're Never Gonna Get It)",
+      "artist": "En Vogue",
+      "year": 1992,
+      "audio_file": "audio/414127602.m4a",
+      "art_file": "art/414127602.jpg",
+      "title_distractors": [
+        "Free Your Mind",
+        "Hold On",
+        "Don't Let Go (Love)"
+      ],
+      "artist_distractors": [
+        "SWV",
+        "TLC",
+        "Jade"
+      ]
+    },
+    {
+      "itunes_id": 266800009,
+      "title": "Weak",
+      "artist": "SWV",
+      "year": 1992,
+      "audio_file": "audio/266800009.m4a",
+      "art_file": "art/266800009.jpg",
+      "title_distractors": [
+        "Right Here",
+        "I'm So Into You",
+        "You're the One"
+      ],
+      "artist_distractors": [
+        "Xscape",
+        "En Vogue",
+        "Brownstone"
+      ]
+    },
+    {
+      "itunes_id": 1442959466,
+      "title": "This Is How We Do It",
+      "artist": "Montell Jordan",
+      "year": 1995,
+      "audio_file": "audio/1442959466.m4a",
+      "art_file": "art/1442959466.jpg",
+      "title_distractors": [
+        "Get It On Tonite",
+        "Somethin' 4 da Honeyz",
+        "Let's Ride"
+      ],
+      "artist_distractors": [
+        "Blackstreet",
+        "Keith Sweat",
+        "Bell Biv DeVoe"
+      ]
+    },
+    {
+      "itunes_id": 1490881465,
+      "title": "On & On",
+      "artist": "Erykah Badu",
+      "year": 1997,
+      "audio_file": "audio/1490881465.m4a",
+      "art_file": "art/1490881465.jpg",
+      "title_distractors": [
+        "Tyrone",
+        "Bag Lady",
+        "Next Lifetime"
+      ],
+      "artist_distractors": [
+        "Jill Scott",
+        "Lauryn Hill",
+        "India.Arie"
+      ]
+    },
+    {
+      "itunes_id": 1440841917,
+      "title": "Untitled (How Does It Feel)",
+      "artist": "D'Angelo",
+      "year": 2000,
+      "audio_file": "audio/1440841917.m4a",
+      "art_file": "art/1440841917.jpg",
+      "title_distractors": [
+        "Brown Sugar",
+        "Lady",
+        "Cruisin'"
+      ],
+      "artist_distractors": [
+        "Maxwell",
+        "Musiq Soulchild",
+        "Raphael Saadiq"
+      ]
+    },
+    {
+      "itunes_id": 158796562,
+      "title": "No Ordinary Love",
+      "artist": "Sade",
+      "year": 1992,
+      "audio_file": "audio/158796562.m4a",
+      "art_file": "art/158796562.jpg",
+      "title_distractors": [
+        "Kiss of Life",
+        "By Your Side",
+        "Cherish the Day"
+      ],
+      "artist_distractors": [
+        "Anita Baker",
+        "Toni Braxton",
+        "Erykah Badu"
+      ]
+    },
+    {
+      "itunes_id": 1440783502,
+      "title": "So Sick",
+      "artist": "Ne-Yo",
+      "year": 2005,
+      "audio_file": "audio/1440783502.m4a",
+      "art_file": "art/1440783502.jpg",
+      "title_distractors": [
+        "Sexy Love",
+        "Because of You",
+        "Closer"
+      ],
+      "artist_distractors": [
+        "Mario",
+        "Usher",
+        "Trey Songz"
+      ]
+    },
+    {
+      "itunes_id": 257524515,
+      "title": "Let Me Love You",
+      "artist": "Mario",
+      "year": 2004,
+      "audio_file": "audio/257524515.m4a",
+      "art_file": "art/257524515.jpg",
+      "title_distractors": [
+        "Just a Friend 2002",
+        "How Do I Breathe",
+        "Crying Out for Me"
+      ],
+      "artist_distractors": [
+        "Ne-Yo",
+        "Omarion",
+        "Usher"
+      ]
+    },
+    {
+      "itunes_id": 1451363345,
+      "title": "Ordinary People",
+      "artist": "John Legend",
+      "year": 2004,
+      "audio_file": "audio/1451363345.m4a",
+      "art_file": "art/1451363345.jpg",
+      "title_distractors": [
+        "Used to Love U",
+        "Save Room",
+        "Green Light"
+      ],
+      "artist_distractors": [
+        "Alicia Keys",
+        "Anthony Hamilton",
+        "Robin Thicke"
+      ]
+    },
+    {
+      "itunes_id": 1440856228,
+      "title": "Back to Black",
+      "artist": "Amy Winehouse",
+      "year": 2006,
+      "audio_file": "audio/1440856228.m4a",
+      "art_file": "art/1440856228.jpg",
+      "title_distractors": [
+        "Rehab",
+        "Valerie",
+        "You Know I'm No Good"
+      ],
+      "artist_distractors": [
+        "Duffy",
+        "Adele",
+        "Corinne Bailey Rae"
+      ]
+    }
+  ]
+}

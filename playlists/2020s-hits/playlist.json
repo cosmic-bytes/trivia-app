@@ -1,0 +1,456 @@
+{
+  "id": "2020s-hits",
+  "title": "2020s Hits",
+  "tracks": [
+    {
+      "itunes_id": 1499378607,
+      "title": "Blinding Lights",
+      "artist": "The Weeknd",
+      "year": 2020,
+      "audio_file": "audio/1499378607.m4a",
+      "art_file": "art/1499378607.jpg",
+      "title_distractors": [
+        "Save Your Tears",
+        "After Hours",
+        "Take My Breath"
+      ],
+      "artist_distractors": [
+        "Bruno Mars",
+        "Post Malone",
+        "Khalid"
+      ]
+    },
+    {
+      "itunes_id": 1538003843,
+      "title": "Levitating",
+      "artist": "Dua Lipa",
+      "year": 2020,
+      "audio_file": "audio/1538003843.m4a",
+      "art_file": "art/1538003843.jpg",
+      "title_distractors": [
+        "Don't Start Now",
+        "Physical",
+        "Break My Heart"
+      ],
+      "artist_distractors": [
+        "Doja Cat",
+        "Ava Max",
+        "Kylie Minogue"
+      ]
+    },
+    {
+      "itunes_id": 1508562516,
+      "title": "Heat Waves",
+      "artist": "Glass Animals",
+      "year": 2020,
+      "audio_file": "audio/1508562516.m4a",
+      "art_file": "art/1508562516.jpg",
+      "title_distractors": [
+        "Gooey",
+        "Tokyo Drifting",
+        "Golden Hour"
+      ],
+      "artist_distractors": [
+        "Tame Impala",
+        "Alt-J",
+        "Cage the Elephant"
+      ]
+    },
+    {
+      "itunes_id": 1596532400,
+      "title": "Dynamite",
+      "artist": "BTS",
+      "year": 2020,
+      "audio_file": "audio/1596532400.m4a",
+      "art_file": "art/1596532400.jpg",
+      "title_distractors": [
+        "Butter",
+        "Permission to Dance",
+        "Boy With Luv"
+      ],
+      "artist_distractors": [
+        "BLACKPINK",
+        "EXO",
+        "SEVENTEEN"
+      ]
+    },
+    {
+      "itunes_id": 1486465101,
+      "title": "Say So",
+      "artist": "Doja Cat",
+      "year": 2020,
+      "audio_file": "audio/1486465101.m4a",
+      "art_file": "art/1486465101.jpg",
+      "title_distractors": [
+        "Kiss Me More",
+        "Woman",
+        "Need to Know"
+      ],
+      "artist_distractors": [
+        "Megan Thee Stallion",
+        "Saweetie",
+        "Ariana Grande"
+      ]
+    },
+    {
+      "itunes_id": 1560735480,
+      "title": "drivers license",
+      "artist": "Olivia Rodrigo",
+      "year": 2021,
+      "audio_file": "audio/1560735480.m4a",
+      "art_file": "art/1560735480.jpg",
+      "title_distractors": [
+        "good 4 u",
+        "deja vu",
+        "vampire"
+      ],
+      "artist_distractors": [
+        "Conan Gray",
+        "Gracie Abrams",
+        "Sabrina Carpenter"
+      ]
+    },
+    {
+      "itunes_id": 1574968888,
+      "title": "STAY",
+      "artist": "The Kid LAROI",
+      "year": 2021,
+      "audio_file": "audio/1574968888.m4a",
+      "art_file": "art/1574968888.jpg",
+      "title_distractors": [
+        "WITHOUT YOU",
+        "Thousand Miles",
+        "Ghost"
+      ],
+      "artist_distractors": [
+        "Justin Bieber",
+        "Juice WRLD",
+        "iann dior"
+      ]
+    },
+    {
+      "itunes_id": 1590036021,
+      "title": "Easy On Me",
+      "artist": "Adele",
+      "year": 2021,
+      "audio_file": "audio/1590036021.m4a",
+      "art_file": "art/1590036021.jpg",
+      "title_distractors": [
+        "Oh My God",
+        "When We Were Young",
+        "Send My Love"
+      ],
+      "artist_distractors": [
+        "Sam Smith",
+        "Lewis Capaldi",
+        "Taylor Swift"
+      ]
+    },
+    {
+      "itunes_id": 1577414972,
+      "title": "INDUSTRY BABY",
+      "artist": "Lil Nas X",
+      "year": 2021,
+      "audio_file": "audio/1577414972.m4a",
+      "art_file": "art/1577414972.jpg",
+      "title_distractors": [
+        "MONTERO (Call Me By Your Name)",
+        "THATS WHAT I WANT",
+        "First Class"
+      ],
+      "artist_distractors": [
+        "Jack Harlow",
+        "Tyler, The Creator",
+        "Doja Cat"
+      ]
+    },
+    {
+      "itunes_id": 1615585008,
+      "title": "As It Was",
+      "artist": "Harry Styles",
+      "year": 2022,
+      "audio_file": "audio/1615585008.m4a",
+      "art_file": "art/1615585008.jpg",
+      "title_distractors": [
+        "Watermelon Sugar",
+        "Late Night Talking",
+        "Adore You"
+      ],
+      "artist_distractors": [
+        "Niall Horan",
+        "Shawn Mendes",
+        "Zayn"
+      ]
+    },
+    {
+      "itunes_id": 1649434293,
+      "title": "Anti-Hero",
+      "artist": "Taylor Swift",
+      "year": 2022,
+      "audio_file": "audio/1649434293.m4a",
+      "art_file": "art/1649434293.jpg",
+      "title_distractors": [
+        "Lavender Haze",
+        "Cruel Summer",
+        "Karma"
+      ],
+      "artist_distractors": [
+        "Olivia Rodrigo",
+        "Miley Cyrus",
+        "Sabrina Carpenter"
+      ]
+    },
+    {
+      "itunes_id": 6788150545,
+      "title": "Bad Habit",
+      "artist": "Steve Lacy",
+      "year": 2022,
+      "audio_file": "audio/6788150545.m4a",
+      "art_file": "art/6788150545.jpg",
+      "title_distractors": [
+        "Dark Red",
+        "Static",
+        "Glimpse of Us"
+      ],
+      "artist_distractors": [
+        "Omar Apollo",
+        "Frank Ocean",
+        "Tyler, The Creator"
+      ]
+    },
+    {
+      "itunes_id": 1622045948,
+      "title": "Neverita",
+      "artist": "Bad Bunny",
+      "year": 2022,
+      "audio_file": "audio/1622045948.m4a",
+      "art_file": "art/1622045948.jpg",
+      "title_distractors": [
+        "Tití Me Preguntó",
+        "Me Porto Bonito",
+        "Moscow Mule"
+      ],
+      "artist_distractors": [
+        "Rauw Alejandro",
+        "J Balvin",
+        "Karol G"
+      ]
+    },
+    {
+      "itunes_id": 1657869393,
+      "title": "Kill Bill",
+      "artist": "SZA",
+      "year": 2022,
+      "audio_file": "audio/1657869393.m4a",
+      "art_file": "art/1657869393.jpg",
+      "title_distractors": [
+        "Snooze",
+        "Good Days",
+        "Kiss Me More"
+      ],
+      "artist_distractors": [
+        "Summer Walker",
+        "Kehlani",
+        "H.E.R."
+      ]
+    },
+    {
+      "itunes_id": 1674691586,
+      "title": "Flowers",
+      "artist": "Miley Cyrus",
+      "year": 2023,
+      "audio_file": "audio/1674691586.m4a",
+      "art_file": "art/1674691586.jpg",
+      "title_distractors": [
+        "Used To Be Young",
+        "Midnight Sky",
+        "vampire"
+      ],
+      "artist_distractors": [
+        "Dua Lipa",
+        "Lady Gaga",
+        "Selena Gomez"
+      ]
+    },
+    {
+      "itunes_id": 1818408858,
+      "title": "Last Night",
+      "artist": "Morgan Wallen",
+      "year": 2023,
+      "audio_file": "audio/1818408858.m4a",
+      "art_file": "art/1818408858.jpg",
+      "title_distractors": [
+        "Whiskey Glasses",
+        "Thinkin' Bout Me",
+        "Fast Car"
+      ],
+      "artist_distractors": [
+        "Luke Combs",
+        "Zach Bryan",
+        "Bailey Zimmerman"
+      ]
+    },
+    {
+      "itunes_id": 1719661252,
+      "title": "greedy",
+      "artist": "Tate McRae",
+      "year": 2023,
+      "audio_file": "audio/1719661252.m4a",
+      "art_file": "art/1719661252.jpg",
+      "title_distractors": [
+        "exes",
+        "you broke me first",
+        "Feather"
+      ],
+      "artist_distractors": [
+        "Sabrina Carpenter",
+        "Madison Beer",
+        "Reneé Rapp"
+      ]
+    },
+    {
+      "itunes_id": 1752214923,
+      "title": "Espresso",
+      "artist": "Sabrina Carpenter",
+      "year": 2024,
+      "audio_file": "audio/1752214923.m4a",
+      "art_file": "art/1752214923.jpg",
+      "title_distractors": [
+        "Please Please Please",
+        "Taste",
+        "Nonsense"
+      ],
+      "artist_distractors": [
+        "Chappell Roan",
+        "Tate McRae",
+        "Ariana Grande"
+      ]
+    },
+    {
+      "itunes_id": 1737497080,
+      "title": "Good Luck, Babe!",
+      "artist": "Chappell Roan",
+      "year": 2024,
+      "audio_file": "audio/1737497080.m4a",
+      "art_file": "art/1737497080.jpg",
+      "title_distractors": [
+        "HOT TO GO!",
+        "Pink Pony Club",
+        "Red Wine Supernova"
+      ],
+      "artist_distractors": [
+        "Sabrina Carpenter",
+        "Charli xcx",
+        "Reneé Rapp"
+      ]
+    },
+    {
+      "itunes_id": 1739659142,
+      "title": "BIRDS OF A FEATHER",
+      "artist": "Billie Eilish",
+      "year": 2024,
+      "audio_file": "audio/1739659142.m4a",
+      "art_file": "art/1739659142.jpg",
+      "title_distractors": [
+        "LUNCH",
+        "CHIHIRO",
+        "What Was I Made For?"
+      ],
+      "artist_distractors": [
+        "Olivia Rodrigo",
+        "Lana Del Rey",
+        "Lorde"
+      ]
+    },
+    {
+      "itunes_id": 1781353929,
+      "title": "Not Like Us",
+      "artist": "Kendrick Lamar",
+      "year": 2024,
+      "audio_file": "audio/1781353929.m4a",
+      "art_file": "art/1781353929.jpg",
+      "title_distractors": [
+        "Like That",
+        "Euphoria",
+        "tv off"
+      ],
+      "artist_distractors": [
+        "Future",
+        "Tyler, The Creator",
+        "J. Cole"
+      ]
+    },
+    {
+      "itunes_id": 1724488124,
+      "title": "Beautiful Things",
+      "artist": "Benson Boone",
+      "year": 2024,
+      "audio_file": "audio/1724488124.m4a",
+      "art_file": "art/1724488124.jpg",
+      "title_distractors": [
+        "Slow It Down",
+        "In the Stars",
+        "Lose Control"
+      ],
+      "artist_distractors": [
+        "Teddy Swims",
+        "Noah Kahan",
+        "Alex Warren"
+      ]
+    },
+    {
+      "itunes_id": 1749591722,
+      "title": "A Bar Song (Tipsy)",
+      "artist": "Shaboozey",
+      "year": 2024,
+      "audio_file": "audio/1749591722.m4a",
+      "art_file": "art/1749591722.jpg",
+      "title_distractors": [
+        "Good News",
+        "I Had Some Help",
+        "Texas Hold 'Em"
+      ],
+      "artist_distractors": [
+        "Jelly Roll",
+        "Post Malone",
+        "Morgan Wallen"
+      ]
+    },
+    {
+      "itunes_id": 1735414394,
+      "title": "Too Sweet",
+      "artist": "Hozier",
+      "year": 2024,
+      "audio_file": "audio/1735414394.m4a",
+      "art_file": "art/1735414394.jpg",
+      "title_distractors": [
+        "Take Me to Church",
+        "Eat Your Young",
+        "Stick Season"
+      ],
+      "artist_distractors": [
+        "Noah Kahan",
+        "Vance Joy",
+        "Benson Boone"
+      ]
+    },
+    {
+      "itunes_id": 1793663645,
+      "title": "Ordinary",
+      "artist": "Alex Warren",
+      "year": 2025,
+      "audio_file": "audio/1793663645.m4a",
+      "art_file": "art/1793663645.jpg",
+      "title_distractors": [
+        "Carry You Home",
+        "Burning Down",
+        "Stargazing"
+      ],
+      "artist_distractors": [
+        "Benson Boone",
+        "Myles Smith",
+        "Teddy Swims"
+      ]
+    }
+  ]
+}

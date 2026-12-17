@@ -1,0 +1,456 @@
+{
+  "id": "90s-2000s-hip-hop",
+  "title": "90s & 2000s Hip-Hop",
+  "tracks": [
+    {
+      "itunes_id": 1440662041,
+      "title": "California Love",
+      "artist": "2Pac",
+      "year": 1995,
+      "audio_file": "audio/1440662041.m4a",
+      "art_file": "art/1440662041.jpg",
+      "title_distractors": [
+        "All Eyez on Me",
+        "Ambitionz az a Ridah",
+        "Hit 'Em Up"
+      ],
+      "artist_distractors": [
+        "Dr. Dre",
+        "Snoop Dogg",
+        "Ice Cube"
+      ]
+    },
+    {
+      "itunes_id": 1444156738,
+      "title": "Still D.R.E.",
+      "artist": "Dr. Dre",
+      "year": 1999,
+      "audio_file": "audio/1444156738.m4a",
+      "art_file": "art/1444156738.jpg",
+      "title_distractors": [
+        "Nuthin' But a 'G' Thang",
+        "The Next Episode",
+        "Forgot About Dre"
+      ],
+      "artist_distractors": [
+        "Snoop Dogg",
+        "2Pac",
+        "Xzibit"
+      ]
+    },
+    {
+      "itunes_id": 217613319,
+      "title": "Hypnotize",
+      "artist": "The Notorious B.I.G.",
+      "year": 1997,
+      "audio_file": "audio/217613319.m4a",
+      "art_file": "art/217613319.jpg",
+      "title_distractors": [
+        "Mo Money Mo Problems",
+        "Big Poppa",
+        "One More Chance"
+      ],
+      "artist_distractors": [
+        "2Pac",
+        "Nas",
+        "Jay-Z"
+      ]
+    },
+    {
+      "itunes_id": 217613305,
+      "title": "Juicy",
+      "artist": "The Notorious B.I.G.",
+      "year": 1994,
+      "audio_file": "audio/217613305.m4a",
+      "art_file": "art/217613305.jpg",
+      "title_distractors": [
+        "Warning",
+        "Gimme the Loot",
+        "Ready to Die"
+      ],
+      "artist_distractors": [
+        "Mobb Deep",
+        "Wu-Tang Clan",
+        "Nas"
+      ]
+    },
+    {
+      "itunes_id": 1683195628,
+      "title": "Gin and Juice",
+      "artist": "Snoop Dogg",
+      "year": 1993,
+      "audio_file": "audio/1683195628.m4a",
+      "art_file": "art/1683195628.jpg",
+      "title_distractors": [
+        "Who Am I (What's My Name)?",
+        "Drop It Like It's Hot",
+        "Beautiful"
+      ],
+      "artist_distractors": [
+        "Dr. Dre",
+        "Warren G",
+        "Nate Dogg"
+      ]
+    },
+    {
+      "itunes_id": 1444057383,
+      "title": "It Was a Good Day",
+      "artist": "Ice Cube",
+      "year": 1992,
+      "audio_file": "audio/1444057383.m4a",
+      "art_file": "art/1444057383.jpg",
+      "title_distractors": [
+        "Check Yo Self",
+        "You Know How We Do It",
+        "Bow Down"
+      ],
+      "artist_distractors": [
+        "Cypress Hill",
+        "Snoop Dogg",
+        "MC Eiht"
+      ]
+    },
+    {
+      "itunes_id": 1478457166,
+      "title": "Regulate",
+      "artist": "Warren G",
+      "year": 1994,
+      "audio_file": "audio/1478457166.m4a",
+      "art_file": "art/1478457166.jpg",
+      "title_distractors": [
+        "This D.J.",
+        "Do You See",
+        "I Shot the Sheriff"
+      ],
+      "artist_distractors": [
+        "Nate Dogg",
+        "Coolio",
+        "Snoop Dogg"
+      ]
+    },
+    {
+      "itunes_id": 1605189373,
+      "title": "Gangsta's Paradise",
+      "artist": "Coolio",
+      "year": 1995,
+      "audio_file": "audio/1605189373.m4a",
+      "art_file": "art/1605189373.jpg",
+      "title_distractors": [
+        "Fantastic Voyage",
+        "1, 2, 3, 4 (Sumpin' New)",
+        "C U When U Get There"
+      ],
+      "artist_distractors": [
+        "Warren G",
+        "Bone Thugs-n-Harmony",
+        "2Pac"
+      ]
+    },
+    {
+      "itunes_id": 1439215037,
+      "title": "C.R.E.A.M.",
+      "artist": "Wu-Tang Clan",
+      "year": 1993,
+      "audio_file": "audio/1439215037.m4a",
+      "art_file": "art/1439215037.jpg",
+      "title_distractors": [
+        "Protect Ya Neck",
+        "Triumph",
+        "Da Mystery of Chessboxin'"
+      ],
+      "artist_distractors": [
+        "Mobb Deep",
+        "Nas",
+        "Gang Starr"
+      ]
+    },
+    {
+      "itunes_id": 200588178,
+      "title": "Shook Ones, Pt. II",
+      "artist": "Mobb Deep",
+      "year": 1995,
+      "audio_file": "audio/200588178.m4a",
+      "art_file": "art/200588178.jpg",
+      "title_distractors": [
+        "Survival of the Fittest",
+        "Quiet Storm",
+        "Hell on Earth"
+      ],
+      "artist_distractors": [
+        "Wu-Tang Clan",
+        "Nas",
+        "The Notorious B.I.G."
+      ]
+    },
+    {
+      "itunes_id": 1223060395,
+      "title": "If I Ruled the World (Imagine That)",
+      "artist": "Nas",
+      "year": 1996,
+      "audio_file": "audio/1223060395.m4a",
+      "art_file": "art/1223060395.jpg",
+      "title_distractors": [
+        "The World Is Yours",
+        "N.Y. State of Mind",
+        "Hate Me Now"
+      ],
+      "artist_distractors": [
+        "Jay-Z",
+        "Fugees",
+        "Common"
+      ]
+    },
+    {
+      "itunes_id": 1806751241,
+      "title": "Can I Kick It?",
+      "artist": "A Tribe Called Quest",
+      "year": 1990,
+      "audio_file": "audio/1806751241.m4a",
+      "art_file": "art/1806751241.jpg",
+      "title_distractors": [
+        "Scenario",
+        "Electric Relaxation",
+        "Check the Rhime"
+      ],
+      "artist_distractors": [
+        "De La Soul",
+        "The Pharcyde",
+        "Digable Planets"
+      ]
+    },
+    {
+      "itunes_id": 1168167477,
+      "title": "Tha Crossroads",
+      "artist": "Bone Thugs-n-Harmony",
+      "year": 1995,
+      "audio_file": "audio/1168167477.m4a",
+      "art_file": "art/1168167477.jpg",
+      "title_distractors": [
+        "1st of Tha Month",
+        "Thuggish Ruggish Bone",
+        "East 1999"
+      ],
+      "artist_distractors": [
+        "Naughty by Nature",
+        "Coolio",
+        "Twista"
+      ]
+    },
+    {
+      "itunes_id": 920156783,
+      "title": "Insane in the Brain",
+      "artist": "Cypress Hill",
+      "year": 1993,
+      "audio_file": "audio/920156783.m4a",
+      "art_file": "art/920156783.jpg",
+      "title_distractors": [
+        "Hits from the Bong",
+        "How I Could Just Kill a Man",
+        "Rock Superstar"
+      ],
+      "artist_distractors": [
+        "House of Pain",
+        "Beastie Boys",
+        "Ice Cube"
+      ]
+    },
+    {
+      "itunes_id": 721224385,
+      "title": "Intergalactic",
+      "artist": "Beastie Boys",
+      "year": 1998,
+      "audio_file": "audio/721224385.m4a",
+      "art_file": "art/721224385.jpg",
+      "title_distractors": [
+        "Sabotage",
+        "Body Movin'",
+        "Sure Shot"
+      ],
+      "artist_distractors": [
+        "Cypress Hill",
+        "Run-D.M.C.",
+        "De La Soul"
+      ]
+    },
+    {
+      "itunes_id": 1536684150,
+      "title": "Ms. Jackson",
+      "artist": "OutKast",
+      "year": 2000,
+      "audio_file": "audio/1536684150.m4a",
+      "art_file": "art/1536684150.jpg",
+      "title_distractors": [
+        "So Fresh, So Clean",
+        "Rosa Parks",
+        "ATLiens"
+      ],
+      "artist_distractors": [
+        "Goodie Mob",
+        "UGK",
+        "Ludacris"
+      ]
+    },
+    {
+      "itunes_id": 1774799818,
+      "title": "Hey Ya!",
+      "artist": "OutKast",
+      "year": 2003,
+      "audio_file": "audio/1774799818.m4a",
+      "art_file": "art/1774799818.jpg",
+      "title_distractors": [
+        "The Way You Move",
+        "Roses",
+        "B.O.B."
+      ],
+      "artist_distractors": [
+        "Pharrell Williams",
+        "N.E.R.D",
+        "CeeLo Green"
+      ]
+    },
+    {
+      "itunes_id": 1440903439,
+      "title": "Lose Yourself",
+      "artist": "Eminem",
+      "year": 2002,
+      "audio_file": "audio/1440903439.m4a",
+      "art_file": "art/1440903439.jpg",
+      "title_distractors": [
+        "The Real Slim Shady",
+        "Stan",
+        "Till I Collapse"
+      ],
+      "artist_distractors": [
+        "50 Cent",
+        "Dr. Dre",
+        "DMX"
+      ]
+    },
+    {
+      "itunes_id": 1440907550,
+      "title": "In da Club",
+      "artist": "50 Cent",
+      "year": 2003,
+      "audio_file": "audio/1440907550.m4a",
+      "art_file": "art/1440907550.jpg",
+      "title_distractors": [
+        "P.I.M.P.",
+        "Candy Shop",
+        "21 Questions"
+      ],
+      "artist_distractors": [
+        "Eminem",
+        "The Game",
+        "Lloyd Banks"
+      ]
+    },
+    {
+      "itunes_id": 1440632660,
+      "title": "99 Problems",
+      "artist": "Jay-Z",
+      "year": 2003,
+      "audio_file": "audio/1440632660.m4a",
+      "art_file": "art/1440632660.jpg",
+      "title_distractors": [
+        "Dirt Off Your Shoulder",
+        "Izzo (H.O.V.A.)",
+        "Hard Knock Life (Ghetto Anthem)"
+      ],
+      "artist_distractors": [
+        "Nas",
+        "Kanye West",
+        "T.I."
+      ]
+    },
+    {
+      "itunes_id": 1440763833,
+      "title": "Gold Digger",
+      "artist": "Kanye West",
+      "year": 2005,
+      "audio_file": "audio/1440763833.m4a",
+      "art_file": "art/1440763833.jpg",
+      "title_distractors": [
+        "Jesus Walks",
+        "Touch the Sky",
+        "Stronger"
+      ],
+      "artist_distractors": [
+        "Jay-Z",
+        "Common",
+        "Lupe Fiasco"
+      ]
+    },
+    {
+      "itunes_id": 1264527,
+      "title": "Work It",
+      "artist": "Missy Elliott",
+      "year": 2002,
+      "audio_file": "audio/1264527.m4a",
+      "art_file": "art/1264527.jpg",
+      "title_distractors": [
+        "Get Ur Freak On",
+        "Lose Control",
+        "Gossip Folks"
+      ],
+      "artist_distractors": [
+        "Lil' Kim",
+        "Eve",
+        "Timbaland"
+      ]
+    },
+    {
+      "itunes_id": 1440735156,
+      "title": "Hot in Herre",
+      "artist": "Nelly",
+      "year": 2002,
+      "audio_file": "audio/1440735156.m4a",
+      "art_file": "art/1440735156.jpg",
+      "title_distractors": [
+        "Ride wit Me",
+        "Country Grammar",
+        "Dilemma"
+      ],
+      "artist_distractors": [
+        "Ja Rule",
+        "Ludacris",
+        "Chingy"
+      ]
+    },
+    {
+      "itunes_id": 1434900967,
+      "title": "X Gon' Give It to Ya",
+      "artist": "DMX",
+      "year": 2003,
+      "audio_file": "audio/1434900967.m4a",
+      "art_file": "art/1434900967.jpg",
+      "title_distractors": [
+        "Party Up (Up in Here)",
+        "Ruff Ryders' Anthem",
+        "Where the Hood At"
+      ],
+      "artist_distractors": [
+        "Busta Rhymes",
+        "50 Cent",
+        "Method Man"
+      ]
+    },
+    {
+      "itunes_id": 1440738491,
+      "title": "A Milli",
+      "artist": "Lil Wayne",
+      "year": 2008,
+      "audio_file": "audio/1440738491.m4a",
+      "art_file": "art/1440738491.jpg",
+      "title_distractors": [
+        "Lollipop",
+        "Fireman",
+        "Go DJ"
+      ],
+      "artist_distractors": [
+        "T.I.",
+        "Jeezy",
+        "Rick Ross"
+      ]
+    }
+  ]
+}

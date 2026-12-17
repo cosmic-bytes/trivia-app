@@ -1,0 +1,456 @@
+{
+  "id": "iconic-movie-scores",
+  "title": "Iconic Movie Scores & Soundtracks",
+  "tracks": [
+    {
+      "itunes_id": 1440800213,
+      "title": "Theme from Jurassic Park",
+      "artist": "Jurassic Park",
+      "year": 1993,
+      "audio_file": "audio/1440800213.m4a",
+      "art_file": "art/1440800213.jpg",
+      "title_distractors": [
+        "Raiders March",
+        "Flying Theme",
+        "The Imperial March"
+      ],
+      "artist_distractors": [
+        "Indiana Jones",
+        "E.T. the Extra-Terrestrial",
+        "Jaws"
+      ]
+    },
+    {
+      "itunes_id": 1375815602,
+      "title": "The Imperial March",
+      "artist": "Star Wars",
+      "year": 1980,
+      "audio_file": "audio/1375815602.m4a",
+      "art_file": "art/1375815602.jpg",
+      "title_distractors": [
+        "Duel of the Fates",
+        "Binary Sunset",
+        "Across the Stars"
+      ],
+      "artist_distractors": [
+        "Star Trek",
+        "Dune",
+        "Guardians of the Galaxy"
+      ]
+    },
+    {
+      "itunes_id": 323714096,
+      "title": "Concerning Hobbits",
+      "artist": "The Lord of the Rings",
+      "year": 2001,
+      "audio_file": "audio/323714096.m4a",
+      "art_file": "art/323714096.jpg",
+      "title_distractors": [
+        "The Bridge of Khazad-dûm",
+        "The Lighting of the Beacons",
+        "Hedwig's Theme"
+      ],
+      "artist_distractors": [
+        "The Hobbit",
+        "Harry Potter",
+        "The Chronicles of Narnia"
+      ]
+    },
+    {
+      "itunes_id": 1440650203,
+      "title": "He's a Pirate",
+      "artist": "Pirates of the Caribbean",
+      "year": 2003,
+      "audio_file": "audio/1440650203.m4a",
+      "art_file": "art/1440650203.jpg",
+      "title_distractors": [
+        "Davy Jones",
+        "Up Is Down",
+        "Now We Are Free"
+      ],
+      "artist_distractors": [
+        "Gladiator",
+        "The Mummy",
+        "Master and Commander"
+      ]
+    },
+    {
+      "itunes_id": 380350246,
+      "title": "Time",
+      "artist": "Inception",
+      "year": 2010,
+      "audio_file": "audio/380350246.m4a",
+      "art_file": "art/380350246.jpg",
+      "title_distractors": [
+        "Dream Is Collapsing",
+        "Cornfield Chase",
+        "Why So Serious?"
+      ],
+      "artist_distractors": [
+        "Interstellar",
+        "Tenet",
+        "The Dark Knight"
+      ]
+    },
+    {
+      "itunes_id": 1533984393,
+      "title": "Cornfield Chase",
+      "artist": "Interstellar",
+      "year": 2014,
+      "audio_file": "audio/1533984393.m4a",
+      "art_file": "art/1533984393.jpg",
+      "title_distractors": [
+        "No Time for Caution",
+        "Stay",
+        "Time"
+      ],
+      "artist_distractors": [
+        "Inception",
+        "Gravity",
+        "Arrival"
+      ]
+    },
+    {
+      "itunes_id": 89285956,
+      "title": "Hedwig's Theme",
+      "artist": "Harry Potter",
+      "year": 2001,
+      "audio_file": "audio/89285956.m4a",
+      "art_file": "art/89285956.jpg",
+      "title_distractors": [
+        "Lily's Theme",
+        "Leaving Hogwarts",
+        "Concerning Hobbits"
+      ],
+      "artist_distractors": [
+        "The Lord of the Rings",
+        "Fantastic Beasts",
+        "The Chronicles of Narnia"
+      ]
+    },
+    {
+      "itunes_id": 1400941657,
+      "title": "Raiders March",
+      "artist": "Indiana Jones",
+      "year": 1981,
+      "audio_file": "audio/1400941657.m4a",
+      "art_file": "art/1400941657.jpg",
+      "title_distractors": [
+        "Theme from Jurassic Park",
+        "Theme from Superman",
+        "Back to the Future"
+      ],
+      "artist_distractors": [
+        "Jurassic Park",
+        "The Mummy",
+        "Back to the Future"
+      ]
+    },
+    {
+      "itunes_id": 6806344102,
+      "title": "Theme from Jaws",
+      "artist": "Jaws",
+      "year": 1975,
+      "audio_file": "audio/6806344102.m4a",
+      "art_file": "art/6806344102.jpg",
+      "title_distractors": [
+        "Halloween Theme",
+        "Psycho Prelude",
+        "The Godfather Waltz"
+      ],
+      "artist_distractors": [
+        "Psycho",
+        "Halloween",
+        "The Exorcist"
+      ]
+    },
+    {
+      "itunes_id": 1440871651,
+      "title": "Back to the Future",
+      "artist": "Back to the Future",
+      "year": 1985,
+      "audio_file": "audio/1440871651.m4a",
+      "art_file": "art/1440871651.jpg",
+      "title_distractors": [
+        "The Power of Love",
+        "Flying Theme",
+        "Ghostbusters"
+      ],
+      "artist_distractors": [
+        "Ghostbusters",
+        "E.T. the Extra-Terrestrial",
+        "The Goonies"
+      ]
+    },
+    {
+      "itunes_id": 284530521,
+      "title": "Why So Serious?",
+      "artist": "The Dark Knight",
+      "year": 2008,
+      "audio_file": "audio/284530521.m4a",
+      "art_file": "art/284530521.jpg",
+      "title_distractors": [
+        "Molossus",
+        "A Watchful Guardian",
+        "Dream Is Collapsing"
+      ],
+      "artist_distractors": [
+        "Inception",
+        "Batman Begins",
+        "Joker"
+      ]
+    },
+    {
+      "itunes_id": 1440563274,
+      "title": "Now We Are Free",
+      "artist": "Gladiator",
+      "year": 2000,
+      "audio_file": "audio/1440563274.m4a",
+      "art_file": "art/1440563274.jpg",
+      "title_distractors": [
+        "The Battle",
+        "Honor Him",
+        "He's a Pirate"
+      ],
+      "artist_distractors": [
+        "Braveheart",
+        "Troy",
+        "300"
+      ]
+    },
+    {
+      "itunes_id": 507536740,
+      "title": "My Heart Will Go On",
+      "artist": "Titanic",
+      "year": 1997,
+      "audio_file": "audio/507536740.m4a",
+      "art_file": "art/507536740.jpg",
+      "title_distractors": [
+        "Rose",
+        "Southampton",
+        "I Will Always Love You"
+      ],
+      "artist_distractors": [
+        "The Bodyguard",
+        "Pearl Harbor",
+        "Romeo + Juliet"
+      ]
+    },
+    {
+      "itunes_id": 1440663698,
+      "title": "The Avengers",
+      "artist": "The Avengers",
+      "year": 2012,
+      "audio_file": "audio/1440663698.m4a",
+      "art_file": "art/1440663698.jpg",
+      "title_distractors": [
+        "Portals",
+        "Iron Man 3",
+        "Captain America March"
+      ],
+      "artist_distractors": [
+        "Justice League",
+        "Spider-Man",
+        "Guardians of the Galaxy"
+      ]
+    },
+    {
+      "itunes_id": 50235930,
+      "title": "Theme from Superman",
+      "artist": "Superman",
+      "year": 1978,
+      "audio_file": "audio/50235930.m4a",
+      "art_file": "art/50235930.jpg",
+      "title_distractors": [
+        "The Batman Theme",
+        "Raiders March",
+        "The Avengers"
+      ],
+      "artist_distractors": [
+        "Batman",
+        "Spider-Man",
+        "The Avengers"
+      ]
+    },
+    {
+      "itunes_id": 476949779,
+      "title": "Flying Theme",
+      "artist": "E.T. the Extra-Terrestrial",
+      "year": 1982,
+      "audio_file": "audio/476949779.m4a",
+      "art_file": "art/476949779.jpg",
+      "title_distractors": [
+        "Theme from Jurassic Park",
+        "Over the Moon",
+        "Back to the Future"
+      ],
+      "artist_distractors": [
+        "Close Encounters of the Third Kind",
+        "Jurassic Park",
+        "Hook"
+      ]
+    },
+    {
+      "itunes_id": 1444100762,
+      "title": "Theme from Mission: Impossible",
+      "artist": "Mission: Impossible",
+      "year": 1996,
+      "audio_file": "audio/1444100762.m4a",
+      "art_file": "art/1444100762.jpg",
+      "title_distractors": [
+        "James Bond Theme",
+        "The Bourne Identity",
+        "Top Gun Anthem"
+      ],
+      "artist_distractors": [
+        "James Bond",
+        "The Bourne Identity",
+        "Top Gun"
+      ]
+    },
+    {
+      "itunes_id": 1443115379,
+      "title": "James Bond Theme",
+      "artist": "James Bond",
+      "year": 1962,
+      "audio_file": "audio/1443115379.m4a",
+      "art_file": "art/1443115379.jpg",
+      "title_distractors": [
+        "Skyfall",
+        "Live and Let Die",
+        "Theme from Mission: Impossible"
+      ],
+      "artist_distractors": [
+        "Mission: Impossible",
+        "Kingsman",
+        "Austin Powers"
+      ]
+    },
+    {
+      "itunes_id": 1127014316,
+      "title": "Ghostbusters",
+      "artist": "Ghostbusters",
+      "year": 1984,
+      "audio_file": "audio/1127014316.m4a",
+      "art_file": "art/1127014316.jpg",
+      "title_distractors": [
+        "The Power of Love",
+        "Men in Black",
+        "Footloose"
+      ],
+      "artist_distractors": [
+        "Back to the Future",
+        "Beetlejuice",
+        "Men in Black"
+      ]
+    },
+    {
+      "itunes_id": 1440832696,
+      "title": "Gonna Fly Now",
+      "artist": "Rocky",
+      "year": 1976,
+      "audio_file": "audio/1440832696.m4a",
+      "art_file": "art/1440832696.jpg",
+      "title_distractors": [
+        "Eye of the Tiger",
+        "Chariots of Fire",
+        "Top Gun Anthem"
+      ],
+      "artist_distractors": [
+        "Raging Bull",
+        "Creed",
+        "The Karate Kid"
+      ]
+    },
+    {
+      "itunes_id": 387194700,
+      "title": "Top Gun Anthem",
+      "artist": "Top Gun",
+      "year": 1986,
+      "audio_file": "audio/387194700.m4a",
+      "art_file": "art/387194700.jpg",
+      "title_distractors": [
+        "Danger Zone",
+        "Take My Breath Away",
+        "Gonna Fly Now"
+      ],
+      "artist_distractors": [
+        "Days of Thunder",
+        "Rocky",
+        "Beverly Hills Cop"
+      ]
+    },
+    {
+      "itunes_id": 1440844680,
+      "title": "The Godfather Waltz",
+      "artist": "The Godfather",
+      "year": 1972,
+      "audio_file": "audio/1440844680.m4a",
+      "art_file": "art/1440844680.jpg",
+      "title_distractors": [
+        "Speak Softly Love",
+        "Theme from Schindler's List",
+        "The Ecstasy of Gold"
+      ],
+      "artist_distractors": [
+        "Goodfellas",
+        "Scarface",
+        "The Untouchables"
+      ]
+    },
+    {
+      "itunes_id": 1440502971,
+      "title": "Theme from Schindler's List",
+      "artist": "Schindler's List",
+      "year": 1993,
+      "audio_file": "audio/1440502971.m4a",
+      "art_file": "art/1440502971.jpg",
+      "title_distractors": [
+        "Hymn to the Fallen",
+        "The Godfather Waltz",
+        "Gabriel's Oboe"
+      ],
+      "artist_distractors": [
+        "Saving Private Ryan",
+        "The Pianist",
+        "Forrest Gump"
+      ]
+    },
+    {
+      "itunes_id": 1272202230,
+      "title": "Halloween Theme",
+      "artist": "Halloween",
+      "year": 1978,
+      "audio_file": "audio/1272202230.m4a",
+      "art_file": "art/1272202230.jpg",
+      "title_distractors": [
+        "Tubular Bells",
+        "Theme from Jaws",
+        "The Murder"
+      ],
+      "artist_distractors": [
+        "Friday the 13th",
+        "A Nightmare on Elm Street",
+        "Psycho"
+      ]
+    },
+    {
+      "itunes_id": 715630264,
+      "title": "The Ecstasy of Gold",
+      "artist": "The Good, the Bad and the Ugly",
+      "year": 1966,
+      "audio_file": "audio/715630264.m4a",
+      "art_file": "art/715630264.jpg",
+      "title_distractors": [
+        "Gabriel's Oboe",
+        "The Magnificent Seven",
+        "For a Few Dollars More"
+      ],
+      "artist_distractors": [
+        "Once Upon a Time in the West",
+        "A Fistful of Dollars",
+        "The Magnificent Seven"
+      ]
+    }
+  ]
+}

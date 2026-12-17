@@ -451,6 +451,456 @@
         "Diamond Rio",
         "Sawyer Brown"
       ]
+    },
+    {
+      "itunes_id": 1440867120,
+      "title": "Any Man of Mine",
+      "artist": "Shania Twain",
+      "year": 1995,
+      "audio_file": "audio/1440867120.m4a",
+      "art_file": "art/1440867120.jpg",
+      "title_distractors": [
+        "Whose Bed Have Your Boots Been Under?",
+        "No One Needs to Know",
+        "Man! I Feel Like a Woman!"
+      ],
+      "artist_distractors": [
+        "Faith Hill",
+        "Martina McBride",
+        "Trisha Yearwood"
+      ]
+    },
+    {
+      "itunes_id": 1526202342,
+      "title": "Whose Bed Have Your Boots Been Under?",
+      "artist": "Shania Twain",
+      "year": 1995,
+      "audio_file": "audio/1526202342.m4a",
+      "art_file": "art/1526202342.jpg",
+      "title_distractors": [
+        "Any Man of Mine",
+        "The Woman in Me",
+        "If You're Not in It for Love"
+      ],
+      "artist_distractors": [
+        "Reba McEntire",
+        "Deana Carter",
+        "Jo Dee Messina"
+      ]
+    },
+    {
+      "itunes_id": 1445669197,
+      "title": "You're Still the One",
+      "artist": "Shania Twain",
+      "year": 1997,
+      "audio_file": "audio/1445669197.m4a",
+      "art_file": "art/1445669197.jpg",
+      "title_distractors": [
+        "From This Moment On",
+        "Forever and for Always",
+        "That Don't Impress Me Much"
+      ],
+      "artist_distractors": [
+        "Faith Hill",
+        "LeAnn Rimes",
+        "The Chicks"
+      ]
+    },
+    {
+      "itunes_id": 1445669387,
+      "title": "That Don't Impress Me Much",
+      "artist": "Shania Twain",
+      "year": 1997,
+      "audio_file": "audio/1445669387.m4a",
+      "art_file": "art/1445669387.jpg",
+      "title_distractors": [
+        "Man! I Feel Like a Woman!",
+        "Don't Be Stupid (You Know I Love You)",
+        "Honey, I'm Home"
+      ],
+      "artist_distractors": [
+        "Faith Hill",
+        "Jo Dee Messina",
+        "Patty Loveless"
+      ]
+    },
+    {
+      "itunes_id": 258642521,
+      "title": "Boot Scootin' Boogie",
+      "artist": "Brooks & Dunn",
+      "year": 1991,
+      "audio_file": "audio/258642521.m4a",
+      "art_file": "art/258642521.jpg",
+      "title_distractors": [
+        "Neon Moon",
+        "Brand New Man",
+        "Hard Workin' Man"
+      ],
+      "artist_distractors": [
+        "Alabama",
+        "Sawyer Brown",
+        "Little Texas"
+      ]
+    },
+    {
+      "itunes_id": 258642336,
+      "title": "My Maria",
+      "artist": "Brooks & Dunn",
+      "year": 1996,
+      "audio_file": "audio/258642336.m4a",
+      "art_file": "art/258642336.jpg",
+      "title_distractors": [
+        "Neon Moon",
+        "Rock My World (Little Country Girl)",
+        "She's Not the Cheatin' Kind"
+      ],
+      "artist_distractors": [
+        "Diamond Rio",
+        "Lonestar",
+        "Alabama"
+      ]
+    },
+    {
+      "itunes_id": 250107585,
+      "title": "Don't Rock the Jukebox",
+      "artist": "Alan Jackson",
+      "year": 1991,
+      "audio_file": "audio/250107585.m4a",
+      "art_file": "art/250107585.jpg",
+      "title_distractors": [
+        "Chattahoochee",
+        "Gone Country",
+        "Midnight in Montgomery"
+      ],
+      "artist_distractors": [
+        "George Strait",
+        "Randy Travis",
+        "Clint Black"
+      ]
+    },
+    {
+      "itunes_id": 1440782659,
+      "title": "I Cross My Heart",
+      "artist": "George Strait",
+      "year": 1992,
+      "audio_file": "audio/1440782659.m4a",
+      "art_file": "art/1440782659.jpg",
+      "title_distractors": [
+        "Check Yes or No",
+        "Carrying Your Love with Me",
+        "Heartland"
+      ],
+      "artist_distractors": [
+        "Alan Jackson",
+        "Vince Gill",
+        "Clint Black"
+      ]
+    },
+    {
+      "itunes_id": 80604828,
+      "title": "Don't Take the Girl",
+      "artist": "Tim McGraw",
+      "year": 1994,
+      "audio_file": "audio/80604828.m4a",
+      "art_file": "art/80604828.jpg",
+      "title_distractors": [
+        "I Like It, I Love It",
+        "Indian Outlaw",
+        "Just to See You Smile"
+      ],
+      "artist_distractors": [
+        "John Michael Montgomery",
+        "Kenny Chesney",
+        "Tracy Lawrence"
+      ]
+    },
+    {
+      "itunes_id": 321981540,
+      "title": "Breathe",
+      "artist": "Faith Hill",
+      "year": 1999,
+      "audio_file": "audio/321981540.m4a",
+      "art_file": "art/321981540.jpg",
+      "title_distractors": [
+        "This Kiss",
+        "It Matters to Me",
+        "Piece of My Heart"
+      ],
+      "artist_distractors": [
+        "Shania Twain",
+        "Martina McBride",
+        "LeAnn Rimes"
+      ]
+    },
+    {
+      "itunes_id": 1440762431,
+      "title": "The Night the Lights Went Out in Georgia",
+      "artist": "Reba McEntire",
+      "year": 1991,
+      "audio_file": "audio/1440762431.m4a",
+      "art_file": "art/1440762431.jpg",
+      "title_distractors": [
+        "Fancy",
+        "Is There Life Out There",
+        "Why Haven't I Heard from You"
+      ],
+      "artist_distractors": [
+        "Wynonna Judd",
+        "Patty Loveless",
+        "Trisha Yearwood"
+      ]
+    },
+    {
+      "itunes_id": 309893741,
+      "title": "Cowboy Take Me Away",
+      "artist": "The Chicks",
+      "year": 1999,
+      "audio_file": "audio/309893741.m4a",
+      "art_file": "art/309893741.jpg",
+      "title_distractors": [
+        "Wide Open Spaces",
+        "Ready to Run",
+        "There's Your Trouble"
+      ],
+      "artist_distractors": [
+        "Faith Hill",
+        "Shania Twain",
+        "Deana Carter"
+      ]
+    },
+    {
+      "itunes_id": 136956901,
+      "title": "How Do I Live",
+      "artist": "LeAnn Rimes",
+      "year": 1997,
+      "audio_file": "audio/136956901.m4a",
+      "art_file": "art/136956901.jpg",
+      "title_distractors": [
+        "Blue",
+        "One Way Ticket",
+        "Commitment"
+      ],
+      "artist_distractors": [
+        "Trisha Yearwood",
+        "Faith Hill",
+        "Martina McBride"
+      ]
+    },
+    {
+      "itunes_id": 155675658,
+      "title": "John Deere Green",
+      "artist": "Joe Diffie",
+      "year": 1993,
+      "audio_file": "audio/155675658.m4a",
+      "art_file": "art/155675658.jpg",
+      "title_distractors": [
+        "Pickup Man",
+        "Prop Me Up Beside the Jukebox",
+        "Bigger Than the Beatles"
+      ],
+      "artist_distractors": [
+        "David Lee Murphy",
+        "Mark Chesnutt",
+        "Tracy Byrd"
+      ]
+    },
+    {
+      "itunes_id": 434129661,
+      "title": "I Swear",
+      "artist": "John Michael Montgomery",
+      "year": 1994,
+      "audio_file": "audio/434129661.m4a",
+      "art_file": "art/434129661.jpg",
+      "title_distractors": [
+        "I Love the Way You Love Me",
+        "Life's a Dance",
+        "Be My Baby Tonight"
+      ],
+      "artist_distractors": [
+        "Tim McGraw",
+        "Clay Walker",
+        "Collin Raye"
+      ]
+    },
+    {
+      "itunes_id": 258634390,
+      "title": "Like the Rain",
+      "artist": "Clint Black",
+      "year": 1996,
+      "audio_file": "audio/258634390.m4a",
+      "art_file": "art/258634390.jpg",
+      "title_distractors": [
+        "A Better Man",
+        "Nothin' But the Taillights",
+        "A Good Run of Bad Luck"
+      ],
+      "artist_distractors": [
+        "George Strait",
+        "Alan Jackson",
+        "Vince Gill"
+      ]
+    },
+    {
+      "itunes_id": 1440486703,
+      "title": "I Still Believe in You",
+      "artist": "Vince Gill",
+      "year": 1992,
+      "audio_file": "audio/1440486703.m4a",
+      "art_file": "art/1440486703.jpg",
+      "title_distractors": [
+        "When I Call Your Name",
+        "Go Rest High on That Mountain",
+        "Don't Let Our Love Start Slippin' Away"
+      ],
+      "artist_distractors": [
+        "Clint Black",
+        "Randy Travis",
+        "George Strait"
+      ]
+    },
+    {
+      "itunes_id": 1434732817,
+      "title": "She Don't Know She's Beautiful",
+      "artist": "Sammy Kershaw",
+      "year": 1993,
+      "audio_file": "audio/1434732817.m4a",
+      "art_file": "art/1434732817.jpg",
+      "title_distractors": [
+        "Cadillac Style",
+        "Queen of My Double Wide Trailer",
+        "Third Rate Romance"
+      ],
+      "artist_distractors": [
+        "Joe Diffie",
+        "Mark Chesnutt",
+        "Tracy Byrd"
+      ]
+    },
+    {
+      "itunes_id": 1440761972,
+      "title": "Bubba Shot the Jukebox",
+      "artist": "Mark Chesnutt",
+      "year": 1992,
+      "audio_file": "audio/1440761972.m4a",
+      "art_file": "art/1440761972.jpg",
+      "title_distractors": [
+        "Brother Jukebox",
+        "Too Cold at Home",
+        "It Sure Is Monday"
+      ],
+      "artist_distractors": [
+        "Sammy Kershaw",
+        "Joe Diffie",
+        "Travis Tritt"
+      ]
+    },
+    {
+      "itunes_id": 332666539,
+      "title": "God Blessed Texas",
+      "artist": "Little Texas",
+      "year": 1993,
+      "audio_file": "audio/332666539.m4a",
+      "art_file": "art/332666539.jpg",
+      "title_distractors": [
+        "What Might Have Been",
+        "Some Guys Have All the Love",
+        "Amy's Back in Austin"
+      ],
+      "artist_distractors": [
+        "Diamond Rio",
+        "Sawyer Brown",
+        "Lonestar"
+      ]
+    },
+    {
+      "itunes_id": 174563620,
+      "title": "Some Girls Do",
+      "artist": "Sawyer Brown",
+      "year": 1992,
+      "audio_file": "audio/174563620.m4a",
+      "art_file": "art/174563620.jpg",
+      "title_distractors": [
+        "The Race Is On",
+        "Thank God for You",
+        "Six Days on the Road"
+      ],
+      "artist_distractors": [
+        "Little Texas",
+        "Diamond Rio",
+        "Alabama"
+      ]
+    },
+    {
+      "itunes_id": 302133884,
+      "title": "If I Could Make a Living",
+      "artist": "Clay Walker",
+      "year": 1994,
+      "audio_file": "audio/302133884.m4a",
+      "art_file": "art/302133884.jpg",
+      "title_distractors": [
+        "What's It to You",
+        "Live Until I Die",
+        "Rumor Has It"
+      ],
+      "artist_distractors": [
+        "Tracy Lawrence",
+        "John Michael Montgomery",
+        "Collin Raye"
+      ]
+    },
+    {
+      "itunes_id": 169679444,
+      "title": "Blame It on Your Heart",
+      "artist": "Patty Loveless",
+      "year": 1993,
+      "audio_file": "audio/169679444.m4a",
+      "art_file": "art/169679444.jpg",
+      "title_distractors": [
+        "Chains",
+        "Timber, I'm Falling in Love",
+        "How Can I Help You Say Goodbye"
+      ],
+      "artist_distractors": [
+        "Trisha Yearwood",
+        "Mary Chapin Carpenter",
+        "Reba McEntire"
+      ]
+    },
+    {
+      "itunes_id": 302299368,
+      "title": "Fast as You",
+      "artist": "Dwight Yoakam",
+      "year": 1993,
+      "audio_file": "audio/302299368.m4a",
+      "art_file": "art/302299368.jpg",
+      "title_distractors": [
+        "Guitars, Cadillacs",
+        "A Thousand Miles from Nowhere",
+        "Honky Tonk Man"
+      ],
+      "artist_distractors": [
+        "Travis Tritt",
+        "Alan Jackson",
+        "Clint Black"
+      ]
+    },
+    {
+      "itunes_id": 192676444,
+      "title": "Love, Me",
+      "artist": "Collin Raye",
+      "year": 1991,
+      "audio_file": "audio/192676444.m4a",
+      "art_file": "art/192676444.jpg",
+      "title_distractors": [
+        "In This Life",
+        "Little Rock",
+        "My Kind of Girl"
+      ],
+      "artist_distractors": [
+        "Clay Walker",
+        "John Michael Montgomery",
+        "Tracy Lawrence"
+      ]
     }
   ]
 }

@@ -1,0 +1,456 @@
+{
+  "id": "2000s-hits",
+  "title": "2000s Hits",
+  "tracks": [
+    {
+      "itunes_id": 590431785,
+      "title": "In the End",
+      "artist": "Linkin Park",
+      "year": 2000,
+      "audio_file": "audio/590431785.m4a",
+      "art_file": "art/590431785.jpg",
+      "title_distractors": [
+        "Numb",
+        "Crawling",
+        "Last Resort"
+      ],
+      "artist_distractors": [
+        "Papa Roach",
+        "Limp Bizkit",
+        "Korn"
+      ]
+    },
+    {
+      "itunes_id": 256937038,
+      "title": "Fallin'",
+      "artist": "Alicia Keys",
+      "year": 2001,
+      "audio_file": "audio/256937038.m4a",
+      "art_file": "art/256937038.jpg",
+      "title_distractors": [
+        "If I Ain't Got You",
+        "No One",
+        "U Got It Bad"
+      ],
+      "artist_distractors": [
+        "Christina Aguilera",
+        "Norah Jones",
+        "Ashanti"
+      ]
+    },
+    {
+      "itunes_id": 726320692,
+      "title": "Can't Get You Out of My Head",
+      "artist": "Kylie Minogue",
+      "year": 2001,
+      "audio_file": "audio/726320692.m4a",
+      "art_file": "art/726320692.jpg",
+      "title_distractors": [
+        "Love at First Sight",
+        "Hung Up",
+        "Murder on the Dancefloor"
+      ],
+      "artist_distractors": [
+        "Madonna",
+        "Sophie Ellis-Bextor",
+        "Gwen Stefani"
+      ]
+    },
+    {
+      "itunes_id": 1440865959,
+      "title": "A Thousand Miles",
+      "artist": "Vanessa Carlton",
+      "year": 2002,
+      "audio_file": "audio/1440865959.m4a",
+      "art_file": "art/1440865959.jpg",
+      "title_distractors": [
+        "Ordinary Day",
+        "Unwritten",
+        "White Houses"
+      ],
+      "artist_distractors": [
+        "Michelle Branch",
+        "Natasha Bedingfield",
+        "Colbie Caillat"
+      ]
+    },
+    {
+      "itunes_id": 1428782513,
+      "title": "This Love",
+      "artist": "Maroon 5",
+      "year": 2002,
+      "audio_file": "audio/1428782513.m4a",
+      "art_file": "art/1428782513.jpg",
+      "title_distractors": [
+        "She Will Be Loved",
+        "Harder to Breathe",
+        "Sunday Morning"
+      ],
+      "artist_distractors": [
+        "Train",
+        "OneRepublic",
+        "The Script"
+      ]
+    },
+    {
+      "itunes_id": 1264527,
+      "title": "Work It",
+      "artist": "Missy Elliott",
+      "year": 2002,
+      "audio_file": "audio/1264527.m4a",
+      "art_file": "art/1264527.jpg",
+      "title_distractors": [
+        "Get Ur Freak On",
+        "Lose Control",
+        "1, 2 Step"
+      ],
+      "artist_distractors": [
+        "Ciara",
+        "Eve",
+        "Lil' Kim"
+      ]
+    },
+    {
+      "itunes_id": 1440907550,
+      "title": "In Da Club",
+      "artist": "50 Cent",
+      "year": 2003,
+      "audio_file": "audio/1440907550.m4a",
+      "art_file": "art/1440907550.jpg",
+      "title_distractors": [
+        "Candy Shop",
+        "P.I.M.P.",
+        "Drop It Like It's Hot"
+      ],
+      "artist_distractors": [
+        "Snoop Dogg",
+        "The Game",
+        "Ludacris"
+      ]
+    },
+    {
+      "itunes_id": 1440666111,
+      "title": "Bring Me to Life",
+      "artist": "Evanescence",
+      "year": 2003,
+      "audio_file": "audio/1440666111.m4a",
+      "art_file": "art/1440666111.jpg",
+      "title_distractors": [
+        "My Immortal",
+        "Going Under",
+        "Broken"
+      ],
+      "artist_distractors": [
+        "Within Temptation",
+        "Lacuna Coil",
+        "Seether"
+      ]
+    },
+    {
+      "itunes_id": 315844084,
+      "title": "Take Me Out",
+      "artist": "Franz Ferdinand",
+      "year": 2004,
+      "audio_file": "audio/315844084.m4a",
+      "art_file": "art/315844084.jpg",
+      "title_distractors": [
+        "Do You Want To",
+        "Float On",
+        "Last Nite"
+      ],
+      "artist_distractors": [
+        "The Strokes",
+        "Modest Mouse",
+        "Kaiser Chiefs"
+      ]
+    },
+    {
+      "itunes_id": 346255097,
+      "title": "Wake Me Up When September Ends",
+      "artist": "Green Day",
+      "year": 2004,
+      "audio_file": "audio/346255097.m4a",
+      "art_file": "art/346255097.jpg",
+      "title_distractors": [
+        "American Idiot",
+        "Boulevard of Broken Dreams",
+        "Holiday"
+      ],
+      "artist_distractors": [
+        "blink-182",
+        "My Chemical Romance",
+        "Good Charlotte"
+      ]
+    },
+    {
+      "itunes_id": 1491226770,
+      "title": "Hollaback Girl",
+      "artist": "Gwen Stefani",
+      "year": 2005,
+      "audio_file": "audio/1491226770.m4a",
+      "art_file": "art/1491226770.jpg",
+      "title_distractors": [
+        "Rich Girl",
+        "The Sweet Escape",
+        "Glamorous"
+      ],
+      "artist_distractors": [
+        "Fergie",
+        "Nelly Furtado",
+        "Pink"
+      ]
+    },
+    {
+      "itunes_id": 1440763833,
+      "title": "Gold Digger",
+      "artist": "Kanye West",
+      "year": 2005,
+      "audio_file": "audio/1440763833.m4a",
+      "art_file": "art/1440763833.jpg",
+      "title_distractors": [
+        "Stronger",
+        "Jesus Walks",
+        "Heartless"
+      ],
+      "artist_distractors": [
+        "Jay-Z",
+        "Pharrell Williams",
+        "T.I."
+      ]
+    },
+    {
+      "itunes_id": 1440725537,
+      "title": "Sugar, We're Goin Down",
+      "artist": "Fall Out Boy",
+      "year": 2005,
+      "audio_file": "audio/1440725537.m4a",
+      "art_file": "art/1440725537.jpg",
+      "title_distractors": [
+        "Dance, Dance",
+        "Thnks fr th Mmrs",
+        "I Write Sins Not Tragedies"
+      ],
+      "artist_distractors": [
+        "Panic! At The Disco",
+        "Paramore",
+        "All Time Low"
+      ]
+    },
+    {
+      "itunes_id": 850571371,
+      "title": "Feel Good Inc.",
+      "artist": "Gorillaz",
+      "year": 2005,
+      "audio_file": "audio/850571371.m4a",
+      "art_file": "art/850571371.jpg",
+      "title_distractors": [
+        "Clint Eastwood",
+        "DARE",
+        "Crazy"
+      ],
+      "artist_distractors": [
+        "Gnarls Barkley",
+        "Beck",
+        "Daft Punk"
+      ]
+    },
+    {
+      "itunes_id": 1476731889,
+      "title": "We Belong Together",
+      "artist": "Mariah Carey",
+      "year": 2005,
+      "audio_file": "audio/1476731889.m4a",
+      "art_file": "art/1476731889.jpg",
+      "title_distractors": [
+        "Shake It Off",
+        "Touch My Body",
+        "Irreplaceable"
+      ],
+      "artist_distractors": [
+        "Alicia Keys",
+        "Mary J. Blige",
+        "Beyoncé"
+      ]
+    },
+    {
+      "itunes_id": 400946435,
+      "title": "SexyBack",
+      "artist": "Justin Timberlake",
+      "year": 2006,
+      "audio_file": "audio/400946435.m4a",
+      "art_file": "art/400946435.jpg",
+      "title_distractors": [
+        "My Love",
+        "Rock Your Body",
+        "Cry Me a River"
+      ],
+      "artist_distractors": [
+        "Usher",
+        "Ne-Yo",
+        "Robin Thicke"
+      ]
+    },
+    {
+      "itunes_id": 1568362821,
+      "title": "Promiscuous",
+      "artist": "Nelly Furtado",
+      "year": 2006,
+      "audio_file": "audio/1568362821.m4a",
+      "art_file": "art/1568362821.jpg",
+      "title_distractors": [
+        "Say It Right",
+        "Maneater",
+        "Buttons"
+      ],
+      "artist_distractors": [
+        "Fergie",
+        "Timbaland",
+        "The Pussycat Dolls"
+      ]
+    },
+    {
+      "itunes_id": 1422677781,
+      "title": "Rehab",
+      "artist": "Amy Winehouse",
+      "year": 2006,
+      "audio_file": "audio/1422677781.m4a",
+      "art_file": "art/1422677781.jpg",
+      "title_distractors": [
+        "Back to Black",
+        "Valerie",
+        "Mercy"
+      ],
+      "artist_distractors": [
+        "Duffy",
+        "Adele",
+        "Lily Allen"
+      ]
+    },
+    {
+      "itunes_id": 604863246,
+      "title": "Misery Business",
+      "artist": "Paramore",
+      "year": 2007,
+      "audio_file": "audio/604863246.m4a",
+      "art_file": "art/604863246.jpg",
+      "title_distractors": [
+        "Ain't It Fun",
+        "That's What You Get",
+        "Dear Maria, Count Me In"
+      ],
+      "artist_distractors": [
+        "Fall Out Boy",
+        "Avril Lavigne",
+        "Jimmy Eat World"
+      ]
+    },
+    {
+      "itunes_id": 275496141,
+      "title": "Low",
+      "artist": "Flo Rida",
+      "year": 2007,
+      "audio_file": "audio/275496141.m4a",
+      "art_file": "art/275496141.jpg",
+      "title_distractors": [
+        "Right Round",
+        "Club Can't Handle Me",
+        "Boom Boom Pow"
+      ],
+      "artist_distractors": [
+        "Pitbull",
+        "T-Pain",
+        "Akon"
+      ]
+    },
+    {
+      "itunes_id": 264720124,
+      "title": "Kids",
+      "artist": "MGMT",
+      "year": 2007,
+      "audio_file": "audio/264720124.m4a",
+      "art_file": "art/264720124.jpg",
+      "title_distractors": [
+        "Electric Feel",
+        "Time to Pretend",
+        "1901"
+      ],
+      "artist_distractors": [
+        "Phoenix",
+        "Empire of the Sun",
+        "Passion Pit"
+      ]
+    },
+    {
+      "itunes_id": 715891620,
+      "title": "I Kissed a Girl",
+      "artist": "Katy Perry",
+      "year": 2008,
+      "audio_file": "audio/715891620.m4a",
+      "art_file": "art/715891620.jpg",
+      "title_distractors": [
+        "Hot N Cold",
+        "Waking Up in Vegas",
+        "So What"
+      ],
+      "artist_distractors": [
+        "Pink",
+        "Kesha",
+        "Lady Gaga"
+      ]
+    },
+    {
+      "itunes_id": 1440924808,
+      "title": "Love Story",
+      "artist": "Taylor Swift",
+      "year": 2008,
+      "audio_file": "audio/1440924808.m4a",
+      "art_file": "art/1440924808.jpg",
+      "title_distractors": [
+        "You Belong With Me",
+        "Our Song",
+        "Teardrops On My Guitar"
+      ],
+      "artist_distractors": [
+        "Carrie Underwood",
+        "Miley Cyrus",
+        "Kelly Clarkson"
+      ]
+    },
+    {
+      "itunes_id": 290303003,
+      "title": "Sex on Fire",
+      "artist": "Kings of Leon",
+      "year": 2008,
+      "audio_file": "audio/290303003.m4a",
+      "art_file": "art/290303003.jpg",
+      "title_distractors": [
+        "Use Somebody",
+        "Somebody Told Me",
+        "Chasing Cars"
+      ],
+      "artist_distractors": [
+        "Snow Patrol",
+        "The Killers",
+        "Arctic Monkeys"
+      ]
+    },
+    {
+      "itunes_id": 1440932018,
+      "title": "Empire State of Mind",
+      "artist": "Jay-Z",
+      "year": 2009,
+      "audio_file": "audio/1440932018.m4a",
+      "art_file": "art/1440932018.jpg",
+      "title_distractors": [
+        "Run This Town",
+        "99 Problems",
+        "Forever"
+      ],
+      "artist_distractors": [
+        "Kanye West",
+        "Drake",
+        "Lil Wayne"
+      ]
+    }
+  ]
+}

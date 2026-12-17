@@ -1,0 +1,308 @@
+{
+  "id": "deep-sea-ocean-creatures",
+  "title": "Deep Sea & Weird Ocean Creatures",
+  "kind": "trivia",
+  "round_seconds": 20,
+  "questions": [
+    {
+      "prompt": "Which deep-sea predator is famous for dangling a glowing lure from a modified dorsal fin spine on its head to attract prey?",
+      "category": "Deep-Sea Giants & Predators",
+      "difficulty": "easy",
+      "answer": "Anglerfish",
+      "distractors": [
+        "Hatchetfish",
+        "Lanternfish",
+        "Oarfish"
+      ],
+      "explanation": "Female deep-sea anglerfish harbor bioluminescent bacteria inside a fleshy lure called an esca to ambush prey in the pitch-black bathypelagic zone."
+    },
+    {
+      "prompt": "Which tiny, bright-spotted cephalopod carries potent tetrodotoxin venom despite being roughly the size of a golf ball?",
+      "category": "Deep-Sea Giants & Predators",
+      "difficulty": "easy",
+      "answer": "Blue-ringed octopus",
+      "distractors": [
+        "Dumbo octopus",
+        "Vampire squid",
+        "Coconut octopus"
+      ],
+      "explanation": "Found in tide pools and reefs of the Pacific and Indian Oceans, its iridescent blue rings flash as a warning when threatened."
+    },
+    {
+      "prompt": "Which deep-sea shark has a flat, elongated snout and slingshot-like jaws that shoot dramatically forward to snatch prey?",
+      "category": "Deep-Sea Giants & Predators",
+      "difficulty": "medium",
+      "answer": "Goblin shark",
+      "distractors": [
+        "Greenland shark",
+        "Basking shark",
+        "Thresher shark"
+      ],
+      "explanation": "Rarely seen alive, the goblin shark uses electroreceptors along its blade-like rostrum to detect prey before rapidly extending its jaws."
+    },
+    {
+      "prompt": "Native to Antarctic waters, which deep-ocean cephalopod is the heaviest known living invertebrate on Earth?",
+      "category": "Deep-Sea Giants & Predators",
+      "difficulty": "medium",
+      "answer": "Colossal squid",
+      "distractors": [
+        "Giant squid",
+        "Humboldt squid",
+        "Reef squid"
+      ],
+      "explanation": "Although the giant squid grows slightly longer overall, the colossal squid (Mesonychoteuthis hamiltoni) is far bulkier, reaching nearly 500 kilograms."
+    },
+    {
+      "prompt": "Which deep-sea fish has the largest teeth relative to body size of any known fish, requiring special sockets in its head so it can close its mouth?",
+      "category": "Deep-Sea Giants & Predators",
+      "difficulty": "medium",
+      "answer": "Fangtooth",
+      "distractors": [
+        "Dragonfish",
+        "Gulper eel",
+        "Barreleye"
+      ],
+      "explanation": "The common fangtooth grows only about 16 centimeters long yet sports needle-like lower fangs that slide into pockets beside its brain."
+    },
+    {
+      "prompt": "Which slow-growing Arctic and North Atlantic shark is the longest-living known vertebrate, estimated via eye-lens radiocarbon dating to live 250 to 400+ years?",
+      "category": "Deep-Sea Giants & Predators",
+      "difficulty": "hard",
+      "answer": "Greenland shark",
+      "distractors": [
+        "Sixgill shark",
+        "Basking shark",
+        "Megamouth shark"
+      ],
+      "explanation": "A 2016 study analyzing eye-lens proteins estimated Greenland sharks grow less than a centimeter per year and may not reach sexual maturity until around age 150."
+    },
+    {
+      "prompt": "What color of light do the vast majority of bioluminescent marine creatures emit because it travels farthest through seawater?",
+      "category": "Bioluminescence & Adaptations",
+      "difficulty": "easy",
+      "answer": "Blue",
+      "distractors": [
+        "Red",
+        "Yellow",
+        "Ultraviolet"
+      ],
+      "explanation": "Blue wavelengths penetrate clear ocean water most efficiently, and most deep-sea animals have eyes tuned specifically to detect blue light."
+    },
+    {
+      "prompt": "What camouflage strategy do deep-sea hatchetfish use when belly photophores match faint sunlight from above to erase their silhouette?",
+      "category": "Bioluminescence & Adaptations",
+      "difficulty": "medium",
+      "answer": "Counterillumination",
+      "distractors": [
+        "Aposematism",
+        "Echolocation",
+        "Electrolocation"
+      ],
+      "explanation": "By adjusting the brightness of their downward-facing light organs, hatchetfish blend into the dim sky above and hide from predators looking up."
+    },
+    {
+      "prompt": "Which deep-sea octopus gets its nickname from the ear-like fins protruding from its mantle that resemble a famous Disney character?",
+      "category": "Bioluminescence & Adaptations",
+      "difficulty": "easy",
+      "answer": "Dumbo octopus",
+      "distractors": [
+        "Flapjack octopus",
+        "Glass octopus",
+        "Blanket octopus"
+      ],
+      "explanation": "Species in the genus Grimpoteuthis flap their muscular ear-like fins to glide gently above the abyssal seafloor at depths exceeding 3,000 meters."
+    },
+    {
+      "prompt": "Which deep-sea fish has a transparent, fluid-filled dome on its head housing upward-pointing tubular eyes that can rotate forward?",
+      "category": "Bioluminescence & Adaptations",
+      "difficulty": "medium",
+      "answer": "Barreleye",
+      "distractors": [
+        "Oarfish",
+        "Hagfish",
+        "Stonefish"
+      ],
+      "explanation": "The Pacific barreleye (Macropinna microstoma) scans above for shadows of prey through its clear head shield, then pivots its green-tinted eyes forward to strike."
+    },
+    {
+      "prompt": "Unlike most ocean animals that only see blue light, which deep-sea predators like Malacosteus emit and see far-red light as a private 'sniper scope'?",
+      "category": "Bioluminescence & Adaptations",
+      "difficulty": "medium",
+      "answer": "Loosejaw dragonfish",
+      "distractors": [
+        "Lanternfish",
+        "Bristlemouth",
+        "Pearlfish"
+      ],
+      "explanation": "Stoplight loosejaws have suborbital organs that shine far-red wavelengths invisible to almost all other deep-sea fish and crustaceans."
+    },
+    {
+      "prompt": "What general class of light-emitting molecule reacts with oxygen and the enzyme luciferase inside marine organisms to produce bioluminescence?",
+      "category": "Bioluminescence & Adaptations",
+      "difficulty": "hard",
+      "answer": "Luciferin",
+      "distractors": [
+        "Rhodopsin",
+        "Melanin",
+        "Hemocyanin"
+      ],
+      "explanation": "When luciferase catalyzes the oxidation of luciferin, energy is released as a cool glow with virtually no wasted heat."
+    },
+    {
+      "prompt": "Which marine mammal holds the verified record for the deepest dive by any mammal, descending 2,992 meters off Southern California?",
+      "category": "Bioluminescence & Adaptations",
+      "difficulty": "hard",
+      "answer": "Cuvier's beaked whale",
+      "distractors": [
+        "Sperm whale",
+        "Elephant seal",
+        "Bottlenose dolphin"
+      ],
+      "explanation": "Satellite-tagged Cuvier's beaked whales have been recorded diving nearly 3 kilometers deep and staying submerged for over two hours."
+    },
+    {
+      "prompt": "Which gelatinous deep-sea fish looks normal under extreme ocean pressure but collapses into a drooping pink mass when brought to the surface?",
+      "category": "Bizarre Anatomy & Behavior",
+      "difficulty": "easy",
+      "answer": "Blobfish",
+      "distractors": [
+        "Coelacanth",
+        "Stonefish",
+        "Wolffish"
+      ],
+      "explanation": "Psychrolutes marcidus lacks a swim bladder and relies on low-density jelly-like tissue supported by deep-water pressure off Australia and Tasmania."
+    },
+    {
+      "prompt": "Which jawless marine animal defends itself from shark attacks by secreting thread-like fibers that expand in seawater into huge clouds of slime?",
+      "category": "Bizarre Anatomy & Behavior",
+      "difficulty": "easy",
+      "answer": "Hagfish",
+      "distractors": [
+        "Moray eel",
+        "Sea lamprey",
+        "Remora"
+      ],
+      "explanation": "A single hagfish can clog a predator's gills in seconds by releasing mucin and tightly coiled protein threads that swell upon contact with seawater."
+    },
+    {
+      "prompt": "What is the longest bony fish in the world—reaching over 8 meters long—whose rare surface appearances inspired sea serpent legends?",
+      "category": "Bizarre Anatomy & Behavior",
+      "difficulty": "easy",
+      "answer": "Giant oarfish",
+      "distractors": [
+        "Greenland shark",
+        "Ribbon eel",
+        "Ocean sunfish"
+      ],
+      "explanation": "With its shimmering silver body and bright red dorsal crest, Regalecus glesne usually inhabits the mesopelagic zone and swims vertically."
+    },
+    {
+      "prompt": "Despite its ominous name, what does the vampire squid (Vampyroteuthis infernalis) primarily feed on in the oxygen-minimum zone?",
+      "category": "Bizarre Anatomy & Behavior",
+      "difficulty": "medium",
+      "answer": "Marine snow",
+      "distractors": [
+        "Whale blood",
+        "Coral polyps",
+        "Sea urchins"
+      ],
+      "explanation": "Rather than hunting live prey, the vampire squid extends two long filaments to gather sinking organic detritus known as marine snow."
+    },
+    {
+      "prompt": "Which small parasitic shark latches onto whales, seals, and large fish to carve out neat circular plugs of flesh?",
+      "category": "Bizarre Anatomy & Behavior",
+      "difficulty": "medium",
+      "answer": "Cookiecutter shark",
+      "distractors": [
+        "Pygmy shark",
+        "Lanternshark",
+        "Horn shark"
+      ],
+      "explanation": "Using suction-cup lips and a band of serrated lower teeth, the cookiecutter shark spins in a circle to remove round bites of blubber or muscle."
+    },
+    {
+      "prompt": "Which tiny translucent deep-sea amphipod—the inspiration for the Xenomorph queen in 'Alien'—hollows out gelatinous salps to use as mobile nurseries?",
+      "category": "Bizarre Anatomy & Behavior",
+      "difficulty": "hard",
+      "answer": "Phronima",
+      "distractors": [
+        "Bathynomus",
+        "Sea spider",
+        "Mantis shrimp"
+      ],
+      "explanation": "Female Phronima use claw-like appendages to scoop out the insides of barrel-shaped salps, then climb inside to lay eggs and propel the barrel forward."
+    },
+    {
+      "prompt": "Which armored deep-sea relative of garden pill bugs can grow over 30 centimeters long and survive years without eating?",
+      "category": "Hydrothermal Vents & Extreme Habitats",
+      "difficulty": "easy",
+      "answer": "Giant isopod",
+      "distractors": [
+        "Sea pig",
+        "Horseshoe crab",
+        "Yeti crab"
+      ],
+      "explanation": "Bathynomus giganteus scavenges the deep ocean floor and has an extremely slow metabolism adapted to long periods between rare food falls."
+    },
+    {
+      "prompt": "Discovered near the Galápagos in 1977, what superheated seafloor fissures support thriving ecosystems completely independent of sunlight?",
+      "category": "Hydrothermal Vents & Extreme Habitats",
+      "difficulty": "easy",
+      "answer": "Hydrothermal vents",
+      "distractors": [
+        "Kelp forests",
+        "Coral atolls",
+        "Mangrove estuaries"
+      ],
+      "explanation": "The 1977 discovery of black smokers and giant tube worms along the Galápagos Rift overturned the belief that all complex life depends on sunlight."
+    },
+    {
+      "prompt": "What biological process enables bacteria around hydrothermal vents to convert chemicals like hydrogen sulfide into food without sunlight?",
+      "category": "Hydrothermal Vents & Extreme Habitats",
+      "difficulty": "medium",
+      "answer": "Chemosynthesis",
+      "distractors": [
+        "Photosynthesis",
+        "Bioluminescence",
+        "Nitrogen fixation"
+      ],
+      "explanation": "Chemosynthetic microbes form the base of vent food webs, living both freely on rock surfaces and symbiotically inside giant tube worms and clams."
+    },
+    {
+      "prompt": "Which deep-sea crustacean discovered in 2005 is named for the dense, silky 'fur' of bacteria-farming bristles covering its claws?",
+      "category": "Hydrothermal Vents & Extreme Habitats",
+      "difficulty": "medium",
+      "answer": "Yeti crab",
+      "distractors": [
+        "Japanese spider crab",
+        "Coconut crab",
+        "Decorator crab"
+      ],
+      "explanation": "Kiwa hirsuta waves its hairy pincers over warm hydrothermal vent water to oxygenate and cultivate filamentous bacteria that it harvests for food."
+    },
+    {
+      "prompt": "Which 'living fossil' lobe-finned fish, thought extinct for 66 million years until one was caught off South Africa in 1938, shelters in deep volcanic caves?",
+      "category": "Hydrothermal Vents & Extreme Habitats",
+      "difficulty": "medium",
+      "answer": "Coelacanth",
+      "distractors": [
+        "Sturgeon",
+        "Chimaera",
+        "Lungfish"
+      ],
+      "explanation": "Equipped with fleshy, limb-like paired fins, coelacanths rest in underwater caves during the day and drift near the seabed at night."
+    },
+    {
+      "prompt": "Which hydrothermal vent snail, nicknamed the 'sea pangolin,' is the only known animal to incorporate what metallic minerals into its shell?",
+      "category": "Hydrothermal Vents & Extreme Habitats",
+      "difficulty": "hard",
+      "answer": "Iron sulfides",
+      "distractors": [
+        "Titanium oxides",
+        "Copper carbonates",
+        "Zinc silicates"
+      ],
+      "explanation": "The scaly-foot gastropod (Chrysomallon squamiferum) reinforces its three-layered shell and foot scales with iron sulfide compounds such as greigite and pyrite."
+    }
+  ]
+}

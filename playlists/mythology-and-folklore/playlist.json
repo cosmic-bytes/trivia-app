@@ -1,0 +1,308 @@
+{
+  "id": "mythology-and-folklore",
+  "title": "Mythology & Folklore",
+  "kind": "trivia",
+  "round_seconds": 20,
+  "questions": [
+    {
+      "prompt": "Which Greek goddess of wisdom and strategic warfare is said to have sprung fully armed from the forehead of Zeus?",
+      "category": "Greek Mythology",
+      "difficulty": "easy",
+      "answer": "Athena",
+      "distractors": [
+        "Artemis",
+        "Hera",
+        "Aphrodite"
+      ],
+      "explanation": "After Zeus swallowed his pregnant first wife Metis, Athena emerged full-grown and clad in armor from Zeus's split skull."
+    },
+    {
+      "prompt": "What is the name of the three-headed dog that guards the gates of the Underworld in Greek mythology?",
+      "category": "Greek Mythology",
+      "difficulty": "easy",
+      "answer": "Cerberus",
+      "distractors": [
+        "Orthrus",
+        "Chimera",
+        "Minotaur"
+      ],
+      "explanation": "Cerberus prevented the dead from leaving Hades, though heroes such as Heracles and Orpheus managed to overcome or charm him."
+    },
+    {
+      "prompt": "Who was the mortal youth in Greek myth who flew too close to the sun on wings crafted from feathers and wax?",
+      "category": "Greek Mythology",
+      "difficulty": "easy",
+      "answer": "Icarus",
+      "distractors": [
+        "Daedalus",
+        "Perseus",
+        "Bellerophon"
+      ],
+      "explanation": "Icarus ignored his father Daedalus's warning not to fly too high; the sun melted his wax wings and he fell into the sea."
+    },
+    {
+      "prompt": "Which Titan was condemned to hold up the sky on his shoulders after the Titans lost their war against the Olympian gods?",
+      "category": "Greek Mythology",
+      "difficulty": "medium",
+      "answer": "Atlas",
+      "distractors": [
+        "Prometheus",
+        "Cronus",
+        "Hyperion"
+      ],
+      "explanation": "Zeus punished Atlas for leading the Titans' battle by forcing him to stand at the western edge of the world and bear the heavens."
+    },
+    {
+      "prompt": "In Homer's 'Odyssey', what false name does Odysseus tell the Cyclops Polyphemus so the other Cyclopes won't help him?",
+      "category": "Greek Mythology",
+      "difficulty": "medium",
+      "answer": "Nobody",
+      "distractors": [
+        "Stranger",
+        "Wanderer",
+        "Poseidon"
+      ],
+      "explanation": "When Polyphemus shouted that 'Nobody' was hurting him, the neighboring Cyclopes assumed he was afflicted by the gods and left him alone."
+    },
+    {
+      "prompt": "Which of the three Gorgon sisters was the only mortal one, allowing the hero Perseus to slay her?",
+      "category": "Greek Mythology",
+      "difficulty": "medium",
+      "answer": "Medusa",
+      "distractors": [
+        "Stheno",
+        "Euryale",
+        "Scylla"
+      ],
+      "explanation": "While her sisters Stheno and Euryale were immortal, Medusa was mortal and was beheaded by Perseus using a mirrored shield."
+    },
+    {
+      "prompt": "In Greek mythology, which son of the sun god Helios lost control of the solar chariot and was struck down by Zeus's thunderbolt?",
+      "category": "Greek Mythology",
+      "difficulty": "hard",
+      "answer": "Phaethon",
+      "distractors": [
+        "Endymion",
+        "Actaeon",
+        "Triptolemus"
+      ],
+      "explanation": "After persuading Helios to let him drive the chariot for a day, Phaethon careened wildly across the sky, forcing Zeus to stop him before the earth burned."
+    },
+    {
+      "prompt": "What is the name of Thor's enchanted hammer, forged by dwarves in Norse mythology?",
+      "category": "Norse Mythology",
+      "difficulty": "easy",
+      "answer": "Mjölnir",
+      "distractors": [
+        "Gungnir",
+        "Gram",
+        "Hofund"
+      ],
+      "explanation": "Mjölnir was renowned as one of the most fearsome weapons of the gods, capable of leveling mountains and always returning to Thor's hand."
+    },
+    {
+      "prompt": "In Norse mythology, what is the name of Odin's great hall in Asgard where warriors slain in battle feast while awaiting Ragnarök?",
+      "category": "Norse Mythology",
+      "difficulty": "easy",
+      "answer": "Valhalla",
+      "distractors": [
+        "Helheim",
+        "Jotunheim",
+        "Midgard"
+      ],
+      "explanation": "Valkyries escort half of those who die in combat to Valhalla, where they train and feast until the final battle of Ragnarök."
+    },
+    {
+      "prompt": "Which colossal ash tree stands at the center of Norse cosmology, connecting the Nine Worlds?",
+      "category": "Norse Mythology",
+      "difficulty": "easy",
+      "answer": "Yggdrasil",
+      "distractors": [
+        "Bifrost",
+        "Vanaheim",
+        "Niflheim"
+      ],
+      "explanation": "Yggdrasil's branches and roots span the cosmos, sheltered by wells such as Urðarbrunnr and inhabited by creatures like the dragon Níðhöggr."
+    },
+    {
+      "prompt": "What are the names of Odin's two ravens that fly across the world each day and report everything they see and hear?",
+      "category": "Norse Mythology",
+      "difficulty": "medium",
+      "answer": "Huginn and Muninn",
+      "distractors": [
+        "Geri and Freki",
+        "Sköll and Hati",
+        "Tanngrisnir and Tanngnjóstr"
+      ],
+      "explanation": "Their Old Norse names translate to 'Thought' (Huginn) and 'Memory' (Muninn), symbolizing Odin's far-reaching intellect."
+    },
+    {
+      "prompt": "Which monstrous wolf, fathered by Loki, breaks free of his magical fetter and kills Odin during Ragnarök?",
+      "category": "Norse Mythology",
+      "difficulty": "medium",
+      "answer": "Fenrir",
+      "distractors": [
+        "Jörmungandr",
+        "Níðhöggr",
+        "Garmr"
+      ],
+      "explanation": "Fenrir swallows Odin during the doom of the gods before Odin's son Víðarr avenges him by slaying the wolf."
+    },
+    {
+      "prompt": "Which Norse god sacrificed his right hand in the jaws of the wolf Fenrir so the gods could bind the beast with Gleipnir?",
+      "category": "Norse Mythology",
+      "difficulty": "hard",
+      "answer": "Týr",
+      "distractors": [
+        "Baldr",
+        "Heimdallr",
+        "Bragi"
+      ],
+      "explanation": "Suspecting a trap, Fenrir demanded a god place a hand in his mouth as a pledge of good faith, and Týr was the only one brave enough to volunteer."
+    },
+    {
+      "prompt": "In Norse mythology, what is the name of the ship built entirely from the fingernails and toenails of the dead that sails at Ragnarök?",
+      "category": "Norse Mythology",
+      "difficulty": "hard",
+      "answer": "Naglfar",
+      "distractors": [
+        "Skidbladnir",
+        "Hringhorni",
+        "Ellide"
+      ],
+      "explanation": "Naglfar ferries the forces of chaos to the final battle, which led to the folk custom of trimming the nails of the dead to delay its completion."
+    },
+    {
+      "prompt": "Which jackal-headed Egyptian god oversaw embalming and guided souls into the afterlife?",
+      "category": "Egyptian Mythology",
+      "difficulty": "easy",
+      "answer": "Anubis",
+      "distractors": [
+        "Horus",
+        "Thoth",
+        "Sobek"
+      ],
+      "explanation": "Anubis protected graves, invented mummification rites for Osiris, and supervised the scales during the Weighing of the Heart."
+    },
+    {
+      "prompt": "In Egyptian myth, which god of the underworld was murdered and dismembered by his brother Set before being restored by Isis?",
+      "category": "Egyptian Mythology",
+      "difficulty": "easy",
+      "answer": "Osiris",
+      "distractors": [
+        "Ra",
+        "Ptah",
+        "Khonsu"
+      ],
+      "explanation": "After Isis reassembled and revived Osiris long enough to conceive Horus, Osiris became the eternal ruler and judge of the dead."
+    },
+    {
+      "prompt": "During the Weighing of the Heart ceremony, a deceased person's heart was balanced on a scale against the feather of which goddess of truth?",
+      "category": "Egyptian Mythology",
+      "difficulty": "medium",
+      "answer": "Ma'at",
+      "distractors": [
+        "Bastet",
+        "Sekhmet",
+        "Hathor"
+      ],
+      "explanation": "Ma'at personified truth, balance, and cosmic order; only a heart as light as her ostrich feather granted passage to paradise."
+    },
+    {
+      "prompt": "Which ibis-headed Egyptian deity served as the god of wisdom, writing, and magic?",
+      "category": "Egyptian Mythology",
+      "difficulty": "medium",
+      "answer": "Thoth",
+      "distractors": [
+        "Khepri",
+        "Geb",
+        "Shu"
+      ],
+      "explanation": "Credited with inventing hieroglyphs, Thoth also acted as the divine scribe who recorded the verdict of the Weighing of the Heart."
+    },
+    {
+      "prompt": "What creature—part crocodile, lion, and hippopotamus—devoured the hearts of souls deemed unworthy in the Egyptian underworld?",
+      "category": "Egyptian Mythology",
+      "difficulty": "medium",
+      "answer": "Ammit",
+      "distractors": [
+        "Apep",
+        "Serpopard",
+        "Bennu"
+      ],
+      "explanation": "Known as the 'Devourer of the Dead,' Ammit waited beside the scales of Ma'at to consume heavy, sin-laden hearts and deny them eternal life."
+    },
+    {
+      "prompt": "Which colossal serpent in Egyptian mythology embodied chaos and attacked the sun god Ra's solar barque each night?",
+      "category": "Egyptian Mythology",
+      "difficulty": "hard",
+      "answer": "Apep",
+      "distractors": [
+        "Wadjet",
+        "Mehen",
+        "Nehebkau"
+      ],
+      "explanation": "Also known by the Greek name Apophis, Apep battled Ra and his protectors in the Duat every night so that dawn could rise again."
+    },
+    {
+      "prompt": "In Japanese folklore, what mischievous raccoon-dog yokai is famous for shapeshifting and turning leaves into fake money?",
+      "category": "World Folklore",
+      "difficulty": "medium",
+      "answer": "Tanuki",
+      "distractors": [
+        "Kitsune",
+        "Tengu",
+        "Baku"
+      ],
+      "explanation": "Rooted in stories about the Japanese raccoon dog, bake-danuki are jovial tricksters often depicted wearing straw hats and carrying sake flasks."
+    },
+    {
+      "prompt": "In West African and Caribbean folklore, which famous trickster and keeper of stories frequently appears in the form of a spider?",
+      "category": "World Folklore",
+      "difficulty": "easy",
+      "answer": "Anansi",
+      "distractors": [
+        "Eshu",
+        "Coyote",
+        "Maui"
+      ],
+      "explanation": "Originating with the Akan people of Ghana, Anansi uses wit and cunning rather than brute strength to outsmart larger rivals and win stories from the Sky God."
+    },
+    {
+      "prompt": "In Irish and Scottish folklore, what female spirit's mournful wail is said to foretell a death in a family?",
+      "category": "World Folklore",
+      "difficulty": "medium",
+      "answer": "Banshee",
+      "distractors": [
+        "Selkie",
+        "Kelpie",
+        "Púca"
+      ],
+      "explanation": "Her name comes from the Irish 'bean sí' ('woman of the fairy mound'), and legends describe her keening outside a home shortly before someone passes."
+    },
+    {
+      "prompt": "In Slavic folklore, which fearsome witch lives in a forest hut that walks on giant chicken legs and flies in a mortar?",
+      "category": "World Folklore",
+      "difficulty": "medium",
+      "answer": "Baba Yaga",
+      "distractors": [
+        "Koschei",
+        "Rusalka",
+        "Kikimora"
+      ],
+      "explanation": "Baba Yaga appears across Russian and Slavic tales as an unpredictable figure who tests heroes and either devours them or grants magical aid."
+    },
+    {
+      "prompt": "In Japanese folklore, what amphibious yokai has a dish-like hollow on top of its head that must hold water for it to keep its strength?",
+      "category": "World Folklore",
+      "difficulty": "hard",
+      "answer": "Kappa",
+      "distractors": [
+        "Oni",
+        "Yuki-onna",
+        "Nurarihyon"
+      ],
+      "explanation": "Folktales say you can defeat a polite kappa by bowing deeply to it, tricking it into bowing back and spilling the water from its head."
+    }
+  ]
+}

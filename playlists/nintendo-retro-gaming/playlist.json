@@ -1,0 +1,308 @@
+{
+  "id": "nintendo-retro-gaming",
+  "title": "Nintendo & Retro Gaming",
+  "kind": "trivia",
+  "round_seconds": 20,
+  "questions": [
+    {
+      "prompt": "Which handheld Nintendo console released in 1989 came bundled with 'Tetris' in North America and Europe?",
+      "category": "Classic Consoles & Hardware",
+      "difficulty": "easy",
+      "answer": "Game Boy",
+      "distractors": [
+        "Game Gear",
+        "Game Boy Color",
+        "Virtual Boy"
+      ],
+      "explanation": "Paired with the endlessly replayable Tetris, the monochrome Game Boy became a global phenomenon and sold over 118 million units across its family."
+    },
+    {
+      "prompt": "Under what name was the Nintendo Entertainment System (NES) originally released in Japan in 1983?",
+      "category": "Classic Consoles & Hardware",
+      "difficulty": "easy",
+      "answer": "Famicom",
+      "distractors": [
+        "Super Famicom",
+        "Mark III",
+        "PC Engine"
+      ],
+      "explanation": "Short for 'Family Computer,' the red-and-white Famicom launched in Japan in July 1983 before being redesigned for Western markets as the NES."
+    },
+    {
+      "prompt": "What 1995 tabletop Nintendo console featured a red-and-black stereoscopic 3D display and was discontinued less than a year after launch?",
+      "category": "Classic Consoles & Hardware",
+      "difficulty": "medium",
+      "answer": "Virtual Boy",
+      "distractors": [
+        "Power Glove",
+        "Nintendo 64DD",
+        "Satellaview"
+      ],
+      "explanation": "Using oscillating mirrors and red LEDs to create a 3D illusion, the Virtual Boy struggled with eye-strain complaints and sold fewer than 800,000 units."
+    },
+    {
+      "prompt": "Which 1989 NES wearable accessory used ultrasonic sensors to translate finger bends and wrist movement into controller inputs?",
+      "category": "Classic Consoles & Hardware",
+      "difficulty": "medium",
+      "answer": "Power Glove",
+      "distractors": [
+        "U-Force",
+        "R.O.B.",
+        "Super Scope"
+      ],
+      "explanation": "Manufactured by Mattel and featured in the film 'The Wizard,' the Power Glove became an iconic piece of 1980s tech despite imprecise controls."
+    },
+    {
+      "prompt": "Which Nintendo 64 controller attachment, bundled with 'Star Fox 64' in 1997, introduced force-feedback vibration to mainstream console gaming?",
+      "category": "Classic Consoles & Hardware",
+      "difficulty": "medium",
+      "answer": "Rumble Pak",
+      "distractors": [
+        "Expansion Pak",
+        "Transfer Pak",
+        "Controller Pak"
+      ],
+      "explanation": "Powered by two AAA batteries, the Rumble Pak rattled on explosions and impacts, quickly prompting rival console makers to add vibration."
+    },
+    {
+      "prompt": "Which legendary Nintendo engineer created the Game & Watch series, pioneered the cross-shaped D-pad, and led the development of the Game Boy?",
+      "category": "Classic Consoles & Hardware",
+      "difficulty": "hard",
+      "answer": "Gunpei Yokoi",
+      "distractors": [
+        "Shigeru Miyamoto",
+        "Genyo Takeda",
+        "Masayuki Uemura"
+      ],
+      "explanation": "Championing a philosophy of 'lateral thinking with withered technology,' Yokoi used affordable, proven components to build wildly successful handhelds."
+    },
+    {
+      "prompt": "In his 1981 arcade debut in 'Donkey Kong,' what name was given to the hero who later became Mario?",
+      "category": "Mario & Nintendo Icons",
+      "difficulty": "easy",
+      "answer": "Jumpman",
+      "distractors": [
+        "Hammer Bro",
+        "Plumber Pete",
+        "Mr. Video"
+      ],
+      "explanation": "Originally an unnamed carpenter called Jumpman, he was renamed Mario after Mario Segale, the landlord of Nintendo of America's warehouse."
+    },
+    {
+      "prompt": "What is the name of the pink, spherical Nintendo hero created by Masahiro Sakurai who inhales enemies to copy their abilities?",
+      "category": "Mario & Nintendo Icons",
+      "difficulty": "easy",
+      "answer": "Kirby",
+      "distractors": [
+        "Jigglypuff",
+        "Yoshi",
+        "Birdo"
+      ],
+      "explanation": "Kirby debuted on the Game Boy in 1992's 'Kirby's Dream Land' before gaining his signature copy abilities in 'Kirby's Adventure' on the NES."
+    },
+    {
+      "prompt": "What fictional realm is ruled by Princess Peach in most 'Super Mario' games?",
+      "category": "Mario & Nintendo Icons",
+      "difficulty": "easy",
+      "answer": "Mushroom Kingdom",
+      "distractors": [
+        "Hyrule",
+        "Sarasaland",
+        "Isle Delfino"
+      ],
+      "explanation": "Populated by Toads and dotted with Warp Pipes, the Mushroom Kingdom is the recurring setting Bowser tries to conquer."
+    },
+    {
+      "prompt": "Which renowned Nintendo designer created 'Donkey Kong,' 'Super Mario Bros.,' and 'The Legend of Zelda'?",
+      "category": "Mario & Nintendo Icons",
+      "difficulty": "medium",
+      "answer": "Shigeru Miyamoto",
+      "distractors": [
+        "Satoru Iwata",
+        "Koji Kondo",
+        "Takashi Tezuka"
+      ],
+      "explanation": "Drawing inspiration from childhood explorations around Kyoto and classic fairy tales, Miyamoto shaped the foundations of modern platformers and adventure games."
+    },
+    {
+      "prompt": "In the Western release of 'Super Mario Bros. 2' (1988), who served as the frog-like villain behind the dream world of Subcon?",
+      "category": "Mario & Nintendo Icons",
+      "difficulty": "hard",
+      "answer": "Wart",
+      "distractors": [
+        "King K. Rool",
+        "Tatanga",
+        "Bowser Jr."
+      ],
+      "explanation": "Because the Western 'Super Mario Bros. 2' was adapted from the Japanese game 'Doki Doki Panic,' its boss was Wart, who is vulnerable to thrown vegetables."
+    },
+    {
+      "prompt": "What is the full name of the armored bounty hunter who stars in Nintendo's 'Metroid' series?",
+      "category": "Mario & Nintendo Icons",
+      "difficulty": "medium",
+      "answer": "Samus Aran",
+      "distractors": [
+        "Captain Falcon",
+        "Fox McCloud",
+        "Jill Valentine"
+      ],
+      "explanation": "In a famous twist at the end of the 1986 NES original, players who beat the game quickly saw Samus remove her helmet to reveal she is a woman."
+    },
+    {
+      "prompt": "Which 1993 Super NES space shooter was the very first game to include the Super FX coprocessor chip inside its cartridge for 3D polygon graphics?",
+      "category": "Mario & Nintendo Icons",
+      "difficulty": "hard",
+      "answer": "Star Fox",
+      "distractors": [
+        "F-Zero",
+        "Stunt Race FX",
+        "Pilotwings"
+      ],
+      "explanation": "Developed with UK studio Argonaut Software, 'Star Fox' used the Super FX chip to render flat-shaded 3D ships on hardware built primarily for 2D sprites."
+    },
+    {
+      "prompt": "In the English version of 'Pac-Man' (1980), what is the nickname of the orange ghost whose quirky AI makes him scatter when he gets close?",
+      "category": "Arcade & 8-Bit Legends",
+      "difficulty": "easy",
+      "answer": "Clyde",
+      "distractors": [
+        "Blinky",
+        "Pinky",
+        "Inky"
+      ],
+      "explanation": "Alongside Blinky (red), Pinky (pink), and Inky (cyan), Clyde switches target toward his home corner whenever he comes within eight tiles of Pac-Man."
+    },
+    {
+      "prompt": "Which classic falling-block puzzle game was originally programmed by Soviet software engineer Alexey Pajitnov in the mid-1980s?",
+      "category": "Arcade & 8-Bit Legends",
+      "difficulty": "easy",
+      "answer": "Tetris",
+      "distractors": [
+        "Dr. Mario",
+        "Columns",
+        "Puyo Puyo"
+      ],
+      "explanation": "Named from the Greek prefix 'tetra-' (four) and Pajitnov's favorite sport, tennis, Tetris turned four-square tetrominoes into a global sensation."
+    },
+    {
+      "prompt": "What famous sequence beginning with 'Up, Up, Down, Down' was created by developer Kazuhisa Hashimoto while playtesting the NES port of 'Gradius'?",
+      "category": "Arcade & 8-Bit Legends",
+      "difficulty": "easy",
+      "answer": "The Konami Code",
+      "distractors": [
+        "The Capcom Combo",
+        "The Sega Secret",
+        "The Atari Trick"
+      ],
+      "explanation": "Hashimoto added the sequence so he could survive 'Gradius' during testing with full power-ups, and forgot to remove it before the game shipped."
+    },
+    {
+      "prompt": "Which 1982 Namco arcade hit starred a subterranean hero who defeated monsters like Pookas and Fygars by inflating them with an air pump until they burst?",
+      "category": "Arcade & 8-Bit Legends",
+      "difficulty": "medium",
+      "answer": "Dig Dug",
+      "distractors": [
+        "Galaga",
+        "Joust",
+        "Centipede"
+      ],
+      "explanation": "Players tunneled through colorful soil layers in 'Dig Dug,' using either the bicycle-style pump or falling rocks to clear each stage."
+    },
+    {
+      "prompt": "In the original 'The Legend of Zelda' (1986), what iconic line does the old man in the first cave tell Link when giving him a sword?",
+      "category": "Arcade & 8-Bit Legends",
+      "difficulty": "medium",
+      "answer": "It's dangerous to go alone! Take this.",
+      "distractors": [
+        "A hero's courage lights the dark.",
+        "Beware the shadow of Ganon.",
+        "Take this blade and save Hyrule."
+      ],
+      "explanation": "Delivered with no tutorial or map markers, the old man's brief advice became one of the most quoted lines in video game history."
+    },
+    {
+      "prompt": "In the original 1980 'Pac-Man' arcade cabinet, what happens if a skilled player reaches Level 256?",
+      "category": "Arcade & 8-Bit Legends",
+      "difficulty": "hard",
+      "answer": "An integer overflow corrupts half the screen into a split-screen glitch",
+      "distractors": [
+        "A secret boss stage against Ms. Pac-Man unlocks",
+        "The ghosts turn permanently invisible",
+        "The game resets cleanly back to Level 1"
+      ],
+      "explanation": "The 8-bit level counter wraps from 255 to 0, causing the bonus-fruit routine to draw 256 symbols and overwrite the right half of the maze with garbled tiles."
+    },
+    {
+      "prompt": "Which 1991 Sega Genesis platformer introduced a supersonic blue mascot designed to rival Nintendo's Mario?",
+      "category": "16-Bit Era & Beyond",
+      "difficulty": "easy",
+      "answer": "Sonic the Hedgehog",
+      "distractors": [
+        "Mega Man",
+        "Earthworm Jim",
+        "Crash Bandicoot"
+      ],
+      "explanation": "Showcasing rapid loop-de-loops and blast processing marketing, 'Sonic the Hedgehog' helped Sega surge in the 16-bit console wars."
+    },
+    {
+      "prompt": "Introduced in 'Mario Kart 64' (1996), what winged, spiked item specifically targets the racer currently in first place?",
+      "category": "16-Bit Era & Beyond",
+      "difficulty": "medium",
+      "answer": "Spiny Shell",
+      "distractors": [
+        "Red Shell",
+        "Lightning Bolt",
+        "Bob-omb"
+      ],
+      "explanation": "Commonly called the Blue Shell, the Spiny Shell races down the track to knock down the frontrunner and keep tight multiplayer races competitive."
+    },
+    {
+      "prompt": "Which 1994 Super NES platformer by Rare stunned players with pre-rendered 3D sprites and starred a tie-wearing gorilla and his nephew Diddy?",
+      "category": "16-Bit Era & Beyond",
+      "difficulty": "medium",
+      "answer": "Donkey Kong Country",
+      "distractors": [
+        "Banjo-Kazooie",
+        "Yoshi's Island",
+        "Super Mario World"
+      ],
+      "explanation": "Using Silicon Graphics workstations to compress 3D models into 16-bit sprites, 'Donkey Kong Country' became one of the best-selling SNES games."
+    },
+    {
+      "prompt": "Which acclaimed 1995 Super NES RPG—crafted by a 'Dream Team' including Hironobu Sakaguchi, Yuji Horii, and Akira Toriyama—features time travel from 65,000,000 B.C. to 2300 A.D.?",
+      "category": "16-Bit Era & Beyond",
+      "difficulty": "medium",
+      "answer": "Chrono Trigger",
+      "distractors": [
+        "Final Fantasy VI",
+        "EarthBound",
+        "Secret of Mana"
+      ],
+      "explanation": "Uniting the creators of Final Fantasy, Dragon Quest, and Dragon Ball, 'Chrono Trigger' pioneered multiple endings and seamless active-time battles."
+    },
+    {
+      "prompt": "Which 1998 Nintendo 64 masterpiece was the first 'Legend of Zelda' game built in 3D and introduced lock-on Z-targeting combat?",
+      "category": "16-Bit Era & Beyond",
+      "difficulty": "medium",
+      "answer": "The Legend of Zelda: Ocarina of Time",
+      "distractors": [
+        "The Legend of Zelda: Majora's Mask",
+        "The Legend of Zelda: A Link to the Past",
+        "The Legend of Zelda: The Wind Waker"
+      ],
+      "explanation": "Ocarina of Time's camera lock-on system solved 3D melee combat and became a standard across modern action-adventure games."
+    },
+    {
+      "prompt": "Which cult-classic 1994/1995 Super NES RPG, known in Japan as 'Mother 2,' follows a baseball-cap-wearing boy named Ness battling an alien threat named Giygas?",
+      "category": "16-Bit Era & Beyond",
+      "difficulty": "hard",
+      "answer": "EarthBound",
+      "distractors": [
+        "Illusion of Gaia",
+        "Breath of Fire II",
+        "Lufia II"
+      ],
+      "explanation": "Set in quirky modern suburbs instead of medieval fantasy, Shigesato Itoi's 'EarthBound' struggled at launch in the U.S. before becoming a beloved cult hit."
+    }
+  ]
+}

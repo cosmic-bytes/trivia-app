@@ -1,0 +1,308 @@
+{
+  "id": "michael-crichton-books",
+  "title": "Michael Crichton Books",
+  "kind": "trivia",
+  "round_seconds": 20,
+  "questions": [
+    {
+      "prompt": "What is the name of the Costa Rican island where John Hammond builds Jurassic Park in the 1990 novel?",
+      "category": "Settings & Worlds",
+      "difficulty": "easy",
+      "answer": "Isla Nublar",
+      "distractors": [
+        "Isla Sorna",
+        "Isla Muerta",
+        "Isla Pena"
+      ],
+      "explanation": "Jurassic Park is constructed on Isla Nublar, a misty volcanic island roughly 120 miles off the west coast of Costa Rica."
+    },
+    {
+      "prompt": "Which bioengineering company founded by John Hammond clones the dinosaurs in 'Jurassic Park'?",
+      "category": "Plots & Premises",
+      "difficulty": "easy",
+      "answer": "InGen",
+      "distractors": [
+        "Biosyn",
+        "Xymos",
+        "Nanigen"
+      ],
+      "explanation": "International Genetic Technologies, known as InGen, clones the dinosaurs, while rival firm Biosyn hires Dennis Nedry to steal their embryos."
+    },
+    {
+      "prompt": "In 'Jurassic Park', which amino acid are the cloned dinosaurs genetically engineered to be unable to produce on their own?",
+      "category": "Science & Tech",
+      "difficulty": "easy",
+      "answer": "Lysine",
+      "distractors": [
+        "Glycine",
+        "Tryptophan",
+        "Leucine"
+      ],
+      "explanation": "The 'lysine contingency' was designed as a fail-safe so any escaped dinosaur would fall into a coma without dietary supplements, though the animals eventually found lysine-rich foods on their own."
+    },
+    {
+      "prompt": "In 'Jurassic Park', what is eccentric mathematician Ian Malcolm's area of specialty?",
+      "category": "Characters",
+      "difficulty": "easy",
+      "answer": "Chaos theory",
+      "distractors": [
+        "Game theory",
+        "Quantum mechanics",
+        "String theory"
+      ],
+      "explanation": "Ian Malcolm specializes in chaos theory and repeatedly predicts that the complex system of Jurassic Park will inevitably collapse."
+    },
+    {
+      "prompt": "How does John Hammond meet his end in the original 'Jurassic Park' novel, unlike in the 1993 film?",
+      "category": "Characters",
+      "difficulty": "medium",
+      "answer": "Killed by Procompsognathus",
+      "distractors": [
+        "Eaten by a Tyrannosaurus rex",
+        "Attacked by Velociraptors",
+        "Crushed by a falling jeep"
+      ],
+      "explanation": "Unlike the kinder movie version who survives, the novel's greedy Hammond breaks his ankle rolling down a hill and is killed by a pack of small scavenging Procompsognathus."
+    },
+    {
+      "prompt": "Which 1969 techno-thriller was the first novel Michael Crichton published under his own name, about scientists racing to contain a deadly extraterrestrial microorganism?",
+      "category": "Plots & Premises",
+      "difficulty": "easy",
+      "answer": "The Andromeda Strain",
+      "distractors": [
+        "The Terminal Man",
+        "Sphere",
+        "Prey"
+      ],
+      "explanation": "'The Andromeda Strain' became Crichton's breakthrough bestseller, written while he was still finishing medical school."
+    },
+    {
+      "prompt": "In 'The Andromeda Strain', what is the codename of the top-secret, five-level underground laboratory in Nevada where scientists study the alien microbe?",
+      "category": "Settings & Worlds",
+      "difficulty": "medium",
+      "answer": "Wildfire",
+      "distractors": [
+        "Project Scoop",
+        "Site B",
+        "Habitat DH-8"
+      ],
+      "explanation": "The Wildfire facility was built beneath Flatrock, Nevada, with five increasingly sterile subterranean levels and a nuclear self-destruct mechanism."
+    },
+    {
+      "prompt": "In 'The Andromeda Strain', who are the only two residents of Piedmont, Arizona to survive the initial outbreak of the alien microorganism?",
+      "category": "Science & Tech",
+      "difficulty": "hard",
+      "answer": "A crying infant and an elderly Sterno drinker",
+      "distractors": [
+        "A pregnant nurse and a diabetic mechanic",
+        "A twin boy and a retired chemist",
+        "A deaf farmer and an asthmatic teen"
+      ],
+      "explanation": "Both survivors had abnormal blood pH—the crying baby from alkalosis and the elderly man from acidosis caused by drinking Sterno and taking aspirin—which prevented the microbe from clotting their blood."
+    },
+    {
+      "prompt": "Where do psychologist Norman Johnson and his team discover a mysterious giant spacecraft and golden sphere in Crichton's 1987 novel 'Sphere'?",
+      "category": "Settings & Worlds",
+      "difficulty": "easy",
+      "answer": "At the bottom of the South Pacific Ocean",
+      "distractors": [
+        "Beneath the Antarctic ice sheet",
+        "Inside a dormant Hawaiian volcano",
+        "On the floor of the Mariana Trench"
+      ],
+      "explanation": "The team descends 1,000 feet below the surface of the South Pacific Ocean to live in an underwater habitat beside the 300-year-old submerged spacecraft."
+    },
+    {
+      "prompt": "In 'Sphere', what shocking revelation do the scientists uncover about the origin of the sunken spacecraft?",
+      "category": "Plots & Premises",
+      "difficulty": "medium",
+      "answer": "It is an American ship from the future",
+      "distractors": [
+        "It is a Soviet Cold War probe",
+        "It was built by an ancient Atlantean race",
+        "It is an automated vessel from Alpha Centauri"
+      ],
+      "explanation": "The vessel turns out to be a U.S. spacecraft from the mid-21st century that fell through a black hole and crashed roughly 300 years in the past."
+    },
+    {
+      "prompt": "What is the name of the gorilla who communicates via American Sign Language in Crichton's 1980 adventure novel 'Congo'?",
+      "category": "Characters",
+      "difficulty": "easy",
+      "answer": "Amy",
+      "distractors": [
+        "Koko",
+        "Washoe",
+        "Maya"
+      ],
+      "explanation": "Amy is a young gorilla raised by primatologist Peter Elliot whose drawings and sign-language clues help guide the expedition deep into the African rainforest."
+    },
+    {
+      "prompt": "In 'Congo', what is the name of the legendary lost diamond-mining city the expedition searches for in the Virunga rainforest?",
+      "category": "Settings & Worlds",
+      "difficulty": "medium",
+      "answer": "Zinj",
+      "distractors": [
+        "Opar",
+        "El Dorado",
+        "Kukuanaland"
+      ],
+      "explanation": "The lost city of Zinj was guarded by a fierce breed of grey gorillas originally trained to protect its rare Type IIb blue diamond mines."
+    },
+    {
+      "prompt": "To which century and country does quantum technology transport a team of historians in Michael Crichton's 1999 novel 'Timeline'?",
+      "category": "Historical Fiction",
+      "difficulty": "easy",
+      "answer": "14th-century France",
+      "distractors": [
+        "12th-century England",
+        "15th-century Italy",
+        "16th-century Spain"
+      ],
+      "explanation": "The historians travel to the Dordogne region of France in April 1357 during the Hundred Years' War to rescue their stranded mentor, Professor Edward Johnston."
+    },
+    {
+      "prompt": "In 'Timeline', what is the name of the tech company that sends historians into the past using quantum teleportation?",
+      "category": "Science & Tech",
+      "difficulty": "medium",
+      "answer": "ITC",
+      "distractors": [
+        "InGen",
+        "Xymos",
+        "NERF"
+      ],
+      "explanation": "International Technology Corporation (ITC), led by CEO Robert Doniger, discovers quantum multiverse travel while developing a quantum computer."
+    },
+    {
+      "prompt": "In Crichton's 2002 thriller 'Prey', what runaway technology escapes a Nevada desert laboratory and begins hunting humans?",
+      "category": "Science & Tech",
+      "difficulty": "easy",
+      "answer": "Self-replicating nanorobot swarms",
+      "distractors": [
+        "Genetically engineered locusts",
+        "Autonomous military drones",
+        "A mutated neuro-virus"
+      ],
+      "explanation": "'Prey' centers on clouds of molecular nanoparticles built by Xymos Technology that evolve predator-prey behaviors and form a deadly hive mind."
+    },
+    {
+      "prompt": "In 'The Lost World' (1995), what is the name of InGen's secret 'Site B' island where dinosaurs were bred before being shipped to Jurassic Park?",
+      "category": "Settings & Worlds",
+      "difficulty": "easy",
+      "answer": "Isla Sorna",
+      "distractors": [
+        "Isla Nublar",
+        "Isla Matanceros",
+        "Isla Tacano"
+      ],
+      "explanation": "Isla Sorna served as InGen's secret production facility; after the collapse of Jurassic Park and InGen's bankruptcy, the abandoned dinosaurs formed a wild ecosystem plagued by a mysterious prion disease."
+    },
+    {
+      "prompt": "In Crichton's 1972 novel 'The Terminal Man', what experimental procedure is performed on violent seizure patient Harry Benson?",
+      "category": "Science & Tech",
+      "difficulty": "medium",
+      "answer": "Implanting a mini-computer in his brain",
+      "distractors": [
+        "Cryogenically freezing his nervous system",
+        "Transplanting synthetic bone marrow",
+        "Rewriting his DNA with retroviruses"
+      ],
+      "explanation": "Surgeons implant an atomic-powered microcomputer and electrodes into Benson's brain to stop his psychomotor seizures, but his brain learns to trigger seizures for the pleasure shock."
+    },
+    {
+      "prompt": "Set in Victorian London in 1855, what is the target of master criminal Edward Pierce's elaborate heist in 'The Great Train Robbery'?",
+      "category": "Historical Fiction",
+      "difficulty": "medium",
+      "answer": "A gold bullion shipment bound for the Crimean War",
+      "distractors": [
+        "The Crown Jewels en route to Windsor Castle",
+        "A shipment of East India Company diamonds",
+        "Bank of England bearer bonds headed to Paris"
+      ],
+      "explanation": "Inspired by the real Great Gold Robbery of 1855, the novel follows Edward Pierce's plot to steal £12,000 in gold bullion from a moving train headed for Folkestone to pay British troops in Crimea."
+    },
+    {
+      "prompt": "Crichton's 1976 novel 'Eaters of the Dead' blends the real 10th-century travelogue of Ahmad ibn Fadlan with which Old English epic?",
+      "category": "Historical Fiction",
+      "difficulty": "medium",
+      "answer": "Beowulf",
+      "distractors": [
+        "The Canterbury Tales",
+        "Sir Gawain and the Green Knight",
+        "The Song of Roland"
+      ],
+      "explanation": "Crichton wrote 'Eaters of the Dead' on a friendly bet that 'Beowulf' wasn't boring, reimagining the legend as a historical account of Vikings fighting a relict Neanderthal tribe called the Wendol."
+    },
+    {
+      "prompt": "In 'Airframe' (1996), quality-assurance executive Casey Singleton investigates a mid-air disaster aboard a wide-body jet built by which fictional manufacturer?",
+      "category": "Plots & Premises",
+      "difficulty": "medium",
+      "answer": "Norton Aircraft",
+      "distractors": [
+        "TransGlobal Aviation",
+        "Pacific Aero",
+        "Vanguard Aerospace"
+      ],
+      "explanation": "Norton Aircraft faces a PR nightmare and a crucial Chinese airline deal after Flight 545 violently pitches in mid-air, injuring dozens and killing three passengers."
+    },
+    {
+      "prompt": "Which 1994 Michael Crichton thriller set at Seattle tech firm DigiCom revolves around corporate espionage and a workplace sexual harassment dispute?",
+      "category": "Plots & Premises",
+      "difficulty": "medium",
+      "answer": "Disclosure",
+      "distractors": [
+        "Rising Sun",
+        "Airframe",
+        "Next"
+      ],
+      "explanation": "In 'Disclosure', executive Tom Sanders fights to clear his name after his former lover and new boss, Meredith Johnson, accuses him of harassment while a flawed CD-ROM drive threatens a merger."
+    },
+    {
+      "prompt": "In 'Rising Sun' (1992), LAPD Detective Peter Smith and Japan expert John Connor investigate a murder inside the Los Angeles headquarters of which fictional Japanese corporation?",
+      "category": "Plots & Premises",
+      "difficulty": "hard",
+      "answer": "Nakamoto",
+      "distractors": [
+        "Kurosawa",
+        "Mishima",
+        "Yoyodyne"
+      ],
+      "explanation": "The murder of Cheryl Austin on the 46th-floor boardroom table of the Nakamoto Tower sparks a tense mystery about U.S.–Japan corporate rivalry and manipulated digital surveillance video."
+    },
+    {
+      "prompt": "Before becoming a full-time novelist, Michael Crichton earned an M.D. from which university's medical school?",
+      "category": "Author & Career",
+      "difficulty": "easy",
+      "answer": "Harvard University",
+      "distractors": [
+        "Stanford University",
+        "Johns Hopkins University",
+        "Yale University"
+      ],
+      "explanation": "Crichton graduated from Harvard Medical School in 1969, drawing directly on his hospital training for both his nonfiction book 'Five Patients' and the hit TV drama 'ER'."
+    },
+    {
+      "prompt": "Under which pen name did Michael Crichton write the 1968 medical thriller 'A Case of Need', which won the Edgar Award for Best Novel?",
+      "category": "Author & Career",
+      "difficulty": "hard",
+      "answer": "Jeffery Hudson",
+      "distractors": [
+        "John Lange",
+        "Michael Douglas",
+        "Richard Bachman"
+      ],
+      "explanation": "While in medical school, Crichton published eight paperbacks as 'John Lange', one with his brother as 'Michael Douglas', and 'A Case of Need' under the pseudonym 'Jeffery Hudson'—named after a 17th-century court dwarf, as a joke about Crichton's own 6-foot-9 height."
+    },
+    {
+      "prompt": "Which posthumously published 2017 Michael Crichton novel is set during the 1876 'Bone Wars' dinosaur fossil-hunting rivalry between Marsh and Cope?",
+      "category": "Historical Fiction",
+      "difficulty": "hard",
+      "answer": "Dragon Teeth",
+      "distractors": [
+        "Pirate Latitudes",
+        "Micro",
+        "Eruption"
+      ],
+      "explanation": "Discovered in Crichton's archives after his death, 'Dragon Teeth' follows a Yale student caught between rival paleontologists Othniel Charles Marsh and Edward Drinker Cope in the American West."
+    }
+  ]
+}

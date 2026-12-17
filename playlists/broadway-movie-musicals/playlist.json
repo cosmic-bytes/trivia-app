@@ -1,0 +1,456 @@
+{
+  "id": "broadway-movie-musicals",
+  "title": "Broadway & Movie Musicals",
+  "tracks": [
+    {
+      "itunes_id": 1440802840,
+      "title": "Defying Gravity",
+      "artist": "Wicked",
+      "year": 2003,
+      "audio_file": "audio/1440802840.m4a",
+      "art_file": "art/1440802840.jpg",
+      "title_distractors": [
+        "Popular",
+        "For Good",
+        "No Good Deed"
+      ],
+      "artist_distractors": [
+        "The Wizard of Oz",
+        "Into the Woods",
+        "Waitress"
+      ]
+    },
+    {
+      "itunes_id": 1129446602,
+      "title": "My Shot",
+      "artist": "Hamilton",
+      "year": 2015,
+      "audio_file": "audio/1129446602.m4a",
+      "art_file": "art/1129446602.jpg",
+      "title_distractors": [
+        "Alexander Hamilton",
+        "Wait for It",
+        "The Room Where It Happens"
+      ],
+      "artist_distractors": [
+        "In the Heights",
+        "1776",
+        "Les Misérables"
+      ]
+    },
+    {
+      "itunes_id": 1843488431,
+      "title": "The Music of the Night",
+      "artist": "The Phantom of the Opera",
+      "year": 1986,
+      "audio_file": "audio/1843488431.m4a",
+      "art_file": "art/1843488431.jpg",
+      "title_distractors": [
+        "All I Ask of You",
+        "Think of Me",
+        "Masquerade"
+      ],
+      "artist_distractors": [
+        "Les Misérables",
+        "Cats",
+        "Sunset Boulevard"
+      ]
+    },
+    {
+      "itunes_id": 286655569,
+      "title": "I Dreamed a Dream",
+      "artist": "Les Misérables",
+      "year": 1985,
+      "audio_file": "audio/286655569.m4a",
+      "art_file": "art/286655569.jpg",
+      "title_distractors": [
+        "On My Own",
+        "One Day More",
+        "Bring Him Home"
+      ],
+      "artist_distractors": [
+        "The Phantom of the Opera",
+        "Miss Saigon",
+        "Evita"
+      ]
+    },
+    {
+      "itunes_id": 1299856916,
+      "title": "This Is Me",
+      "artist": "The Greatest Showman",
+      "year": 2017,
+      "audio_file": "audio/1299856916.m4a",
+      "art_file": "art/1299856916.jpg",
+      "title_distractors": [
+        "The Greatest Show",
+        "Rewrite the Stars",
+        "Never Enough"
+      ],
+      "artist_distractors": [
+        "La La Land",
+        "Moulin Rouge!",
+        "Dear Evan Hansen"
+      ]
+    },
+    {
+      "itunes_id": 1440768615,
+      "title": "Dancing Queen",
+      "artist": "Mamma Mia!",
+      "year": 1999,
+      "audio_file": "audio/1440768615.m4a",
+      "art_file": "art/1440768615.jpg",
+      "title_distractors": [
+        "Gimme! Gimme! Gimme!",
+        "Super Trouper",
+        "The Winner Takes It All"
+      ],
+      "artist_distractors": [
+        "Grease",
+        "Hairspray",
+        "Moulin Rouge!"
+      ]
+    },
+    {
+      "itunes_id": 1440758946,
+      "title": "Seasons of Love",
+      "artist": "Rent",
+      "year": 1996,
+      "audio_file": "audio/1440758946.m4a",
+      "art_file": "art/1440758946.jpg",
+      "title_distractors": [
+        "La Vie Bohème",
+        "Take Me or Leave Me",
+        "One Song Glory"
+      ],
+      "artist_distractors": [
+        "Spring Awakening",
+        "Tick, Tick... Boom!",
+        "Hair"
+      ]
+    },
+    {
+      "itunes_id": 258631341,
+      "title": "All That Jazz",
+      "artist": "Chicago",
+      "year": 1975,
+      "audio_file": "audio/258631341.m4a",
+      "art_file": "art/258631341.jpg",
+      "title_distractors": [
+        "Cell Block Tango",
+        "Razzle Dazzle",
+        "Roxie"
+      ],
+      "artist_distractors": [
+        "Cabaret",
+        "Sweet Charity",
+        "A Chorus Line"
+      ]
+    },
+    {
+      "itunes_id": 1440844694,
+      "title": "Summer Nights",
+      "artist": "Grease",
+      "year": 1978,
+      "audio_file": "audio/1440844694.m4a",
+      "art_file": "art/1440844694.jpg",
+      "title_distractors": [
+        "You're the One That I Want",
+        "Greased Lightnin'",
+        "Hopelessly Devoted to You"
+      ],
+      "artist_distractors": [
+        "Hairspray",
+        "West Side Story",
+        "Bye Bye Birdie"
+      ]
+    },
+    {
+      "itunes_id": 1550188248,
+      "title": "My Favorite Things",
+      "artist": "The Sound of Music",
+      "year": 1959,
+      "audio_file": "audio/1550188248.m4a",
+      "art_file": "art/1550188248.jpg",
+      "title_distractors": [
+        "Do-Re-Mi",
+        "Edelweiss",
+        "Climb Ev'ry Mountain"
+      ],
+      "artist_distractors": [
+        "My Fair Lady",
+        "South Pacific",
+        "The King and I"
+      ]
+    },
+    {
+      "itunes_id": 316530995,
+      "title": "Tonight",
+      "artist": "West Side Story",
+      "year": 1957,
+      "audio_file": "audio/316530995.m4a",
+      "art_file": "art/316530995.jpg",
+      "title_distractors": [
+        "Maria",
+        "America",
+        "I Feel Pretty"
+      ],
+      "artist_distractors": [
+        "Guys and Dolls",
+        "Oklahoma!",
+        "Carousel"
+      ]
+    },
+    {
+      "itunes_id": 1440864172,
+      "title": "City of Stars",
+      "artist": "La La Land",
+      "year": 2016,
+      "audio_file": "audio/1440864172.m4a",
+      "art_file": "art/1440864172.jpg",
+      "title_distractors": [
+        "Another Day of Sun",
+        "Audition",
+        "A Lovely Night"
+      ],
+      "artist_distractors": [
+        "The Greatest Showman",
+        "Singin' in the Rain",
+        "A Star Is Born"
+      ]
+    },
+    {
+      "itunes_id": 1492371559,
+      "title": "Suddenly, Seymour",
+      "artist": "Little Shop of Horrors",
+      "year": 1982,
+      "audio_file": "audio/1492371559.m4a",
+      "art_file": "art/1492371559.jpg",
+      "title_distractors": [
+        "Somewhere That's Green",
+        "Feed Me",
+        "Skid Row"
+      ],
+      "artist_distractors": [
+        "The Rocky Horror Picture Show",
+        "Beetlejuice",
+        "Sweeney Todd"
+      ]
+    },
+    {
+      "itunes_id": 1454446955,
+      "title": "You Can't Stop the Beat",
+      "artist": "Hairspray",
+      "year": 2002,
+      "audio_file": "audio/1454446955.m4a",
+      "art_file": "art/1454446955.jpg",
+      "title_distractors": [
+        "Good Morning Baltimore",
+        "Welcome to the 60s",
+        "I Know Where I've Been"
+      ],
+      "artist_distractors": [
+        "Grease",
+        "Legally Blonde",
+        "Mamma Mia!"
+      ]
+    },
+    {
+      "itunes_id": 1178259986,
+      "title": "Waving Through a Window",
+      "artist": "Dear Evan Hansen",
+      "year": 2015,
+      "audio_file": "audio/1178259986.m4a",
+      "art_file": "art/1178259986.jpg",
+      "title_distractors": [
+        "You Will Be Found",
+        "Sincerely, Me",
+        "For Forever"
+      ],
+      "artist_distractors": [
+        "Be More Chill",
+        "Next to Normal",
+        "Waitress"
+      ]
+    },
+    {
+      "itunes_id": 1465183312,
+      "title": "Ex-Wives",
+      "artist": "Six",
+      "year": 2017,
+      "audio_file": "audio/1465183312.m4a",
+      "art_file": "art/1465183312.jpg",
+      "title_distractors": [
+        "Don't Lose Ur Head",
+        "Heart of Stone",
+        "Get Down"
+      ],
+      "artist_distractors": [
+        "Hamilton",
+        "Mean Girls",
+        "Heathers"
+      ]
+    },
+    {
+      "itunes_id": 1777510330,
+      "title": "Wait for Me",
+      "artist": "Hadestown",
+      "year": 2016,
+      "audio_file": "audio/1777510330.m4a",
+      "art_file": "art/1777510330.jpg",
+      "title_distractors": [
+        "Way Down Hadestown",
+        "Road to Hell",
+        "All I've Ever Known"
+      ],
+      "artist_distractors": [
+        "Come From Away",
+        "Natasha, Pierre & The Great Comet of 1812",
+        "Moulin Rouge!"
+      ]
+    },
+    {
+      "itunes_id": 1466050589,
+      "title": "Say My Name",
+      "artist": "Beetlejuice",
+      "year": 2018,
+      "audio_file": "audio/1466050589.m4a",
+      "art_file": "art/1466050589.jpg",
+      "title_distractors": [
+        "Dead Mom",
+        "Day-O",
+        "Creepy Old Guy"
+      ],
+      "artist_distractors": [
+        "The Addams Family",
+        "Little Shop of Horrors",
+        "Mean Girls"
+      ]
+    },
+    {
+      "itunes_id": 1440845923,
+      "title": "Come What May",
+      "artist": "Moulin Rouge!",
+      "year": 2001,
+      "audio_file": "audio/1440845923.m4a",
+      "art_file": "art/1440845923.jpg",
+      "title_distractors": [
+        "Elephant Love Medley",
+        "El Tango de Roxanne",
+        "Sparkling Diamond"
+      ],
+      "artist_distractors": [
+        "Cabaret",
+        "The Greatest Showman",
+        "Chicago"
+      ]
+    },
+    {
+      "itunes_id": 6795892417,
+      "title": "Time Warp",
+      "artist": "The Rocky Horror Picture Show",
+      "year": 1975,
+      "audio_file": "audio/6795892417.m4a",
+      "art_file": "art/6795892417.jpg",
+      "title_distractors": [
+        "Sweet Transvestite",
+        "Touch-a, Touch-a, Touch-a, Touch Me",
+        "Science Fiction/Double Feature"
+      ],
+      "artist_distractors": [
+        "Little Shop of Horrors",
+        "Hedwig and the Angry Inch",
+        "Beetlejuice"
+      ]
+    },
+    {
+      "itunes_id": 357911428,
+      "title": "If I Were a Rich Man",
+      "artist": "Fiddler on the Roof",
+      "year": 1964,
+      "audio_file": "audio/357911428.m4a",
+      "art_file": "art/357911428.jpg",
+      "title_distractors": [
+        "Tradition",
+        "Matchmaker, Matchmaker",
+        "Sunrise, Sunset"
+      ],
+      "artist_distractors": [
+        "Oliver!",
+        "The Music Man",
+        "Hello, Dolly!"
+      ]
+    },
+    {
+      "itunes_id": 1657563566,
+      "title": "Maybe This Time",
+      "artist": "Cabaret",
+      "year": 1972,
+      "audio_file": "audio/1657563566.m4a",
+      "art_file": "art/1657563566.jpg",
+      "title_distractors": [
+        "Willkommen",
+        "Money, Money",
+        "Mein Herr"
+      ],
+      "artist_distractors": [
+        "Chicago",
+        "Funny Girl",
+        "Gypsy"
+      ]
+    },
+    {
+      "itunes_id": 118106351,
+      "title": "The Ballad of Sweeney Todd",
+      "artist": "Sweeney Todd",
+      "year": 1979,
+      "audio_file": "audio/118106351.m4a",
+      "art_file": "art/118106351.jpg",
+      "title_distractors": [
+        "The Worst Pies in London",
+        "Johanna",
+        "A Little Priest"
+      ],
+      "artist_distractors": [
+        "Into the Woods",
+        "Company",
+        "The Phantom of the Opera"
+      ]
+    },
+    {
+      "itunes_id": 1049955907,
+      "title": "She Used to Be Mine",
+      "artist": "Waitress",
+      "year": 2015,
+      "audio_file": "audio/1049955907.m4a",
+      "art_file": "art/1049955907.jpg",
+      "title_distractors": [
+        "What Baking Can Do",
+        "Bad Idea",
+        "Opening Up"
+      ],
+      "artist_distractors": [
+        "Dear Evan Hansen",
+        "Wicked",
+        "Kinky Boots"
+      ]
+    },
+    {
+      "itunes_id": 477058941,
+      "title": "Memory",
+      "artist": "Cats",
+      "year": 1981,
+      "audio_file": "audio/477058941.m4a",
+      "art_file": "art/477058941.jpg",
+      "title_distractors": [
+        "Jellicle Songs for Jellicle Cats",
+        "Mr. Mistoffelees",
+        "Macavity"
+      ],
+      "artist_distractors": [
+        "Evita",
+        "The Phantom of the Opera",
+        "Sunset Boulevard"
+      ]
+    }
+  ]
+}

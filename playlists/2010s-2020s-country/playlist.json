@@ -1,0 +1,456 @@
+{
+  "id": "2010s-2020s-country",
+  "title": "2010s & 2020s Country",
+  "tracks": [
+    {
+      "itunes_id": 1440827492,
+      "title": "Tennessee Whiskey",
+      "artist": "Chris Stapleton",
+      "year": 2015,
+      "audio_file": "audio/1440827492.m4a",
+      "art_file": "art/1440827492.jpg",
+      "title_distractors": [
+        "Starting Over",
+        "White Horse",
+        "Parachute"
+      ],
+      "artist_distractors": [
+        "Luke Combs",
+        "Zach Bryan",
+        "Eric Church"
+      ]
+    },
+    {
+      "itunes_id": 1440812204,
+      "title": "Cruise",
+      "artist": "Florida Georgia Line",
+      "year": 2012,
+      "audio_file": "audio/1440812204.m4a",
+      "art_file": "art/1440812204.jpg",
+      "title_distractors": [
+        "H.O.L.Y.",
+        "Meant to Be",
+        "Get Your Shine On"
+      ],
+      "artist_distractors": [
+        "Dan + Shay",
+        "Luke Bryan",
+        "Jason Aldean"
+      ]
+    },
+    {
+      "itunes_id": 1376707066,
+      "title": "Beautiful Crazy",
+      "artist": "Luke Combs",
+      "year": 2018,
+      "audio_file": "audio/1376707066.m4a",
+      "art_file": "art/1376707066.jpg",
+      "title_distractors": [
+        "Hurricane",
+        "Beer Never Broke My Heart",
+        "Forever After All"
+      ],
+      "artist_distractors": [
+        "Morgan Wallen",
+        "Chris Stapleton",
+        "Cody Johnson"
+      ]
+    },
+    {
+      "itunes_id": 1818408858,
+      "title": "Last Night",
+      "artist": "Morgan Wallen",
+      "year": 2023,
+      "audio_file": "audio/1818408858.m4a",
+      "art_file": "art/1818408858.jpg",
+      "title_distractors": [
+        "Whiskey Glasses",
+        "Wasted on You",
+        "7 Summers"
+      ],
+      "artist_distractors": [
+        "Luke Combs",
+        "Bailey Zimmerman",
+        "Zach Bryan"
+      ]
+    },
+    {
+      "itunes_id": 1620419734,
+      "title": "Something in the Orange",
+      "artist": "Zach Bryan",
+      "year": 2022,
+      "audio_file": "audio/1620419734.m4a",
+      "art_file": "art/1620419734.jpg",
+      "title_distractors": [
+        "Heading South",
+        "Pink Skies",
+        "Burn, Burn, Burn"
+      ],
+      "artist_distractors": [
+        "Tyler Childers",
+        "Morgan Wallen",
+        "Chris Stapleton"
+      ]
+    },
+    {
+      "itunes_id": 1749591722,
+      "title": "A Bar Song (Tipsy)",
+      "artist": "Shaboozey",
+      "year": 2024,
+      "audio_file": "audio/1749591722.m4a",
+      "art_file": "art/1749591722.jpg",
+      "title_distractors": [
+        "Good News",
+        "Highway",
+        "Drink Don't Need No Mix"
+      ],
+      "artist_distractors": [
+        "Jelly Roll",
+        "Kane Brown",
+        "Post Malone"
+      ]
+    },
+    {
+      "itunes_id": 1653428066,
+      "title": "Heart Like a Truck",
+      "artist": "Lainey Wilson",
+      "year": 2022,
+      "audio_file": "audio/1653428066.m4a",
+      "art_file": "art/1653428066.jpg",
+      "title_distractors": [
+        "Things a Man Oughta Know",
+        "Watermelon Moonshine",
+        "Wildflowers and Wild Horses"
+      ],
+      "artist_distractors": [
+        "Miranda Lambert",
+        "Megan Moroney",
+        "Maren Morris"
+      ]
+    },
+    {
+      "itunes_id": 1688698795,
+      "title": "Need a Favor",
+      "artist": "Jelly Roll",
+      "year": 2022,
+      "audio_file": "audio/1688698795.m4a",
+      "art_file": "art/1688698795.jpg",
+      "title_distractors": [
+        "Son of a Sinner",
+        "Save Me",
+        "Halfway to Hell"
+      ],
+      "artist_distractors": [
+        "Hardy",
+        "Shaboozey",
+        "Cody Johnson"
+      ]
+    },
+    {
+      "itunes_id": 721280659,
+      "title": "Springsteen",
+      "artist": "Eric Church",
+      "year": 2011,
+      "audio_file": "audio/721280659.m4a",
+      "art_file": "art/721280659.jpg",
+      "title_distractors": [
+        "Drink in My Hand",
+        "Record Year",
+        "Talladega"
+      ],
+      "artist_distractors": [
+        "Jason Aldean",
+        "Dierks Bentley",
+        "Chris Stapleton"
+      ]
+    },
+    {
+      "itunes_id": 1440862261,
+      "title": "Play It Again",
+      "artist": "Luke Bryan",
+      "year": 2013,
+      "audio_file": "audio/1440862261.m4a",
+      "art_file": "art/1440862261.jpg",
+      "title_distractors": [
+        "Crash My Party",
+        "Drunk on You",
+        "That's My Kind of Night"
+      ],
+      "artist_distractors": [
+        "Florida Georgia Line",
+        "Thomas Rhett",
+        "Jason Aldean"
+      ]
+    },
+    {
+      "itunes_id": 1497391092,
+      "title": "Body Like a Back Road",
+      "artist": "Sam Hunt",
+      "year": 2017,
+      "audio_file": "audio/1497391092.m4a",
+      "art_file": "art/1497391092.jpg",
+      "title_distractors": [
+        "Take Your Time",
+        "House Party",
+        "Break Up in a Small Town"
+      ],
+      "artist_distractors": [
+        "Thomas Rhett",
+        "Kane Brown",
+        "Brett Young"
+      ]
+    },
+    {
+      "itunes_id": 1440934778,
+      "title": "Die a Happy Man",
+      "artist": "Thomas Rhett",
+      "year": 2015,
+      "audio_file": "audio/1440934778.m4a",
+      "art_file": "art/1440934778.jpg",
+      "title_distractors": [
+        "Marry Me",
+        "T-Shirt",
+        "Craving You"
+      ],
+      "artist_distractors": [
+        "Dan + Shay",
+        "Sam Hunt",
+        "Brett Young"
+      ]
+    },
+    {
+      "itunes_id": 1383989661,
+      "title": "Tequila",
+      "artist": "Dan + Shay",
+      "year": 2018,
+      "audio_file": "audio/1383989661.m4a",
+      "art_file": "art/1383989661.jpg",
+      "title_distractors": [
+        "Speechless",
+        "From the Ground Up",
+        "10,000 Hours"
+      ],
+      "artist_distractors": [
+        "Florida Georgia Line",
+        "Old Dominion",
+        "Thomas Rhett"
+      ]
+    },
+    {
+      "itunes_id": 1277176588,
+      "title": "Heaven",
+      "artist": "Kane Brown",
+      "year": 2017,
+      "audio_file": "audio/1277176588.m4a",
+      "art_file": "art/1277176588.jpg",
+      "title_distractors": [
+        "What Ifs",
+        "Good as You",
+        "Homesick"
+      ],
+      "artist_distractors": [
+        "Sam Hunt",
+        "Dustin Lynch",
+        "Jordan Davis"
+      ]
+    },
+    {
+      "itunes_id": 1489235170,
+      "title": "God's Country",
+      "artist": "Blake Shelton",
+      "year": 2019,
+      "audio_file": "audio/1489235170.m4a",
+      "art_file": "art/1489235170.jpg",
+      "title_distractors": [
+        "Honey Bee",
+        "Boys 'Round Here",
+        "Austin"
+      ],
+      "artist_distractors": [
+        "Jason Aldean",
+        "Eric Church",
+        "Tim McGraw"
+      ]
+    },
+    {
+      "itunes_id": 330307101,
+      "title": "The House That Built Me",
+      "artist": "Miranda Lambert",
+      "year": 2010,
+      "audio_file": "audio/330307101.m4a",
+      "art_file": "art/330307101.jpg",
+      "title_distractors": [
+        "Mama's Broken Heart",
+        "Automatic",
+        "Tin Man"
+      ],
+      "artist_distractors": [
+        "Carrie Underwood",
+        "Kacey Musgraves",
+        "Lainey Wilson"
+      ]
+    },
+    {
+      "itunes_id": 1440858612,
+      "title": "Follow Your Arrow",
+      "artist": "Kacey Musgraves",
+      "year": 2013,
+      "audio_file": "audio/1440858612.m4a",
+      "art_file": "art/1440858612.jpg",
+      "title_distractors": [
+        "Merry Go 'Round",
+        "Rainbow",
+        "Space Cowboy"
+      ],
+      "artist_distractors": [
+        "Maren Morris",
+        "Miranda Lambert",
+        "Ashley McBryde"
+      ]
+    },
+    {
+      "itunes_id": 510168338,
+      "title": "Blown Away",
+      "artist": "Carrie Underwood",
+      "year": 2012,
+      "audio_file": "audio/510168338.m4a",
+      "art_file": "art/510168338.jpg",
+      "title_distractors": [
+        "Two Black Cadillacs",
+        "Church Bells",
+        "Good Girl"
+      ],
+      "artist_distractors": [
+        "Miranda Lambert",
+        "Kelsea Ballerini",
+        "Maren Morris"
+      ]
+    },
+    {
+      "itunes_id": 1686124262,
+      "title": "Dirt Road Anthem",
+      "artist": "Jason Aldean",
+      "year": 2010,
+      "audio_file": "audio/1686124262.m4a",
+      "art_file": "art/1686124262.jpg",
+      "title_distractors": [
+        "Big Green Tractor",
+        "Burnin' It Down",
+        "You Make It Easy"
+      ],
+      "artist_distractors": [
+        "Luke Bryan",
+        "Eric Church",
+        "Blake Shelton"
+      ]
+    },
+    {
+      "itunes_id": 1585301224,
+      "title": "Colder Weather",
+      "artist": "Zac Brown Band",
+      "year": 2010,
+      "audio_file": "audio/1585301224.m4a",
+      "art_file": "art/1585301224.jpg",
+      "title_distractors": [
+        "Knee Deep",
+        "Homegrown",
+        "Highway 20 Ride"
+      ],
+      "artist_distractors": [
+        "Little Big Town",
+        "Old Dominion",
+        "Dierks Bentley"
+      ]
+    },
+    {
+      "itunes_id": 1445316584,
+      "title": "Girl Crush",
+      "artist": "Little Big Town",
+      "year": 2014,
+      "audio_file": "audio/1445316584.m4a",
+      "art_file": "art/1445316584.jpg",
+      "title_distractors": [
+        "Pontoon",
+        "Better Man",
+        "Boondocks"
+      ],
+      "artist_distractors": [
+        "Lady A",
+        "Zac Brown Band",
+        "Sugarland"
+      ]
+    },
+    {
+      "itunes_id": 1440846183,
+      "title": "Blue Ain't Your Color",
+      "artist": "Keith Urban",
+      "year": 2016,
+      "audio_file": "audio/1440846183.m4a",
+      "art_file": "art/1440846183.jpg",
+      "title_distractors": [
+        "Days Go By",
+        "Wasted Time",
+        "Cop Car"
+      ],
+      "artist_distractors": [
+        "Tim McGraw",
+        "Brad Paisley",
+        "Blake Shelton"
+      ]
+    },
+    {
+      "itunes_id": 1538094483,
+      "title": "Humble and Kind",
+      "artist": "Tim McGraw",
+      "year": 2016,
+      "audio_file": "audio/1538094483.m4a",
+      "art_file": "art/1538094483.jpg",
+      "title_distractors": [
+        "Shotgun Rider",
+        "Highway Don't Care",
+        "Just to See You Smile"
+      ],
+      "artist_distractors": [
+        "Keith Urban",
+        "Kenny Chesney",
+        "George Strait"
+      ]
+    },
+    {
+      "itunes_id": 1214433974,
+      "title": "My Church",
+      "artist": "Maren Morris",
+      "year": 2016,
+      "audio_file": "audio/1214433974.m4a",
+      "art_file": "art/1214433974.jpg",
+      "title_distractors": [
+        "The Bones",
+        "80s Mercedes",
+        "Girl"
+      ],
+      "artist_distractors": [
+        "Kacey Musgraves",
+        "Kelsea Ballerini",
+        "Lainey Wilson"
+      ]
+    },
+    {
+      "itunes_id": 1440859596,
+      "title": "Drunk on a Plane",
+      "artist": "Dierks Bentley",
+      "year": 2014,
+      "audio_file": "audio/1440859596.m4a",
+      "art_file": "art/1440859596.jpg",
+      "title_distractors": [
+        "Somewhere on a Beach",
+        "5-1-5-0",
+        "Sideways"
+      ],
+      "artist_distractors": [
+        "Luke Bryan",
+        "Jake Owen",
+        "Eric Church"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,308 @@
+{
+  "id": "history-ancient-civilizations",
+  "title": "History & Ancient Civilizations",
+  "kind": "trivia",
+  "round_seconds": 20,
+  "questions": [
+    {
+      "prompt": "Which ancient Egyptian writing system used pictorial symbols to represent sounds, words, and ideas?",
+      "category": "Ancient Egypt & Mesopotamia",
+      "difficulty": "easy",
+      "answer": "Hieroglyphics",
+      "distractors": [
+        "Cuneiform",
+        "Linear B",
+        "Sanskrit"
+      ],
+      "explanation": "Used on temple walls, monuments, and royal tombs for over three millennia, Egyptian hieroglyphs combined phonetic signs, logograms, and determinatives."
+    },
+    {
+      "prompt": "Who was the Roman general and dictator assassinated by senators on the Ides of March in 44 BCE?",
+      "category": "Classical Greece & Rome",
+      "difficulty": "easy",
+      "answer": "Julius Caesar",
+      "distractors": [
+        "Augustus",
+        "Mark Antony",
+        "Nero"
+      ],
+      "explanation": "Gaius Julius Caesar was stabbed to death at the Theatre of Pompey on March 15, 44 BCE, by conspirators led by Brutus and Cassius."
+    },
+    {
+      "prompt": "Which monumental Chinese fortification was built and linked across multiple dynasties to defend the northern frontier?",
+      "category": "Ancient Asia & Americas",
+      "difficulty": "easy",
+      "answer": "Great Wall of China",
+      "distractors": [
+        "Forbidden City",
+        "Terracotta Army",
+        "Grand Canal"
+      ],
+      "explanation": "Early walls built during the Warring States period and the Qin dynasty were later rebuilt in stone and brick on a vast scale by the Ming dynasty."
+    },
+    {
+      "prompt": "In what year did Christopher Columbus first make landfall in the Americas during his transatlantic voyage?",
+      "category": "Medieval & Early Modern",
+      "difficulty": "easy",
+      "answer": "1492",
+      "distractors": [
+        "1488",
+        "1498",
+        "1519"
+      ],
+      "explanation": "Sailing under the Spanish crown, Columbus reached an island in the Bahamas on October 12, 1492."
+    },
+    {
+      "prompt": "Which young Egyptian pharaoh is famous for his nearly intact tomb discovered by Howard Carter in 1922?",
+      "category": "Ancient Egypt & Mesopotamia",
+      "difficulty": "easy",
+      "answer": "Tutankhamun",
+      "distractors": [
+        "Ramesses II",
+        "Khufu",
+        "Akhenaten"
+      ],
+      "explanation": "Tutankhamun ruled during the 18th Dynasty and died around age 19; his tomb (KV62) in the Valley of the Kings contained over 5,000 artifacts."
+    },
+    {
+      "prompt": "Which Athenian philosopher taught Plato and was executed by drinking hemlock in 399 BCE?",
+      "category": "Classical Greece & Rome",
+      "difficulty": "easy",
+      "answer": "Socrates",
+      "distractors": [
+        "Aristotle",
+        "Pythagoras",
+        "Epicurus"
+      ],
+      "explanation": "Socrates left no written works of his own, and his questioning method—the Socratic method—is known primarily through the dialogues of Plato and Xenophon."
+    },
+    {
+      "prompt": "Which Mesoamerican civilization built the stepped pyramid complex of Chichén Itzá on the Yucatán Peninsula?",
+      "category": "Ancient Asia & Americas",
+      "difficulty": "easy",
+      "answer": "Maya",
+      "distractors": [
+        "Aztec",
+        "Inca",
+        "Olmec"
+      ],
+      "explanation": "Chichén Itzá flourished as a major Maya political and ceremonial center, anchored by the Temple of Kukulcán (El Castillo)."
+    },
+    {
+      "prompt": "Which 1215 English charter forced King John to accept limits on royal power under the law?",
+      "category": "Medieval & Early Modern",
+      "difficulty": "easy",
+      "answer": "Magna Carta",
+      "distractors": [
+        "Domesday Book",
+        "Bill of Rights",
+        "Treaty of Verdun"
+      ],
+      "explanation": "Sealed at Runnymede in June 1215 under pressure from rebellious barons, Magna Carta became a cornerstone of constitutional law."
+    },
+    {
+      "prompt": "In 79 CE, the catastrophic eruption of which volcano buried the Roman cities of Pompeii and Herculaneum?",
+      "category": "Classical Greece & Rome",
+      "difficulty": "easy",
+      "answer": "Mount Vesuvius",
+      "distractors": [
+        "Mount Etna",
+        "Stromboli",
+        "Mount Olympus"
+      ],
+      "explanation": "Mount Vesuvius blanketed Pompeii in meters of volcanic ash and pumice, preserving buildings, frescoes, and everyday Roman artifacts."
+    },
+    {
+      "prompt": "Which Mesopotamian civilization developed cuneiform wedge-shaped writing around 3200 BCE?",
+      "category": "Ancient Egypt & Mesopotamia",
+      "difficulty": "medium",
+      "answer": "Sumerians",
+      "distractors": [
+        "Phoenicians",
+        "Hittites",
+        "Assyrians"
+      ],
+      "explanation": "Living in city-states such as Uruk and Ur in southern Mesopotamia, the Sumerians pressed reed styluses into wet clay tablets to record accounts and literature."
+    },
+    {
+      "prompt": "The Code of Hammurabi, one of the oldest surviving comprehensive legal codes, originated in which empire?",
+      "category": "Ancient Egypt & Mesopotamia",
+      "difficulty": "medium",
+      "answer": "Babylonian Empire",
+      "distractors": [
+        "Persian Empire",
+        "Assyrian Empire",
+        "Akkadian Empire"
+      ],
+      "explanation": "Promulgated around 1750 BCE by King Hammurabi of Babylon, the code was inscribed onto a tall black diorite stele."
+    },
+    {
+      "prompt": "Who was the Macedonian king who conquered the Persian Empire and created an empire stretching to India before dying in 323 BCE?",
+      "category": "Classical Greece & Rome",
+      "difficulty": "medium",
+      "answer": "Alexander the Great",
+      "distractors": [
+        "Philip II",
+        "Cyrus the Great",
+        "Darius III"
+      ],
+      "explanation": "Tutored by Aristotle as a youth, Alexander III of Macedon remained undefeated in battle across his 13-year reign."
+    },
+    {
+      "prompt": "Tenochtitlan, founded on an island in Lake Texcoco, served as the capital of which empire?",
+      "category": "Ancient Asia & Americas",
+      "difficulty": "medium",
+      "answer": "Aztec Empire",
+      "distractors": [
+        "Inca Empire",
+        "Maya Civilization",
+        "Toltec Empire"
+      ],
+      "explanation": "Founded around 1325 CE, the Mexica capital of Tenochtitlan grew into one of the largest cities in the world before falling to Spanish forces in 1521."
+    },
+    {
+      "prompt": "Which German craftsman introduced mechanical movable-type printing to Europe around 1450?",
+      "category": "Medieval & Early Modern",
+      "difficulty": "medium",
+      "answer": "Johannes Gutenberg",
+      "distractors": [
+        "Martin Luther",
+        "Galileo Galilei",
+        "Leonardo da Vinci"
+      ],
+      "explanation": "Working in Mainz, Gutenberg combined cast metal type, oil-based ink, and a screw press to produce the 42-line Gutenberg Bible."
+    },
+    {
+      "prompt": "Which Carthaginian general crossed the Alps with war elephants to invade Italy during the Second Punic War?",
+      "category": "Classical Greece & Rome",
+      "difficulty": "medium",
+      "answer": "Hannibal Barca",
+      "distractors": [
+        "Scipio Africanus",
+        "Hamilcar Barca",
+        "Hasdrubal"
+      ],
+      "explanation": "In 218 BCE, Hannibal led his army from Iberia across the Pyrenees and Alps, winning major victories at Trebia, Lake Trasimene, and Cannae."
+    },
+    {
+      "prompt": "During which Chinese dynasty was the life-sized Terracotta Army buried near Xi'an to guard the tomb of the first emperor?",
+      "category": "Ancient Asia & Americas",
+      "difficulty": "medium",
+      "answer": "Qin dynasty",
+      "distractors": [
+        "Han dynasty",
+        "Tang dynasty",
+        "Ming dynasty"
+      ],
+      "explanation": "Commissioned for Qin Shi Huang upon his death around 210 BCE, the funerary pits contain thousands of individualized clay soldiers, horses, and chariots."
+    },
+    {
+      "prompt": "In what year did Constantinople fall to Ottoman Sultan Mehmed II, ending the Byzantine Empire?",
+      "category": "Medieval & Early Modern",
+      "difficulty": "medium",
+      "answer": "1453",
+      "distractors": [
+        "1204",
+        "1389",
+        "1529"
+      ],
+      "explanation": "On May 29, 1453, Ottoman troops breached the Theodosian Walls after a 53-day siege, transforming the city into the Ottoman capital."
+    },
+    {
+      "prompt": "Which trilingual stele discovered in 1799 provided scholars with the key to deciphering Egyptian hieroglyphs?",
+      "category": "Ancient Egypt & Mesopotamia",
+      "difficulty": "medium",
+      "answer": "Rosetta Stone",
+      "distractors": [
+        "Behistun Inscription",
+        "Narmer Palette",
+        "Cyrus Cylinder"
+      ],
+      "explanation": "Carved in 196 BCE with the same royal decree in hieroglyphs, Demotic, and Ancient Greek, the Rosetta Stone enabled Jean-François Champollion's 1822 breakthrough."
+    },
+    {
+      "prompt": "Which 3rd-century BCE ruler of India's Maurya Empire embraced Buddhism and erected stone edicts promoting nonviolence?",
+      "category": "Ancient Asia & Americas",
+      "difficulty": "medium",
+      "answer": "Ashoka",
+      "distractors": [
+        "Chandragupta Maurya",
+        "Harsha",
+        "Akbar"
+      ],
+      "explanation": "After the bloody conquest of Kalinga, Emperor Ashoka renounced aggressive warfare and promoted dharma across South Asia via inscribed pillars and rocks."
+    },
+    {
+      "prompt": "Which devastating pandemic peaked in Europe between 1347 and 1351, killing an estimated one-third to one-half of the population?",
+      "category": "Medieval & Early Modern",
+      "difficulty": "medium",
+      "answer": "Black Death",
+      "distractors": [
+        "Justinianic Plague",
+        "Sweating Sickness",
+        "Antonine Plague"
+      ],
+      "explanation": "Caused by the bacterium Yersinia pestis and spread via trade routes from Asia, the Black Death reshaped European labor, society, and medicine."
+    },
+    {
+      "prompt": "Which Athenian statesman's reforms around 508 BCE established the core institutions of Athenian democracy?",
+      "category": "Classical Greece & Rome",
+      "difficulty": "hard",
+      "answer": "Cleisthenes",
+      "distractors": [
+        "Pericles",
+        "Solon",
+        "Draco"
+      ],
+      "explanation": "Cleisthenes reorganized Attica's citizens into ten new tribes based on residence rather than clan ties, curbing aristocratic control."
+    },
+    {
+      "prompt": "Who was the 18th Dynasty female pharaoh of Egypt who reigned for roughly two decades and built the terraced temple at Deir el-Bahari?",
+      "category": "Ancient Egypt & Mesopotamia",
+      "difficulty": "hard",
+      "answer": "Hatshepsut",
+      "distractors": [
+        "Nefertiti",
+        "Cleopatra VII",
+        "Nefertari"
+      ],
+      "explanation": "Initially regent for her stepson Thutmose III, Hatshepsut assumed the full titles and regalia of pharaoh and sponsored trade expeditions to Punt."
+    },
+    {
+      "prompt": "What knotted-cord recording system did the Inca Empire use for censuses, tribute, and accounting?",
+      "category": "Ancient Asia & Americas",
+      "difficulty": "hard",
+      "answer": "Quipu",
+      "distractors": [
+        "Chasqui",
+        "Intihuatana",
+        "Ayllu"
+      ],
+      "explanation": "Made of cotton or camelid fibers with base-10 positional knots, quipus allowed specialized keepers called quipucamayocs to track state data without alphabetic writing."
+    },
+    {
+      "prompt": "Which 1648 series of treaties ended the Thirty Years' War and established principles of state sovereignty in Europe?",
+      "category": "Medieval & Early Modern",
+      "difficulty": "hard",
+      "answer": "Peace of Westphalia",
+      "distractors": [
+        "Treaty of Utrecht",
+        "Peace of Augsburg",
+        "Treaty of Tordesillas"
+      ],
+      "explanation": "Signed in Münster and Osnabrück in 1648, the Peace of Westphalia ended both the Thirty Years' War and the Eighty Years' War."
+    },
+    {
+      "prompt": "Which ancient battle around 1274 BCE between Ramesses II of Egypt and Muwatalli II of the Hittites led to one of the earliest surviving peace treaties?",
+      "category": "Ancient Egypt & Mesopotamia",
+      "difficulty": "hard",
+      "answer": "Battle of Kadesh",
+      "distractors": [
+        "Battle of Megiddo",
+        "Battle of Nineveh",
+        "Battle of Pelusium"
+      ],
+      "explanation": "Fought near the Orontes River in modern Syria, the inconclusive chariot battle eventually produced the Egyptian-Hittite treaty around 1259 BCE."
+    }
+  ]
+}

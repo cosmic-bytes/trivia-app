@@ -1,0 +1,456 @@
+{
+  "id": "2010s-hits",
+  "title": "2010s Hits",
+  "tracks": [
+    {
+      "itunes_id": 1544491233,
+      "title": "Rolling in the Deep",
+      "artist": "Adele",
+      "year": 2010,
+      "audio_file": "audio/1544491233.m4a",
+      "art_file": "art/1544491233.jpg",
+      "title_distractors": [
+        "Someone Like You",
+        "Set Fire to the Rain",
+        "Hello"
+      ],
+      "artist_distractors": [
+        "Amy Winehouse",
+        "Florence + The Machine",
+        "Sam Smith"
+      ]
+    },
+    {
+      "itunes_id": 716192625,
+      "title": "Firework",
+      "artist": "Katy Perry",
+      "year": 2010,
+      "audio_file": "audio/716192625.m4a",
+      "art_file": "art/716192625.jpg",
+      "title_distractors": [
+        "Teenage Dream",
+        "Roar",
+        "California Gurls"
+      ],
+      "artist_distractors": [
+        "Lady Gaga",
+        "Kesha",
+        "Taylor Swift"
+      ]
+    },
+    {
+      "itunes_id": 435761212,
+      "title": "Pumped Up Kicks",
+      "artist": "Foster the People",
+      "year": 2010,
+      "audio_file": "audio/435761212.m4a",
+      "art_file": "art/435761212.jpg",
+      "title_distractors": [
+        "Helena Beat",
+        "Tongue Tied",
+        "Midnight City"
+      ],
+      "artist_distractors": [
+        "MGMT",
+        "Grouplove",
+        "Passion Pit"
+      ]
+    },
+    {
+      "itunes_id": 1440758945,
+      "title": "We Found Love",
+      "artist": "Rihanna",
+      "year": 2011,
+      "audio_file": "audio/1440758945.m4a",
+      "art_file": "art/1440758945.jpg",
+      "title_distractors": [
+        "Only Girl (In the World)",
+        "Diamonds",
+        "Titanium"
+      ],
+      "artist_distractors": [
+        "Calvin Harris",
+        "Katy Perry",
+        "Lady Gaga"
+      ]
+    },
+    {
+      "itunes_id": 1440754487,
+      "title": "Somebody That I Used to Know",
+      "artist": "Gotye",
+      "year": 2011,
+      "audio_file": "audio/1440754487.m4a",
+      "art_file": "art/1440754487.jpg",
+      "title_distractors": [
+        "Eyes Wide Open",
+        "Sweater Weather",
+        "Safe and Sound"
+      ],
+      "artist_distractors": [
+        "Passenger",
+        "Hozier",
+        "Vance Joy"
+      ]
+    },
+    {
+      "itunes_id": 1440874008,
+      "title": "Call Me Maybe",
+      "artist": "Carly Rae Jepsen",
+      "year": 2011,
+      "audio_file": "audio/1440874008.m4a",
+      "art_file": "art/1440874008.jpg",
+      "title_distractors": [
+        "I Really Like You",
+        "Run Away With Me",
+        "Good Time"
+      ],
+      "artist_distractors": [
+        "Katy Perry",
+        "Charli xcx",
+        "Meghan Trainor"
+      ]
+    },
+    {
+      "itunes_id": 486040195,
+      "title": "We Are Young",
+      "artist": "Fun.",
+      "year": 2011,
+      "audio_file": "audio/486040195.m4a",
+      "art_file": "art/486040195.jpg",
+      "title_distractors": [
+        "Some Nights",
+        "Carry On",
+        "Radioactive"
+      ],
+      "artist_distractors": [
+        "Imagine Dragons",
+        "OneRepublic",
+        "Bastille"
+      ]
+    },
+    {
+      "itunes_id": 1445144527,
+      "title": "Gangnam Style",
+      "artist": "Psy",
+      "year": 2012,
+      "audio_file": "audio/1445144527.m4a",
+      "art_file": "art/1445144527.jpg",
+      "title_distractors": [
+        "Gentleman",
+        "Daddy",
+        "Harlem Shake"
+      ],
+      "artist_distractors": [
+        "BIGBANG",
+        "LMFAO",
+        "Baauer"
+      ]
+    },
+    {
+      "itunes_id": 560097550,
+      "title": "Thrift Shop",
+      "artist": "Macklemore & Ryan Lewis",
+      "year": 2012,
+      "audio_file": "audio/560097550.m4a",
+      "art_file": "art/560097550.jpg",
+      "title_distractors": [
+        "Can't Hold Us",
+        "Same Love",
+        "Downtown"
+      ],
+      "artist_distractors": [
+        "Flo Rida",
+        "Pitbull",
+        "LMFAO"
+      ]
+    },
+    {
+      "itunes_id": 617154366,
+      "title": "Get Lucky",
+      "artist": "Daft Punk",
+      "year": 2013,
+      "audio_file": "audio/617154366.m4a",
+      "art_file": "art/617154366.jpg",
+      "title_distractors": [
+        "Lose Yourself to Dance",
+        "Instant Crush",
+        "Blurred Lines"
+      ],
+      "artist_distractors": [
+        "Justice",
+        "Pharrell Williams",
+        "Disclosure"
+      ]
+    },
+    {
+      "itunes_id": 1594982922,
+      "title": "Royals",
+      "artist": "Lorde",
+      "year": 2013,
+      "audio_file": "audio/1594982922.m4a",
+      "art_file": "art/1594982922.jpg",
+      "title_distractors": [
+        "Team",
+        "Green Light",
+        "Tennis Court"
+      ],
+      "artist_distractors": [
+        "Lana Del Rey",
+        "Halsey",
+        "Alessia Cara"
+      ]
+    },
+    {
+      "itunes_id": 863835363,
+      "title": "Happy",
+      "artist": "Pharrell Williams",
+      "year": 2013,
+      "audio_file": "audio/863835363.m4a",
+      "art_file": "art/863835363.jpg",
+      "title_distractors": [
+        "Freedom",
+        "Blurred Lines",
+        "Can't Stop the Feeling!"
+      ],
+      "artist_distractors": [
+        "Bruno Mars",
+        "Justin Timberlake",
+        "Robin Thicke"
+      ]
+    },
+    {
+      "itunes_id": 1440933651,
+      "title": "Shake It Off",
+      "artist": "Taylor Swift",
+      "year": 2014,
+      "audio_file": "audio/1440933651.m4a",
+      "art_file": "art/1440933651.jpg",
+      "title_distractors": [
+        "Blank Space",
+        "Style",
+        "Bad Blood"
+      ],
+      "artist_distractors": [
+        "Katy Perry",
+        "Selena Gomez",
+        "Ariana Grande"
+      ]
+    },
+    {
+      "itunes_id": 882945383,
+      "title": "Chandelier",
+      "artist": "Sia",
+      "year": 2014,
+      "audio_file": "audio/882945383.m4a",
+      "art_file": "art/882945383.jpg",
+      "title_distractors": [
+        "Elastic Heart",
+        "Cheap Thrills",
+        "Wrecking Ball"
+      ],
+      "artist_distractors": [
+        "Miley Cyrus",
+        "Ellie Goulding",
+        "P!nk"
+      ]
+    },
+    {
+      "itunes_id": 943946671,
+      "title": "Uptown Funk",
+      "artist": "Mark Ronson",
+      "year": 2014,
+      "audio_file": "audio/943946671.m4a",
+      "art_file": "art/943946671.jpg",
+      "title_distractors": [
+        "24K Magic",
+        "Treasure",
+        "Feel Right"
+      ],
+      "artist_distractors": [
+        "Bruno Mars",
+        "Pharrell Williams",
+        "Calvin Harris"
+      ]
+    },
+    {
+      "itunes_id": 1440858500,
+      "title": "Can't Feel My Face",
+      "artist": "The Weeknd",
+      "year": 2015,
+      "audio_file": "audio/1440858500.m4a",
+      "art_file": "art/1440858500.jpg",
+      "title_distractors": [
+        "The Hills",
+        "Starboy",
+        "In the Night"
+      ],
+      "artist_distractors": [
+        "Bruno Mars",
+        "Drake",
+        "Miguel"
+      ]
+    },
+    {
+      "itunes_id": 1440841730,
+      "title": "Hotline Bling",
+      "artist": "Drake",
+      "year": 2015,
+      "audio_file": "audio/1440841730.m4a",
+      "art_file": "art/1440841730.jpg",
+      "title_distractors": [
+        "One Dance",
+        "God's Plan",
+        "Started From the Bottom"
+      ],
+      "artist_distractors": [
+        "The Weeknd",
+        "Future",
+        "Big Sean"
+      ]
+    },
+    {
+      "itunes_id": 1440829610,
+      "title": "Sorry",
+      "artist": "Justin Bieber",
+      "year": 2015,
+      "audio_file": "audio/1440829610.m4a",
+      "art_file": "art/1440829610.jpg",
+      "title_distractors": [
+        "What Do You Mean?",
+        "Love Yourself",
+        "Cold Water"
+      ],
+      "artist_distractors": [
+        "Shawn Mendes",
+        "Charlie Puth",
+        "Zayn"
+      ]
+    },
+    {
+      "itunes_id": 1170699703,
+      "title": "Closer",
+      "artist": "The Chainsmokers",
+      "year": 2016,
+      "audio_file": "audio/1170699703.m4a",
+      "art_file": "art/1170699703.jpg",
+      "title_distractors": [
+        "Don't Let Me Down",
+        "Something Just Like This",
+        "Roses"
+      ],
+      "artist_distractors": [
+        "Zedd",
+        "Calvin Harris",
+        "Major Lazer"
+      ]
+    },
+    {
+      "itunes_id": 1193701392,
+      "title": "Shape of You",
+      "artist": "Ed Sheeran",
+      "year": 2017,
+      "audio_file": "audio/1193701392.m4a",
+      "art_file": "art/1193701392.jpg",
+      "title_distractors": [
+        "Castle on the Hill",
+        "Thinking Out Loud",
+        "Perfect"
+      ],
+      "artist_distractors": [
+        "Shawn Mendes",
+        "Sam Smith",
+        "Charlie Puth"
+      ]
+    },
+    {
+      "itunes_id": 1447401620,
+      "title": "Despacito",
+      "artist": "Luis Fonsi",
+      "year": 2017,
+      "audio_file": "audio/1447401620.m4a",
+      "art_file": "art/1447401620.jpg",
+      "title_distractors": [
+        "Mi Gente",
+        "Bailando",
+        "Dura"
+      ],
+      "artist_distractors": [
+        "Daddy Yankee",
+        "Enrique Iglesias",
+        "J Balvin"
+      ]
+    },
+    {
+      "itunes_id": 1440882165,
+      "title": "HUMBLE.",
+      "artist": "Kendrick Lamar",
+      "year": 2017,
+      "audio_file": "audio/1440882165.m4a",
+      "art_file": "art/1440882165.jpg",
+      "title_distractors": [
+        "DNA.",
+        "Swimming Pools (Drank)",
+        "SICKO MODE"
+      ],
+      "artist_distractors": [
+        "J. Cole",
+        "Travis Scott",
+        "Drake"
+      ]
+    },
+    {
+      "itunes_id": 1228742334,
+      "title": "New Rules",
+      "artist": "Dua Lipa",
+      "year": 2017,
+      "audio_file": "audio/1228742334.m4a",
+      "art_file": "art/1228742334.jpg",
+      "title_distractors": [
+        "IDGAF",
+        "One Kiss",
+        "Don't Start Now"
+      ],
+      "artist_distractors": [
+        "Bebe Rexha",
+        "Zara Larsson",
+        "Camila Cabello"
+      ]
+    },
+    {
+      "itunes_id": 1450334169,
+      "title": "thank u, next",
+      "artist": "Ariana Grande",
+      "year": 2018,
+      "audio_file": "audio/1450334169.m4a",
+      "art_file": "art/1450334169.jpg",
+      "title_distractors": [
+        "7 rings",
+        "no tears left to cry",
+        "Into You"
+      ],
+      "artist_distractors": [
+        "Demi Lovato",
+        "Dua Lipa",
+        "Selena Gomez"
+      ]
+    },
+    {
+      "itunes_id": 1450695739,
+      "title": "bad guy",
+      "artist": "Billie Eilish",
+      "year": 2019,
+      "audio_file": "audio/1450695739.m4a",
+      "art_file": "art/1450695739.jpg",
+      "title_distractors": [
+        "bury a friend",
+        "ocean eyes",
+        "everything i wanted"
+      ],
+      "artist_distractors": [
+        "Lorde",
+        "Halsey",
+        "Melanie Martinez"
+      ]
+    }
+  ]
+}

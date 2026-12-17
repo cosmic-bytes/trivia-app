@@ -1,0 +1,456 @@
+{
+  "id": "2000s-pop-punk-emo",
+  "title": "2000s Pop-Punk & Emo",
+  "tracks": [
+    {
+      "itunes_id": 209388682,
+      "title": "Welcome to the Black Parade",
+      "artist": "My Chemical Romance",
+      "year": 2006,
+      "audio_file": "audio/209388682.m4a",
+      "art_file": "art/209388682.jpg",
+      "title_distractors": [
+        "Famous Last Words",
+        "Teenagers",
+        "I Don't Love You"
+      ],
+      "artist_distractors": [
+        "Fall Out Boy",
+        "Panic! At The Disco",
+        "The Used"
+      ]
+    },
+    {
+      "itunes_id": 811630283,
+      "title": "I'm Not Okay (I Promise)",
+      "artist": "My Chemical Romance",
+      "year": 2004,
+      "audio_file": "audio/811630283.m4a",
+      "art_file": "art/811630283.jpg",
+      "title_distractors": [
+        "The Ghost of You",
+        "Thank You for the Venom",
+        "Cemetery Drive"
+      ],
+      "artist_distractors": [
+        "Taking Back Sunday",
+        "AFI",
+        "The Used"
+      ]
+    },
+    {
+      "itunes_id": 604863246,
+      "title": "Misery Business",
+      "artist": "Paramore",
+      "year": 2007,
+      "audio_file": "audio/604863246.m4a",
+      "art_file": "art/604863246.jpg",
+      "title_distractors": [
+        "Crushcrushcrush",
+        "That's What You Get",
+        "Decode"
+      ],
+      "artist_distractors": [
+        "Fall Out Boy",
+        "Flyleaf",
+        "Avril Lavigne"
+      ]
+    },
+    {
+      "itunes_id": 604863305,
+      "title": "Crushcrushcrush",
+      "artist": "Paramore",
+      "year": 2007,
+      "audio_file": "audio/604863305.m4a",
+      "art_file": "art/604863305.jpg",
+      "title_distractors": [
+        "Pressure",
+        "Emergency",
+        "Ignorance"
+      ],
+      "artist_distractors": [
+        "Panic! At The Disco",
+        "The All-American Rejects",
+        "Hey Monday"
+      ]
+    },
+    {
+      "itunes_id": 1440725537,
+      "title": "Sugar, We're Goin Down",
+      "artist": "Fall Out Boy",
+      "year": 2005,
+      "audio_file": "audio/1440725537.m4a",
+      "art_file": "art/1440725537.jpg",
+      "title_distractors": [
+        "Thnks fr th Mmrs",
+        "A Little Less Sixteen Candles, a Little More Touch Me",
+        "Grand Theft Autumn"
+      ],
+      "artist_distractors": [
+        "Panic! At The Disco",
+        "My Chemical Romance",
+        "Taking Back Sunday"
+      ]
+    },
+    {
+      "itunes_id": 1440749367,
+      "title": "Dance, Dance",
+      "artist": "Fall Out Boy",
+      "year": 2005,
+      "audio_file": "audio/1440749367.m4a",
+      "art_file": "art/1440749367.jpg",
+      "title_distractors": [
+        "This Ain't a Scene, It's an Arms Race",
+        "I Don't Care",
+        "Dead on Arrival"
+      ],
+      "artist_distractors": [
+        "Good Charlotte",
+        "The All-American Rejects",
+        "Simple Plan"
+      ]
+    },
+    {
+      "itunes_id": 157812884,
+      "title": "I Write Sins Not Tragedies",
+      "artist": "Panic! At The Disco",
+      "year": 2005,
+      "audio_file": "audio/157812884.m4a",
+      "art_file": "art/157812884.jpg",
+      "title_distractors": [
+        "Lying Is the Most Fun a Girl Can Have Without Taking Her Clothes Off",
+        "But It's Better If You Do",
+        "Nine in the Afternoon"
+      ],
+      "artist_distractors": [
+        "Fall Out Boy",
+        "My Chemical Romance",
+        "The Academy Is..."
+      ]
+    },
+    {
+      "itunes_id": 1440846785,
+      "title": "I Miss You",
+      "artist": "Blink-182",
+      "year": 2003,
+      "audio_file": "audio/1440846785.m4a",
+      "art_file": "art/1440846785.jpg",
+      "title_distractors": [
+        "Feeling This",
+        "Always",
+        "Adam's Song"
+      ],
+      "artist_distractors": [
+        "Sum 41",
+        "Green Day",
+        "Box Car Racer"
+      ]
+    },
+    {
+      "itunes_id": 1440844995,
+      "title": "First Date",
+      "artist": "Blink-182",
+      "year": 2001,
+      "audio_file": "audio/1440844995.m4a",
+      "art_file": "art/1440844995.jpg",
+      "title_distractors": [
+        "The Rock Show",
+        "Stay Together for the Kids",
+        "What's My Age Again?"
+      ],
+      "artist_distractors": [
+        "New Found Glory",
+        "Sum 41",
+        "Bowling for Soup"
+      ]
+    },
+    {
+      "itunes_id": 1161539473,
+      "title": "Holiday",
+      "artist": "Green Day",
+      "year": 2004,
+      "audio_file": "audio/1161539473.m4a",
+      "art_file": "art/1161539473.jpg",
+      "title_distractors": [
+        "American Idiot",
+        "Jesus of Suburbia",
+        "Wake Me Up When September Ends"
+      ],
+      "artist_distractors": [
+        "Blink-182",
+        "Sum 41",
+        "The Offspring"
+      ]
+    },
+    {
+      "itunes_id": 346258556,
+      "title": "21 Guns",
+      "artist": "Green Day",
+      "year": 2009,
+      "audio_file": "audio/346258556.m4a",
+      "art_file": "art/346258556.jpg",
+      "title_distractors": [
+        "Boulevard of Broken Dreams",
+        "Wake Me Up When September Ends",
+        "Know Your Enemy"
+      ],
+      "artist_distractors": [
+        "My Chemical Romance",
+        "Weezer",
+        "Jimmy Eat World"
+      ]
+    },
+    {
+      "itunes_id": 1450030115,
+      "title": "The Middle",
+      "artist": "Jimmy Eat World",
+      "year": 2001,
+      "audio_file": "audio/1450030115.m4a",
+      "art_file": "art/1450030115.jpg",
+      "title_distractors": [
+        "Sweetness",
+        "Bleed American",
+        "Pain"
+      ],
+      "artist_distractors": [
+        "Weezer",
+        "Dashboard Confessional",
+        "Taking Back Sunday"
+      ]
+    },
+    {
+      "itunes_id": 1440659999,
+      "title": "Fat Lip",
+      "artist": "Sum 41",
+      "year": 2001,
+      "audio_file": "audio/1440659999.m4a",
+      "art_file": "art/1440659999.jpg",
+      "title_distractors": [
+        "Still Waiting",
+        "The Hell Song",
+        "Motivation"
+      ],
+      "artist_distractors": [
+        "Blink-182",
+        "Good Charlotte",
+        "Simple Plan"
+      ]
+    },
+    {
+      "itunes_id": 1440921233,
+      "title": "In Too Deep",
+      "artist": "Sum 41",
+      "year": 2001,
+      "audio_file": "audio/1440921233.m4a",
+      "art_file": "art/1440921233.jpg",
+      "title_distractors": [
+        "Pieces",
+        "Over My Head (Better Off Dead)",
+        "We're All to Blame"
+      ],
+      "artist_distractors": [
+        "New Found Glory",
+        "Yellowcard",
+        "Blink-182"
+      ]
+    },
+    {
+      "itunes_id": 725822641,
+      "title": "Ocean Avenue",
+      "artist": "Yellowcard",
+      "year": 2003,
+      "audio_file": "audio/725822641.m4a",
+      "art_file": "art/725822641.jpg",
+      "title_distractors": [
+        "Only One",
+        "Way Away",
+        "Lights and Sounds"
+      ],
+      "artist_distractors": [
+        "The All-American Rejects",
+        "Taking Back Sunday",
+        "Something Corporate"
+      ]
+    },
+    {
+      "itunes_id": 1566010507,
+      "title": "MakeDamnSure",
+      "artist": "Taking Back Sunday",
+      "year": 2006,
+      "audio_file": "audio/1566010507.m4a",
+      "art_file": "art/1566010507.jpg",
+      "title_distractors": [
+        "Cute Without the 'E' (Cut from the Team)",
+        "A Decade Under the Influence",
+        "You're So Last Summer"
+      ],
+      "artist_distractors": [
+        "Brand New",
+        "The Used",
+        "Senses Fail"
+      ]
+    },
+    {
+      "itunes_id": 6789737479,
+      "title": "Dirty Little Secret",
+      "artist": "The All-American Rejects",
+      "year": 2005,
+      "audio_file": "audio/6789737479.m4a",
+      "art_file": "art/6789737479.jpg",
+      "title_distractors": [
+        "Move Along",
+        "Swing, Swing",
+        "Gives You Hell"
+      ],
+      "artist_distractors": [
+        "Boys Like Girls",
+        "Fall Out Boy",
+        "Jimmy Eat World"
+      ]
+    },
+    {
+      "itunes_id": 27295873,
+      "title": "Welcome to My Life",
+      "artist": "Simple Plan",
+      "year": 2004,
+      "audio_file": "audio/27295873.m4a",
+      "art_file": "art/27295873.jpg",
+      "title_distractors": [
+        "Perfect",
+        "I'm Just a Kid",
+        "Addicted"
+      ],
+      "artist_distractors": [
+        "Good Charlotte",
+        "Sum 41",
+        "Bowling for Soup"
+      ]
+    },
+    {
+      "itunes_id": 288051950,
+      "title": "The Anthem",
+      "artist": "Good Charlotte",
+      "year": 2002,
+      "audio_file": "audio/288051950.m4a",
+      "art_file": "art/288051950.jpg",
+      "title_distractors": [
+        "Lifestyles of the Rich & Famous",
+        "Girls & Boys",
+        "I Just Wanna Live"
+      ],
+      "artist_distractors": [
+        "Simple Plan",
+        "New Found Glory",
+        "Sum 41"
+      ]
+    },
+    {
+      "itunes_id": 1440868258,
+      "title": "Island in the Sun",
+      "artist": "Weezer",
+      "year": 2001,
+      "audio_file": "audio/1440868258.m4a",
+      "art_file": "art/1440868258.jpg",
+      "title_distractors": [
+        "Beverly Hills",
+        "Hash Pipe",
+        "Pork and Beans"
+      ],
+      "artist_distractors": [
+        "Jimmy Eat World",
+        "Green Day",
+        "Fountains of Wayne"
+      ]
+    },
+    {
+      "itunes_id": 271371090,
+      "title": "1985",
+      "artist": "Bowling for Soup",
+      "year": 2004,
+      "audio_file": "audio/271371090.m4a",
+      "art_file": "art/271371090.jpg",
+      "title_distractors": [
+        "Girl All the Bad Guys Want",
+        "Almost",
+        "High School Never Ends"
+      ],
+      "artist_distractors": [
+        "Fountains of Wayne",
+        "Simple Plan",
+        "Blink-182"
+      ]
+    },
+    {
+      "itunes_id": 1458656831,
+      "title": "Hands Down",
+      "artist": "Dashboard Confessional",
+      "year": 2003,
+      "audio_file": "audio/1458656831.m4a",
+      "art_file": "art/1458656831.jpg",
+      "title_distractors": [
+        "Vindicated",
+        "Screaming Infidelities",
+        "Stolen"
+      ],
+      "artist_distractors": [
+        "Jimmy Eat World",
+        "Taking Back Sunday",
+        "Death Cab for Cutie"
+      ]
+    },
+    {
+      "itunes_id": 1473976144,
+      "title": "My Friends Over You",
+      "artist": "New Found Glory",
+      "year": 2002,
+      "audio_file": "audio/1473976144.m4a",
+      "art_file": "art/1473976144.jpg",
+      "title_distractors": [
+        "Hit or Miss",
+        "Head on Collision",
+        "All Downhill from Here"
+      ],
+      "artist_distractors": [
+        "Yellowcard",
+        "Sum 41",
+        "Good Charlotte"
+      ]
+    },
+    {
+      "itunes_id": 1550005022,
+      "title": "Dear Maria, Count Me In",
+      "artist": "All Time Low",
+      "year": 2007,
+      "audio_file": "audio/1550005022.m4a",
+      "art_file": "art/1550005022.jpg",
+      "title_distractors": [
+        "Weightless",
+        "Damned If I Do Ya (Damned If I Don't)",
+        "Check Yes Juliet"
+      ],
+      "artist_distractors": [
+        "Boys Like Girls",
+        "Simple Plan",
+        "Mayday Parade"
+      ]
+    },
+    {
+      "itunes_id": 276649797,
+      "title": "The Great Escape",
+      "artist": "Boys Like Girls",
+      "year": 2006,
+      "audio_file": "audio/276649797.m4a",
+      "art_file": "art/276649797.jpg",
+      "title_distractors": [
+        "Hero/Heroine",
+        "Thunder",
+        "Love Drunk"
+      ],
+      "artist_distractors": [
+        "The All-American Rejects",
+        "Mayday Parade",
+        "All Time Low"
+      ]
+    }
+  ]
+}
