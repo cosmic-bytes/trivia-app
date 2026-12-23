@@ -32,9 +32,24 @@ type RoundEffects struct {
 	Scramble            bool
 	ButtonShuffle       bool
 	Lockout             bool
+	EMP                 bool
 	UpsideDown          bool
 	StickyButtons       bool
+	FrozenScreen        bool
+	Quicksand           bool
 	PickpocketBy        []PlayerRef
+	TaxedBy             []PlayerRef
+	NightVision         bool
+	Blackout            bool
+	RansomwareBy        string
+	RansomwareFrom      string
+	RansomPaid          bool
+	EncryptedChoices    []string
+	BruteForce          bool
+	BruteForceOrder     []int
+	SpywareTargetID     string
+	SpywareTargetName   string
+	DDoS                bool
 	EliminatedIndices   []int
 	ScrambledChoices    []string
 	DisplayOrder        []int
@@ -62,11 +77,29 @@ type EffectsView struct {
 	ButtonShuffle       bool           `json:"button_shuffle,omitempty"`
 	ButtonShuffleMs     int            `json:"button_shuffle_ms,omitempty"`
 	Lockout             bool           `json:"lockout,omitempty"`
+	EMP                 bool           `json:"emp,omitempty"`
 	LockoutMs           int            `json:"lockout_ms,omitempty"`
 	UpsideDown          bool           `json:"upside_down,omitempty"`
 	StickyButtons       bool           `json:"sticky_buttons,omitempty"`
 	StickyTaps          int            `json:"sticky_taps,omitempty"`
+	FrozenScreen        bool           `json:"frozen_screen,omitempty"`
+	FrozenShakes        int            `json:"frozen_shakes,omitempty"`
+	Quicksand           bool           `json:"quicksand,omitempty"`
 	Pickpocketed        bool           `json:"pickpocketed,omitempty"`
+	Taxed               bool           `json:"taxed,omitempty"`
+	NightVision         bool           `json:"night_vision,omitempty"`
+	Blackout            bool           `json:"blackout,omitempty"`
+	Ransomware          bool           `json:"ransomware,omitempty"`
+	RansomPaid          bool           `json:"ransom_paid,omitempty"`
+	RansomwareFrom      string         `json:"ransomware_from,omitempty"`
+	RansomCost          int            `json:"ransom_cost,omitempty"`
+	BruteForce          bool           `json:"brute_force,omitempty"`
+	BruteForceMs        int            `json:"brute_force_ms,omitempty"`
+	BruteForceOrder     []int          `json:"brute_force_order,omitempty"`
+	SpywareTargetName   string         `json:"spyware_target_name,omitempty"`
+	SpywareChoice       *int           `json:"spyware_choice,omitempty"`
+	DDoS                bool           `json:"ddos,omitempty"`
+	DDoSPopups          int            `json:"ddos_popups,omitempty"`
 	EliminatedIndices   []int          `json:"eliminated_indices,omitempty"`
 	DisplayOrder        []int          `json:"display_order,omitempty"`
 	HideLetters         bool           `json:"hide_letters,omitempty"`
@@ -132,6 +165,22 @@ func ScrambleText(rng *rand.Rand, s string) string {
 		}
 	}
 
+	return string(out)
+}
+
+var cipherGlyphs = []rune("#$%@&*!?0123456789ABCDEF")
+
+// EncryptText replaces every non-whitespace rune in s with a random cipher glyph.
+func EncryptText(rng *rand.Rand, s string) string {
+	runes := []rune(s)
+	out := make([]rune, len(runes))
+	for i, r := range runes {
+		if unicode.IsSpace(r) {
+			out[i] = r
+		} else {
+			out[i] = cipherGlyphs[rng.Intn(len(cipherGlyphs))]
+		}
+	}
 	return string(out)
 }
 
@@ -220,15 +269,37 @@ func ApplyEffect(eff *RoundEffects, card Card, fromPlayerID, fromPlayerName stri
 		eff.ButtonShuffle = true
 	case IDLockout:
 		eff.Lockout = true
+	case IDEMP:
+		eff.EMP = true
 	case IDUpsideDown:
 		eff.UpsideDown = true
 	case IDStickyButtons:
 		eff.StickyButtons = true
+	case IDFrozenScreen:
+		eff.FrozenScreen = true
+	case IDQuicksand:
+		eff.Quicksand = true
 	case IDPickpocket:
 		eff.PickpocketBy = append(eff.PickpocketBy, PlayerRef{
 			PlayerID:   fromPlayerID,
 			PlayerName: fromPlayerName,
 		})
+	case IDTaxCollector:
+		eff.TaxedBy = append(eff.TaxedBy, PlayerRef{
+			PlayerID:   fromPlayerID,
+			PlayerName: fromPlayerName,
+		})
+	case IDNightVision:
+		eff.Blackout = true
+	case IDRansomware:
+		if eff.RansomwareBy == "" {
+			eff.RansomwareBy = fromPlayerID
+			eff.RansomwareFrom = fromPlayerName
+		}
+	case IDBruteForce:
+		eff.BruteForce = true
+	case IDDDoS:
+		eff.DDoS = true
 	}
 	eff.Multiplier = ComputeRoundMultiplier(*eff)
 	eff.Sources = append(eff.Sources, EffectSource{
@@ -256,6 +327,21 @@ func ApplyPiggyback(eff *RoundEffects, card Card, actorID, actorName, targetID, 
 	})
 }
 
+// ApplySpyware configures a Spyware buff on the actor's RoundEffects referencing target.
+func ApplySpyware(eff *RoundEffects, card Card, actorID, actorName, targetID, targetName string) {
+	eff.SpywareTargetID = targetID
+	eff.SpywareTargetName = targetName
+	eff.Multiplier = ComputeRoundMultiplier(*eff)
+	eff.Sources = append(eff.Sources, EffectSource{
+		CardID:         card.ID,
+		CardName:       card.Name,
+		Icon:           card.Icon,
+		Category:       card.Category,
+		FromPlayerID:   actorID,
+		FromPlayerName: actorName,
+	})
+}
+
 // ClearDebuffs strips all queued debuffs from eff, recomputes its multiplier,
 // and returns the removed debuff sources in their original order.
 func ClearDebuffs(eff *RoundEffects) []EffectSource {
@@ -263,9 +349,19 @@ func ClearDebuffs(eff *RoundEffects) []EffectSource {
 	eff.Scramble = false
 	eff.ButtonShuffle = false
 	eff.Lockout = false
+	eff.EMP = false
 	eff.UpsideDown = false
 	eff.StickyButtons = false
+	eff.FrozenScreen = false
+	eff.Quicksand = false
 	eff.PickpocketBy = nil
+	eff.TaxedBy = nil
+	eff.Blackout = false
+	eff.RansomwareBy = ""
+	eff.RansomwareFrom = ""
+	eff.RansomPaid = false
+	eff.EncryptedChoices = nil
+	eff.DDoS = false
 	eff.ScrambledChoices = nil
 	eff.DisplayOrder = nil
 	eff.HideLetters = false
@@ -282,6 +378,28 @@ func ClearDebuffs(eff *RoundEffects) []EffectSource {
 	eff.Sources = kept
 	eff.Multiplier = ComputeRoundMultiplier(*eff)
 	return removed
+}
+
+// EffectiveLockoutSec returns the lockout duration in seconds for eff (Lockout takes precedence over EMP).
+func EffectiveLockoutSec(eff RoundEffects) float64 {
+	if eff.Lockout {
+		return LockoutSec
+	}
+	if eff.EMP {
+		return EMPLockoutSec
+	}
+	return 0
+}
+
+// EffectiveLockoutMs returns the lockout duration in milliseconds for eff (Lockout takes precedence over EMP).
+func EffectiveLockoutMs(eff RoundEffects) int {
+	if eff.Lockout {
+		return LockoutDurationMs
+	}
+	if eff.EMP {
+		return EMPLockoutDurationMs
+	}
+	return 0
 }
 
 // EffectiveScoringElapsed adjusts elapsedSec when Time Freeze is active.
@@ -317,6 +435,19 @@ func ResolveForRound(eff RoundEffects, choices []string, correctIndex int, rng *
 		eff.EliminatedIndices = wrong
 	}
 
+	if eff.BruteForce && len(choices) >= 2 {
+		var remainingWrong []int
+		for idx := range choices {
+			if idx != correctIndex && !HasEliminatedChoice(eff, idx) {
+				remainingWrong = append(remainingWrong, idx)
+			}
+		}
+		rng.Shuffle(len(remainingWrong), func(i, j int) {
+			remainingWrong[i], remainingWrong[j] = remainingWrong[j], remainingWrong[i]
+		})
+		eff.BruteForceOrder = remainingWrong
+	}
+
 	if eff.Scramble && len(choices) > 0 {
 		scrambled := make([]string, len(choices))
 		for i, ch := range choices {
@@ -325,6 +456,17 @@ func ResolveForRound(eff RoundEffects, choices []string, correctIndex int, rng *
 		eff.ScrambledChoices = scrambled
 		eff.DisplayOrder = RandomDerangement(rng, len(choices))
 		eff.HideLetters = true
+	}
+
+	if eff.RansomwareBy != "" && len(choices) > 0 {
+		encrypted := make([]string, len(choices))
+		for i, ch := range choices {
+			encrypted[i] = EncryptText(rng, ch)
+		}
+		eff.EncryptedChoices = encrypted
+		if len(eff.DisplayOrder) == 0 {
+			eff.DisplayOrder = RandomDerangement(rng, len(choices))
+		}
 	}
 
 	return eff
@@ -388,14 +530,44 @@ func effectIcons(eff RoundEffects, includeSecretReflect bool) []string {
 	if eff.Lockout {
 		icons = append(icons, IconLockout)
 	}
+	if eff.EMP {
+		icons = append(icons, IconEMP)
+	}
 	if eff.UpsideDown {
 		icons = append(icons, IconUpsideDown)
 	}
 	if eff.StickyButtons {
 		icons = append(icons, IconStickyButtons)
 	}
+	if eff.FrozenScreen {
+		icons = append(icons, IconFrozenScreen)
+	}
+	if eff.Quicksand {
+		icons = append(icons, IconQuicksand)
+	}
 	if len(eff.PickpocketBy) > 0 {
 		icons = append(icons, IconPickpocket)
+	}
+	if len(eff.TaxedBy) > 0 {
+		icons = append(icons, IconTaxCollector)
+	}
+	if eff.NightVision && !eff.Blackout {
+		icons = append(icons, IconNightVision)
+	}
+	if eff.Blackout {
+		icons = append(icons, IconBlackout)
+	}
+	if eff.RansomwareBy != "" && !eff.RansomPaid {
+		icons = append(icons, IconRansomware)
+	}
+	if eff.BruteForce {
+		icons = append(icons, IconBruteForce)
+	}
+	if eff.SpywareTargetID != "" {
+		icons = append(icons, IconSpyware)
+	}
+	if eff.DDoS {
+		icons = append(icons, IconDDoS)
 	}
 	return icons
 }
@@ -425,15 +597,26 @@ func ToEffectsView(eff RoundEffects) *EffectsView {
 		!eff.Scramble &&
 		!eff.ButtonShuffle &&
 		!eff.Lockout &&
+		!eff.EMP &&
 		!eff.UpsideDown &&
 		!eff.StickyButtons &&
-		len(eff.PickpocketBy) == 0 {
+		!eff.FrozenScreen &&
+		!eff.Quicksand &&
+		len(eff.PickpocketBy) == 0 &&
+		len(eff.TaxedBy) == 0 &&
+		!eff.NightVision &&
+		!eff.Blackout &&
+		eff.RansomwareBy == "" &&
+		!eff.BruteForce &&
+		eff.SpywareTargetID == "" &&
+		!eff.DDoS {
 		return nil
 	}
 	mult := eff.Multiplier
 	if mult == 0 {
 		mult = ComputeRoundMultiplier(eff)
 	}
+	isEncrypted := eff.RansomwareBy != "" && !eff.RansomPaid
 	view := &EffectsView{
 		Multiplier:          mult,
 		DoubleCount:         eff.DoubleCount,
@@ -449,10 +632,34 @@ func ToEffectsView(eff RoundEffects) *EffectsView {
 		Scramble:            eff.Scramble,
 		ButtonShuffle:       eff.ButtonShuffle,
 		Lockout:             eff.Lockout,
+		EMP:                 eff.EMP,
 		UpsideDown:          eff.UpsideDown,
 		StickyButtons:       eff.StickyButtons,
+		FrozenScreen:        eff.FrozenScreen,
+		Quicksand:           eff.Quicksand,
 		Pickpocketed:        len(eff.PickpocketBy) > 0,
-		HideLetters:         eff.HideLetters,
+		Taxed:               len(eff.TaxedBy) > 0,
+		NightVision:         eff.NightVision,
+		Blackout:            eff.Blackout,
+		Ransomware:          isEncrypted,
+		RansomPaid:          eff.RansomPaid,
+		RansomwareFrom:      eff.RansomwareFrom,
+		BruteForce:          eff.BruteForce,
+		SpywareTargetName:   eff.SpywareTargetName,
+		DDoS:                eff.DDoS,
+		HideLetters:         eff.HideLetters || isEncrypted,
+	}
+	if eff.RansomwareBy != "" {
+		view.RansomCost = RansomwareCost
+	}
+	if eff.BruteForce {
+		view.BruteForceMs = BruteForceIntervalMs
+		if len(eff.BruteForceOrder) > 0 {
+			view.BruteForceOrder = append([]int(nil), eff.BruteForceOrder...)
+		}
+	}
+	if eff.DDoS {
+		view.DDoSPopups = DDoSPopupCount
 	}
 	if eff.TimeFreeze {
 		view.TimeFreezeMs = TimeFreezeMs
@@ -463,11 +670,14 @@ func ToEffectsView(eff RoundEffects) *EffectsView {
 	if eff.ButtonShuffle {
 		view.ButtonShuffleMs = ButtonShuffleIntervalMs
 	}
-	if eff.Lockout {
-		view.LockoutMs = LockoutDurationMs
+	if lockMs := EffectiveLockoutMs(eff); lockMs > 0 {
+		view.LockoutMs = lockMs
 	}
 	if eff.StickyButtons {
 		view.StickyTaps = StickyTapsRequired
+	}
+	if eff.FrozenScreen {
+		view.FrozenShakes = FrozenScreenShakesRequired
 	}
 	if len(eff.WrongAttempts) > 0 {
 		view.WrongAttempts = append([]int(nil), eff.WrongAttempts...)
@@ -475,7 +685,7 @@ func ToEffectsView(eff RoundEffects) *EffectsView {
 	if len(eff.EliminatedIndices) > 0 {
 		view.EliminatedIndices = append([]int(nil), eff.EliminatedIndices...)
 	}
-	if len(eff.DisplayOrder) > 0 {
+	if len(eff.DisplayOrder) > 0 && (eff.Scramble || isEncrypted) {
 		view.DisplayOrder = append([]int(nil), eff.DisplayOrder...)
 	}
 	if len(eff.Sources) > 0 {

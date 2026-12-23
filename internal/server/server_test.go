@@ -2,12 +2,14 @@ package server
 
 import (
 	"bytes"
+	"compress/gzip"
 	"encoding/json"
 	"io"
 	"net/http"
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 	"testing/fstest"
@@ -152,6 +154,148 @@ func TestRouterEndpoints(t *testing.T) {
 	resp.Body.Close()
 	if !stub.wsCalled {
 		t.Fatalf("expected /ws to invoke ServeWS")
+	}
+}
+
+func TestEmbeddedAssetGzip(t *testing.T) {
+	assets := map[string]struct {
+		file string
+		body []byte
+	}{
+		"/host":      {file: "web/host.html", body: []byte(strings.Repeat("<html><body>host party trivia</body></html>\n", 40))},
+		"/play":      {file: "web/play.html", body: []byte(strings.Repeat("<html><body>play party trivia</body></html>\n", 40))},
+		"/style.css": {file: "web/style.css", body: []byte(strings.Repeat(".card { display: flex; padding: 1rem; }\n", 40))},
+		"/app.js":    {file: "web/app.js", body: []byte(strings.Repeat("console.log('party trivia app');\n", 40))},
+		"/cards.js":  {file: "web/cards.js", body: []byte(strings.Repeat("console.log('party trivia cards');\n", 40))},
+	}
+
+	webFS := fstest.MapFS{}
+	for _, asset := range assets {
+		webFS[asset.file] = &fstest.MapFile{Data: asset.body}
+	}
+
+	router := NewRouter(&stubGameHandler{}, webFS, t.TempDir(), "http://192.168.1.50:8080/play")
+
+	for path, asset := range assets {
+		// Accept-Encoding: gzip, deflate, br -> gzipped response
+		req := httptest.NewRequest(http.MethodGet, path, nil)
+		req.Header.Set("Accept-Encoding", "gzip, deflate, br")
+		rec := httptest.NewRecorder()
+		router.ServeHTTP(rec, req)
+
+		if rec.Code != http.StatusOK {
+			t.Fatalf("GET %s (gzip) status = %d, want 200", path, rec.Code)
+		}
+		if got := rec.Header().Get("Content-Encoding"); got != "gzip" {
+			t.Fatalf("GET %s (gzip) Content-Encoding = %q, want gzip", path, got)
+		}
+		if got := rec.Header().Get("Vary"); got != "Accept-Encoding" {
+			t.Fatalf("GET %s (gzip) Vary = %q, want Accept-Encoding", path, got)
+		}
+		if got := rec.Header().Get("Cache-Control"); got != "no-store, no-cache, must-revalidate" {
+			t.Fatalf("GET %s (gzip) Cache-Control = %q, want no-store, no-cache, must-revalidate", path, got)
+		}
+		gzBody := rec.Body.Bytes()
+		if got := rec.Header().Get("Content-Length"); got != strconv.Itoa(len(gzBody)) {
+			t.Fatalf("GET %s (gzip) Content-Length = %q, want %d", path, got, len(gzBody))
+		}
+		if len(gzBody) >= len(asset.body) {
+			t.Fatalf("GET %s (gzip) body size %d not smaller than raw %d", path, len(gzBody), len(asset.body))
+		}
+		zr, err := gzip.NewReader(bytes.NewReader(gzBody))
+		if err != nil {
+			t.Fatalf("GET %s (gzip) gzip.NewReader failed: %v", path, err)
+		}
+		unzipped, err := io.ReadAll(zr)
+		_ = zr.Close()
+		if err != nil {
+			t.Fatalf("GET %s (gzip) reading unzipped body failed: %v", path, err)
+		}
+		if !bytes.Equal(unzipped, asset.body) {
+			t.Fatalf("GET %s (gzip) unzipped body mismatch", path)
+		}
+
+		// Missing Accept-Encoding -> raw response
+		reqRaw := httptest.NewRequest(http.MethodGet, path, nil)
+		recRaw := httptest.NewRecorder()
+		router.ServeHTTP(recRaw, reqRaw)
+
+		if recRaw.Code != http.StatusOK {
+			t.Fatalf("GET %s (raw) status = %d, want 200", path, recRaw.Code)
+		}
+		if got := recRaw.Header().Get("Content-Encoding"); got != "" {
+			t.Fatalf("GET %s (raw) Content-Encoding = %q, want empty", path, got)
+		}
+		if got := recRaw.Header().Get("Vary"); got != "Accept-Encoding" {
+			t.Fatalf("GET %s (raw) Vary = %q, want Accept-Encoding", path, got)
+		}
+		if !bytes.Equal(recRaw.Body.Bytes(), asset.body) {
+			t.Fatalf("GET %s (raw) body mismatch", path)
+		}
+
+		// HEAD with Accept-Encoding: gzip -> gzip headers, empty body
+		reqHead := httptest.NewRequest(http.MethodHead, path, nil)
+		reqHead.Header.Set("Accept-Encoding", "gzip")
+		recHead := httptest.NewRecorder()
+		router.ServeHTTP(recHead, reqHead)
+
+		if recHead.Code != http.StatusOK {
+			t.Fatalf("HEAD %s (gzip) status = %d, want 200", path, recHead.Code)
+		}
+		if got := recHead.Header().Get("Content-Encoding"); got != "gzip" {
+			t.Fatalf("HEAD %s (gzip) Content-Encoding = %q, want gzip", path, got)
+		}
+		if got := recHead.Header().Get("Content-Length"); got != strconv.Itoa(len(gzBody)) {
+			t.Fatalf("HEAD %s (gzip) Content-Length = %q, want %d", path, got, len(gzBody))
+		}
+		if recHead.Body.Len() != 0 {
+			t.Fatalf("HEAD %s (gzip) body len = %d, want 0", path, recHead.Body.Len())
+		}
+	}
+
+	// gzip;q=0 -> raw response
+	reqQ0 := httptest.NewRequest(http.MethodGet, "/play", nil)
+	reqQ0.Header.Set("Accept-Encoding", "br, gzip;q=0")
+	recQ0 := httptest.NewRecorder()
+	router.ServeHTTP(recQ0, reqQ0)
+	if recQ0.Code != http.StatusOK {
+		t.Fatalf("GET /play (gzip;q=0) status = %d, want 200", recQ0.Code)
+	}
+	if got := recQ0.Header().Get("Content-Encoding"); got != "" {
+		t.Fatalf("GET /play (gzip;q=0) Content-Encoding = %q, want empty", got)
+	}
+	if !bytes.Equal(recQ0.Body.Bytes(), assets["/play"].body) {
+		t.Fatalf("GET /play (gzip;q=0) body mismatch")
+	}
+
+	// gzip;q=0.5 -> gzipped response
+	reqQ05 := httptest.NewRequest(http.MethodGet, "/play", nil)
+	reqQ05.Header.Set("Accept-Encoding", "br, gzip;q=0.5")
+	recQ05 := httptest.NewRecorder()
+	router.ServeHTTP(recQ05, reqQ05)
+	if recQ05.Code != http.StatusOK {
+		t.Fatalf("GET /play (gzip;q=0.5) status = %d, want 200", recQ05.Code)
+	}
+	if got := recQ05.Header().Get("Content-Encoding"); got != "gzip" {
+		t.Fatalf("GET /play (gzip;q=0.5) Content-Encoding = %q, want gzip", got)
+	}
+	zr, err := gzip.NewReader(bytes.NewReader(recQ05.Body.Bytes()))
+	if err != nil {
+		t.Fatalf("GET /play (gzip;q=0.5) gzip.NewReader failed: %v", err)
+	}
+	unzipped, err := io.ReadAll(zr)
+	_ = zr.Close()
+	if err != nil || !bytes.Equal(unzipped, assets["/play"].body) {
+		t.Fatalf("GET /play (gzip;q=0.5) unzipped body mismatch (err=%v)", err)
+	}
+
+	// Missing file in webFS -> 404
+	emptyRouter := NewRouter(&stubGameHandler{}, fstest.MapFS{}, t.TempDir(), "http://192.168.1.50:8080/play")
+	reqMissing := httptest.NewRequest(http.MethodGet, "/play", nil)
+	recMissing := httptest.NewRecorder()
+	emptyRouter.ServeHTTP(recMissing, reqMissing)
+	if recMissing.Code != http.StatusNotFound {
+		t.Fatalf("GET /play (missing) status = %d, want 404", recMissing.Code)
 	}
 }
 

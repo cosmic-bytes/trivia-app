@@ -415,6 +415,13 @@ func (h *Hub) startRoundLocked() {
 
 	h.choices, h.correctIndex = h.buildChoicesLocked(h.currentItem.CorrectAnswer, h.currentItem.Distractors)
 	h.promoteCardsForRoundLocked()
+	if h.cardsEnabled && h.activeRoundBlitz {
+		blitzSec := h.roundDuration.Seconds() * cards.BlitzDurationScale
+		if blitzSec < cards.BlitzMinRoundSec {
+			blitzSec = cards.BlitzMinRoundSec
+		}
+		h.roundDuration = time.Duration(math.Round(blitzSec * float64(time.Second)))
+	}
 
 	for _, p := range h.players {
 		p.resetRound()
@@ -587,9 +594,11 @@ func (h *Hub) handleSubmitAnswer(c *Client, round int, choiceIndex int) {
 	if elapsed < 0 {
 		elapsed = 0
 	}
-	if h.cardsEnabled && p.ActiveEffects.Lockout && elapsed < cards.LockoutSec {
-		h.mu.Unlock()
-		return
+	if h.cardsEnabled {
+		if lockSec := cards.EffectiveLockoutSec(p.ActiveEffects); lockSec > 0 && elapsed < lockSec {
+			h.mu.Unlock()
+			return
+		}
 	}
 
 	correct := choiceIndex == h.correctIndex

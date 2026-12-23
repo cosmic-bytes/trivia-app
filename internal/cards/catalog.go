@@ -8,11 +8,20 @@ const (
 	TimeFreezeMs            = 5000
 	LockoutSec              = 4.0
 	LockoutDurationMs       = 4000
+	EMPLockoutSec           = 2.5
+	EMPLockoutDurationMs    = 2500
 	StickyTapsRequired      = 3
 	HighRollerMultiplier    = 3.0
 	HighRollerPenalty       = 500
 	PickpocketRate          = 0.40
+	TaxCollectorRate        = 0.15
+	RansomwareCost          = 200
 	PiggybackRate           = 0.75
+	BlitzDurationScale      = 0.5
+	BlitzMinRoundSec        = 5.0
+	DDoSPopupCount          = 4
+	BruteForceIntervalMs    = 3000
+	FrozenScreenShakesRequired = 8
 
 	IDDoublePoints  = "double_points"
 	IDRemoveTwo     = "remove_two"
@@ -29,6 +38,16 @@ const (
 	IDUpsideDown    = "upside_down"
 	IDStickyButtons = "sticky_buttons"
 	IDPickpocket    = "pickpocket"
+	IDFrozenScreen  = "frozen_screen"
+	IDQuicksand     = "quicksand"
+	IDTaxCollector  = "tax_collector"
+	IDEMP           = "emp"
+	IDBlitzRound    = "blitz_round"
+	IDNightVision   = "night_vision"
+	IDRansomware    = "ransomware"
+	IDBruteForce    = "brute_force"
+	IDSpyware       = "spyware"
+	IDDDoS          = "ddos"
 
 	IconDoublePoints  = "⚡"
 	IconRemoveTwo     = "✂️"
@@ -45,12 +64,25 @@ const (
 	IconUpsideDown    = "🙃"
 	IconStickyButtons = "👆"
 	IconPickpocket    = "🦝"
+	IconFrozenScreen  = "🧊"
+	IconQuicksand     = "⏳"
+	IconTaxCollector  = "🏴‍☠️"
+	IconEMP           = "🌩️"
+	IconBlitzRound    = "🔥"
+	IconNightVision   = "🕶️"
+	IconBlackout      = "🌑"
+	IconRansomware    = "🦠"
+	IconBruteForce    = "💻"
+	IconSpyware       = "🕵️"
+	IconDDoS          = "💥"
 
 	CategoryBuff   = "buff"
 	CategoryDebuff = "debuff"
 
-	TargetSelf     = "self"
-	TargetOpponent = "opponent"
+	TargetSelf         = "self"
+	TargetOpponent     = "opponent"
+	TargetAllOpponents = "all_opponents"
+	TargetAll          = "all"
 
 	EventKindRoll = "roll"
 	EventKindPlay = "play"
@@ -230,6 +262,96 @@ func Catalog() []Card {
 			Category:    CategoryDebuff,
 			TargetType:  TargetOpponent,
 			Description: "Steal 40% of the points a rival earns on the next round.",
+		},
+		{
+			ID:          IDFrozenScreen,
+			Name:        "Frozen Screen",
+			ShortLabel:  "SHAKE",
+			Icon:        IconFrozenScreen,
+			Category:    CategoryDebuff,
+			TargetType:  TargetOpponent,
+			Description: "Freeze a rival's buttons in ice—shake to thaw on the next round.",
+		},
+		{
+			ID:          IDQuicksand,
+			Name:        "Quicksand",
+			ShortLabel:  "SAND",
+			Icon:        IconQuicksand,
+			Category:    CategoryDebuff,
+			TargetType:  TargetOpponent,
+			Description: "Rising sand buries a rival's answer buttons as the timer runs down.",
+		},
+		{
+			ID:          IDTaxCollector,
+			Name:        "Tax Collector",
+			ShortLabel:  "15% ALL",
+			Icon:        IconTaxCollector,
+			Category:    CategoryDebuff,
+			TargetType:  TargetAllOpponents,
+			Description: "Steal 15% of the points every rival earns on the next round.",
+		},
+		{
+			ID:          IDEMP,
+			Name:        "EMP",
+			ShortLabel:  "ALL 2.5s",
+			Icon:        IconEMP,
+			Category:    CategoryDebuff,
+			TargetType:  TargetAllOpponents,
+			Description: "Lock every rival's answer buttons for the first 2.5s on the next round.",
+		},
+		{
+			ID:          IDBlitzRound,
+			Name:        "Blitz Round",
+			ShortLabel:  "½ TIME",
+			Icon:        IconBlitzRound,
+			Category:    CategoryDebuff,
+			TargetType:  TargetAll,
+			Description: "Cut the next round's timer in half for every player in the room.",
+		},
+		{
+			ID:          IDNightVision,
+			Name:        "Night Vision",
+			ShortLabel:  "NVG",
+			Icon:        IconNightVision,
+			Category:    CategoryDebuff,
+			TargetType:  TargetAllOpponents,
+			Description: "Black out the TV & every rival's choices—only you can see clearly with Night Vision.",
+		},
+		{
+			ID:          IDRansomware,
+			Name:        "Ransomware",
+			ShortLabel:  "200 PTS",
+			Icon:        IconRansomware,
+			Category:    CategoryDebuff,
+			TargetType:  TargetAllOpponents,
+			Description: "Encrypt every rival's choices—they can pay you 200 pts to decrypt or guess blind.",
+		},
+		{
+			ID:          IDBruteForce,
+			Name:        "Brute Force",
+			ShortLabel:  "3s CRACK",
+			Icon:        IconBruteForce,
+			Category:    CategoryBuff,
+			TargetType:  TargetSelf,
+			Description: "Auto-eliminate 1 wrong option every 3s until the answer is cracked.",
+		},
+		{
+			ID:          IDSpyware,
+			Name:        "Spyware",
+			ShortLabel:  "SPY",
+			Icon:        IconSpyware,
+			Category:    CategoryBuff,
+			TargetType:  TargetOpponent,
+			Description: "Choose a rival—see which option they pick live during the next round.",
+		},
+		{
+			ID:          IDDDoS,
+			Name:        "Popup Flood",
+			ShortLabel:  "DDOS",
+			Icon:        IconDDoS,
+			Category:    CategoryDebuff,
+			TargetType:  TargetOpponent,
+			Description: "Flood a rival's screen with 4 fake error popups they must close before answering.",
 		},
 	}
 }

@@ -1681,6 +1681,9 @@
       viewFinished.classList.toggle("hidden", phase !== "FINISHED");
       btnEndGame.classList.toggle("hidden", phase === "LOBBY" || phase === "FINISHED");
 
+      if (phase !== "PLAYING") {
+        hostChoicesGrid.classList.remove("is-blackout");
+      }
       if (phase !== "REVEAL") {
         stopAutoNextCountdown();
       }
@@ -1730,6 +1733,12 @@
         playingKicker.textContent = rd.category
           ? `Round ${state.round} of ${state.total_rounds} · ${rd.category}`
           : `Round ${state.round} of ${state.total_rounds}`;
+        if (state.blitz_round) {
+          playingKicker.textContent += " · 🔥 BLITZ";
+        }
+        if (state.blackout_round) {
+          playingKicker.textContent += " · 🕶️ LIGHTS OUT";
+        }
         playingPrompt.textContent = rd.prompt || "Answer the Question";
         playingPrompt.classList.toggle("is-trivia-prompt", rd.kind === "trivia");
         if (playingEqBadge) {
@@ -1764,6 +1773,7 @@
         }
 
         const choices = rd.choices || [];
+        hostChoicesGrid.classList.toggle("is-blackout", Boolean(state.blackout_round && !state.audio_pending));
         hostChoicesGrid.innerHTML = choices
           .map((c, idx) => `
             <div class="host-choice-card opt-${idx}">
@@ -2054,7 +2064,13 @@
   const playQuestionImage = document.getElementById("play-question-image");
   const playActiveEffects = document.getElementById("play-active-effects");
   const playLockoutBanner = document.getElementById("play-lockout-banner");
+  const playRansomBanner = document.getElementById("play-ransom-banner");
+  const playRansomText = document.getElementById("play-ransom-text");
+  const btnPayRansom = document.getElementById("btn-pay-ransom");
   const playChoices = document.getElementById("play-choices");
+  const playSandOverlay = document.getElementById("play-sand-overlay");
+  const playFreezeOverlay = document.getElementById("play-freeze-overlay");
+  const playDDoSLayer = document.getElementById("play-ddos-layer");
   const playFeedback = document.getElementById("play-feedback");
 
   const playRevealClassic = document.getElementById("play-reveal-classic");
@@ -2105,6 +2121,10 @@
   const Cards = window.TriviaCards;
   const rollAnimator = Cards.createRollAnimator(cardRollViewport);
   const buttonShuffler = Cards.createButtonShuffler(playChoices);
+  const motionManager = Cards.createMotionManager();
+  const freezeController = Cards.createFreezeController(playFreezeOverlay, playChoices, motionManager);
+  const sandController = Cards.createSandController(playSandOverlay);
+  const ddosController = Cards.createDDoSController(playDDoSLayer);
 
   let joined = false;
   let currentRound = 0;
@@ -2120,6 +2140,8 @@
   let stickyTapCount = 0;
   let suppressNextClick = false;
   let awaitingSecondChance = false;
+  let renderedRansomEncrypted = false;
+  let bruteForceTimers = [];
   let cardBreakCountdownTimer = null;
   let activeRollKey = "";
   let rollAnimationDone = false;
@@ -2195,9 +2217,16 @@
     const me = state.me;
     const hand = Array.isArray(me.hand) ? me.hand : [];
 
+    const incomingParts = [];
+    if (state.next_round_blitz) {
+      incomingParts.push("🔥 Blitz Round (½ timer)");
+    }
     const incomingSummary = Cards.renderIncomingEffectsSummary(me.incoming_effects);
     if (incomingSummary) {
-      cardIncomingWarning.textContent = `Next round effects on you: ${incomingSummary}`;
+      incomingParts.push(incomingSummary);
+    }
+    if (incomingParts.length > 0) {
+      cardIncomingWarning.textContent = `Next round effects on you: ${incomingParts.join(" · ")}`;
       cardIncomingWarning.classList.remove("hidden");
     } else {
       cardIncomingWarning.classList.add("hidden");
@@ -2242,9 +2271,25 @@
     if (selectedCard && !me.card_played_this_break && !me.card_break_ready) {
       cardActionPanel.classList.remove("hidden");
       cardSelectedSummary.textContent = `Selected: ${selectedCard.icon} ${selectedCard.name}`;
-      if (selectedCard.target_type === "self") {
+      if (
+        selectedCard.target_type === "self" ||
+        selectedCard.target_type === "all_opponents" ||
+        selectedCard.target_type === "all"
+      ) {
         cardSelfConfirm.classList.remove("hidden");
         cardTargetPicker.classList.add("hidden");
+        const rivals = (state.players || []).filter((p) => p.connected && p.player_id !== me.id);
+        if (selectedCard.target_type === "all_opponents") {
+          btnPlaySelfCard.textContent =
+            rivals.length > 0 ? "Hit All Rivals Next Round" : "No Rivals Available";
+          btnPlaySelfCard.disabled = rivals.length === 0;
+        } else if (selectedCard.target_type === "all") {
+          btnPlaySelfCard.textContent = "Activate for Whole Room";
+          btnPlaySelfCard.disabled = false;
+        } else {
+          btnPlaySelfCard.textContent = "Activate for Next Round";
+          btnPlaySelfCard.disabled = false;
+        }
       } else {
         cardSelfConfirm.classList.add("hidden");
         cardTargetPicker.classList.remove("hidden");
@@ -2299,7 +2344,7 @@
     }
   }
 
-  function startLockout(remainingLockMs, expectedRoundSeq) {
+  function startLockout(remainingLockMs, expectedRoundSeq, isEMP) {
     clearLockout();
     if (!playChoices || remainingLockMs <= 0) return;
 
@@ -2312,7 +2357,8 @@
 
     function updateBanner(leftMs) {
       if (!playLockoutBanner) return;
-      playLockoutBanner.textContent = `🔒 Locked out! Buttons unlock in ${(leftMs / 1000).toFixed(1)}s`;
+      const prefix = isEMP ? "🌩️ EMP hit!" : "🔒 Locked out!";
+      playLockoutBanner.textContent = `${prefix} Buttons unlock in ${(leftMs / 1000).toFixed(1)}s`;
       playLockoutBanner.classList.remove("hidden");
     }
 
@@ -2329,11 +2375,13 @@
       }
       if (leftMs <= 0) {
         clearLockout();
-        playChoices.querySelectorAll(".choice-btn").forEach((btn) => {
-          if (!btn.classList.contains("eliminated") && !btn.classList.contains("wrong-attempt")) {
-            btn.disabled = false;
-          }
-        });
+        if (!freezeController.isActive() && !ddosController.isActive()) {
+          playChoices.querySelectorAll(".choice-btn").forEach((btn) => {
+            if (!btn.classList.contains("eliminated") && !btn.classList.contains("wrong-attempt")) {
+              btn.disabled = false;
+            }
+          });
+        }
         return;
       }
       updateBanner(leftMs);
@@ -2404,13 +2452,104 @@
     }
   }
 
+  function clearBruteForceTimers() {
+    bruteForceTimers.forEach((id) => clearTimeout(id));
+    bruteForceTimers = [];
+  }
+
+  function applyBruteForceElim(choiceIdx, isFinal) {
+    if (!playChoices) return;
+    const btn = playChoices.querySelector(`.choice-btn[data-choice="${choiceIdx}"]`);
+    if (btn && !btn.classList.contains("eliminated")) {
+      btn.classList.add("eliminated");
+      btn.disabled = true;
+    }
+    if (playFeedback) {
+      playFeedback.classList.remove("hidden", "correct", "wrong");
+      playFeedback.textContent = isFinal
+        ? "💻 Answer cracked! Tap now!"
+        : "💻 Brute Force eliminated a wrong option!";
+    }
+  }
+
+  function startBruteForce(order, intervalMs, elapsedMs, expectedRoundSeq) {
+    clearBruteForceTimers();
+    if (!Array.isArray(order) || order.length === 0) return;
+    const stepMs = Math.max(500, intervalMs || 3000);
+    const doneCount = Math.floor(Math.max(0, elapsedMs) / stepMs);
+
+    order.forEach((choiceIdx, i) => {
+      const isFinal = i === order.length - 1;
+      if (i + 1 <= doneCount) {
+        applyBruteForceElim(choiceIdx, isFinal);
+        return;
+      }
+      const delayMs = Math.max(0, (i + 1) * stepMs - elapsedMs);
+      const tid = setTimeout(() => {
+        if (
+          renderedRoundSeq !== expectedRoundSeq ||
+          lastPlayerPhase !== "PLAYING" ||
+          localSelectedIdx >= 0
+        ) {
+          return;
+        }
+        applyBruteForceElim(choiceIdx, isFinal);
+      }, delayMs);
+      bruteForceTimers.push(tid);
+    });
+  }
+
+  function clearSpywarePick() {
+    if (!playChoices) return;
+    playChoices.querySelectorAll(".spyware-pick-badge").forEach((el) => el.remove());
+    playChoices.querySelectorAll(".is-spyware-pick").forEach((el) => el.classList.remove("is-spyware-pick"));
+  }
+
+  function applySpywarePick(eff) {
+    if (!playChoices) return;
+    if (!eff || typeof eff.spyware_choice !== "number" || eff.spyware_choice < 0) {
+      clearSpywarePick();
+      return;
+    }
+    const targetBtn = playChoices.querySelector(`.choice-btn[data-choice="${eff.spyware_choice}"]`);
+    if (!targetBtn) return;
+    if (targetBtn.classList.contains("is-spyware-pick") && targetBtn.querySelector(".spyware-pick-badge")) {
+      return;
+    }
+    clearSpywarePick();
+    targetBtn.classList.add("is-spyware-pick");
+    const badge = document.createElement("span");
+    badge.className = "spyware-pick-badge";
+    badge.textContent = `🕵️ ${eff.spyware_target_name || "Target"}`;
+    targetBtn.appendChild(badge);
+  }
+
+  function clearRansomBanner() {
+    renderedRansomEncrypted = false;
+    if (playChoices) {
+      playChoices.classList.remove("is-encrypted");
+    }
+    if (playRansomBanner) {
+      playRansomBanner.classList.add("hidden");
+    }
+    if (btnPayRansom) {
+      btnPayRansom.disabled = false;
+    }
+  }
+
   function applyLockState(selectedIdx, result) {
     buttonShuffler.stop();
     isButtonShuffleActive = false;
+    freezeController.stop();
+    sandController.stop();
+    ddosController.stop();
+    clearBruteForceTimers();
+    clearSpywarePick();
+    clearRansomBanner();
     clearLockout();
     resetStickyState();
     awaitingSecondChance = false;
-    playChoices.classList.remove("is-upside-down");
+    playChoices.classList.remove("is-upside-down", "is-blackout", "is-night-vision");
 
     const buttons = playChoices.querySelectorAll(".choice-btn");
     buttons.forEach((btn) => {
@@ -2479,11 +2618,17 @@
     if (phase !== "PLAYING") {
       buttonShuffler.stop();
       isButtonShuffleActive = false;
+      freezeController.stop();
+      sandController.stop();
+      ddosController.stop();
+      clearBruteForceTimers();
+      clearSpywarePick();
+      clearRansomBanner();
       clearLockout();
       resetStickyState();
       localWrongAttempts.clear();
       awaitingSecondChance = false;
-      playChoices.classList.remove("is-upside-down");
+      playChoices.classList.remove("is-upside-down", "is-blackout", "is-night-vision");
     }
     if (phase !== "REVEAL") {
       stopCardBreakCountdown();
@@ -2532,7 +2677,10 @@
         }
       }
 
-      const badgesHTML = Cards.renderActiveEffectBadges(me.active_effects);
+      const blitzBadge = state.blitz_round
+        ? `<span class="effect-pill debuff">🔥 Blitz Round</span>`
+        : "";
+      const badgesHTML = blitzBadge + Cards.renderActiveEffectBadges(me.active_effects);
       if (badgesHTML) {
         playActiveEffects.innerHTML = badgesHTML;
         playActiveEffects.classList.remove("hidden");
@@ -2545,9 +2693,15 @@
         playTimer.hold(state.remaining_ms, roundDurationMs);
         buttonShuffler.stop();
         isButtonShuffleActive = false;
+        freezeController.stop();
+        sandController.stop();
+        ddosController.stop();
+        clearBruteForceTimers();
+        clearSpywarePick();
+        clearRansomBanner();
         clearLockout();
         resetStickyState();
-        playChoices.classList.remove("is-upside-down");
+        playChoices.classList.remove("is-upside-down", "is-blackout", "is-night-vision");
         playChoices.innerHTML = "";
         playFeedback.classList.add("hidden");
         playFeedback.classList.remove("correct", "wrong");
@@ -2562,6 +2716,12 @@
         localSelectedIdx = me.answered ? me.choice_index : -1;
         buttonShuffler.stop();
         isButtonShuffleActive = false;
+        freezeController.stop();
+        sandController.stop();
+        ddosController.stop();
+        clearBruteForceTimers();
+        clearSpywarePick();
+        clearRansomBanner();
         clearLockout();
         resetStickyState();
         awaitingSecondChance = false;
@@ -2571,7 +2731,11 @@
         const rawChoices = rd.choices || [];
         const eff = me.active_effects || {};
         localWrongAttempts = new Set(Array.isArray(eff.wrong_attempts) ? eff.wrong_attempts : []);
+        const isBlackout = !me.answered && Boolean(eff.blackout);
+        const isNightVision = !me.answered && !isBlackout && Boolean(eff.night_vision);
         playChoices.classList.toggle("is-upside-down", !me.answered && Boolean(eff.upside_down));
+        playChoices.classList.toggle("is-blackout", isBlackout);
+        playChoices.classList.toggle("is-night-vision", isNightVision);
         const displayOrder =
           Array.isArray(eff.display_order) && eff.display_order.length === rawChoices.length
             ? eff.display_order
@@ -2591,16 +2755,83 @@
             return `
               <button type="button" class="choice-btn opt-${colorIdx}${extraCls}" data-choice="${canonicalIdx}" style="order: ${visualIdx}"${isDisabled ? " disabled" : ""}>
                 <span class="choice-letter">${letter}</span>
-                <span>${escapeHTML(c)}</span>
+                <span class="choice-text">${escapeHTML(c)}</span>
               </button>`;
           })
           .join("");
 
-        if (!me.answered && eff.lockout) {
+        if (!me.answered && eff.ransomware) {
+          renderedRansomEncrypted = true;
+          playChoices.classList.add("is-encrypted");
+          if (playRansomText) {
+            playRansomText.textContent = `🦠 Encrypted by ${eff.ransomware_from || "a rival"}!`;
+          }
+          if (btnPayRansom) {
+            btnPayRansom.textContent = `💸 Pay ${eff.ransom_cost || 200} pts to Decrypt`;
+            btnPayRansom.disabled = false;
+          }
+          if (playRansomBanner) {
+            playRansomBanner.classList.remove("hidden");
+          }
+        }
+
+        if (!me.answered && eff.frozen_screen) {
+          playChoices.querySelectorAll(".choice-btn").forEach((btn) => {
+            btn.disabled = true;
+          });
+          const frozenRoundSeq = state.round_seq;
+          freezeController.start(eff.frozen_shakes || 8, () => {
+            if (
+              renderedRoundSeq === frozenRoundSeq &&
+              lastPlayerPhase === "PLAYING" &&
+              localSelectedIdx < 0 &&
+              !isLockoutActive &&
+              !ddosController.isActive() &&
+              !awaitingSecondChance
+            ) {
+              playChoices.querySelectorAll(".choice-btn").forEach((btn) => {
+                if (!btn.classList.contains("eliminated") && !btn.classList.contains("wrong-attempt")) {
+                  btn.disabled = false;
+                }
+              });
+            }
+          });
+        }
+
+        if (!me.answered && eff.ddos) {
+          playChoices.querySelectorAll(".choice-btn").forEach((btn) => {
+            btn.disabled = true;
+          });
+          const ddosRoundSeq = state.round_seq;
+          ddosController.start(eff.ddos_popups || 4, () => {
+            if (
+              renderedRoundSeq === ddosRoundSeq &&
+              lastPlayerPhase === "PLAYING" &&
+              localSelectedIdx < 0 &&
+              !isLockoutActive &&
+              !freezeController.isActive() &&
+              !awaitingSecondChance
+            ) {
+              playChoices.querySelectorAll(".choice-btn").forEach((btn) => {
+                if (!btn.classList.contains("eliminated") && !btn.classList.contains("wrong-attempt")) {
+                  btn.disabled = false;
+                }
+              });
+            }
+          });
+        }
+
+        if (!me.answered && eff.brute_force && Array.isArray(eff.brute_force_order) && eff.brute_force_order.length > 0) {
           const elapsedMs = Math.max(0, roundDurationMs - (state.remaining_ms || 0));
-          const lockoutLeftMs = Math.max(0, (eff.lockout_ms || 4000) - elapsedMs);
+          startBruteForce(eff.brute_force_order, eff.brute_force_ms || 3000, elapsedMs, state.round_seq);
+        }
+
+        if (!me.answered && (eff.lockout || eff.emp)) {
+          const elapsedMs = Math.max(0, roundDurationMs - (state.remaining_ms || 0));
+          const lockDurMs = eff.lockout_ms || (eff.lockout ? 4000 : 2500);
+          const lockoutLeftMs = Math.max(0, lockDurMs - elapsedMs);
           if (lockoutLeftMs > 0) {
-            startLockout(lockoutLeftMs + 80, state.round_seq);
+            startLockout(lockoutLeftMs + 80, state.round_seq, Boolean(eff.emp && !eff.lockout));
           }
         }
       }
@@ -2615,14 +2846,59 @@
         });
       } else if (localSelectedIdx >= 0) {
         applyLockState(localSelectedIdx, null);
-      } else if (me.active_effects && me.active_effects.button_shuffle) {
-        if (!isButtonShuffleActive) {
-          isButtonShuffleActive = true;
-          buttonShuffler.start(me.active_effects.button_shuffle_ms || 200);
-        }
       } else {
-        buttonShuffler.stop();
-        isButtonShuffleActive = false;
+        const eff = me.active_effects || {};
+        if (renderedRansomEncrypted && !eff.ransomware) {
+          clearRansomBanner();
+          const rawChoices = rd.choices || [];
+          const displayOrder =
+            Array.isArray(eff.display_order) && eff.display_order.length === rawChoices.length
+              ? eff.display_order
+              : rawChoices.map((_, i) => i);
+          const hideLetters = Boolean(eff.hide_letters);
+          const orderPosByCanonical = new Map();
+          displayOrder.forEach((canonicalIdx, visualIdx) => {
+            orderPosByCanonical.set(canonicalIdx, visualIdx);
+          });
+          playChoices.querySelectorAll(".choice-btn").forEach((btn) => {
+            const canonicalIdx = parseInt(btn.dataset.choice, 10);
+            if (Number.isNaN(canonicalIdx)) return;
+            const visualIdx = orderPosByCanonical.has(canonicalIdx)
+              ? orderPosByCanonical.get(canonicalIdx)
+              : canonicalIdx;
+            const colorIdx = hideLetters ? visualIdx : canonicalIdx;
+            btn.classList.remove("opt-0", "opt-1", "opt-2", "opt-3");
+            btn.classList.add(`opt-${colorIdx}`);
+            const letterEl = btn.querySelector(".choice-letter");
+            if (letterEl) {
+              letterEl.textContent = hideLetters ? "?" : LETTERS[canonicalIdx];
+            }
+            const textEl = btn.querySelector(".choice-text");
+            if (textEl) {
+              textEl.textContent = rawChoices[canonicalIdx] || "";
+            }
+            if (!isButtonShuffleActive) {
+              btn.style.order = String(visualIdx);
+            }
+          });
+          playFeedback.classList.remove("hidden", "correct", "wrong");
+          playFeedback.textContent = `🔓 Decrypted! (-${eff.ransom_cost || 200} pts paid to ${eff.ransomware_from || "rival"})`;
+        }
+        if (me.active_effects && me.active_effects.quicksand) {
+          sandController.start(state.remaining_ms, roundDurationMs);
+        } else {
+          sandController.stop();
+        }
+        applySpywarePick(me.active_effects);
+        if (me.active_effects && me.active_effects.button_shuffle) {
+          if (!isButtonShuffleActive) {
+            isButtonShuffleActive = true;
+            buttonShuffler.start(me.active_effects.button_shuffle_ms || 200);
+          }
+        } else {
+          buttonShuffler.stop();
+          isButtonShuffleActive = false;
+        }
       }
     } else if (phase === "REVEAL") {
       playTimer.stop();
@@ -2792,6 +3068,7 @@
     if (!val) return;
     nickname = val;
     localStorage.setItem(STORAGE_NAME_KEY, nickname);
+    motionManager.requestPermission();
     sendJoin();
   });
 
@@ -2802,7 +3079,7 @@
   });
 
   function submitChoiceButton(btn) {
-    if (isLockoutActive || awaitingSecondChance || !btn || btn.disabled || localSelectedIdx >= 0) return;
+    if (isLockoutActive || freezeController.isActive() || ddosController.isActive() || awaitingSecondChance || !btn || btn.disabled || localSelectedIdx >= 0) return;
     const idx = parseInt(btn.dataset.choice, 10);
     if (Number.isNaN(idx)) return;
 
@@ -2853,7 +3130,7 @@
     if (!isButtonShuffleActive) return;
     if (typeof e.button === "number" && e.button !== 0) return;
     const btn = e.target.closest("[data-choice]");
-    if (!btn || btn.disabled || localSelectedIdx >= 0 || isLockoutActive || awaitingSecondChance) return;
+    if (!btn || btn.disabled || localSelectedIdx >= 0 || isLockoutActive || freezeController.isActive() || ddosController.isActive() || awaitingSecondChance) return;
     e.preventDefault();
     suppressNextClick = true;
     setTimeout(() => {
@@ -2942,6 +3219,14 @@
   if (btnCardReady) {
     btnCardReady.addEventListener("click", () => {
       client.send({ type: "CARD_READY" });
+    });
+  }
+
+  if (btnPayRansom) {
+    btnPayRansom.addEventListener("click", () => {
+      if (btnPayRansom.disabled || !renderedRansomEncrypted || localSelectedIdx >= 0) return;
+      btnPayRansom.disabled = true;
+      client.send({ type: "PAY_RANSOM", round: currentRound });
     });
   }
 })();

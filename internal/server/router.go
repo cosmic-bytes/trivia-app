@@ -1,6 +1,8 @@
 package server
 
 import (
+	"bytes"
+	"compress/gzip"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -66,15 +68,85 @@ func writeJSON(w http.ResponseWriter, status int, v any) {
 	_ = json.NewEncoder(w).Encode(v)
 }
 
-func serveEmbeddedFile(w http.ResponseWriter, r *http.Request, webFS fs.FS, path, contentType string) {
-	data, err := fs.ReadFile(webFS, path)
+type embeddedAsset struct {
+	raw         []byte
+	gzipped     []byte
+	contentType string
+	found       bool
+}
+
+func newEmbeddedAsset(webFS fs.FS, filePath, contentType string) embeddedAsset {
+	if webFS == nil {
+		return embeddedAsset{}
+	}
+	raw, err := fs.ReadFile(webFS, filePath)
 	if err != nil {
+		return embeddedAsset{}
+	}
+
+	var gzipped []byte
+	var buf bytes.Buffer
+	gz, err := gzip.NewWriterLevel(&buf, gzip.BestCompression)
+	if err == nil {
+		_, writeErr := gz.Write(raw)
+		closeErr := gz.Close()
+		if writeErr == nil && closeErr == nil {
+			gzipped = buf.Bytes()
+		}
+	}
+
+	return embeddedAsset{
+		raw:         raw,
+		gzipped:     gzipped,
+		contentType: contentType,
+		found:       true,
+	}
+}
+
+func (a embeddedAsset) serve(w http.ResponseWriter, r *http.Request) {
+	if !a.found {
 		http.NotFound(w, r)
 		return
 	}
-	w.Header().Set("Content-Type", contentType)
+	w.Header().Set("Content-Type", a.contentType)
 	w.Header().Set("Cache-Control", "no-store, no-cache, must-revalidate")
-	_, _ = w.Write(data)
+	w.Header().Add("Vary", "Accept-Encoding")
+
+	body := a.raw
+	if len(a.gzipped) > 0 && acceptsGzip(r) {
+		w.Header().Set("Content-Encoding", "gzip")
+		body = a.gzipped
+	}
+	w.Header().Set("Content-Length", strconv.Itoa(len(body)))
+	if r.Method == http.MethodHead {
+		w.WriteHeader(http.StatusOK)
+		return
+	}
+	_, _ = w.Write(body)
+}
+
+func acceptsGzip(r *http.Request) bool {
+	for _, header := range r.Header.Values("Accept-Encoding") {
+		for _, item := range strings.Split(header, ",") {
+			parts := strings.Split(item, ";")
+			encoding := strings.TrimSpace(parts[0])
+			if !strings.EqualFold(encoding, "gzip") {
+				continue
+			}
+			for _, param := range parts[1:] {
+				key, val, ok := strings.Cut(param, "=")
+				if !ok || !strings.EqualFold(strings.TrimSpace(key), "q") {
+					continue
+				}
+				q, err := strconv.ParseFloat(strings.TrimSpace(val), 64)
+				if err != nil || q <= 0 {
+					return false
+				}
+			}
+			return true
+		}
+	}
+	return false
 }
 
 // NewRouter builds the HTTP mux serving embedded web assets, QR codes, playlists, and WebSockets.
@@ -107,25 +179,17 @@ func NewRouterWithOptions(hub GameHandler, webFS fs.FS, playlistsDir string, pla
 		http.Redirect(w, r, "/host", http.StatusFound)
 	})
 
-	mux.HandleFunc("/host", func(w http.ResponseWriter, r *http.Request) {
-		serveEmbeddedFile(w, r, webFS, "web/host.html", "text/html; charset=utf-8")
-	})
+	hostHTML := newEmbeddedAsset(webFS, "web/host.html", "text/html; charset=utf-8")
+	playHTML := newEmbeddedAsset(webFS, "web/play.html", "text/html; charset=utf-8")
+	styleCSS := newEmbeddedAsset(webFS, "web/style.css", "text/css; charset=utf-8")
+	appJS := newEmbeddedAsset(webFS, "web/app.js", "application/javascript; charset=utf-8")
+	cardsJS := newEmbeddedAsset(webFS, "web/cards.js", "application/javascript; charset=utf-8")
 
-	mux.HandleFunc("/play", func(w http.ResponseWriter, r *http.Request) {
-		serveEmbeddedFile(w, r, webFS, "web/play.html", "text/html; charset=utf-8")
-	})
-
-	mux.HandleFunc("/style.css", func(w http.ResponseWriter, r *http.Request) {
-		serveEmbeddedFile(w, r, webFS, "web/style.css", "text/css; charset=utf-8")
-	})
-
-	mux.HandleFunc("/app.js", func(w http.ResponseWriter, r *http.Request) {
-		serveEmbeddedFile(w, r, webFS, "web/app.js", "application/javascript; charset=utf-8")
-	})
-
-	mux.HandleFunc("/cards.js", func(w http.ResponseWriter, r *http.Request) {
-		serveEmbeddedFile(w, r, webFS, "web/cards.js", "application/javascript; charset=utf-8")
-	})
+	mux.HandleFunc("/host", hostHTML.serve)
+	mux.HandleFunc("/play", playHTML.serve)
+	mux.HandleFunc("/style.css", styleCSS.serve)
+	mux.HandleFunc("/app.js", appJS.serve)
+	mux.HandleFunc("/cards.js", cardsJS.serve)
 
 	mux.HandleFunc("/qr.png", func(w http.ResponseWriter, r *http.Request) {
 		targetURL := resolveQRPlayURL(r, playURL)

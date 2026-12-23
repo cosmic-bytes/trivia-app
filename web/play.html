@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Party Trivia — Join & Play</title>
-  <link rel="stylesheet" href="/style.css?v=12">
+  <link rel="stylesheet" href="/style.css?v=17">
 </head>
 
 <body class="play-layout" data-role="player">
@@ -64,7 +64,16 @@
     </div>
     <div id="play-active-effects" class="active-effects-bar hidden"></div>
     <div id="play-lockout-banner" class="lockout-banner hidden"></div>
-    <div id="play-choices" class="play-choices"></div>
+    <div id="play-ransom-banner" class="ransom-banner hidden">
+      <span id="play-ransom-text" class="ransom-banner-text"></span>
+      <button id="btn-pay-ransom" class="btn-pay-ransom" type="button">💸 Pay 200 pts to Decrypt</button>
+    </div>
+    <div id="play-choices-stage" class="play-choices-stage">
+      <div id="play-choices" class="play-choices"></div>
+      <div id="play-sand-overlay" class="sand-overlay hidden" aria-hidden="true"></div>
+      <div id="play-freeze-overlay" class="freeze-overlay hidden" role="region" aria-label="Frozen screen"></div>
+      <div id="play-ddos-layer" class="ddos-layer hidden" role="region" aria-label="Popup alerts"></div>
+    </div>
     <div id="play-feedback" class="feedback-banner hidden"></div>
   </section>
 
@@ -155,8 +164,8 @@
     </div>
   </section>
 
-  <script src="/cards.js?v=13"></script>
-  <script src="/app.js?v=18"></script>
+  <script src="/cards.js?v=19"></script>
+  <script src="/app.js?v=24"></script>
 </body>
 
 </html>

@@ -53,8 +53,12 @@ func (h *Hub) buildRoundPayloadLocked(c *Client, plPrefix string) *RoundPayload 
 		choicesCopy = make([]string, len(h.choices))
 		copy(choicesCopy, h.choices)
 		if h.phase == PhasePlaying && c.role == RolePlayer && c.playerID != "" {
-			if p, ok := h.players[c.playerID]; ok && p.ActiveEffects.Scramble && len(p.ActiveEffects.ScrambledChoices) == len(h.choices) {
-				copy(choicesCopy, p.ActiveEffects.ScrambledChoices)
+			if p, ok := h.players[c.playerID]; ok {
+				if p.ActiveEffects.RansomwareBy != "" && !p.ActiveEffects.RansomPaid && len(p.ActiveEffects.EncryptedChoices) == len(h.choices) {
+					copy(choicesCopy, p.ActiveEffects.EncryptedChoices)
+				} else if p.ActiveEffects.Scramble && len(p.ActiveEffects.ScrambledChoices) == len(h.choices) {
+					copy(choicesCopy, p.ActiveEffects.ScrambledChoices)
+				}
 			}
 		}
 	}
@@ -139,6 +143,14 @@ func (h *Hub) buildPlayerSelfStateLocked(c *Client, leaderboard []LeaderboardEnt
 		cardNotesCopy = append([]string(nil), p.RoundCardNotes...)
 	}
 
+	activeView := cards.ToEffectsView(p.ActiveEffects)
+	if h.phase == PhasePlaying && !h.audioPending && activeView != nil && p.ActiveEffects.SpywareTargetID != "" {
+		if target := h.players[p.ActiveEffects.SpywareTargetID]; target != nil && target.RoundAnswered && target.RoundChoice >= 0 {
+			ch := target.RoundChoice
+			activeView.SpywareChoice = &ch
+		}
+	}
+
 	return &PlayerSelfState{
 		ID:                  p.ID,
 		Name:                p.Name,
@@ -156,7 +168,7 @@ func (h *Hub) buildPlayerSelfStateLocked(c *Client, leaderboard []LeaderboardEnt
 		RollResolved:        p.RollResolved,
 		CardPlayedThisBreak: p.CardPlayedThisBreak,
 		CardBreakReady:      p.CardBreakReady,
-		ActiveEffects:       cards.ToEffectsView(p.ActiveEffects),
+		ActiveEffects:       activeView,
 		IncomingEffects:     cards.ToEffectsView(p.NextRoundEffects),
 	}
 }
@@ -225,6 +237,9 @@ func (h *Hub) marshalStateLocked(c *Client) []byte {
 		TotalRounds:         len(h.queue),
 		RoundSeq:            h.roundSeq,
 		RoundDurationMs:     roundDur.Milliseconds(),
+		BlitzRound:          h.phase == PhasePlaying && h.cardsEnabled && h.activeRoundBlitz,
+		NextRoundBlitz:      cardBreakActive && h.nextRoundBlitz,
+		BlackoutRound:       h.phase == PhasePlaying && h.cardsEnabled && h.activeRoundBlackout,
 		AudioPending:        h.phase == PhasePlaying && h.audioPending,
 		RemainingMs:         remainingMs,
 		AutoAdvance:         h.autoAdvance,

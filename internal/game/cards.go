@@ -21,6 +21,10 @@ func (h *Hub) nextCardEventIDLocked() int64 {
 
 func (h *Hub) resetAllCardsLocked() {
 	h.roundCardEvents = nil
+	h.nextRoundBlitz = false
+	h.activeRoundBlitz = false
+	h.nextRoundBlackout = false
+	h.activeRoundBlackout = false
 	for _, p := range h.players {
 		p.resetCards()
 	}
@@ -100,6 +104,10 @@ func (h *Hub) startCardBreakLocked() {
 
 func (h *Hub) promoteCardsForRoundLocked() {
 	h.roundCardEvents = nil
+	h.activeRoundBlitz = h.nextRoundBlitz
+	h.nextRoundBlitz = false
+	h.activeRoundBlackout = h.nextRoundBlackout
+	h.nextRoundBlackout = false
 
 	for _, p := range h.players {
 		if p.PendingRoll != nil {
@@ -211,8 +219,16 @@ func (h *Hub) handleResolveRoll(c *Client, action, replaceInstanceID string) {
 }
 
 func (h *Hub) resolveCardTargetLocked(actor *Player, card cards.Card, targetPlayerID string) (*Player, string) {
-	if card.TargetType == cards.TargetSelf {
+	if card.TargetType == cards.TargetSelf || card.TargetType == cards.TargetAll {
 		return actor, ""
+	}
+	if card.TargetType == cards.TargetAllOpponents {
+		for _, pid := range h.playerOrder {
+			if cand := h.players[pid]; cand != nil && cand.Connected && cand.ID != actor.ID {
+				return nil, ""
+			}
+		}
+		return nil, "No connected rivals available to target."
 	}
 	if targetPlayerID == "" || targetPlayerID == actor.ID {
 		return nil, "Choose another connected player to target."
@@ -350,6 +366,71 @@ func (h *Hub) applyPlayedCardLocked(p, target *Player, card cards.Card) {
 			}
 		}
 
+	case card.ID == cards.IDBlitzRound:
+		h.nextRoundBlitz = true
+		h.appendCardPlayEventLocked(
+			p, nil, card.ID, card.Name, card.Icon, card.Category,
+			fmt.Sprintf("%s %s triggered %s (½ timer for everyone)!", card.Icon, p.Name, card.Name),
+		)
+
+	case card.TargetType == cards.TargetAllOpponents:
+		if card.ID == cards.IDNightVision {
+			p.NextRoundEffects.NightVision = true
+			p.NextRoundEffects.Sources = append(p.NextRoundEffects.Sources, cards.EffectSource{
+				CardID:         card.ID,
+				CardName:       card.Name,
+				Icon:           card.Icon,
+				Category:       cards.CategoryBuff,
+				FromPlayerID:   p.ID,
+				FromPlayerName: p.Name,
+			})
+			h.nextRoundBlackout = true
+		}
+		hitCount := 0
+		shieldedCount := 0
+		for _, pid := range h.playerOrder {
+			rival := h.players[pid]
+			if rival == nil || !rival.Connected || rival.ID == p.ID {
+				continue
+			}
+			if rival.NextRoundEffects.Reflect {
+				rival.NextRoundEffects.ReflectRevealed = true
+				if p.NextRoundEffects.Shield {
+					h.appendCardPlayEventLocked(
+						rival, p, card.ID, card.Name, cards.IconShield, cards.CategoryBuff,
+						fmt.Sprintf("%s %s's Reverse bounced %s, but %s's Shield blocked it!", cards.IconReflect, rival.Name, card.Name, p.Name),
+					)
+				} else {
+					cards.ApplyEffect(&p.NextRoundEffects, card, rival.ID, rival.Name)
+					h.appendCardPlayEventLocked(
+						rival, p, card.ID, card.Name, cards.IconReflect, cards.CategoryBuff,
+						fmt.Sprintf("%s %s's Reverse bounced %s back onto %s!", cards.IconReflect, rival.Name, card.Name, p.Name),
+					)
+				}
+			} else if rival.NextRoundEffects.Shield {
+				shieldedCount++
+			} else {
+				cards.ApplyEffect(&rival.NextRoundEffects, card, p.ID, p.Name)
+				hitCount++
+			}
+		}
+		if hitCount > 0 {
+			noun := "rivals"
+			if hitCount == 1 {
+				noun = "rival"
+			}
+			text := fmt.Sprintf("%s %s unleashed %s on %d %s!", card.Icon, p.Name, card.Name, hitCount, noun)
+			if shieldedCount > 0 {
+				text = fmt.Sprintf("%s %s hit %d %s with %s (%d shielded)!", card.Icon, p.Name, hitCount, noun, card.Name, shieldedCount)
+			}
+			h.appendCardPlayEventLocked(p, nil, card.ID, card.Name, card.Icon, card.Category, text)
+		} else if shieldedCount > 0 {
+			h.appendCardPlayEventLocked(
+				p, nil, card.ID, card.Name, cards.IconShield, cards.CategoryBuff,
+				fmt.Sprintf("%s %s's %s was blocked by Shields!", cards.IconShield, p.Name, card.Name),
+			)
+		}
+
 	case card.Category == cards.CategoryDebuff:
 		if target.NextRoundEffects.Reflect {
 			target.NextRoundEffects.ReflectRevealed = true
@@ -383,6 +464,13 @@ func (h *Hub) applyPlayedCardLocked(p, target *Player, card cards.Card) {
 		h.appendCardPlayEventLocked(
 			p, target, card.ID, card.Name, card.Icon, card.Category,
 			fmt.Sprintf("%s %s is piggybacking on %s!", card.Icon, p.Name, target.Name),
+		)
+
+	case card.ID == cards.IDSpyware:
+		cards.ApplySpyware(&p.NextRoundEffects, card, p.ID, p.Name, target.ID, target.Name)
+		h.appendCardPlayEventLocked(
+			p, target, card.ID, card.Name, card.Icon, card.Category,
+			fmt.Sprintf("%s %s planted Spyware on %s!", card.Icon, p.Name, target.Name),
 		)
 
 	default:
@@ -461,20 +549,28 @@ func (h *Hub) settleRoundCardsLocked() []cards.Event {
 		})
 	}
 
-	// Step D: Pickpocket settlement (steal 40% of victim's positive earned points, capped at 100% total).
+	// Step D: Pickpocket (40%) & Tax Collector (15%) settlement, scaled proportionally if combined rate > 100%.
+	taxTotal := make(map[string]int)
+	taxCount := make(map[string]int)
+
 	for _, pid := range h.playerOrder {
 		v := h.players[pid]
 		if v == nil {
 			continue
 		}
 		thieves := v.ActiveEffects.PickpocketBy
+		taxers := v.ActiveEffects.TaxedBy
 		victimEarned := earned[v.ID]
-		if len(thieves) == 0 || victimEarned <= 0 {
+		if (len(thieves) == 0 && len(taxers) == 0) || victimEarned <= 0 {
 			continue
 		}
-		eachRate := cards.PickpocketRate
-		if float64(len(thieves))*eachRate > 1.0 {
-			eachRate = 1.0 / float64(len(thieves))
+		thiefRate := cards.PickpocketRate
+		taxRate := cards.TaxCollectorRate
+		totalRate := float64(len(thieves))*thiefRate + float64(len(taxers))*taxRate
+		if totalRate > 1.0 {
+			scale := 1.0 / totalRate
+			thiefRate *= scale
+			taxRate *= scale
 		}
 		totalStolen := 0
 		for _, ref := range thieves {
@@ -482,7 +578,7 @@ func (h *Hub) settleRoundCardsLocked() []cards.Event {
 			if thief == nil || thief.ID == v.ID {
 				continue
 			}
-			steal := int(math.Round(float64(victimEarned) * eachRate))
+			steal := int(math.Round(float64(victimEarned) * thiefRate))
 			if totalStolen+steal > victimEarned {
 				steal = victimEarned - totalStolen
 			}
@@ -510,9 +606,130 @@ func (h *Hub) settleRoundCardsLocked() []cards.Event {
 				Text:       fmt.Sprintf("%s %s pickpocketed %d pts from %s!", cards.IconPickpocket, thief.Name, steal, v.Name),
 			})
 		}
+		for _, ref := range taxers {
+			collector := h.players[ref.PlayerID]
+			if collector == nil || collector.ID == v.ID {
+				continue
+			}
+			tax := int(math.Round(float64(victimEarned) * taxRate))
+			if totalStolen+tax > victimEarned {
+				tax = victimEarned - totalStolen
+			}
+			if tax <= 0 {
+				continue
+			}
+			totalStolen += tax
+			collector.RoundPoints += tax
+			collector.Score += tax
+			v.RoundPoints -= tax
+			v.Score -= tax
+			v.RoundCardNotes = append(v.RoundCardNotes, fmt.Sprintf("%s %s taxed -%d pts", cards.IconTaxCollector, collector.Name, tax))
+			taxTotal[collector.ID] += tax
+			taxCount[collector.ID]++
+		}
+	}
+
+	for _, pid := range h.playerOrder {
+		total := taxTotal[pid]
+		count := taxCount[pid]
+		if total <= 0 || count <= 0 {
+			continue
+		}
+		collector := h.players[pid]
+		if collector == nil {
+			continue
+		}
+		noun := "rivals"
+		if count == 1 {
+			noun = "rival"
+		}
+		collector.RoundCardNotes = append(collector.RoundCardNotes, fmt.Sprintf("%s Taxed +%d pts from %d %s", cards.IconTaxCollector, total, count, noun))
+		events = append(events, cards.Event{
+			ID:        h.nextCardEventIDLocked(),
+			Kind:      cards.EventKindPlay,
+			ActorID:   collector.ID,
+			ActorName: collector.Name,
+			CardID:    cards.IDTaxCollector,
+			CardName:  "Tax Collector",
+			CardIcon:  cards.IconTaxCollector,
+			Category:  cards.CategoryDebuff,
+			Text:      fmt.Sprintf("%s %s taxed %d pts from %d %s!", cards.IconTaxCollector, collector.Name, total, count, noun),
+		})
+	}
+
+	// Step E: Reconcile Ransomware payments into RoundPoints (Score already transferred live in handlePayRansom).
+	ransomTotal := make(map[string]int)
+	ransomCount := make(map[string]int)
+	for _, pid := range h.playerOrder {
+		v := h.players[pid]
+		if v == nil || !v.ActiveEffects.RansomPaid || v.ActiveEffects.RansomwareBy == "" {
+			continue
+		}
+		v.RoundPoints -= cards.RansomwareCost
+		if hacker := h.players[v.ActiveEffects.RansomwareBy]; hacker != nil && hacker.ID != v.ID {
+			hacker.RoundPoints += cards.RansomwareCost
+			ransomTotal[hacker.ID] += cards.RansomwareCost
+			ransomCount[hacker.ID]++
+		}
+	}
+	for _, pid := range h.playerOrder {
+		total := ransomTotal[pid]
+		count := ransomCount[pid]
+		if total <= 0 || count <= 0 {
+			continue
+		}
+		hacker := h.players[pid]
+		if hacker == nil {
+			continue
+		}
+		noun := "rivals"
+		if count == 1 {
+			noun = "rival"
+		}
+		hacker.RoundCardNotes = append(hacker.RoundCardNotes, fmt.Sprintf("%s Collected +%d pts ransom from %d %s", cards.IconRansomware, total, count, noun))
+		events = append(events, cards.Event{
+			ID:        h.nextCardEventIDLocked(),
+			Kind:      cards.EventKindPlay,
+			ActorID:   hacker.ID,
+			ActorName: hacker.Name,
+			CardID:    cards.IDRansomware,
+			CardName:  "Ransomware",
+			CardIcon:  cards.IconRansomware,
+			Category:  cards.CategoryDebuff,
+			Text:      fmt.Sprintf("%s %s collected %d pts in ransom from %d %s!", cards.IconRansomware, hacker.Name, total, count, noun),
+		})
 	}
 
 	return events
+}
+
+func (h *Hub) handlePayRansom(c *Client, round int) {
+	if c.playerID == "" {
+		return
+	}
+
+	h.mu.Lock()
+	if !h.cardsEnabled || h.phase != PhasePlaying || h.audioPending || round != h.roundNumber {
+		h.mu.Unlock()
+		return
+	}
+	p, ok := h.players[c.playerID]
+	if !ok || p.RoundAnswered || p.ActiveEffects.RansomwareBy == "" || p.ActiveEffects.RansomPaid {
+		h.mu.Unlock()
+		return
+	}
+
+	p.ActiveEffects.RansomPaid = true
+	p.Score -= cards.RansomwareCost
+	if hacker := h.players[p.ActiveEffects.RansomwareBy]; hacker != nil && hacker.ID != p.ID {
+		hacker.Score += cards.RansomwareCost
+	}
+	p.RoundCardNotes = append(p.RoundCardNotes, fmt.Sprintf("%s Paid -%d pts ransom to %s", cards.IconRansomware, cards.RansomwareCost, p.ActiveEffects.RansomwareFrom))
+
+	deliveries := h.prepareBroadcastLocked()
+	h.mu.Unlock()
+
+	h.sendDeliveries(deliveries)
 }
 
 func (h *Hub) handleCardReady(c *Client) {

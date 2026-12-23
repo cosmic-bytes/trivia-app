@@ -438,7 +438,11 @@ func TestCardModeWebSocketFlow(t *testing.T) {
 		return st.Phase == PhasePlaying && st.Round == 2
 	})
 
-	if rolledCard.Category == cards.CategoryDebuff && p1Play2.Me.ActiveEffects == nil {
+	if rolledCard.ID == cards.IDBlitzRound {
+		if !p1Play2.BlitzRound {
+			t.Fatalf("expected BlitzRound=true in round 2 after Bob played %s", rolledCard.ID)
+		}
+	} else if rolledCard.Category == cards.CategoryDebuff && p1Play2.Me.ActiveEffects == nil {
 		t.Fatalf("expected Alice to have active debuff in round 2 from Bob's %s", rolledCard.ID)
 	}
 	if rolledCard.Category == cards.CategoryBuff && p2Play2.Me.ActiveEffects == nil {
@@ -1041,6 +1045,675 @@ func TestStickyButtonsStateAndDefense(t *testing.T) {
 		t.Fatalf("expected Shield to block Sticky Buttons")
 	}
 	hub.mu.Unlock()
+}
+
+func TestFrozenScreenStateAndDefense(t *testing.T) {
+	hub := makeCardTestHub(3, []string{"Alice", "Bob", "Carol"})
+	c1 := &Client{hub: hub, role: RolePlayer, playerID: "p1", send: make(chan []byte, 16)}
+	c2 := &Client{hub: hub, role: RolePlayer, playerID: "p2", send: make(chan []byte, 16)}
+	c3 := &Client{hub: hub, role: RolePlayer, playerID: "p3", send: make(chan []byte, 16)}
+
+	hub.mu.Lock()
+	hub.startRoundLocked()
+	hub.players["p1"].RoundPoints = 900
+	hub.players["p2"].RoundPoints = 500
+	hub.players["p3"].RoundPoints = 400
+	hub.endRoundLocked()
+	hub.players["p2"].Hand = []cards.Card{mustCardByID(t, "fr1", cards.IDFrozenScreen)}
+	hub.players["p3"].Hand = []cards.Card{
+		mustCardByID(t, "sh1", cards.IDShield),
+		mustCardByID(t, "fr2", cards.IDFrozenScreen),
+	}
+	hub.players["p1"].Hand = []cards.Card{mustCardByID(t, "rf1", cards.IDReflect)}
+	hub.players["p1"].RollResolved = true
+	hub.players["p2"].RollResolved = true
+	hub.players["p3"].RollResolved = true
+	hub.players["p1"].PendingRoll = nil
+	hub.players["p2"].PendingRoll = nil
+	hub.players["p3"].PendingRoll = nil
+	hub.mu.Unlock()
+
+	// Alice arms Reverse, Carol arms Shield, Bob plays Frozen Screen on Alice -> bounces to Bob!
+	hub.handlePlayCard(c1, "rf1", "")
+	hub.handlePlayCard(c3, "sh1", "")
+	hub.handlePlayCard(c2, "fr1", "p1")
+
+	hub.mu.Lock()
+	var p2State StateMsg
+	_ = json.Unmarshal(hub.marshalStateLocked(c2), &p2State)
+	if hub.players["p1"].ActiveEffects.FrozenScreen {
+		t.Fatalf("expected Alice's Reverse to bounce Frozen Screen")
+	}
+	if p2State.Me.ActiveEffects == nil || !p2State.Me.ActiveEffects.FrozenScreen || p2State.Me.ActiveEffects.FrozenShakes != cards.FrozenScreenShakesRequired {
+		t.Fatalf("expected FrozenScreen=true & FrozenShakes=%d on Bob's state, got %+v", cards.FrozenScreenShakesRequired, p2State.Me.ActiveEffects)
+	}
+	if !containsIcon(cards.EffectIcons(hub.players["p2"].ActiveEffects), cards.IconFrozenScreen) {
+		t.Fatalf("expected Frozen Screen icon in Bob's ActiveEffects")
+	}
+
+	// Next break: Shield blocks Frozen Screen.
+	hub.endRoundLocked()
+	hub.players["p1"].Hand = []cards.Card{mustCardByID(t, "sh2", cards.IDShield)}
+	hub.players["p1"].RollResolved = true
+	hub.players["p2"].RollResolved = true
+	hub.players["p3"].RollResolved = true
+	hub.players["p1"].PendingRoll = nil
+	hub.players["p2"].PendingRoll = nil
+	hub.players["p3"].PendingRoll = nil
+	hub.mu.Unlock()
+
+	hub.handlePlayCard(c1, "sh2", "")
+	hub.handlePlayCard(c3, "fr2", "p1")
+	hub.handleCardReady(c2)
+
+	hub.mu.Lock()
+	if hub.players["p1"].ActiveEffects.FrozenScreen {
+		t.Fatalf("expected Shield to block Frozen Screen")
+	}
+	hub.mu.Unlock()
+}
+
+func TestQuicksandStateAndDefense(t *testing.T) {
+	hub := makeCardTestHub(3, []string{"Alice", "Bob", "Carol"})
+	c1 := &Client{hub: hub, role: RolePlayer, playerID: "p1", send: make(chan []byte, 16)}
+	c2 := &Client{hub: hub, role: RolePlayer, playerID: "p2", send: make(chan []byte, 16)}
+	c3 := &Client{hub: hub, role: RolePlayer, playerID: "p3", send: make(chan []byte, 16)}
+
+	hub.mu.Lock()
+	hub.startRoundLocked()
+	hub.players["p1"].RoundPoints = 900
+	hub.players["p2"].RoundPoints = 500
+	hub.players["p3"].RoundPoints = 400
+	hub.endRoundLocked()
+	hub.players["p2"].Hand = []cards.Card{mustCardByID(t, "qs1", cards.IDQuicksand)}
+	hub.players["p3"].Hand = []cards.Card{
+		mustCardByID(t, "sh1", cards.IDShield),
+		mustCardByID(t, "qs2", cards.IDQuicksand),
+	}
+	hub.players["p1"].Hand = []cards.Card{mustCardByID(t, "rf1", cards.IDReflect)}
+	hub.players["p1"].RollResolved = true
+	hub.players["p2"].RollResolved = true
+	hub.players["p3"].RollResolved = true
+	hub.players["p1"].PendingRoll = nil
+	hub.players["p2"].PendingRoll = nil
+	hub.players["p3"].PendingRoll = nil
+	hub.mu.Unlock()
+
+	// Alice arms Reverse, Carol arms Shield, Bob plays Quicksand on Alice -> bounces to Bob!
+	hub.handlePlayCard(c1, "rf1", "")
+	hub.handlePlayCard(c3, "sh1", "")
+	hub.handlePlayCard(c2, "qs1", "p1")
+
+	hub.mu.Lock()
+	var p2State StateMsg
+	_ = json.Unmarshal(hub.marshalStateLocked(c2), &p2State)
+	if hub.players["p1"].ActiveEffects.Quicksand {
+		t.Fatalf("expected Alice's Reverse to bounce Quicksand")
+	}
+	if p2State.Me.ActiveEffects == nil || !p2State.Me.ActiveEffects.Quicksand {
+		t.Fatalf("expected Quicksand=true on Bob's state, got %+v", p2State.Me.ActiveEffects)
+	}
+	if !containsIcon(cards.EffectIcons(hub.players["p2"].ActiveEffects), cards.IconQuicksand) {
+		t.Fatalf("expected Quicksand icon in Bob's ActiveEffects")
+	}
+
+	// Next break: Shield blocks Quicksand.
+	hub.endRoundLocked()
+	hub.players["p1"].Hand = []cards.Card{mustCardByID(t, "sh2", cards.IDShield)}
+	hub.players["p1"].RollResolved = true
+	hub.players["p2"].RollResolved = true
+	hub.players["p3"].RollResolved = true
+	hub.players["p1"].PendingRoll = nil
+	hub.players["p2"].PendingRoll = nil
+	hub.players["p3"].PendingRoll = nil
+	hub.mu.Unlock()
+
+	hub.handlePlayCard(c1, "sh2", "")
+	hub.handlePlayCard(c3, "qs2", "p1")
+	hub.handleCardReady(c2)
+
+	hub.mu.Lock()
+	if hub.players["p1"].ActiveEffects.Quicksand {
+		t.Fatalf("expected Shield to block Quicksand")
+	}
+	hub.mu.Unlock()
+}
+
+func TestTaxCollectorRoomSettlementAndDefenses(t *testing.T) {
+	hub := makeCardTestHub(4, []string{"Collector", "RivalA", "RivalB", "RivalC"})
+	c0 := &Client{hub: hub, role: RolePlayer, playerID: "p1", send: make(chan []byte, 16)}
+	c1 := &Client{hub: hub, role: RolePlayer, playerID: "p2", send: make(chan []byte, 16)}
+	c2 := &Client{hub: hub, role: RolePlayer, playerID: "p3", send: make(chan []byte, 16)}
+	c3 := &Client{hub: hub, role: RolePlayer, playerID: "p4", send: make(chan []byte, 16)}
+
+	// Round 2: Collector plays Tax Collector; RivalA is unprotected, RivalB has Shield, RivalC has Reverse.
+	hub.mu.Lock()
+	hub.startRoundLocked()
+	hub.endRoundLocked()
+	hub.players["p1"].Hand = []cards.Card{mustCardByID(t, "tc1", cards.IDTaxCollector)}
+	hub.players["p3"].Hand = []cards.Card{mustCardByID(t, "sh1", cards.IDShield)}
+	hub.players["p4"].Hand = []cards.Card{mustCardByID(t, "rf1", cards.IDReflect)}
+	for _, p := range hub.players {
+		p.RollResolved = true
+		p.PendingRoll = nil
+	}
+	hub.mu.Unlock()
+
+	hub.handlePlayCard(c2, "sh1", "")
+	hub.handlePlayCard(c3, "rf1", "")
+	hub.handlePlayCard(c0, "tc1", "")
+	hub.handleCardReady(c1)
+
+	hub.mu.Lock()
+	if len(hub.players["p2"].ActiveEffects.TaxedBy) != 1 {
+		t.Fatalf("expected RivalA to be taxed by Collector")
+	}
+	if len(hub.players["p3"].ActiveEffects.TaxedBy) != 0 {
+		t.Fatalf("expected Shield to protect RivalB from Tax Collector")
+	}
+	if len(hub.players["p4"].ActiveEffects.TaxedBy) != 0 {
+		t.Fatalf("expected Reverse to protect RivalC from Tax Collector")
+	}
+	if len(hub.players["p1"].ActiveEffects.TaxedBy) != 1 || hub.players["p1"].ActiveEffects.TaxedBy[0].PlayerID != "p4" {
+		t.Fatalf("expected RivalC's Reverse to bounce Tax Collector onto Collector, got %+v", hub.players["p1"].ActiveEffects.TaxedBy)
+	}
+	// Simulate round 2 earnings: Collector earns 1000 (taxed 150 by RivalC), RivalA earns 1000 (taxed 150 by Collector), RivalB earns 1000 (untaxed).
+	hub.players["p1"].RoundPoints = 1000
+	hub.players["p1"].Score = 1000
+	hub.players["p2"].RoundPoints = 1000
+	hub.players["p2"].Score = 1000
+	hub.players["p3"].RoundPoints = 1000
+	hub.players["p3"].Score = 1000
+	hub.players["p4"].RoundPoints = 0
+	hub.players["p4"].Score = 0
+	hub.endRoundLocked()
+
+	if hub.players["p2"].RoundPoints != 850 || hub.players["p3"].RoundPoints != 1000 {
+		t.Fatalf("expected RivalA=850 and RivalB=1000, got A=%d B=%d", hub.players["p2"].RoundPoints, hub.players["p3"].RoundPoints)
+	}
+	if hub.players["p1"].RoundPoints != 1000 || hub.players["p4"].RoundPoints != 150 {
+		t.Fatalf("expected Collector=1000 (1000-150+150) and RivalC=150, got Collector=%d RivalC=%d", hub.players["p1"].RoundPoints, hub.players["p4"].RoundPoints)
+	}
+	hub.mu.Unlock()
+
+	// Round 3: Test combined Pickpocket (2x 40%) + Tax Collector (2x 15%) = 110% scaled to <= 100% of victim's earned points.
+	hub.mu.Lock()
+	hub.startRoundLocked()
+	hub.players["p1"].RoundPoints = 1000
+	hub.players["p1"].Score = 1000
+	hub.players["p2"].RoundPoints = 0
+	hub.players["p2"].Score = 0
+	hub.players["p3"].RoundPoints = 0
+	hub.players["p3"].Score = 0
+	hub.players["p4"].RoundPoints = 0
+	hub.players["p4"].Score = 0
+	pp, _ := cards.ByID(cards.IDPickpocket)
+	tc, _ := cards.ByID(cards.IDTaxCollector)
+	cards.ApplyEffect(&hub.players["p1"].ActiveEffects, pp, "p2", "RivalA")
+	cards.ApplyEffect(&hub.players["p1"].ActiveEffects, pp, "p3", "RivalB")
+	cards.ApplyEffect(&hub.players["p1"].ActiveEffects, tc, "p4", "RivalC")
+	cards.ApplyEffect(&hub.players["p1"].ActiveEffects, tc, "p2", "RivalA")
+	hub.endRoundLocked()
+
+	totalTaken := hub.players["p2"].RoundPoints + hub.players["p3"].RoundPoints + hub.players["p4"].RoundPoints
+	if totalTaken > 1000 || hub.players["p1"].RoundPoints < 0 {
+		t.Fatalf("combined Pickpocket+Tax exceeded victim earnings: victim=%d totalTaken=%d", hub.players["p1"].RoundPoints, totalTaken)
+	}
+	hub.mu.Unlock()
+}
+
+func TestEMPRoomLockoutAndDefenses(t *testing.T) {
+	hub := makeCardTestHub(4, []string{"Caster", "RivalA", "RivalB", "RivalC"})
+	c0 := &Client{hub: hub, role: RolePlayer, playerID: "p1", send: make(chan []byte, 16)}
+	c1 := &Client{hub: hub, role: RolePlayer, playerID: "p2", send: make(chan []byte, 16)}
+	c2 := &Client{hub: hub, role: RolePlayer, playerID: "p3", send: make(chan []byte, 16)}
+	c3 := &Client{hub: hub, role: RolePlayer, playerID: "p4", send: make(chan []byte, 16)}
+
+	hub.mu.Lock()
+	hub.startRoundLocked()
+	hub.endRoundLocked()
+	hub.players["p1"].Hand = []cards.Card{mustCardByID(t, "emp1", cards.IDEMP)}
+	hub.players["p3"].Hand = []cards.Card{mustCardByID(t, "sh1", cards.IDShield)}
+	hub.players["p4"].Hand = []cards.Card{mustCardByID(t, "rf1", cards.IDReflect)}
+	for _, p := range hub.players {
+		p.RollResolved = true
+		p.PendingRoll = nil
+	}
+	hub.mu.Unlock()
+
+	hub.handlePlayCard(c2, "sh1", "")
+	hub.handlePlayCard(c3, "rf1", "")
+	hub.handlePlayCard(c0, "emp1", "")
+	hub.handleCardReady(c1)
+
+	hub.mu.Lock()
+	correctIdx := hub.correctIndex
+	hub.roundStartedAt = time.Now().Add(-1500 * time.Millisecond)
+	var rivalAState StateMsg
+	_ = json.Unmarshal(hub.marshalStateLocked(c1), &rivalAState)
+	hub.mu.Unlock()
+
+	if rivalAState.Me.ActiveEffects == nil || !rivalAState.Me.ActiveEffects.EMP || rivalAState.Me.ActiveEffects.LockoutMs != cards.EMPLockoutDurationMs {
+		t.Fatalf("expected EMP (2500ms) on RivalA, got %+v", rivalAState.Me.ActiveEffects)
+	}
+
+	// At 1.5s: RivalA (EMP) and Caster (bounced EMP from RivalC) are blocked; RivalB (Shield) and RivalC (Reverse) can answer.
+	hub.handleSubmitAnswer(c1, 2, correctIdx)
+	hub.handleSubmitAnswer(c0, 2, correctIdx)
+	hub.handleSubmitAnswer(c2, 2, correctIdx)
+	hub.handleSubmitAnswer(c3, 2, correctIdx)
+
+	hub.mu.Lock()
+	if hub.players["p2"].RoundAnswered || hub.players["p1"].RoundAnswered {
+		t.Fatalf("expected EMP-affected players to be locked out at 1.5s")
+	}
+	if !hub.players["p3"].RoundAnswered || !hub.players["p4"].RoundAnswered {
+		t.Fatalf("expected Shield/Reverse players to answer freely at 1.5s")
+	}
+	// Stack Lockout (4s) onto RivalA to confirm precedence over EMP (2.5s).
+	lockCard, _ := cards.ByID(cards.IDLockout)
+	cards.ApplyEffect(&hub.players["p2"].ActiveEffects, lockCard, "p3", "RivalB")
+	hub.roundStartedAt = time.Now().Add(-2700 * time.Millisecond)
+	hub.mu.Unlock()
+
+	// At 2.7s: Caster's EMP has expired (can answer), RivalA's stacked 4s Lockout is still active.
+	hub.handleSubmitAnswer(c0, 2, correctIdx)
+	hub.handleSubmitAnswer(c1, 2, correctIdx)
+
+	hub.mu.Lock()
+	if !hub.players["p1"].RoundAnswered {
+		t.Fatalf("expected Caster's EMP to expire by 2.7s")
+	}
+	if hub.players["p2"].RoundAnswered {
+		t.Fatalf("expected stacked 4s Lockout to still block RivalA at 2.7s")
+	}
+	hub.mu.Unlock()
+}
+
+func TestBlitzRoundTimerAndScoring(t *testing.T) {
+	hub := makeCardTestHub(3, []string{"Alice", "Bob"})
+	c1 := &Client{hub: hub, role: RolePlayer, playerID: "p1", send: make(chan []byte, 16)}
+	c2 := &Client{hub: hub, role: RolePlayer, playerID: "p2", send: make(chan []byte, 16)}
+
+	hub.mu.Lock()
+	hub.startRoundLocked()
+	hub.endRoundLocked()
+	hub.players["p1"].Hand = []cards.Card{mustCardByID(t, "bz1", cards.IDBlitzRound)}
+	hub.players["p2"].Hand = []cards.Card{mustCardByID(t, "bz2", cards.IDBlitzRound)}
+	for _, p := range hub.players {
+		p.RollResolved = true
+		p.PendingRoll = nil
+	}
+	hub.mu.Unlock()
+
+	// Alice plays Blitz Round -> NextRoundBlitz should be true during card break.
+	hub.handlePlayCard(c1, "bz1", "")
+	hub.mu.Lock()
+	var breakState StateMsg
+	_ = json.Unmarshal(hub.marshalStateLocked(c2), &breakState)
+	hub.mu.Unlock()
+	if !breakState.NextRoundBlitz {
+		t.Fatalf("expected NextRoundBlitz=true during card break after playing Blitz Round")
+	}
+
+	// Bob also plays Blitz Round (idempotent: must still be 7.5s, not 3.75s) -> advances to round 2.
+	hub.handlePlayCard(c2, "bz2", "")
+
+	hub.mu.Lock()
+	var play2State StateMsg
+	_ = json.Unmarshal(hub.marshalStateLocked(c1), &play2State)
+	correctIdx2 := hub.correctIndex
+	hub.mu.Unlock()
+
+	if !play2State.BlitzRound || play2State.RoundDurationMs != 7500 {
+		t.Fatalf("expected BlitzRound=true & RoundDurationMs=7500, got blitz=%v dur=%d", play2State.BlitzRound, play2State.RoundDurationMs)
+	}
+
+	// Answer at 3.75s (halfway through 7.5s Blitz round) -> ~500 base points.
+	hub.mu.Lock()
+	hub.roundStartedAt = time.Now().Add(-3750 * time.Millisecond)
+	hub.mu.Unlock()
+	hub.handleSubmitAnswer(c1, 2, correctIdx2)
+	hub.mu.Lock()
+	if !hub.players["p1"].RoundCorrect || hub.players["p1"].RoundPoints < 480 || hub.players["p1"].RoundPoints > 520 {
+		t.Fatalf("expected ~500 pts at halfway of 7.5s Blitz round, got %d", hub.players["p1"].RoundPoints)
+	}
+	// Bob answers past 7.5s -> times out into REVEAL.
+	hub.roundStartedAt = time.Now().Add(-7700 * time.Millisecond)
+	hub.mu.Unlock()
+	hub.handleSubmitAnswer(c2, 2, correctIdx2)
+
+	hub.mu.Lock()
+	if hub.players["p2"].RoundAnswered || hub.phase != PhaseReveal {
+		t.Fatalf("expected answer after 7.5s Blitz window to trigger reveal, answered=%v phase=%s", hub.players["p2"].RoundAnswered, hub.phase)
+	}
+	// Round 3 should reset back to normal 15s duration.
+	hub.startRoundLocked()
+	var play3State StateMsg
+	_ = json.Unmarshal(hub.marshalStateLocked(c1), &play3State)
+	hub.mu.Unlock()
+	if play3State.BlitzRound || play3State.RoundDurationMs != 15000 {
+		t.Fatalf("expected round 3 to reset to 15000ms non-blitz, got blitz=%v dur=%d", play3State.BlitzRound, play3State.RoundDurationMs)
+	}
+}
+
+func TestNightVisionRoomBlackoutAndDefenses(t *testing.T) {
+	hub := makeCardTestHub(4, []string{"Caster", "RivalA", "RivalB", "RivalC"})
+	c0 := &Client{hub: hub, role: RolePlayer, playerID: "p1", send: make(chan []byte, 16)}
+	c1 := &Client{hub: hub, role: RolePlayer, playerID: "p2", send: make(chan []byte, 16)}
+	c2 := &Client{hub: hub, role: RolePlayer, playerID: "p3", send: make(chan []byte, 16)}
+	c3 := &Client{hub: hub, role: RolePlayer, playerID: "p4", send: make(chan []byte, 16)}
+	hostC := &Client{hub: hub, role: RoleHost, send: make(chan []byte, 16)}
+
+	hub.mu.Lock()
+	hub.startRoundLocked()
+	hub.endRoundLocked()
+	hub.players["p1"].Hand = []cards.Card{mustCardByID(t, "nv1", cards.IDNightVision)}
+	hub.players["p3"].Hand = []cards.Card{mustCardByID(t, "sh1", cards.IDShield)}
+	hub.players["p4"].Hand = []cards.Card{mustCardByID(t, "rf1", cards.IDReflect)}
+	for _, p := range hub.players {
+		p.RollResolved = true
+		p.PendingRoll = nil
+	}
+	hub.mu.Unlock()
+
+	hub.handlePlayCard(c2, "sh1", "")
+	hub.handlePlayCard(c3, "rf1", "")
+	hub.handlePlayCard(c0, "nv1", "")
+	hub.handleCardReady(c1)
+
+	hub.mu.Lock()
+	var hostState, casterState, rivalAState, rivalBState, rivalCState StateMsg
+	_ = json.Unmarshal(hub.marshalStateLocked(hostC), &hostState)
+	_ = json.Unmarshal(hub.marshalStateLocked(c0), &casterState)
+	_ = json.Unmarshal(hub.marshalStateLocked(c1), &rivalAState)
+	_ = json.Unmarshal(hub.marshalStateLocked(c2), &rivalBState)
+	_ = json.Unmarshal(hub.marshalStateLocked(c3), &rivalCState)
+	hub.mu.Unlock()
+
+	if !hostState.BlackoutRound {
+		t.Fatalf("expected Host StateMsg.BlackoutRound=true in round 2")
+	}
+	if casterState.Me.ActiveEffects == nil || !casterState.Me.ActiveEffects.NightVision || !casterState.Me.ActiveEffects.Blackout {
+		t.Fatalf("expected Caster to have NightVision=true and bounced Blackout=true (from RivalC Reverse), got %+v", casterState.Me.ActiveEffects)
+	}
+	if rivalAState.Me.ActiveEffects == nil || !rivalAState.Me.ActiveEffects.Blackout {
+		t.Fatalf("expected unprotected RivalA to have Blackout=true, got %+v", rivalAState.Me.ActiveEffects)
+	}
+	if rivalBState.Me.ActiveEffects != nil && rivalBState.Me.ActiveEffects.Blackout {
+		t.Fatalf("expected Shielded RivalB to avoid Blackout, got %+v", rivalBState.Me.ActiveEffects)
+	}
+	if rivalCState.Me.ActiveEffects != nil && rivalCState.Me.ActiveEffects.Blackout {
+		t.Fatalf("expected Reverse RivalC to avoid Blackout, got %+v", rivalCState.Me.ActiveEffects)
+	}
+
+	// Round 3 resets BlackoutRound back to false.
+	hub.mu.Lock()
+	hub.startRoundLocked()
+	var round3HostState StateMsg
+	_ = json.Unmarshal(hub.marshalStateLocked(hostC), &round3HostState)
+	hub.mu.Unlock()
+	if round3HostState.BlackoutRound {
+		t.Fatalf("expected BlackoutRound=false in round 3")
+	}
+}
+
+func TestRansomwarePayToDecryptAndDefenses(t *testing.T) {
+	hub := makeCardTestHub(4, []string{"Hacker", "VictimA", "ShieldB", "ReflectC"})
+	cHacker := &Client{hub: hub, role: RolePlayer, playerID: "p1", send: make(chan []byte, 16)}
+	cVictim := &Client{hub: hub, role: RolePlayer, playerID: "p2", send: make(chan []byte, 16)}
+	cShield := &Client{hub: hub, role: RolePlayer, playerID: "p3", send: make(chan []byte, 16)}
+	cReflect := &Client{hub: hub, role: RolePlayer, playerID: "p4", send: make(chan []byte, 16)}
+
+	hub.mu.Lock()
+	hub.startRoundLocked()
+	hub.players["p1"].Score = 500
+	hub.players["p2"].Score = 500
+	hub.players["p3"].Score = 500
+	hub.players["p4"].Score = 500
+	hub.endRoundLocked()
+	hub.players["p1"].Hand = []cards.Card{mustCardByID(t, "rw1", cards.IDRansomware)}
+	hub.players["p3"].Hand = []cards.Card{mustCardByID(t, "sh1", cards.IDShield)}
+	hub.players["p4"].Hand = []cards.Card{mustCardByID(t, "rf1", cards.IDReflect)}
+	for _, p := range hub.players {
+		p.RollResolved = true
+		p.PendingRoll = nil
+	}
+	hub.mu.Unlock()
+
+	hub.handlePlayCard(cShield, "sh1", "")
+	hub.handlePlayCard(cReflect, "rf1", "")
+	hub.handlePlayCard(cHacker, "rw1", "")
+	hub.handleCardReady(cVictim)
+
+	hub.mu.Lock()
+	var victimBefore, shieldState, reflectState, hackerState StateMsg
+	_ = json.Unmarshal(hub.marshalStateLocked(cVictim), &victimBefore)
+	_ = json.Unmarshal(hub.marshalStateLocked(cShield), &shieldState)
+	_ = json.Unmarshal(hub.marshalStateLocked(cReflect), &reflectState)
+	_ = json.Unmarshal(hub.marshalStateLocked(cHacker), &hackerState)
+	correctIdx := hub.correctIndex
+	realCorrect := hub.choices[correctIdx]
+	hub.mu.Unlock()
+
+	if victimBefore.Me.ActiveEffects == nil || !victimBefore.Me.ActiveEffects.Ransomware || !victimBefore.Me.ActiveEffects.HideLetters || len(victimBefore.Me.ActiveEffects.DisplayOrder) != 4 {
+		t.Fatalf("expected encrypted VictimA state with HideLetters & DisplayOrder, got %+v", victimBefore.Me.ActiveEffects)
+	}
+	if victimBefore.RoundData.Choices[correctIdx] == realCorrect {
+		t.Fatalf("expected VictimA's choices to be encrypted, got plaintext %q", realCorrect)
+	}
+	if shieldState.Me.ActiveEffects != nil && shieldState.Me.ActiveEffects.Ransomware {
+		t.Fatalf("expected ShieldB to block Ransomware")
+	}
+	if reflectState.Me.ActiveEffects != nil && reflectState.Me.ActiveEffects.Ransomware {
+		t.Fatalf("expected ReflectC to bounce Ransomware")
+	}
+	if hackerState.Me.ActiveEffects == nil || !hackerState.Me.ActiveEffects.Ransomware {
+		t.Fatalf("expected ReflectC's Reverse to bounce Ransomware onto Hacker, got %+v", hackerState.Me.ActiveEffects)
+	}
+
+	// VictimA pays ransom (calling twice must be idempotent).
+	hub.handlePayRansom(cVictim, 2)
+	hub.handlePayRansom(cVictim, 2)
+
+	hub.mu.Lock()
+	var victimAfter StateMsg
+	_ = json.Unmarshal(hub.marshalStateLocked(cVictim), &victimAfter)
+	hackerScore := hub.players["p1"].Score
+	victimScore := hub.players["p2"].Score
+	hub.mu.Unlock()
+
+	if victimScore != 300 || hackerScore != 700 {
+		t.Fatalf("expected live score transfer (Victim=300, Hacker=700), got Victim=%d Hacker=%d", victimScore, hackerScore)
+	}
+	if victimAfter.Me.ActiveEffects == nil || victimAfter.Me.ActiveEffects.Ransomware || !victimAfter.Me.ActiveEffects.RansomPaid || victimAfter.Me.ActiveEffects.HideLetters || len(victimAfter.Me.ActiveEffects.DisplayOrder) != 0 {
+		t.Fatalf("expected decrypted VictimA state after paying ransom, got %+v", victimAfter.Me.ActiveEffects)
+	}
+	if victimAfter.RoundData.Choices[correctIdx] != realCorrect {
+		t.Fatalf("expected decrypted choice %q, got %q", realCorrect, victimAfter.RoundData.Choices[correctIdx])
+	}
+
+	// VictimA answers correctly; verify settlement adjusts RoundPoints without double-charging Score.
+	hub.mu.Lock()
+	hub.roundStartedAt = time.Now().Add(-1500 * time.Millisecond)
+	hub.mu.Unlock()
+	hub.handleSubmitAnswer(cVictim, 2, correctIdx)
+
+	hub.mu.Lock()
+	earnedByVictim := hub.players["p2"].RoundPoints
+	hub.endRoundLocked()
+	finalVictimScore := hub.players["p2"].Score
+	finalVictimRoundPts := hub.players["p2"].RoundPoints
+	finalHackerScore := hub.players["p1"].Score
+	finalHackerRoundPts := hub.players["p1"].RoundPoints
+	hub.mu.Unlock()
+
+	if finalVictimScore != 300+earnedByVictim {
+		t.Fatalf("Score must not be double-charged at settlement: got %d, want %d", finalVictimScore, 300+earnedByVictim)
+	}
+	if finalVictimRoundPts != earnedByVictim-cards.RansomwareCost {
+		t.Fatalf("expected Victim RoundPoints=%d (earned - ransom), got %d", earnedByVictim-cards.RansomwareCost, finalVictimRoundPts)
+	}
+	if finalHackerScore != 700 || finalHackerRoundPts != cards.RansomwareCost {
+		t.Fatalf("expected Hacker Score=700 RoundPoints=200, got Score=%d RoundPoints=%d", finalHackerScore, finalHackerRoundPts)
+	}
+}
+
+func TestDDoSStateAndDefense(t *testing.T) {
+	hub := makeCardTestHub(3, []string{"Alice", "Bob", "Carol"})
+	c1 := &Client{hub: hub, role: RolePlayer, playerID: "p1", send: make(chan []byte, 16)}
+	c2 := &Client{hub: hub, role: RolePlayer, playerID: "p2", send: make(chan []byte, 16)}
+	c3 := &Client{hub: hub, role: RolePlayer, playerID: "p3", send: make(chan []byte, 16)}
+
+	hub.mu.Lock()
+	hub.startRoundLocked()
+	hub.endRoundLocked()
+	hub.players["p1"].Hand = []cards.Card{mustCardByID(t, "rf1", cards.IDReflect)}
+	hub.players["p2"].Hand = []cards.Card{mustCardByID(t, "dd1", cards.IDDDoS)}
+	hub.players["p3"].Hand = []cards.Card{
+		mustCardByID(t, "sh1", cards.IDShield),
+		mustCardByID(t, "dd2", cards.IDDDoS),
+	}
+	for _, p := range hub.players {
+		p.RollResolved = true
+		p.PendingRoll = nil
+	}
+	hub.mu.Unlock()
+
+	hub.handlePlayCard(c1, "rf1", "")
+	hub.handlePlayCard(c3, "sh1", "")
+	hub.handlePlayCard(c2, "dd1", "p1")
+
+	hub.mu.Lock()
+	var p2State StateMsg
+	_ = json.Unmarshal(hub.marshalStateLocked(c2), &p2State)
+	if hub.players["p1"].ActiveEffects.DDoS {
+		t.Fatalf("expected Reverse to bounce DDoS off Alice")
+	}
+	if p2State.Me.ActiveEffects == nil || !p2State.Me.ActiveEffects.DDoS || p2State.Me.ActiveEffects.DDoSPopups != cards.DDoSPopupCount {
+		t.Fatalf("expected DDoS with %d popups bounced onto Bob, got %+v", cards.DDoSPopupCount, p2State.Me.ActiveEffects)
+	}
+
+	// Next break: Shield blocks DDoS.
+	hub.endRoundLocked()
+	hub.players["p1"].Hand = []cards.Card{mustCardByID(t, "sh2", cards.IDShield)}
+	for _, p := range hub.players {
+		p.RollResolved = true
+		p.PendingRoll = nil
+	}
+	hub.mu.Unlock()
+
+	hub.handlePlayCard(c1, "sh2", "")
+	hub.handlePlayCard(c3, "dd2", "p1")
+	hub.handleCardReady(c2)
+
+	hub.mu.Lock()
+	if hub.players["p1"].ActiveEffects.DDoS {
+		t.Fatalf("expected Shield to block DDoS")
+	}
+	hub.mu.Unlock()
+}
+
+func TestSpywareLivePeek(t *testing.T) {
+	hub := makeCardTestHub(2, []string{"Spy", "Target"})
+	cSpy := &Client{hub: hub, role: RolePlayer, playerID: "p1", send: make(chan []byte, 16)}
+	cTarget := &Client{hub: hub, role: RolePlayer, playerID: "p2", send: make(chan []byte, 16)}
+
+	hub.mu.Lock()
+	hub.startRoundLocked()
+	hub.endRoundLocked()
+	hub.players["p1"].Hand = []cards.Card{mustCardByID(t, "sp1", cards.IDSpyware)}
+	for _, p := range hub.players {
+		p.RollResolved = true
+		p.PendingRoll = nil
+	}
+	hub.mu.Unlock()
+
+	hub.handlePlayCard(cSpy, "sp1", "p2")
+	hub.handleCardReady(cTarget)
+
+	hub.mu.Lock()
+	var spyBefore StateMsg
+	_ = json.Unmarshal(hub.marshalStateLocked(cSpy), &spyBefore)
+	targetChoice := hub.correctIndex
+	hub.mu.Unlock()
+
+	if spyBefore.Me.ActiveEffects == nil || spyBefore.Me.ActiveEffects.SpywareTargetName != "Target" || spyBefore.Me.ActiveEffects.SpywareChoice != nil {
+		t.Fatalf("expected SpywareChoice=nil before Target answers, got %+v", spyBefore.Me.ActiveEffects)
+	}
+
+	hub.handleSubmitAnswer(cTarget, 2, targetChoice)
+
+	hub.mu.Lock()
+	var spyAfter StateMsg
+	_ = json.Unmarshal(hub.marshalStateLocked(cSpy), &spyAfter)
+	hub.mu.Unlock()
+
+	if spyAfter.Me.ActiveEffects == nil || spyAfter.Me.ActiveEffects.SpywareChoice == nil || *spyAfter.Me.ActiveEffects.SpywareChoice != targetChoice {
+		t.Fatalf("expected SpywareChoice=%d immediately after Target answers, got %+v", targetChoice, spyAfter.Me.ActiveEffects)
+	}
+}
+
+func TestBruteForceResolveInRound(t *testing.T) {
+	hub := makeCardTestHub(3, []string{"Alice", "Bob"})
+	c1 := &Client{hub: hub, role: RolePlayer, playerID: "p1", send: make(chan []byte, 16)}
+	c2 := &Client{hub: hub, role: RolePlayer, playerID: "p2", send: make(chan []byte, 16)}
+
+	// Round 2: Brute Force alone yields 3 wrong indices excluding correctIndex.
+	hub.mu.Lock()
+	hub.startRoundLocked()
+	hub.endRoundLocked()
+	hub.players["p1"].Hand = []cards.Card{mustCardByID(t, "bf1", cards.IDBruteForce)}
+	for _, p := range hub.players {
+		p.RollResolved = true
+		p.PendingRoll = nil
+	}
+	hub.mu.Unlock()
+
+	hub.handlePlayCard(c1, "bf1", "")
+	hub.handleCardReady(c2)
+
+	hub.mu.Lock()
+	var st2 StateMsg
+	_ = json.Unmarshal(hub.marshalStateLocked(c1), &st2)
+	cIdx2 := hub.correctIndex
+	hub.mu.Unlock()
+
+	if st2.Me.ActiveEffects == nil || !st2.Me.ActiveEffects.BruteForce || len(st2.Me.ActiveEffects.BruteForceOrder) != 3 {
+		t.Fatalf("expected BruteForceOrder len=3, got %+v", st2.Me.ActiveEffects)
+	}
+	for _, idx := range st2.Me.ActiveEffects.BruteForceOrder {
+		if idx == cIdx2 {
+			t.Fatalf("BruteForceOrder must not contain correct index %d: %v", cIdx2, st2.Me.ActiveEffects.BruteForceOrder)
+		}
+	}
+
+	// Round 3: Brute Force + 50/50 leaves only the 1 remaining wrong index in BruteForceOrder.
+	hub.mu.Lock()
+	hub.endRoundLocked()
+	hub.players["p1"].Hand = []cards.Card{mustCardByID(t, "bf2", cards.IDBruteForce)}
+	cards.ApplyEffect(&hub.players["p1"].NextRoundEffects, mustCardByID(t, "r2", cards.IDRemoveTwo), "p1", "Alice")
+	for _, p := range hub.players {
+		p.RollResolved = true
+		p.PendingRoll = nil
+	}
+	hub.mu.Unlock()
+
+	hub.handlePlayCard(c1, "bf2", "")
+	hub.handleCardReady(c2)
+
+	hub.mu.Lock()
+	var st3 StateMsg
+	_ = json.Unmarshal(hub.marshalStateLocked(c1), &st3)
+	cIdx3 := hub.correctIndex
+	hub.mu.Unlock()
+
+	if st3.Me.ActiveEffects == nil || len(st3.Me.ActiveEffects.EliminatedIndices) != 2 || len(st3.Me.ActiveEffects.BruteForceOrder) != 1 {
+		t.Fatalf("expected 2 eliminated + 1 BruteForce index, got %+v", st3.Me.ActiveEffects)
+	}
+	if st3.Me.ActiveEffects.BruteForceOrder[0] == cIdx3 {
+		t.Fatalf("BruteForceOrder must not contain correct index %d", cIdx3)
+	}
 }
 
 func TestPickpocketSettlementAndDefenses(t *testing.T) {

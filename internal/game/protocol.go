@@ -173,6 +173,9 @@ type StateMsg struct {
 	TotalRounds         int                       `json:"total_rounds"`
 	RoundSeq            int64                     `json:"round_seq"`
 	RoundDurationMs     int64                     `json:"round_duration_ms,omitempty"`
+	BlitzRound          bool                      `json:"blitz_round,omitempty"`
+	NextRoundBlitz      bool                      `json:"next_round_blitz,omitempty"`
+	BlackoutRound       bool                      `json:"blackout_round,omitempty"`
 	AudioPending        bool                      `json:"audio_pending,omitempty"`
 	RemainingMs         int64                     `json:"remaining_ms"`
 	AutoAdvance         bool                      `json:"auto_advance"`

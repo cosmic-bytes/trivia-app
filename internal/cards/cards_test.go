@@ -8,12 +8,12 @@ import (
 
 func TestCatalogAndSelfBuffCatalog(t *testing.T) {
 	all := Catalog()
-	if len(all) != 15 {
-		t.Fatalf("expected 15 cards in catalog, got %d", len(all))
+	if len(all) != 25 {
+		t.Fatalf("expected 25 cards in catalog, got %d", len(all))
 	}
 	self := SelfBuffCatalog()
-	if len(self) != 7 {
-		t.Fatalf("expected 7 self-buff cards, got %d", len(self))
+	if len(self) != 8 {
+		t.Fatalf("expected 8 self-buff cards, got %d", len(self))
 	}
 	for _, c := range self {
 		if c.TargetType != TargetSelf {
@@ -295,5 +295,278 @@ func TestSecondChanceHighRollerPiggybackStickyAndPickpocketEffects(t *testing.T)
 	}
 	if !eff.SecondChance || !eff.HighRoller || eff.PiggybackTargetID != "p2" {
 		t.Fatalf("expected buffs preserved after ClearDebuffs, got %+v", eff)
+	}
+}
+
+func TestFrozenScreenEffect(t *testing.T) {
+	var eff RoundEffects
+	frozenCard, ok := ByID(IDFrozenScreen)
+	if !ok {
+		t.Fatalf("expected IDFrozenScreen in catalog")
+	}
+
+	ApplyEffect(&eff, frozenCard, "p2", "Bob")
+	if !eff.FrozenScreen {
+		t.Fatalf("expected FrozenScreen=true after ApplyEffect")
+	}
+	if !containsString(EffectIcons(eff), IconFrozenScreen) {
+		t.Fatalf("expected %q in EffectIcons, got %v", IconFrozenScreen, EffectIcons(eff))
+	}
+
+	view := ToEffectsView(eff)
+	if view == nil || !view.FrozenScreen || view.FrozenShakes != FrozenScreenShakesRequired {
+		t.Fatalf("expected FrozenScreen=true & FrozenShakes=%d in EffectsView, got %+v", FrozenScreenShakesRequired, view)
+	}
+
+	removed := ClearDebuffs(&eff)
+	if len(removed) != 1 || eff.FrozenScreen {
+		t.Fatalf("expected ClearDebuffs to remove FrozenScreen, got removed=%d eff=%+v", len(removed), eff)
+	}
+	if ToEffectsView(eff) != nil {
+		t.Fatalf("expected nil EffectsView after clearing sole debuff")
+	}
+}
+
+func TestQuicksandEffect(t *testing.T) {
+	var eff RoundEffects
+	sandCard, ok := ByID(IDQuicksand)
+	if !ok {
+		t.Fatalf("expected IDQuicksand in catalog")
+	}
+
+	ApplyEffect(&eff, sandCard, "p2", "Bob")
+	if !eff.Quicksand {
+		t.Fatalf("expected Quicksand=true after ApplyEffect")
+	}
+	if !containsString(EffectIcons(eff), IconQuicksand) {
+		t.Fatalf("expected %q in EffectIcons, got %v", IconQuicksand, EffectIcons(eff))
+	}
+
+	view := ToEffectsView(eff)
+	if view == nil || !view.Quicksand {
+		t.Fatalf("expected Quicksand=true in EffectsView, got %+v", view)
+	}
+
+	removed := ClearDebuffs(&eff)
+	if len(removed) != 1 || eff.Quicksand {
+		t.Fatalf("expected ClearDebuffs to remove Quicksand, got removed=%d eff=%+v", len(removed), eff)
+	}
+	if ToEffectsView(eff) != nil {
+		t.Fatalf("expected nil EffectsView after clearing sole debuff")
+	}
+}
+
+func TestTaxCollectorEMPAndBlitzCards(t *testing.T) {
+	taxCard, ok := ByID(IDTaxCollector)
+	if !ok || taxCard.TargetType != TargetAllOpponents || taxCard.Category != CategoryDebuff {
+		t.Fatalf("unexpected Tax Collector card definition: ok=%v card=%+v", ok, taxCard)
+	}
+	empCard, ok := ByID(IDEMP)
+	if !ok || empCard.TargetType != TargetAllOpponents || empCard.Category != CategoryDebuff {
+		t.Fatalf("unexpected EMP card definition: ok=%v card=%+v", ok, empCard)
+	}
+	blitzCard, ok := ByID(IDBlitzRound)
+	if !ok || blitzCard.TargetType != TargetAll || blitzCard.Category != CategoryDebuff {
+		t.Fatalf("unexpected Blitz Round card definition: ok=%v card=%+v", ok, blitzCard)
+	}
+
+	var eff RoundEffects
+	ApplyEffect(&eff, taxCard, "p1", "Alice")
+	ApplyEffect(&eff, empCard, "p1", "Alice")
+
+	if got := EffectiveLockoutSec(eff); got != EMPLockoutSec {
+		t.Fatalf("expected EffectiveLockoutSec=%v for EMP alone, got %v", EMPLockoutSec, got)
+	}
+	if got := EffectiveLockoutMs(eff); got != EMPLockoutDurationMs {
+		t.Fatalf("expected EffectiveLockoutMs=%d for EMP alone, got %d", EMPLockoutDurationMs, got)
+	}
+
+	icons := EffectIcons(eff)
+	if !containsString(icons, IconEMP) || !containsString(icons, IconTaxCollector) {
+		t.Fatalf("expected EMP and Tax Collector icons in %v", icons)
+	}
+	view := ToEffectsView(eff)
+	if view == nil || !view.EMP || view.LockoutMs != EMPLockoutDurationMs || !view.Taxed {
+		t.Fatalf("unexpected EffectsView for EMP + Tax Collector: %+v", view)
+	}
+
+	// Stacking Lockout with EMP gives Lockout precedence (4s / 4000ms).
+	lockCard, _ := ByID(IDLockout)
+	ApplyEffect(&eff, lockCard, "p2", "Bob")
+	if got := EffectiveLockoutSec(eff); got != LockoutSec {
+		t.Fatalf("expected LockoutSec=%v to take precedence over EMP, got %v", LockoutSec, got)
+	}
+	if got := EffectiveLockoutMs(eff); got != LockoutDurationMs {
+		t.Fatalf("expected LockoutDurationMs=%d to take precedence over EMP, got %d", LockoutDurationMs, got)
+	}
+	viewStacked := ToEffectsView(eff)
+	if viewStacked == nil || !viewStacked.Lockout || !viewStacked.EMP || viewStacked.LockoutMs != LockoutDurationMs {
+		t.Fatalf("unexpected stacked EffectsView: %+v", viewStacked)
+	}
+
+	removed := ClearDebuffs(&eff)
+	if len(removed) != 3 || eff.EMP || eff.Lockout || len(eff.TaxedBy) != 0 {
+		t.Fatalf("expected ClearDebuffs to clear Tax Collector, EMP, and Lockout; removed=%d eff=%+v", len(removed), eff)
+	}
+	if ToEffectsView(eff) != nil {
+		t.Fatalf("expected nil EffectsView after clearing all debuffs")
+	}
+}
+
+func TestNightVisionAndBlackoutEffects(t *testing.T) {
+	nvCard, ok := ByID(IDNightVision)
+	if !ok || nvCard.TargetType != TargetAllOpponents || nvCard.Category != CategoryDebuff {
+		t.Fatalf("unexpected Night Vision card definition: ok=%v card=%+v", ok, nvCard)
+	}
+
+	var eff RoundEffects
+	eff.NightVision = true
+	if !containsString(EffectIcons(eff), IconNightVision) {
+		t.Fatalf("expected %q in EffectIcons when NightVision active, got %v", IconNightVision, EffectIcons(eff))
+	}
+	viewNV := ToEffectsView(eff)
+	if viewNV == nil || !viewNV.NightVision || viewNV.Blackout {
+		t.Fatalf("unexpected EffectsView for NightVision alone: %+v", viewNV)
+	}
+
+	ApplyEffect(&eff, nvCard, "p2", "Bob")
+	if !eff.Blackout {
+		t.Fatalf("expected ApplyEffect(IDNightVision) to set Blackout=true")
+	}
+	icons := EffectIcons(eff)
+	if !containsString(icons, IconBlackout) || containsString(icons, IconNightVision) {
+		t.Fatalf("expected Blackout to mask NightVision icon, got %v", icons)
+	}
+	viewBoth := ToEffectsView(eff)
+	if viewBoth == nil || !viewBoth.NightVision || !viewBoth.Blackout {
+		t.Fatalf("unexpected EffectsView with both NightVision and Blackout: %+v", viewBoth)
+	}
+
+	removed := ClearDebuffs(&eff)
+	if len(removed) != 1 || eff.Blackout || !eff.NightVision {
+		t.Fatalf("expected ClearDebuffs to clear Blackout while preserving NightVision, removed=%d eff=%+v", len(removed), eff)
+	}
+	if !containsString(EffectIcons(eff), IconNightVision) {
+		t.Fatalf("expected NightVision icon restored after clearing Blackout, got %v", EffectIcons(eff))
+	}
+}
+
+func TestRansomwareEffectAndEncryptText(t *testing.T) {
+	rwCard, ok := ByID(IDRansomware)
+	if !ok || rwCard.TargetType != TargetAllOpponents || rwCard.Category != CategoryDebuff {
+		t.Fatalf("unexpected Ransomware card definition: ok=%v card=%+v", ok, rwCard)
+	}
+
+	rng := rand.New(rand.NewSource(99))
+	enc := EncryptText(rng, "Mr Brightside")
+	if len([]rune(enc)) != len([]rune("Mr Brightside")) {
+		t.Fatalf("EncryptText changed rune length: got %q", enc)
+	}
+	if []rune(enc)[2] != ' ' {
+		t.Fatalf("EncryptText did not preserve space: got %q", enc)
+	}
+	if enc == "Mr Brightside" {
+		t.Fatalf("EncryptText returned plaintext unchanged")
+	}
+
+	var eff RoundEffects
+	ApplyEffect(&eff, rwCard, "p1", "Alice")
+	// Applying a second Ransomware keeps the first attacker (no double billing).
+	ApplyEffect(&eff, rwCard, "p3", "Carol")
+	if eff.RansomwareBy != "p1" || eff.RansomwareFrom != "Alice" {
+		t.Fatalf("expected first attacker kept, got by=%q from=%q", eff.RansomwareBy, eff.RansomwareFrom)
+	}
+
+	choices := []string{"Alpha", "Beta", "Gamma", "Delta"}
+	eff = ResolveForRound(eff, choices, 0, rng)
+	if len(eff.EncryptedChoices) != 4 || len(eff.DisplayOrder) != 4 {
+		t.Fatalf("expected EncryptedChoices and DisplayOrder populated, got %+v", eff)
+	}
+	if !containsString(EffectIcons(eff), IconRansomware) {
+		t.Fatalf("expected Ransomware icon before paying, got %v", EffectIcons(eff))
+	}
+	viewBefore := ToEffectsView(eff)
+	if viewBefore == nil || !viewBefore.Ransomware || viewBefore.RansomPaid || !viewBefore.HideLetters || len(viewBefore.DisplayOrder) != 4 || viewBefore.RansomCost != RansomwareCost {
+		t.Fatalf("unexpected EffectsView before ransom paid: %+v", viewBefore)
+	}
+
+	// Paying ransom decrypts and restores canonical DisplayOrder + letters when Scramble is not active.
+	eff.RansomPaid = true
+	if containsString(EffectIcons(eff), IconRansomware) {
+		t.Fatalf("expected Ransomware icon removed after paying, got %v", EffectIcons(eff))
+	}
+	viewAfter := ToEffectsView(eff)
+	if viewAfter == nil || viewAfter.Ransomware || !viewAfter.RansomPaid || viewAfter.HideLetters || len(viewAfter.DisplayOrder) != 0 {
+		t.Fatalf("unexpected EffectsView after ransom paid: %+v", viewAfter)
+	}
+
+	// When Scramble is also active, HideLetters and DisplayOrder remain active after paying ransom.
+	eff.Scramble = true
+	eff.HideLetters = true
+	viewWithScramble := ToEffectsView(eff)
+	if viewWithScramble == nil || !viewWithScramble.HideLetters || len(viewWithScramble.DisplayOrder) != 4 {
+		t.Fatalf("expected Scramble HideLetters/DisplayOrder preserved after paying ransom: %+v", viewWithScramble)
+	}
+
+	removed := ClearDebuffs(&eff)
+	if len(removed) != 2 || eff.RansomwareBy != "" || eff.RansomPaid || len(eff.EncryptedChoices) != 0 {
+		t.Fatalf("expected ClearDebuffs to clear Ransomware fields, removed=%d eff=%+v", len(removed), eff)
+	}
+}
+
+func TestDDoSSpywareAndBruteForceEffects(t *testing.T) {
+	bfCard, ok := ByID(IDBruteForce)
+	if !ok || bfCard.TargetType != TargetSelf || bfCard.Category != CategoryBuff {
+		t.Fatalf("unexpected Brute Force definition: ok=%v card=%+v", ok, bfCard)
+	}
+	spyCard, ok := ByID(IDSpyware)
+	if !ok || spyCard.TargetType != TargetOpponent || spyCard.Category != CategoryBuff {
+		t.Fatalf("unexpected Spyware definition: ok=%v card=%+v", ok, spyCard)
+	}
+	ddosCard, ok := ByID(IDDDoS)
+	if !ok || ddosCard.TargetType != TargetOpponent || ddosCard.Category != CategoryDebuff {
+		t.Fatalf("unexpected DDoS definition: ok=%v card=%+v", ok, ddosCard)
+	}
+	r2Card, _ := ByID(IDRemoveTwo)
+
+	var eff RoundEffects
+	ApplyEffect(&eff, bfCard, "p1", "Alice")
+	ApplyEffect(&eff, r2Card, "p1", "Alice")
+	ApplySpyware(&eff, spyCard, "p1", "Alice", "p2", "Bob")
+	ApplyEffect(&eff, ddosCard, "p3", "Carol")
+
+	rng := rand.New(rand.NewSource(77))
+	choices := []string{"Opt A", "Opt B", "Opt C", "Opt D"}
+	eff = ResolveForRound(eff, choices, 1, rng)
+
+	if len(eff.EliminatedIndices) != 2 {
+		t.Fatalf("expected 2 eliminated indices from 50/50, got %v", eff.EliminatedIndices)
+	}
+	if len(eff.BruteForceOrder) != 1 {
+		t.Fatalf("expected 1 remaining wrong index for Brute Force after 50/50, got %v", eff.BruteForceOrder)
+	}
+	bfIdx := eff.BruteForceOrder[0]
+	if bfIdx == 1 || HasEliminatedChoice(eff, bfIdx) {
+		t.Fatalf("Brute Force index %d must not be correct (1) or already eliminated (%v)", bfIdx, eff.EliminatedIndices)
+	}
+
+	icons := EffectIcons(eff)
+	for _, want := range []string{IconBruteForce, IconSpyware, IconDDoS} {
+		if !containsString(icons, want) {
+			t.Fatalf("expected icon %q in EffectIcons %v", want, icons)
+		}
+	}
+
+	view := ToEffectsView(eff)
+	if view == nil || !view.BruteForce || view.BruteForceMs != BruteForceIntervalMs || len(view.BruteForceOrder) != 1 || view.SpywareTargetName != "Bob" || !view.DDoS || view.DDoSPopups != DDoSPopupCount {
+		t.Fatalf("unexpected EffectsView: %+v", view)
+	}
+
+	removed := ClearDebuffs(&eff)
+	if len(removed) != 1 || eff.DDoS {
+		t.Fatalf("expected ClearDebuffs to remove only DDoS, removed=%d eff=%+v", len(removed), eff)
+	}
+	if !eff.BruteForce || eff.SpywareTargetID != "p2" {
+		t.Fatalf("expected BruteForce and Spyware buffs preserved after ClearDebuffs, got %+v", eff)
 	}
 }

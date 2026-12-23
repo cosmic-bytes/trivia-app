@@ -47,7 +47,11 @@ type Hub struct {
 	shuffle            bool
 	cardsEnabled       bool
 	cardRollMode       string
-	audioSyncEnabled   bool
+	nextRoundBlitz      bool
+	activeRoundBlitz    bool
+	nextRoundBlackout   bool
+	activeRoundBlackout bool
+	audioSyncEnabled    bool
 	audioPending       bool
 	audioReadyTimer    *time.Timer
 	cardSeq            int64
@@ -328,6 +332,11 @@ func (h *Hub) handleMessage(c *Client, raw []byte) {
 			return
 		}
 		h.handleSubmitAnswer(c, msg.Round, msg.ChoiceIndex)
+	case "PAY_RANSOM":
+		if c.role != RolePlayer {
+			return
+		}
+		h.handlePayRansom(c, msg.Round)
 	case "START_GAME":
 		if c.role != RoleHost {
 			return
