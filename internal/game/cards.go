@@ -5,6 +5,7 @@ import (
 	"math"
 	"sort"
 	"strings"
+	"time"
 
 	"music-trivia/internal/cards"
 )
@@ -23,8 +24,13 @@ func (h *Hub) resetAllCardsLocked() {
 	h.roundCardEvents = nil
 	h.nextRoundBlitz = false
 	h.activeRoundBlitz = false
+	h.nextRoundSlide = false
+	h.activeRoundSlide = false
 	h.nextRoundBlackout = false
 	h.activeRoundBlackout = false
+	h.nextRoundMoneybags = false
+	h.activeRoundMoneybags = false
+	h.lastMoneybagsBroadcastAt = time.Time{}
 	for _, p := range h.players {
 		p.resetCards()
 	}
@@ -106,8 +112,13 @@ func (h *Hub) promoteCardsForRoundLocked() {
 	h.roundCardEvents = nil
 	h.activeRoundBlitz = h.nextRoundBlitz
 	h.nextRoundBlitz = false
+	h.activeRoundSlide = h.nextRoundSlide
+	h.nextRoundSlide = false
 	h.activeRoundBlackout = h.nextRoundBlackout
 	h.nextRoundBlackout = false
+	h.activeRoundMoneybags = h.nextRoundMoneybags
+	h.nextRoundMoneybags = false
+	h.lastMoneybagsBroadcastAt = time.Time{}
 
 	for _, p := range h.players {
 		if p.PendingRoll != nil {
@@ -119,6 +130,12 @@ func (h *Hub) promoteCardsForRoundLocked() {
 		}
 
 		eff := cards.ResolveForRound(p.NextRoundEffects, h.choices, h.correctIndex, h.rng)
+		if eff.Turkey {
+			p.TurkeyActive = true
+			p.TurkeyStreak = 0
+		} else if p.TurkeyActive {
+			eff.Turkey = true
+		}
 		p.NextRoundEffects = cards.RoundEffects{}
 		p.ActiveEffects = eff
 		p.CardPlayedThisBreak = false
@@ -281,6 +298,12 @@ func (h *Hub) handlePlayCard(c *Client, cardInstanceID, targetPlayerID string) {
 		return
 	}
 
+	if card.ID == cards.IDTurkey && (p.TurkeyActive || p.NextRoundEffects.Turkey) {
+		h.mu.Unlock()
+		h.sendError(c, "Turkey is already active.")
+		return
+	}
+
 	// Remove card from hand & mark player ready for the next round.
 	p.Hand = append(p.Hand[:cardIdx], p.Hand[cardIdx+1:]...)
 	p.CardPlayedThisBreak = true
@@ -371,6 +394,20 @@ func (h *Hub) applyPlayedCardLocked(p, target *Player, card cards.Card) {
 		h.appendCardPlayEventLocked(
 			p, nil, card.ID, card.Name, card.Icon, card.Category,
 			fmt.Sprintf("%s %s triggered %s (½ timer for everyone)!", card.Icon, p.Name, card.Name),
+		)
+
+	case card.ID == cards.IDSlideToAnswer:
+		h.nextRoundSlide = true
+		h.appendCardPlayEventLocked(
+			p, nil, card.ID, card.Name, card.Icon, card.Category,
+			fmt.Sprintf("%s %s triggered %s (everyone must slide to answer)!", card.Icon, p.Name, card.Name),
+		)
+
+	case card.ID == cards.IDMoneybags:
+		h.nextRoundMoneybags = true
+		h.appendCardPlayEventLocked(
+			p, nil, card.ID, card.Name, card.Icon, card.Category,
+			fmt.Sprintf("%s %s triggered %s (+%d pts/tap for everyone — wrong tap wipes!)!", card.Icon, p.Name, card.Name, cards.MoneybagsPointsPerTap),
 		)
 
 	case card.TargetType == cards.TargetAllOpponents:
@@ -698,6 +735,63 @@ func (h *Hub) settleRoundCardsLocked() []cards.Event {
 			Category:  cards.CategoryDebuff,
 			Text:      fmt.Sprintf("%s %s collected %d pts in ransom from %d %s!", cards.IconRansomware, hacker.Name, total, count, noun),
 		})
+	}
+
+	// Step F: Turkey multi-round streak bonuses (+500 at 2 in a row, +1500 at 3 in a row).
+	for _, pid := range h.playerOrder {
+		p := h.players[pid]
+		if p == nil || !p.TurkeyActive {
+			continue
+		}
+		if p.RoundAnswered && p.RoundCorrect {
+			p.TurkeyStreak++
+			switch p.TurkeyStreak {
+			case 2:
+				p.RoundPoints += cards.TurkeyDoubleBonus
+				p.Score += cards.TurkeyDoubleBonus
+				p.RoundCardNotes = append(p.RoundCardNotes, fmt.Sprintf("%s Turkey 2 in a row (+%d pts)", cards.IconTurkey, cards.TurkeyDoubleBonus))
+				events = append(events, cards.Event{
+					ID:        h.nextCardEventIDLocked(),
+					Kind:      cards.EventKindPlay,
+					ActorID:   p.ID,
+					ActorName: p.Name,
+					CardID:    cards.IDTurkey,
+					CardName:  "Turkey",
+					CardIcon:  cards.IconTurkey,
+					Category:  cards.CategoryBuff,
+					Text:      fmt.Sprintf("%s %s hit 2 in a row with Turkey (+%d pts)!", cards.IconTurkey, p.Name, cards.TurkeyDoubleBonus),
+				})
+			case 3:
+				p.RoundPoints += cards.TurkeyTripleBonus
+				p.Score += cards.TurkeyTripleBonus
+				p.RoundCardNotes = append(p.RoundCardNotes, fmt.Sprintf("%s TURKEY! 3 in a row (+%d pts)", cards.IconTurkey, cards.TurkeyTripleBonus))
+				events = append(events, cards.Event{
+					ID:        h.nextCardEventIDLocked(),
+					Kind:      cards.EventKindPlay,
+					ActorID:   p.ID,
+					ActorName: p.Name,
+					CardID:    cards.IDTurkey,
+					CardName:  "Turkey",
+					CardIcon:  cards.IconTurkey,
+					Category:  cards.CategoryBuff,
+					Text:      fmt.Sprintf("%s %s bowled a TURKEY! 3 in a row (+%d pts)!", cards.IconTurkey, p.Name, cards.TurkeyTripleBonus),
+				})
+				p.TurkeyActive = false
+				p.TurkeyStreak = 0
+			}
+		} else {
+			p.TurkeyActive = false
+			p.TurkeyStreak = 0
+		}
+	}
+
+	// Step G: Bomb detonation notes for victims who didn't beat the fuse.
+	for _, pid := range h.playerOrder {
+		p := h.players[pid]
+		if p == nil || !p.ActiveEffects.Bomb || p.RoundAnswered {
+			continue
+		}
+		p.RoundCardNotes = append(p.RoundCardNotes, fmt.Sprintf("%s Options blown up by Bomb!", cards.IconBomb))
 	}
 
 	return events

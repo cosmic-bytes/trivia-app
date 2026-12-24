@@ -151,7 +151,7 @@ func (h *Hub) buildPlayerSelfStateLocked(c *Client, leaderboard []LeaderboardEnt
 
 	activeView := cards.ToEffectsView(p.ActiveEffects)
 	if h.phase == PhasePlaying && !h.audioPending && activeView != nil && p.ActiveEffects.SpywareTargetID != "" {
-		if target := h.players[p.ActiveEffects.SpywareTargetID]; target != nil && target.RoundAnswered && target.RoundChoice >= 0 {
+		if target := h.players[p.ActiveEffects.SpywareTargetID]; target != nil && (target.RoundAnswered || target.RoundMoneybagsTaps > 0) && target.RoundChoice >= 0 {
 			ch := target.RoundChoice
 			activeView.SpywareChoice = &ch
 		}
@@ -176,6 +176,8 @@ func (h *Hub) buildPlayerSelfStateLocked(c *Client, leaderboard []LeaderboardEnt
 		CardBreakReady:      p.CardBreakReady,
 		ActiveEffects:       activeView,
 		IncomingEffects:     cards.ToEffectsView(p.NextRoundEffects),
+		MoneybagsTaps:       p.RoundMoneybagsTaps,
+		MoneybagsBusted:     p.RoundMoneybagsBusted,
 	}
 }
 
@@ -233,6 +235,12 @@ func (h *Hub) marshalStateLocked(c *Client) []byte {
 		}
 	}
 
+	moneybagsRound := h.phase == PhasePlaying && h.cardsEnabled && h.activeRoundMoneybags
+	moneybagsPtsPerTap := 0
+	if moneybagsRound {
+		moneybagsPtsPerTap = cards.MoneybagsPointsPerTap
+	}
+
 	state := StateMsg{
 		Type:                "STATE",
 		Phase:               h.phase,
@@ -252,7 +260,12 @@ func (h *Hub) marshalStateLocked(c *Client) []byte {
 		RoundDurationMs:     roundDur.Milliseconds(),
 		BlitzRound:          h.phase == PhasePlaying && h.cardsEnabled && h.activeRoundBlitz,
 		NextRoundBlitz:      cardBreakActive && h.nextRoundBlitz,
+		SlideRound:          h.phase == PhasePlaying && h.cardsEnabled && h.activeRoundSlide,
+		NextRoundSlide:      cardBreakActive && h.nextRoundSlide,
 		BlackoutRound:       h.phase == PhasePlaying && h.cardsEnabled && h.activeRoundBlackout,
+		MoneybagsRound:      moneybagsRound,
+		NextRoundMoneybags:  cardBreakActive && h.nextRoundMoneybags,
+		MoneybagsPtsPerTap:  moneybagsPtsPerTap,
 		AudioPending:        h.phase == PhasePlaying && h.audioPending,
 		AudioHostPlayerID:   h.audioHostPlayerID,
 		AudioHostName:       audioHostName,

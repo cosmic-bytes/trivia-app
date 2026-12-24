@@ -27,6 +27,10 @@ func (h *Hub) stopRoundTimerLocked() {
 		h.roundTimer.Stop()
 		h.roundTimer = nil
 	}
+	if h.bombTimer != nil {
+		h.bombTimer.Stop()
+		h.bombTimer = nil
+	}
 }
 
 func (h *Hub) stopRevealTimerLocked() {
@@ -461,12 +465,46 @@ func (h *Hub) beginPlayClockLocked() {
 		h.roundTimer.Stop()
 		h.roundTimer = nil
 	}
+	if h.bombTimer != nil {
+		h.bombTimer.Stop()
+		h.bombTimer = nil
+	}
 	h.roundStartedAt = time.Now()
 	seq := h.roundSeq
 	dur := h.effectiveRoundDurationLocked()
 	h.roundTimer = time.AfterFunc(dur, func() {
 		h.onRoundTimeout(seq)
 	})
+	if h.cardsEnabled {
+		hasBombTarget := false
+		for _, p := range h.players {
+			if p != nil && p.Connected && p.ActiveEffects.Bomb {
+				hasBombTarget = true
+				break
+			}
+		}
+		if hasBombTarget {
+			blastGraceDur := time.Duration(math.Round((cards.BombFuseSec + cards.BombPostBlastGraceSec) * float64(time.Second)))
+			if blastGraceDur < dur {
+				h.bombTimer = time.AfterFunc(blastGraceDur, func() {
+					h.onBombGraceElapsed(seq)
+				})
+			}
+		}
+	}
+}
+
+func (h *Hub) onBombGraceElapsed(seq int64) {
+	var deliveries []outboundDelivery
+
+	h.mu.Lock()
+	if h.phase == PhasePlaying && h.roundSeq == seq && h.allConnectedAnsweredLocked() {
+		h.endRoundLocked()
+		deliveries = h.prepareBroadcastLocked()
+	}
+	h.mu.Unlock()
+
+	h.sendDeliveries(deliveries)
 }
 
 func (h *Hub) handleSetAudioHost(c *Client, playerID string) {
@@ -646,9 +684,147 @@ func (h *Hub) handleSubmitAnswer(c *Client, round int, choiceIndex int) {
 			h.mu.Unlock()
 			return
 		}
+		if p.ActiveEffects.Bomb && elapsed >= cards.BombFuseSec {
+			h.mu.Unlock()
+			return
+		}
 	}
 
 	correct := choiceIndex == h.correctIndex
+	if h.cardsEnabled && h.activeRoundMoneybags {
+		if !correct {
+			if p.ActiveEffects.SecondChance && !p.ActiveEffects.SecondChanceUsed {
+				p.ActiveEffects.SecondChanceUsed = true
+				p.ActiveEffects.WrongAttempts = append(p.ActiveEffects.WrongAttempts, choiceIndex)
+
+				res := AnswerResultMsg{
+					Type:          "ANSWER_RESULT",
+					Round:         h.roundNumber,
+					ChoiceIndex:   choiceIndex,
+					Correct:       false,
+					Points:        p.RoundPoints,
+					MoneybagsTaps: p.RoundMoneybagsTaps,
+					ElapsedSec:    math.Round(elapsed*100) / 100,
+					TotalScore:    p.Score + p.RoundPoints,
+					RetryAllowed:  true,
+				}
+				resultPayload, _ = json.Marshal(res)
+				deliveries = h.prepareBroadcastLocked()
+				h.mu.Unlock()
+
+				if resultPayload != nil {
+					c.enqueue(resultPayload)
+				}
+				h.sendDeliveries(deliveries)
+				return
+			}
+
+			wiped := p.RoundPoints
+			p.RoundMoneybagsTaps = 0
+			p.RoundMoneybagsBusted = true
+			p.RoundAnswered = true
+			p.RoundChoice = choiceIndex
+			p.RoundCorrect = false
+			p.RoundElapsedSec = math.Round(elapsed*100) / 100
+			mult := 1.0
+			if p.ActiveEffects.Multiplier > 0 {
+				mult = p.ActiveEffects.Multiplier
+			}
+			p.RoundMultiplier = mult
+			pts := 0
+			if p.ActiveEffects.HighRoller {
+				pts = -cards.HighRollerPenalty
+				p.Score += pts
+				p.RoundCardNotes = append(p.RoundCardNotes, fmt.Sprintf("%s High Roller miss (-%d pts)", cards.IconHighRoller, cards.HighRollerPenalty))
+			}
+			p.RoundPoints = pts
+			if wiped > 0 {
+				p.RoundCardNotes = append(p.RoundCardNotes, fmt.Sprintf("%s Busted! Lost %d banked pts", cards.IconMoneybags, wiped))
+			}
+			h.choiceCounts[choiceIndex]++
+
+			res := AnswerResultMsg{
+				Type:          "ANSWER_RESULT",
+				Round:         h.roundNumber,
+				ChoiceIndex:   choiceIndex,
+				Correct:       false,
+				Points:        pts,
+				Multiplier:    mult,
+				Busted:        true,
+				WipedPoints:   wiped,
+				ElapsedSec:    p.RoundElapsedSec,
+				TotalScore:    p.Score,
+				MoneybagsTaps: 0,
+			}
+			resultPayload, _ = json.Marshal(res)
+
+			if h.allConnectedAnsweredLocked() {
+				h.endRoundLocked()
+			}
+			deliveries = h.prepareBroadcastLocked()
+			h.mu.Unlock()
+
+			if resultPayload != nil {
+				c.enqueue(resultPayload)
+			}
+			h.sendDeliveries(deliveries)
+			return
+		}
+
+		// Correct tap in Moneybags round: rate-limit to prevent packet spam / multi-touch exploits.
+		now := time.Now()
+		minGap := time.Duration(cards.MoneybagsMinTapIntervalMs) * time.Millisecond
+		if !p.LastMoneybagsTapAt.IsZero() && now.Sub(p.LastMoneybagsTapAt) < minGap {
+			h.mu.Unlock()
+			return
+		}
+		p.LastMoneybagsTapAt = now
+		if p.RoundMoneybagsTaps == 0 {
+			p.RoundElapsedSec = math.Round(elapsed*100) / 100
+			p.RoundChoice = choiceIndex
+		}
+		p.RoundMoneybagsTaps++
+		basePts := p.RoundMoneybagsTaps * cards.MoneybagsPointsPerTap
+		mult := 1.0
+		if p.ActiveEffects.Multiplier > 0 {
+			mult = p.ActiveEffects.Multiplier
+		}
+		pts := cards.ApplyScoreMultiplier(basePts, mult)
+		deltaPts := pts - p.RoundPoints
+		p.RoundPoints = pts
+		p.RoundMultiplier = mult
+
+		res := AnswerResultMsg{
+			Type:            "ANSWER_RESULT",
+			Round:           h.roundNumber,
+			ChoiceIndex:     choiceIndex,
+			Correct:         true,
+			BasePoints:      basePts,
+			Multiplier:      mult,
+			Points:          pts,
+			DeltaPoints:     deltaPts,
+			MoneybagsTaps:   p.RoundMoneybagsTaps,
+			MoneybagsActive: true,
+			ElapsedSec:      p.RoundElapsedSec,
+			TotalScore:      p.Score + pts,
+		}
+		resultPayload, _ = json.Marshal(res)
+
+		if p.RoundMoneybagsTaps == 1 || h.lastMoneybagsBroadcastAt.IsZero() || now.Sub(h.lastMoneybagsBroadcastAt) >= 250*time.Millisecond {
+			h.lastMoneybagsBroadcastAt = now
+			deliveries = h.prepareBroadcastLocked()
+		}
+		h.mu.Unlock()
+
+		if resultPayload != nil {
+			c.enqueue(resultPayload)
+		}
+		if len(deliveries) > 0 {
+			h.sendDeliveries(deliveries)
+		}
+		return
+	}
+
 	if !correct && h.cardsEnabled && p.ActiveEffects.SecondChance && !p.ActiveEffects.SecondChanceUsed {
 		p.ActiveEffects.SecondChanceUsed = true
 		p.ActiveEffects.WrongAttempts = append(p.ActiveEffects.WrongAttempts, choiceIndex)
@@ -734,6 +910,9 @@ func (h *Hub) allConnectedAnsweredLocked() bool {
 		if p.Connected {
 			connected++
 			if !p.RoundAnswered {
+				if h.cardsEnabled && p.ActiveEffects.Bomb && !h.roundStartedAt.IsZero() && time.Since(h.roundStartedAt).Seconds() >= cards.BombFuseSec+cards.BombPostBlastGraceSec {
+					continue
+				}
 				return false
 			}
 		}
@@ -822,6 +1001,24 @@ func (h *Hub) endRoundLocked() {
 	}
 	h.stopRoundTimerLocked()
 	h.phase = PhaseReveal
+
+	if h.cardsEnabled && h.activeRoundMoneybags {
+		for _, pid := range h.playerOrder {
+			p := h.players[pid]
+			if p == nil || p.RoundAnswered || p.RoundMoneybagsBusted || p.RoundMoneybagsTaps <= 0 {
+				continue
+			}
+			p.RoundAnswered = true
+			p.RoundCorrect = true
+			p.RoundChoice = h.correctIndex
+			p.Score += p.RoundPoints
+			p.TotalElapsedSec += p.RoundElapsedSec
+			if h.correctIndex >= 0 && h.correctIndex < len(h.choiceCounts) {
+				h.choiceCounts[h.correctIndex]++
+			}
+			p.RoundCardNotes = append(p.RoundCardNotes, fmt.Sprintf("%s %d taps (+%d pts)", cards.IconMoneybags, p.RoundMoneybagsTaps, p.RoundPoints))
+		}
+	}
 
 	var settlementEvents []cards.Event
 	if h.cardsEnabled {

@@ -49,8 +49,13 @@ type Hub struct {
 	cardRollMode       string
 	nextRoundBlitz      bool
 	activeRoundBlitz    bool
+	nextRoundSlide      bool
+	activeRoundSlide    bool
 	nextRoundBlackout   bool
 	activeRoundBlackout bool
+	nextRoundMoneybags       bool
+	activeRoundMoneybags     bool
+	lastMoneybagsBroadcastAt time.Time
 	audioSyncEnabled    bool
 	audioPending        bool
 	audioReadyTimer     *time.Timer
@@ -66,6 +71,7 @@ type Hub struct {
 	roundDuration      time.Duration
 	roundStartedAt     time.Time
 	roundTimer         *time.Timer
+	bombTimer          *time.Timer
 	revealTimer        *time.Timer
 	revealAutoDeadline time.Time
 	currentItem        RoundItem

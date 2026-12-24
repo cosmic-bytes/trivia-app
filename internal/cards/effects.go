@@ -50,6 +50,8 @@ type RoundEffects struct {
 	SpywareTargetID     string
 	SpywareTargetName   string
 	DDoS                bool
+	Turkey              bool
+	Bomb                bool
 	EliminatedIndices   []int
 	ScrambledChoices    []string
 	DisplayOrder        []int
@@ -100,6 +102,9 @@ type EffectsView struct {
 	SpywareChoice       *int           `json:"spyware_choice,omitempty"`
 	DDoS                bool           `json:"ddos,omitempty"`
 	DDoSPopups          int            `json:"ddos_popups,omitempty"`
+	Turkey              bool           `json:"turkey,omitempty"`
+	Bomb                bool           `json:"bomb,omitempty"`
+	BombMs              int            `json:"bomb_ms,omitempty"`
 	EliminatedIndices   []int          `json:"eliminated_indices,omitempty"`
 	DisplayOrder        []int          `json:"display_order,omitempty"`
 	HideLetters         bool           `json:"hide_letters,omitempty"`
@@ -300,6 +305,10 @@ func ApplyEffect(eff *RoundEffects, card Card, fromPlayerID, fromPlayerName stri
 		eff.BruteForce = true
 	case IDDDoS:
 		eff.DDoS = true
+	case IDTurkey:
+		eff.Turkey = true
+	case IDBomb:
+		eff.Bomb = true
 	}
 	eff.Multiplier = ComputeRoundMultiplier(*eff)
 	eff.Sources = append(eff.Sources, EffectSource{
@@ -362,6 +371,7 @@ func ClearDebuffs(eff *RoundEffects) []EffectSource {
 	eff.RansomPaid = false
 	eff.EncryptedChoices = nil
 	eff.DDoS = false
+	eff.Bomb = false
 	eff.ScrambledChoices = nil
 	eff.DisplayOrder = nil
 	eff.HideLetters = false
@@ -569,6 +579,12 @@ func effectIcons(eff RoundEffects, includeSecretReflect bool) []string {
 	if eff.DDoS {
 		icons = append(icons, IconDDoS)
 	}
+	if eff.Turkey {
+		icons = append(icons, IconTurkey)
+	}
+	if eff.Bomb {
+		icons = append(icons, IconBomb)
+	}
 	return icons
 }
 
@@ -609,7 +625,9 @@ func ToEffectsView(eff RoundEffects) *EffectsView {
 		eff.RansomwareBy == "" &&
 		!eff.BruteForce &&
 		eff.SpywareTargetID == "" &&
-		!eff.DDoS {
+		!eff.DDoS &&
+		!eff.Turkey &&
+		!eff.Bomb {
 		return nil
 	}
 	mult := eff.Multiplier
@@ -647,6 +665,8 @@ func ToEffectsView(eff RoundEffects) *EffectsView {
 		BruteForce:          eff.BruteForce,
 		SpywareTargetName:   eff.SpywareTargetName,
 		DDoS:                eff.DDoS,
+		Turkey:              eff.Turkey,
+		Bomb:                eff.Bomb,
 		HideLetters:         eff.HideLetters || isEncrypted,
 	}
 	if eff.RansomwareBy != "" {
@@ -660,6 +680,9 @@ func ToEffectsView(eff RoundEffects) *EffectsView {
 	}
 	if eff.DDoS {
 		view.DDoSPopups = DDoSPopupCount
+	}
+	if eff.Bomb {
+		view.BombMs = BombFuseMs
 	}
 	if eff.TimeFreeze {
 		view.TimeFreezeMs = TimeFreezeMs

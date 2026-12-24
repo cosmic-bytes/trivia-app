@@ -2027,8 +2027,14 @@
         if (state.blitz_round) {
           playingKicker.textContent += " · 🔥 BLITZ";
         }
+        if (state.slide_round) {
+          playingKicker.textContent += " · 🛝 SLIDE TO ANSWER";
+        }
         if (state.blackout_round) {
           playingKicker.textContent += " · 🕶️ LIGHTS OUT";
+        }
+        if (state.moneybags_round) {
+          playingKicker.textContent += " · 💰 MONEYBAGS";
         }
         playingPrompt.textContent = rd.prompt || "Answer the Question";
         playingPrompt.classList.toggle("is-trivia-prompt", rd.kind === "trivia");
@@ -2082,20 +2088,43 @@
             </div>`)
           .join("");
 
-        answeredProgress.textContent = `${state.answered_count} / ${state.connected_count} answered`;
         const players = state.players || [];
-        playingPlayers.innerHTML = players
-          .filter((p) => p.connected)
+        const connectedPlayers = players.filter((p) => p.connected);
+        if (state.moneybags_round) {
+          const bustedCount = connectedPlayers.filter(
+            (p) => p.round_answered && !p.round_correct
+          ).length;
+          const ptsPerTap = state.moneybags_pts_per_tap || 50;
+          answeredProgress.textContent =
+            bustedCount > 0
+              ? `💰 +${ptsPerTap}/tap · wrong tap wipes! · ${bustedCount} busted`
+              : `💰 +${ptsPerTap}/tap · wrong tap wipes!`;
+        } else {
+          answeredProgress.textContent = `${state.answered_count} / ${state.connected_count} answered`;
+        }
+        playingPlayers.innerHTML = connectedPlayers
           .map((p) => {
             const icons =
               Array.isArray(p.active_effect_icons) && p.active_effect_icons.length > 0
                 ? `<span class="chip-effects">${escapeHTML(p.active_effect_icons.join(""))}</span>`
                 : "";
+            let chipCls = p.round_answered ? "answered" : "";
+            let moneybagsBadge = "";
+            if (state.moneybags_round) {
+              if (p.round_answered && !p.round_correct) {
+                chipCls = "busted";
+                moneybagsBadge = `<span class="chip-moneybags-bust">💥 BUST</span>`;
+              } else if (p.moneybags_taps > 0) {
+                chipCls = "mashing";
+                moneybagsBadge = `<span class="chip-moneybags-pts">💰 +${p.round_points || 0}</span>`;
+              }
+            }
             return `
-              <span class="player-chip ${p.round_answered ? "answered" : ""}">
+              <span class="player-chip ${chipCls}">
                 <span class="status-dot"></span>
                 <span>${escapeHTML(p.name)}</span>
                 ${p.is_audio_host ? `<span class="chip-audio-badge" title="Music Host">&#127925;</span>` : ""}
+                ${moneybagsBadge}
                 ${icons}
               </span>`;
           })
@@ -2207,26 +2236,26 @@
           if (pendingPlaylistID) {
             sendHost({ type: "SET_PLAYLIST", playlist_id: pendingPlaylistID });
           }
-            if (pendingCardsEnabled !== null || pendingCardRollMode !== null) {
-              sendHost({
-                type: "SET_CARDS_MODE",
-                cards_enabled: cardsEnabled,
-                card_roll_mode: cardRollMode,
-              });
-            }
-          },
-          (msg) => {
-            if (msg.type === "STATE") {
-              renderHostState(msg);
-            } else if (msg.type === "ERROR") {
-              alert(msg.message || "Action failed");
-            }
-          },
-            (connected) => {
-              hostConnPill.textContent = connected ? "Connected" : "Reconnecting...";
-              hostConnPill.classList.toggle("live", connected);
-              hostConnPill.classList.toggle("offline", !connected);
-            }
+          if (pendingCardsEnabled !== null || pendingCardRollMode !== null) {
+            sendHost({
+              type: "SET_CARDS_MODE",
+              cards_enabled: cardsEnabled,
+              card_roll_mode: cardRollMode,
+            });
+          }
+        },
+        (msg) => {
+          if (msg.type === "STATE") {
+            renderHostState(msg);
+          } else if (msg.type === "ERROR") {
+            alert(msg.message || "Action failed");
+          }
+        },
+        (connected) => {
+          hostConnPill.textContent = connected ? "Connected" : "Reconnecting...";
+          hostConnPill.classList.toggle("live", connected);
+          hostConnPill.classList.toggle("offline", !connected);
+        }
       );
     }
 
@@ -2375,13 +2404,17 @@
   const playQuestionImage = document.getElementById("play-question-image");
   const playActiveEffects = document.getElementById("play-active-effects");
   const playLockoutBanner = document.getElementById("play-lockout-banner");
+  const playBombBanner = document.getElementById("play-bomb-banner");
   const playRansomBanner = document.getElementById("play-ransom-banner");
   const playRansomText = document.getElementById("play-ransom-text");
   const btnPayRansom = document.getElementById("btn-pay-ransom");
+  const playChoicesStage = document.getElementById("play-choices-stage");
   const playChoices = document.getElementById("play-choices");
+  const iosHapticLabel = document.getElementById("ios-haptic-label");
   const playSandOverlay = document.getElementById("play-sand-overlay");
   const playFreezeOverlay = document.getElementById("play-freeze-overlay");
   const playDDoSLayer = document.getElementById("play-ddos-layer");
+  const playBombOverlay = document.getElementById("play-bomb-overlay");
   const playFeedback = document.getElementById("play-feedback");
 
   const playRevealClassic = document.getElementById("play-reveal-classic");
@@ -2436,6 +2469,33 @@
   const freezeController = Cards.createFreezeController(playFreezeOverlay, playChoices, motionManager);
   const sandController = Cards.createSandController(playSandOverlay);
   const ddosController = Cards.createDDoSController(playDDoSLayer);
+  const bombController = Cards.createBombController(
+    playBombBanner,
+    playBombOverlay,
+    playChoices,
+    playChoicesStage
+  );
+  const slideController = Cards.createSlideController(playChoices, {
+    canInteract() {
+      return (
+        !isLockoutActive &&
+        !freezeController.isActive() &&
+        !ddosController.isActive() &&
+        !bombController.isExploded() &&
+        !awaitingSecondChance &&
+        localSelectedIdx < 0
+      );
+    },
+    onComplete(btn) {
+      submitChoiceButton(btn);
+    },
+    onNudge() {
+      if (localSelectedIdx < 0 && !awaitingSecondChance && playFeedback) {
+        playFeedback.classList.remove("hidden", "correct", "wrong");
+        playFeedback.textContent = "🛝 Drag the circle across the button to answer!";
+      }
+    },
+  });
 
   let joined = false;
   let currentRound = 0;
@@ -2450,6 +2510,9 @@
   let stickyChoiceIdx = -1;
   let stickyTapCount = 0;
   let suppressNextClick = false;
+  let suppressClickTimer = null;
+  let localMoneybagsTaps = 0;
+  let localMoneybagsPoints = 0;
   let awaitingSecondChance = false;
   let renderedRansomEncrypted = false;
   let bruteForceTimers = [];
@@ -2658,6 +2721,12 @@
     if (state.next_round_blitz) {
       incomingParts.push("🔥 Blitz Round (½ timer)");
     }
+    if (state.next_round_slide) {
+      incomingParts.push("🛝 Slide to Answer");
+    }
+    if (state.next_round_moneybags) {
+      incomingParts.push("💰 Moneybags (+50/tap)");
+    }
     const incomingSummary = Cards.renderIncomingEffectsSummary(me.incoming_effects);
     if (incomingSummary) {
       incomingParts.push(incomingSummary);
@@ -2765,6 +2834,23 @@
     }
   }
 
+  function triggerChoiceHaptic() {
+    if (navigator && typeof navigator.vibrate === "function") {
+      try {
+        navigator.vibrate(10);
+      } catch (_err) {
+        // ignore vibrate errors
+      }
+    }
+    if (iosHapticLabel) {
+      try {
+        iosHapticLabel.click();
+      } catch (_err) {
+        // ignore haptic errors
+      }
+    }
+  }
+
   function clearLockout() {
     if (lockoutIntervalId !== null) {
       clearInterval(lockoutIntervalId);
@@ -2812,7 +2898,7 @@
       }
       if (leftMs <= 0) {
         clearLockout();
-        if (!freezeController.isActive() && !ddosController.isActive()) {
+        if (!freezeController.isActive() && !ddosController.isActive() && !bombController.isExploded()) {
           playChoices.querySelectorAll(".choice-btn").forEach((btn) => {
             if (!btn.classList.contains("eliminated") && !btn.classList.contains("wrong-attempt")) {
               btn.disabled = false;
@@ -2980,13 +3066,15 @@
     freezeController.stop();
     sandController.stop();
     ddosController.stop();
+    bombController.stop();
+    slideController.stop();
     clearBruteForceTimers();
     clearSpywarePick();
     clearRansomBanner();
     clearLockout();
     resetStickyState();
     awaitingSecondChance = false;
-    playChoices.classList.remove("is-upside-down", "is-blackout", "is-night-vision");
+    playChoices.classList.remove("is-upside-down", "is-blackout", "is-night-vision", "is-moneybags-mode");
 
     const buttons = playChoices.querySelectorAll(".choice-btn");
     buttons.forEach((btn) => {
@@ -3011,6 +3099,19 @@
         const multText =
           result.multiplier && result.multiplier !== 1 ? `${result.multiplier}×, ` : "";
         playFeedback.textContent = `Correct! +${result.points} pts (${multText}${result.elapsed_sec.toFixed(2)}s)`;
+      } else if (result.busted) {
+        playFeedback.classList.add("wrong");
+        if (result.wiped_points > 0) {
+          playFeedback.textContent =
+            result.points < 0
+              ? `💥 BUSTED! Wiped ${result.wiped_points} pts & ${result.points} pts (🎲 High Roller)`
+              : `💥 BUSTED! Wiped ${result.wiped_points} banked pts (+0 pts)`;
+        } else {
+          playFeedback.textContent =
+            result.points < 0
+              ? `💥 BUSTED! ${result.points} pts (🎲 High Roller)`
+              : "💥 BUSTED! Wrong answer (+0 pts)";
+        }
       } else {
         playFeedback.classList.add("wrong");
         playFeedback.textContent =
@@ -3041,10 +3142,18 @@
 
     playHud.classList.remove("hidden");
     hudName.textContent = me.name;
-    hudScore.textContent = `${me.score} pts`;
+    const phase = state.phase || "LOBBY";
+    if (phase === "PLAYING" && state.moneybags_round && !me.answered) {
+      const displayPts =
+        state.round_seq === renderedRoundSeq
+          ? Math.max(me.points || 0, localMoneybagsPoints)
+          : me.points || 0;
+      hudScore.textContent = `${me.score + displayPts} pts`;
+    } else {
+      hudScore.textContent = `${me.score} pts`;
+    }
     syncPlayerAudio(state);
 
-    const phase = state.phase || "LOBBY";
     currentRound = state.round || 0;
 
     if (phase !== "FINISHED") {
@@ -3059,14 +3168,18 @@
       freezeController.stop();
       sandController.stop();
       ddosController.stop();
+      bombController.stop();
+      slideController.stop();
       clearBruteForceTimers();
       clearSpywarePick();
       clearRansomBanner();
       clearLockout();
       resetStickyState();
       localWrongAttempts.clear();
+      localMoneybagsTaps = 0;
+      localMoneybagsPoints = 0;
       awaitingSecondChance = false;
-      playChoices.classList.remove("is-upside-down", "is-blackout", "is-night-vision");
+      playChoices.classList.remove("is-upside-down", "is-blackout", "is-night-vision", "is-slide-mode", "is-moneybags-mode");
     }
     if (phase !== "REVEAL") {
       stopCardBreakCountdown();
@@ -3118,7 +3231,13 @@
       const blitzBadge = state.blitz_round
         ? `<span class="effect-pill debuff">🔥 Blitz Round</span>`
         : "";
-      const badgesHTML = blitzBadge + Cards.renderActiveEffectBadges(me.active_effects);
+      const slideBadge = state.slide_round
+        ? `<span class="effect-pill debuff">🛝 Slide to Answer</span>`
+        : "";
+      const moneybagsBadge = state.moneybags_round
+        ? `<span class="effect-pill buff">💰 Moneybags (+${state.moneybags_pts_per_tap || 50}/tap)</span>`
+        : "";
+      const badgesHTML = blitzBadge + slideBadge + moneybagsBadge + Cards.renderActiveEffectBadges(me.active_effects);
       if (badgesHTML) {
         playActiveEffects.innerHTML = badgesHTML;
         playActiveEffects.classList.remove("hidden");
@@ -3134,12 +3253,14 @@
         freezeController.stop();
         sandController.stop();
         ddosController.stop();
+        bombController.stop();
+        slideController.stop();
         clearBruteForceTimers();
         clearSpywarePick();
         clearRansomBanner();
         clearLockout();
         resetStickyState();
-        playChoices.classList.remove("is-upside-down", "is-blackout", "is-night-vision");
+        playChoices.classList.remove("is-upside-down", "is-blackout", "is-night-vision", "is-slide-mode", "is-moneybags-mode");
         playChoices.innerHTML = "";
         playFeedback.classList.add("hidden");
         playFeedback.classList.remove("correct", "wrong");
@@ -3157,11 +3278,15 @@
         freezeController.stop();
         sandController.stop();
         ddosController.stop();
+        bombController.stop();
+        slideController.stop();
         clearBruteForceTimers();
         clearSpywarePick();
         clearRansomBanner();
         clearLockout();
         resetStickyState();
+        localMoneybagsTaps = 0;
+        localMoneybagsPoints = 0;
         awaitingSecondChance = false;
         playFeedback.classList.add("hidden");
         playFeedback.classList.remove("correct", "wrong");
@@ -3171,9 +3296,13 @@
         localWrongAttempts = new Set(Array.isArray(eff.wrong_attempts) ? eff.wrong_attempts : []);
         const isBlackout = !me.answered && Boolean(eff.blackout);
         const isNightVision = !me.answered && !isBlackout && Boolean(eff.night_vision);
+        const isMoneybagsRound = Boolean(state.moneybags_round);
+        const isSlideRound = Boolean(state.slide_round && !isMoneybagsRound);
         playChoices.classList.toggle("is-upside-down", !me.answered && Boolean(eff.upside_down));
         playChoices.classList.toggle("is-blackout", isBlackout);
         playChoices.classList.toggle("is-night-vision", isNightVision);
+        playChoices.classList.toggle("is-slide-mode", isSlideRound && !me.answered);
+        playChoices.classList.toggle("is-moneybags-mode", isMoneybagsRound && !me.answered);
         const displayOrder =
           Array.isArray(eff.display_order) && eff.display_order.length === rawChoices.length
             ? eff.display_order
@@ -3190,6 +3319,17 @@
             const colorIdx = hideLetters ? visualIdx : canonicalIdx;
             const letter = hideLetters ? "?" : LETTERS[canonicalIdx];
             const extraCls = `${isElim ? " eliminated" : ""}${isWrongAttempt ? " wrong-attempt" : ""}`;
+            if (isSlideRound) {
+              return `
+                <button type="button" class="choice-btn opt-${colorIdx} is-slide-choice${extraCls}" data-choice="${canonicalIdx}" style="order: ${visualIdx}"${isDisabled ? " disabled" : ""}>
+                  <span class="slide-track-fill" aria-hidden="true"></span>
+                  <span class="slide-knob" aria-hidden="true">
+                    <span class="choice-letter">${letter}</span>
+                  </span>
+                  <span class="choice-text">${escapeHTML(c)}</span>
+                  <span class="slide-target-zone" aria-hidden="true">››</span>
+                </button>`;
+            }
             return `
               <button type="button" class="choice-btn opt-${colorIdx}${extraCls}" data-choice="${canonicalIdx}" style="order: ${visualIdx}"${isDisabled ? " disabled" : ""}>
                 <span class="choice-letter">${letter}</span>
@@ -3197,6 +3337,10 @@
               </button>`;
           })
           .join("");
+
+        if (isSlideRound && !me.answered) {
+          slideController.start();
+        }
 
         if (!me.answered && eff.ransomware) {
           renderedRansomEncrypted = true;
@@ -3225,6 +3369,7 @@
               localSelectedIdx < 0 &&
               !isLockoutActive &&
               !ddosController.isActive() &&
+              !bombController.isExploded() &&
               !awaitingSecondChance
             ) {
               playChoices.querySelectorAll(".choice-btn").forEach((btn) => {
@@ -3248,6 +3393,7 @@
               localSelectedIdx < 0 &&
               !isLockoutActive &&
               !freezeController.isActive() &&
+              !bombController.isExploded() &&
               !awaitingSecondChance
             ) {
               playChoices.querySelectorAll(".choice-btn").forEach((btn) => {
@@ -3272,6 +3418,34 @@
             startLockout(lockoutLeftMs + 80, state.round_seq, Boolean(eff.emp && !eff.lockout));
           }
         }
+
+        if (!me.answered && eff.bomb) {
+          const elapsedMs = Math.max(0, roundDurationMs - (state.remaining_ms || 0));
+          const totalFuseMs = eff.bomb_ms || 6000;
+          const bombLeftMs = Math.max(0, totalFuseMs - elapsedMs);
+          const bombRoundSeq = state.round_seq;
+          bombController.start(bombLeftMs, totalFuseMs, () => {
+            if (renderedRoundSeq !== bombRoundSeq || lastPlayerPhase !== "PLAYING" || localSelectedIdx >= 0) {
+              return;
+            }
+            buttonShuffler.stop();
+            isButtonShuffleActive = false;
+            freezeController.stop();
+            sandController.stop();
+            ddosController.stop();
+            slideController.stop();
+            clearBruteForceTimers();
+            clearRansomBanner();
+            clearLockout();
+            resetStickyState();
+            awaitingSecondChance = false;
+            if (playFeedback) {
+              playFeedback.classList.remove("hidden", "correct");
+              playFeedback.classList.add("wrong");
+              playFeedback.textContent = "💥 BOOM! The bomb destroyed your options!";
+            }
+          });
+        }
       }
 
       if (me.answered) {
@@ -3281,11 +3455,25 @@
           points: me.points,
           elapsed_sec: me.elapsed_sec,
           total_score: me.score,
+          busted: Boolean(me.moneybags_busted),
         });
       } else if (localSelectedIdx >= 0) {
         applyLockState(localSelectedIdx, null);
       } else {
         const eff = me.active_effects || {};
+        if (state.moneybags_round) {
+          playChoices.classList.add("is-moneybags-mode");
+          localMoneybagsTaps = Math.max(localMoneybagsTaps, me.moneybags_taps || 0);
+          localMoneybagsPoints = Math.max(localMoneybagsPoints, me.points || 0);
+          if (localMoneybagsTaps > 0) {
+            playFeedback.classList.remove("hidden", "wrong");
+            playFeedback.classList.add("correct");
+            playFeedback.textContent = `💰 +${localMoneybagsPoints} pts (${localMoneybagsTaps} tap${localMoneybagsTaps === 1 ? "" : "s"}! Keep tapping — don't miss!)`;
+          } else if (playFeedback.classList.contains("hidden")) {
+            playFeedback.classList.remove("hidden", "correct", "wrong");
+            playFeedback.textContent = `💰 Tap the right answer fast! +${state.moneybags_pts_per_tap || 50}/tap — wrong tap wipes!`;
+          }
+        }
         if (renderedRansomEncrypted && !eff.ransomware) {
           clearRansomBanner();
           const rawChoices = rd.choices || [];
@@ -3464,7 +3652,23 @@
       } else if (msg.type === "ANSWER_RESULT") {
         if (msg.round === currentRound) {
           awaitingSecondChance = false;
-          if (msg.retry_allowed) {
+          if (msg.moneybags_active) {
+            localMoneybagsTaps = Math.max(localMoneybagsTaps, msg.moneybags_taps || 0);
+            localMoneybagsPoints = Math.max(localMoneybagsPoints, msg.points || 0);
+            const multText = msg.multiplier && msg.multiplier !== 1 ? ` (${msg.multiplier}×)` : "";
+            playFeedback.classList.remove("hidden", "wrong");
+            playFeedback.classList.add("correct");
+            playFeedback.textContent = `💰 +${localMoneybagsPoints} pts${multText} (${localMoneybagsTaps} tap${localMoneybagsTaps === 1 ? "" : "s"}! Keep tapping — don't miss!)`;
+            hudScore.textContent = `${msg.total_score} pts`;
+            const btn = playChoices.querySelector(`.choice-btn[data-choice="${msg.choice_index}"]`);
+            if (btn) {
+              const pop = document.createElement("span");
+              pop.className = "moneybags-float-pop";
+              pop.textContent = `+${msg.delta_points || 50}`;
+              btn.appendChild(pop);
+              setTimeout(() => pop.remove(), 500);
+            }
+          } else if (msg.retry_allowed) {
             localSelectedIdx = -1;
             resetStickyState();
             localWrongAttempts.add(msg.choice_index);
@@ -3474,8 +3678,10 @@
               if (cIdx === msg.choice_index) {
                 btn.classList.add("wrong-attempt");
                 btn.disabled = true;
+                slideController.resetButton(btn);
               } else {
                 const keepDisabled =
+                  bombController.isExploded() ||
                   btn.classList.contains("eliminated") ||
                   btn.classList.contains("wrong-attempt");
                 btn.disabled = keepDisabled;
@@ -3483,7 +3689,10 @@
             });
             playFeedback.classList.remove("hidden", "correct");
             playFeedback.classList.add("wrong");
-            playFeedback.textContent = "🛟 Missed! Second Chance active — pick another answer!";
+            playFeedback.textContent =
+              msg.moneybags_taps > 0
+                ? `🛟 Close call! Second Chance saved your +${msg.points} pts — keep tapping!`
+                : "🛟 Missed! Second Chance active — pick another answer!";
           } else {
             localSelectedIdx = msg.choice_index;
             applyLockState(msg.choice_index, msg);
@@ -3528,9 +3737,10 @@
 
   function submitChoiceButton(btn) {
     maybeUnlockPlayerAudio();
-    if (isLockoutActive || freezeController.isActive() || ddosController.isActive() || awaitingSecondChance || !btn || btn.disabled || localSelectedIdx >= 0) return;
+    if (isLockoutActive || freezeController.isActive() || ddosController.isActive() || bombController.isExploded() || awaitingSecondChance || !btn || btn.disabled || localSelectedIdx >= 0) return;
     const idx = parseInt(btn.dataset.choice, 10);
     if (Number.isNaN(idx)) return;
+    triggerChoiceHaptic();
 
     const eff =
       lastRenderedState && lastRenderedState.me && lastRenderedState.me.active_effects;
@@ -3552,11 +3762,30 @@
         void btn.offsetWidth;
         btn.classList.add("is-sticky-tapped");
         const remaining = req - stickyTapCount;
-        playFeedback.classList.remove("hidden", "correct", "wrong");
-        playFeedback.textContent = `👆 Sticky! Tap ${remaining} more time${remaining === 1 ? "" : "s"} to lock in`;
+        if (slideController.isActive()) {
+          slideController.resetButton(btn);
+          playFeedback.classList.remove("hidden", "correct", "wrong");
+          playFeedback.textContent = `👆 Sticky! Slide ${remaining} more time${remaining === 1 ? "" : "s"} to lock in`;
+        } else {
+          playFeedback.classList.remove("hidden", "correct", "wrong");
+          playFeedback.textContent = `👆 Sticky! Tap ${remaining} more time${remaining === 1 ? "" : "s"} to lock in`;
+        }
         return;
       }
       resetStickyState();
+    }
+
+    const isMoneybagsRound = Boolean(lastRenderedState && lastRenderedState.moneybags_round);
+    if (isMoneybagsRound) {
+      btn.classList.remove("is-moneybags-pop");
+      void btn.offsetWidth;
+      btn.classList.add("is-moneybags-pop");
+      client.send({
+        type: "SUBMIT_ANSWER",
+        round: currentRound,
+        choice_index: idx,
+      });
+      return;
     }
 
     localSelectedIdx = idx;
@@ -3576,19 +3805,25 @@
   }
 
   playChoices.addEventListener("pointerdown", (e) => {
-    if (!isButtonShuffleActive) return;
+    const isMoneybagsRound = Boolean(lastRenderedState && lastRenderedState.moneybags_round);
+    if ((!isButtonShuffleActive && !isMoneybagsRound) || slideController.isActive()) return;
     if (typeof e.button === "number" && e.button !== 0) return;
     const btn = e.target.closest("[data-choice]");
-    if (!btn || btn.disabled || localSelectedIdx >= 0 || isLockoutActive || freezeController.isActive() || ddosController.isActive() || awaitingSecondChance) return;
+    if (!btn || btn.disabled || localSelectedIdx >= 0 || isLockoutActive || freezeController.isActive() || ddosController.isActive() || bombController.isExploded() || awaitingSecondChance) return;
     e.preventDefault();
     suppressNextClick = true;
-    setTimeout(() => {
+    if (suppressClickTimer !== null) {
+      clearTimeout(suppressClickTimer);
+    }
+    suppressClickTimer = setTimeout(() => {
       suppressNextClick = false;
+      suppressClickTimer = null;
     }, 400);
     submitChoiceButton(btn);
   });
 
   playChoices.addEventListener("click", (e) => {
+    if (slideController.isActive()) return;
     if (suppressNextClick) {
       suppressNextClick = false;
       return;
@@ -3674,7 +3909,7 @@
   if (btnPayRansom) {
     btnPayRansom.addEventListener("click", () => {
       maybeUnlockPlayerAudio();
-      if (btnPayRansom.disabled || !renderedRansomEncrypted || localSelectedIdx >= 0) return;
+      if (btnPayRansom.disabled || !renderedRansomEncrypted || localSelectedIdx >= 0 || bombController.isExploded()) return;
       btnPayRansom.disabled = true;
       client.send({ type: "PAY_RANSOM", round: currentRound });
     });

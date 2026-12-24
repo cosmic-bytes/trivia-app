@@ -34,6 +34,7 @@ A self-contained, local-network party music trivia web application built in Go. 
     - 🦜 **Piggyback (`75%`):** Target a rival to also earn 75% of whatever points they score on the next round (without subtracting from them).
     - 💻 **Brute Force (`3s CRACK`):** Automatically eliminates 1 wrong option every 3 seconds until only the answer remains.
     - 🕵️ **Spyware (`SPY`):** Target a rival to see which option they pick live during the next round.
+    - 🦃 **Turkey (`+500/+1500`):** Get 2 correct answers in a row for +500 bonus points, or 3 in a row for +1,500 bonus points.
   - **Opponent Debuffs**
     - 📉 **Half Points (`½×`):** Halves a rival's points on the next round (stacks with other multipliers).
     - 🔀 **Word Scramble (`XYZ`):** Scrambles the letters in a rival's choices, randomizes button order, and hides A–D labels.
@@ -44,13 +45,16 @@ A self-contained, local-network party music trivia web application built in Go. 
     - 🧊 **Frozen Screen (`SHAKE`):** Freezes a rival's answer buttons in ice—shake to thaw on mobile HTTPS (automatically falls back to rapid tap-to-shatter on desktops or plain LAN HTTP).
     - ⏳ **Quicksand (`SAND`):** Rising sand gradually buries a rival's answer buttons as the timer runs down.
     - 💥 **Popup Flood (`DDOS`):** Floods a rival's screen with 4 fake system error popups they must close before answering.
+    - 💣 **Bomb (`6s BOOM`):** Throws a 6-second time bomb at a rival—if they don't answer before it explodes, their options are destroyed.
     - 🦝 **Pickpocket (`40%`):** Steals 40% of the points a rival earns on the next round.
   - **1 vs. Many / Room-Wide**
     - 🏴‍☠️ **Tax Collector (`15% ALL`):** Steals 15% of the points every rival earns on the next round.
     - 🌩️ **EMP (`ALL 2.5s`):** Locks every rival's answer buttons for the first 2.5 seconds of the next round.
     - 🔥 **Blitz Round (`½ TIME`):** Cuts the next round's timer in half for every player in the room.
+    - 🛝 **Slide to Answer (`SLIDE`):** Forces every player in the room to drag a slider dot across the button to lock in their answer next round.
     - 🕶️ **Night Vision (`NVG`):** Blacks out the TV and every rival's answer choices (leaving them barely visible) while giving you glowing green Night Vision goggles.
     - 🦠 **Ransomware (`200 PTS`):** Encrypts every rival's choices—each victim can pay you 200 points mid-round to decrypt immediately or guess blind.
+    - 💰 **Moneybags (`+50/TAP`):** Replaces time decay for the whole room next round—tap the right answer repeatedly for +50 pts per tap (with a fair rate cap), but a wrong tap wipes all your banked points for the round.
 - **Session Scoreboard:** Tracks cumulative scores across completed games in memory with an optional host reset.
 
 ## Quick Start

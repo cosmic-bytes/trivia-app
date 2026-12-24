@@ -22,6 +22,13 @@ const (
 	DDoSPopupCount          = 4
 	BruteForceIntervalMs    = 3000
 	FrozenScreenShakesRequired = 8
+	TurkeyDoubleBonus          = 500
+	TurkeyTripleBonus          = 1500
+	MoneybagsPointsPerTap      = 50
+	MoneybagsMinTapIntervalMs  = 80
+	BombFuseSec                = 6.0
+	BombFuseMs                 = 6000
+	BombPostBlastGraceSec      = 2.2
 
 	IDDoublePoints  = "double_points"
 	IDRemoveTwo     = "remove_two"
@@ -43,11 +50,15 @@ const (
 	IDTaxCollector  = "tax_collector"
 	IDEMP           = "emp"
 	IDBlitzRound    = "blitz_round"
+	IDSlideToAnswer = "slide_to_answer"
 	IDNightVision   = "night_vision"
 	IDRansomware    = "ransomware"
 	IDBruteForce    = "brute_force"
 	IDSpyware       = "spyware"
 	IDDDoS          = "ddos"
+	IDTurkey        = "turkey"
+	IDMoneybags     = "moneybags"
+	IDBomb          = "bomb"
 
 	IconDoublePoints  = "⚡"
 	IconRemoveTwo     = "✂️"
@@ -69,12 +80,16 @@ const (
 	IconTaxCollector  = "🏴‍☠️"
 	IconEMP           = "🌩️"
 	IconBlitzRound    = "🔥"
+	IconSlideToAnswer = "🛝"
 	IconNightVision   = "🕶️"
 	IconBlackout      = "🌑"
 	IconRansomware    = "🦠"
 	IconBruteForce    = "💻"
 	IconSpyware       = "🕵️"
 	IconDDoS          = "💥"
+	IconTurkey        = "🦃"
+	IconMoneybags     = "💰"
+	IconBomb          = "💣"
 
 	CategoryBuff   = "buff"
 	CategoryDebuff = "debuff"
@@ -309,6 +324,15 @@ func Catalog() []Card {
 			Description: "Cut the next round's timer in half for every player in the room.",
 		},
 		{
+			ID:          IDSlideToAnswer,
+			Name:        "Slide to Answer",
+			ShortLabel:  "SLIDE",
+			Icon:        IconSlideToAnswer,
+			Category:    CategoryDebuff,
+			TargetType:  TargetAll,
+			Description: "Force every player in the room to slide a dot across the button to lock in their answer next round.",
+		},
+		{
 			ID:          IDNightVision,
 			Name:        "Night Vision",
 			ShortLabel:  "NVG",
@@ -352,6 +376,33 @@ func Catalog() []Card {
 			Category:    CategoryDebuff,
 			TargetType:  TargetOpponent,
 			Description: "Flood a rival's screen with 4 fake error popups they must close before answering.",
+		},
+		{
+			ID:          IDTurkey,
+			Name:        "Turkey",
+			ShortLabel:  "+500/+1500",
+			Icon:        IconTurkey,
+			Category:    CategoryBuff,
+			TargetType:  TargetSelf,
+			Description: "Get 2 correct in a row for +500 pts, or 3 in a row for +1500 pts.",
+		},
+		{
+			ID:          IDMoneybags,
+			Name:        "Moneybags",
+			ShortLabel:  "+50/TAP",
+			Icon:        IconMoneybags,
+			Category:    CategoryBuff,
+			TargetType:  TargetAll,
+			Description: "No time decay next round—everyone taps the right answer for +50 pts per tap, but a wrong tap wipes your round points!",
+		},
+		{
+			ID:          IDBomb,
+			Name:        "Bomb",
+			ShortLabel:  "6s BOOM",
+			Icon:        IconBomb,
+			Category:    CategoryDebuff,
+			TargetType:  TargetOpponent,
+			Description: "Throw a 6s time bomb at a rival—if it explodes, their options are destroyed!",
 		},
 	}
 }

@@ -90,6 +90,13 @@
     if (effects.ddos) {
       badges.push(`<span class="effect-pill debuff">💥 Popup Flood</span>`);
     }
+    if (effects.turkey) {
+      badges.push(`<span class="effect-pill buff">🦃 Turkey</span>`);
+    }
+    if (effects.bomb) {
+      const bombSec = Math.round((effects.bomb_ms || 6000) / 1000);
+      badges.push(`<span class="effect-pill debuff effect-pill-bomb">💣 ${bombSec}s Bomb</span>`);
+    }
     return badges.join("");
   }
 
@@ -121,6 +128,8 @@
     if (effects.brute_force) parts.push("💻 Brute Force");
     if (effects.spyware_target_name) parts.push(`🕵️ Spyware (${effects.spyware_target_name})`);
     if (effects.ddos) parts.push("💥 Popup Flood");
+    if (effects.turkey) parts.push("🦃 Turkey");
+    if (effects.bomb) parts.push("💣 Bomb");
     return parts.join(" · ");
   }
 
@@ -833,6 +842,464 @@
     return { start, stop, isActive };
   }
 
+  function createSlideController(choicesEl, opts) {
+    const o = opts || {};
+    const COMPLETE_THRESHOLD = 0.85;
+    const INSTANT_LOCK_THRESHOLD = 0.94;
+    let active = false;
+    let drag = null;
+    const nudgeTimers = new WeakMap();
+
+    function resetButton(btn) {
+      if (!btn) return;
+      btn.classList.remove("is-slide-dragging", "is-slide-ready", "is-slide-completed");
+      const knob = btn.querySelector(".slide-knob");
+      const fill = btn.querySelector(".slide-track-fill");
+      const textEl = btn.querySelector(".choice-text");
+      if (knob) knob.style.transform = "";
+      if (fill) fill.style.width = "0%";
+      if (textEl) textEl.style.opacity = "";
+    }
+
+    function triggerNudge(knob) {
+      if (!knob) return;
+      const prevTimer = nudgeTimers.get(knob);
+      if (prevTimer) {
+        clearTimeout(prevTimer);
+      }
+      knob.classList.remove("is-slide-nudge");
+      void knob.offsetWidth;
+      knob.classList.add("is-slide-nudge");
+      const tid = setTimeout(() => {
+        knob.classList.remove("is-slide-nudge");
+        nudgeTimers.delete(knob);
+      }, 360);
+      nudgeTimers.set(knob, tid);
+    }
+
+    function releaseCapture(btn, pointerId) {
+      if (!btn || typeof btn.releasePointerCapture !== "function") return;
+      try {
+        btn.releasePointerCapture(pointerId);
+      } catch (_err) {
+        // ignore release errors
+      }
+    }
+
+    function cancelDrag(snapBack) {
+      if (!drag) return;
+      const d = drag;
+      drag = null;
+      releaseCapture(d.btn, d.pointerId);
+      d.btn.classList.remove("is-slide-dragging", "is-slide-ready");
+      if (snapBack) {
+        resetButton(d.btn);
+      }
+    }
+
+    function finishSlide(d) {
+      drag = null;
+      releaseCapture(d.btn, d.pointerId);
+      d.btn.classList.remove("is-slide-dragging", "is-slide-ready");
+      d.btn.classList.add("is-slide-completed");
+      if (d.knob) d.knob.style.transform = `translate3d(${d.maxTravel}px, 0, 0)`;
+      if (d.fill) d.fill.style.width = "100%";
+      if (d.textEl) d.textEl.style.opacity = "0.25";
+      if (typeof o.onComplete === "function") {
+        o.onComplete(d.btn);
+      }
+    }
+
+    function canRun() {
+      return typeof o.canInteract !== "function" || o.canInteract();
+    }
+
+    function handlePointerDown(e) {
+      if (!active || drag !== null) return;
+      if (typeof e.button === "number" && e.button !== 0) return;
+      const btn = e.target.closest(".choice-btn.is-slide-choice");
+      if (!btn || btn.disabled) return;
+      if (!canRun()) return;
+      const knob = btn.querySelector(".slide-knob");
+      if (!knob) return;
+
+      const hitKnob = Boolean(e.target.closest(".slide-knob"));
+      let nearKnob = hitKnob;
+      if (!nearKnob) {
+        const rect = knob.getBoundingClientRect();
+        nearKnob =
+          e.clientX >= rect.left - 14 &&
+          e.clientX <= rect.right + 14 &&
+          e.clientY >= rect.top - 10 &&
+          e.clientY <= rect.bottom + 10;
+      }
+
+      if (!nearKnob) {
+        triggerNudge(knob);
+        if (typeof o.onNudge === "function") {
+          o.onNudge(btn);
+        }
+        return;
+      }
+
+      e.preventDefault();
+      const inset = knob.offsetLeft || 10;
+      const maxTravel = Math.max(1, btn.clientWidth - knob.offsetWidth - inset * 2);
+      const inverted = choicesEl.classList.contains("is-upside-down");
+
+      drag = {
+        pointerId: e.pointerId,
+        btn,
+        knob,
+        fill: btn.querySelector(".slide-track-fill"),
+        textEl: btn.querySelector(".choice-text"),
+        startX: e.clientX,
+        maxTravel,
+        inverted,
+        progress: 0,
+      };
+      btn.classList.add("is-slide-dragging");
+      if (typeof btn.setPointerCapture === "function") {
+        try {
+          btn.setPointerCapture(e.pointerId);
+        } catch (_err) {
+          // ignore capture errors
+        }
+      }
+    }
+
+    function handlePointerMove(e) {
+      if (!drag || e.pointerId !== drag.pointerId) return;
+      if (!active || drag.btn.disabled || !canRun()) {
+        cancelDrag(true);
+        return;
+      }
+      const delta = drag.inverted ? -(e.clientX - drag.startX) : e.clientX - drag.startX;
+      const clampedPx = Math.max(0, Math.min(drag.maxTravel, delta));
+      const progress = clampedPx / drag.maxTravel;
+      drag.progress = progress;
+
+      if (drag.knob) {
+        drag.knob.style.transform = `translate3d(${clampedPx}px, 0, 0)`;
+      }
+      if (drag.fill) {
+        const widthPct = Math.min(
+          100,
+          ((clampedPx + (drag.knob ? drag.knob.offsetWidth * 0.6 : 0)) /
+            Math.max(1, drag.btn.clientWidth)) *
+            100
+        );
+        drag.fill.style.width = `${widthPct}%`;
+      }
+      if (drag.textEl) {
+        drag.textEl.style.opacity = String(Math.max(0.25, 1 - progress * 0.75));
+      }
+      drag.btn.classList.toggle("is-slide-ready", progress >= COMPLETE_THRESHOLD);
+      if (progress >= INSTANT_LOCK_THRESHOLD) {
+        finishSlide(drag);
+      }
+    }
+
+    function handlePointerEnd(e) {
+      if (!drag || e.pointerId !== drag.pointerId) return;
+      if (
+        e.type === "pointerup" &&
+        active &&
+        !drag.btn.disabled &&
+        canRun() &&
+        drag.progress >= COMPLETE_THRESHOLD
+      ) {
+        finishSlide(drag);
+      } else {
+        cancelDrag(true);
+      }
+    }
+
+    if (choicesEl) {
+      choicesEl.addEventListener("pointerdown", handlePointerDown);
+      choicesEl.addEventListener("pointermove", handlePointerMove);
+      choicesEl.addEventListener("pointerup", handlePointerEnd);
+      choicesEl.addEventListener("pointercancel", handlePointerEnd);
+    }
+
+    function start() {
+      cancelDrag(true);
+      active = true;
+      if (choicesEl) {
+        choicesEl.classList.add("is-slide-mode");
+      }
+    }
+
+    function stop() {
+      active = false;
+      cancelDrag(true);
+    }
+
+    function isActive() {
+      return active;
+    }
+
+    return { start, stop, isActive, resetButton };
+  }
+
+  function createBombController(bannerEl, overlayEl, choicesEl, stageEl) {
+    let rafId = null;
+    let shakeTimer = null;
+    let active = false;
+    let exploded = false;
+    let deadlinePerf = 0;
+    let totalMs = 6000;
+    let lastVibeSec = -1;
+    let onExplodeCb = null;
+
+    const blastVectors = [
+      { x: "-38px", y: "-26px", rot: "-11deg" },
+      { x: "36px", y: "-14px", rot: "9deg" },
+      { x: "-30px", y: "22px", rot: "8deg" },
+      { x: "34px", y: "30px", rot: "-10deg" },
+    ];
+
+    const sparkColors = ["#fef08a", "#fbbf24", "#fb923c", "#f97316", "#ef4444", "#44403c"];
+
+    function clearTimers() {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      if (shakeTimer !== null) {
+        clearTimeout(shakeTimer);
+        shakeTimer = null;
+      }
+    }
+
+    function setStage(stage) {
+      if (bannerEl) {
+        if (stage) bannerEl.dataset.bombStage = stage;
+        else delete bannerEl.dataset.bombStage;
+      }
+      if (stageEl) {
+        if (stage) stageEl.dataset.bombStage = stage;
+        else delete stageEl.dataset.bombStage;
+      }
+    }
+
+    function renderFuseBanner() {
+      if (!bannerEl) return;
+      bannerEl.innerHTML = `
+        <span class="bomb-icon-badge" aria-hidden="true">💣</span>
+        <div class="bomb-banner-main">
+          <div class="bomb-banner-title">BOMB ARMED — ANSWER FAST!</div>
+          <div class="bomb-fuse-track" aria-hidden="true">
+            <div class="bomb-fuse-rope" style="width: 100%;">
+              <span class="bomb-fuse-spark"></span>
+            </div>
+          </div>
+        </div>
+        <span class="bomb-countdown">6.0s</span>
+      `;
+    }
+
+    function renderExplosionOverlay(instant) {
+      if (!overlayEl) return;
+      let sparksHTML = "";
+      for (let i = 0; i < 18; i++) {
+        const angle = (i / 18) * Math.PI * 2 + (Math.random() - 0.5) * 0.3;
+        const dist = 95 + Math.random() * 145;
+        const dx = Math.round(Math.cos(angle) * dist);
+        const dy = Math.round(Math.sin(angle) * dist);
+        const rot = Math.round((Math.random() - 0.5) * 720);
+        const size = Math.round(6 + Math.random() * 10);
+        const dur = (0.55 + Math.random() * 0.55).toFixed(2);
+        const delay = (Math.random() * 0.08).toFixed(2);
+        const color = sparkColors[i % sparkColors.length];
+        sparksHTML += `<span class="bomb-spark" style="--dx:${dx}px;--dy:${dy}px;--rot:${rot}deg;--size:${size}px;--dur:${dur}s;--delay:${delay}s;--spark-color:${color};"></span>`;
+      }
+
+      overlayEl.classList.toggle("is-instant", Boolean(instant));
+      overlayEl.innerHTML = `
+        <div class="bomb-flash" aria-hidden="true"></div>
+        <div class="bomb-shockwave" aria-hidden="true"></div>
+        <div class="bomb-shockwave bomb-shockwave-2" aria-hidden="true"></div>
+        <div class="bomb-fireball" aria-hidden="true"></div>
+        <div class="bomb-sparks" aria-hidden="true">${sparksHTML}</div>
+        <div class="bomb-smoke-layer" aria-hidden="true">
+          <span class="bomb-smoke smoke-1"></span>
+          <span class="bomb-smoke smoke-2"></span>
+          <span class="bomb-smoke smoke-3"></span>
+          <span class="bomb-smoke smoke-4"></span>
+        </div>
+        <svg class="bomb-crater-svg" viewBox="0 0 300 320" preserveAspectRatio="none" aria-hidden="true">
+          <path class="bomb-crater-crack" d="M150 160 L102 96 L58 64 M102 96 L116 34 M150 160 L208 110 L262 72 M208 110 L218 42" />
+          <path class="bomb-crater-crack" d="M150 160 L86 176 L28 198 M86 176 L58 248 M150 160 L220 186 L278 216 M220 186 L242 268" />
+          <path class="bomb-crater-crack" d="M150 160 L132 232 L98 296 M132 232 L176 266 L204 308 M150 160 L166 86 L186 22" />
+        </svg>
+        <div class="bomb-ruins-card">
+          <div class="bomb-ruins-icon" aria-hidden="true">💥</div>
+          <div class="bomb-ruins-title">BOOM!</div>
+          <div class="bomb-ruins-subtitle">Your options were destroyed!</div>
+          <div class="bomb-ruins-note">Better luck next round...</div>
+        </div>
+      `;
+      overlayEl.classList.remove("hidden");
+    }
+
+    function destroyChoices() {
+      if (!choicesEl) return;
+      choicesEl.classList.add("is-bomb-destroyed");
+      const buttons = choicesEl.querySelectorAll(".choice-btn");
+      buttons.forEach((btn, idx) => {
+        const vec = blastVectors[idx % blastVectors.length];
+        btn.disabled = true;
+        btn.style.setProperty("--blast-x", vec.x);
+        btn.style.setProperty("--blast-y", vec.y);
+        btn.style.setProperty("--blast-rot", vec.rot);
+        btn.classList.add("is-bomb-blown");
+      });
+    }
+
+    function explode(instant) {
+      if (exploded) return;
+      clearTimers();
+      active = false;
+      exploded = true;
+
+      if (!instant && navigator && typeof navigator.vibrate === "function") {
+        try {
+          navigator.vibrate([80, 30, 140]);
+        } catch (_err) {
+          // ignore vibrate errors
+        }
+      }
+
+      setStage("exploded");
+      if (bannerEl) {
+        bannerEl.classList.remove("hidden");
+        bannerEl.innerHTML = `
+          <span class="bomb-icon-badge" aria-hidden="true">💥</span>
+          <div class="bomb-banner-main">
+            <div class="bomb-banner-title">DETONATED — OPTIONS DESTROYED!</div>
+          </div>
+          <span class="bomb-countdown">0.0s</span>
+        `;
+      }
+
+      if (stageEl && !instant) {
+        stageEl.classList.remove("is-bomb-shaking");
+        void stageEl.offsetWidth;
+        stageEl.classList.add("is-bomb-shaking");
+        shakeTimer = setTimeout(() => {
+          if (stageEl) stageEl.classList.remove("is-bomb-shaking");
+          shakeTimer = null;
+        }, 600);
+      }
+
+      destroyChoices();
+      renderExplosionOverlay(instant);
+
+      const cb = onExplodeCb;
+      onExplodeCb = null;
+      if (typeof cb === "function") cb();
+    }
+
+    function stop() {
+      clearTimers();
+      active = false;
+      exploded = false;
+      lastVibeSec = -1;
+      onExplodeCb = null;
+      setStage(null);
+      if (stageEl) {
+        stageEl.classList.remove("is-bomb-shaking");
+      }
+      if (choicesEl) {
+        choicesEl.classList.remove("is-bomb-destroyed");
+        choicesEl.querySelectorAll(".choice-btn").forEach((btn) => {
+          btn.classList.remove("is-bomb-blown");
+          btn.style.removeProperty("--blast-x");
+          btn.style.removeProperty("--blast-y");
+          btn.style.removeProperty("--blast-rot");
+        });
+      }
+      if (bannerEl) {
+        bannerEl.classList.add("hidden");
+        bannerEl.innerHTML = "";
+      }
+      if (overlayEl) {
+        overlayEl.classList.add("hidden");
+        overlayEl.classList.remove("is-instant");
+        overlayEl.innerHTML = "";
+      }
+    }
+
+    function defuse() {
+      stop();
+    }
+
+    function start(remainingFuseMs, totalFuseMs, onExplode) {
+      stop();
+      totalMs = Math.max(1, totalFuseMs || 6000);
+      onExplodeCb = onExplode || null;
+
+      if ((remainingFuseMs || 0) <= 0) {
+        explode(true);
+        return;
+      }
+
+      active = true;
+      exploded = false;
+      lastVibeSec = -1;
+      deadlinePerf = performance.now() + remainingFuseMs;
+
+      if (bannerEl) {
+        renderFuseBanner();
+        bannerEl.classList.remove("hidden");
+      }
+
+      function tick() {
+        if (!active) return;
+        const leftMs = Math.max(0, deadlinePerf - performance.now());
+        const pct = Math.max(0, Math.min(100, (leftMs / totalMs) * 100));
+        const stage = leftMs <= 1500 ? "critical" : leftMs <= 3000 ? "warning" : "arming";
+        setStage(stage);
+
+        if (bannerEl) {
+          const ropeEl = bannerEl.querySelector(".bomb-fuse-rope");
+          const countEl = bannerEl.querySelector(".bomb-countdown");
+          if (ropeEl) ropeEl.style.width = `${pct.toFixed(2)}%`;
+          if (countEl) countEl.textContent = `${(leftMs / 1000).toFixed(1)}s`;
+        }
+
+        const wholeSec = Math.ceil(leftMs / 1000);
+        if (wholeSec <= 3 && wholeSec >= 1 && wholeSec !== lastVibeSec) {
+          lastVibeSec = wholeSec;
+          if (navigator && typeof navigator.vibrate === "function") {
+            try {
+              navigator.vibrate(15);
+            } catch (_err) {
+              // ignore vibrate errors
+            }
+          }
+        }
+
+        if (leftMs <= 0) {
+          explode(false);
+          return;
+        }
+        rafId = requestAnimationFrame(tick);
+      }
+
+      tick();
+    }
+
+    return {
+      start,
+      defuse,
+      stop,
+      isActive: () => active,
+      isExploded: () => exploded,
+    };
+  }
+
   window.TriviaCards = {
     renderActiveEffectBadges,
     renderIncomingEffectsSummary,
@@ -843,5 +1310,7 @@
     createFreezeController,
     createSandController,
     createDDoSController,
+    createSlideController,
+    createBombController,
   };
 })();

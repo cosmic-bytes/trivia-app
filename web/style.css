@@ -1118,6 +1118,15 @@ body.play-layout {
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
 }
 
+.haptic-switch-proxy {
+  position: fixed;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  margin: 0;
+}
+
 .choice-btn.opt-0 {
   background: var(--opt-a);
 }
@@ -1749,6 +1758,239 @@ body.play-layout {
   color: #e2e8f0;
 }
 
+/* ==================== SLIDE TO ANSWER ==================== */
+.choice-btn.is-slide-choice {
+  position: relative;
+  overflow: hidden;
+  min-height: 74px;
+  border-radius: 999px;
+  padding: 0.75rem 3rem 0.75rem 4.75rem;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 2px 10px rgba(0, 0, 0, 0.25),
+    0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.choice-btn.is-slide-choice:active:not(:disabled) {
+  transform: none;
+}
+
+.choice-btn.is-slide-choice .choice-text {
+  position: relative;
+  z-index: 2;
+  transition: opacity 0.12s ease;
+}
+
+.choice-btn.is-slide-choice .sticky-tap-badge,
+.choice-btn.is-slide-choice .spyware-pick-badge {
+  position: relative;
+  z-index: 3;
+}
+
+.slide-track-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0%;
+  background: rgba(255, 255, 255, 0.22);
+  pointer-events: none;
+  z-index: 1;
+  transition: width 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.choice-btn.is-slide-choice.is-slide-dragging .slide-track-fill {
+  transition: none;
+}
+
+.slide-knob {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  margin-top: -27px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #0f172a;
+  display: grid;
+  place-items: center;
+  z-index: 4;
+  cursor: grab;
+  touch-action: none;
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.38),
+    0 0 0 3px rgba(255, 255, 255, 0.22);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.15s ease;
+}
+
+.slide-knob .choice-letter {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: transparent;
+  color: #0f172a;
+  font-size: 1.25rem;
+  font-weight: 900;
+}
+
+.choice-btn.is-slide-choice.opt-0 .slide-knob .choice-letter {
+  color: var(--opt-a);
+}
+
+.choice-btn.is-slide-choice.opt-1 .slide-knob .choice-letter {
+  color: var(--opt-b);
+}
+
+.choice-btn.is-slide-choice.opt-2 .slide-knob .choice-letter {
+  color: var(--opt-c);
+}
+
+.choice-btn.is-slide-choice.opt-3 .slide-knob .choice-letter {
+  color: var(--opt-d);
+}
+
+.choice-btn.is-slide-choice.is-slide-dragging .slide-knob {
+  cursor: grabbing;
+  transition: none;
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.45),
+    0 0 0 5px rgba(255, 255, 255, 0.42);
+}
+
+.choice-btn.is-slide-choice.is-slide-ready .slide-knob {
+  box-shadow:
+    0 0 18px rgba(110, 231, 183, 0.85),
+    0 0 0 5px rgba(110, 231, 183, 0.55);
+}
+
+.choice-btn.is-slide-choice.is-slide-completed .slide-knob {
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.35),
+    0 0 0 4px rgba(110, 231, 183, 0.65);
+}
+
+.choice-btn.is-slide-choice:disabled .slide-knob {
+  cursor: not-allowed;
+}
+
+.choice-btn.is-slide-choice.eliminated .slide-knob,
+.choice-btn.is-slide-choice.wrong-attempt .slide-knob {
+  opacity: 0.55;
+}
+
+.slide-target-zone {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.55rem;
+  font-weight: 900;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.55);
+  pointer-events: none;
+  z-index: 2;
+  letter-spacing: -0.08em;
+  animation: slide-chevrons-pulse 1.6s ease-in-out infinite;
+}
+
+.choice-btn.is-slide-choice.is-slide-ready .slide-target-zone,
+.choice-btn.is-slide-choice.is-slide-completed .slide-target-zone {
+  opacity: 0.15;
+  animation: none;
+}
+
+.slide-knob.is-slide-nudge {
+  animation: slide-knob-nudge 0.34s ease-out;
+}
+
+@keyframes slide-chevrons-pulse {
+  0%, 100% { opacity: 0.35; transform: translateY(-50%) translateX(0); }
+  50% { opacity: 0.85; transform: translateY(-50%) translateX(3px); }
+}
+
+@keyframes slide-knob-nudge {
+  0% { transform: translate3d(0, 0, 0); }
+  25% { transform: translate3d(14px, 0, 0); }
+  55% { transform: translate3d(-4px, 0, 0); }
+  80% { transform: translate3d(6px, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+/* Compatibility with Blackout / Night Vision / Ransomware */
+.play-choices.is-blackout .choice-btn.is-slide-choice .slide-knob {
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: none;
+}
+
+.play-choices.is-blackout .choice-btn.is-slide-choice .slide-knob .choice-letter {
+  color: rgba(255, 255, 255, 0.04);
+}
+
+.play-choices.is-blackout .choice-btn.is-slide-choice .slide-target-zone {
+  color: rgba(255, 255, 255, 0.04);
+  animation: none;
+}
+
+.play-choices.is-blackout .choice-btn.is-slide-choice .slide-track-fill {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.play-choices.is-night-vision .choice-btn.is-slide-choice .slide-knob {
+  background: rgba(20, 83, 45, 0.92);
+  border: 1px solid rgba(74, 222, 128, 0.7);
+  box-shadow: 0 0 12px rgba(74, 222, 128, 0.45);
+}
+
+.play-choices.is-night-vision .choice-btn.is-slide-choice .slide-knob .choice-letter {
+  background: transparent;
+  border: none;
+  color: #bbf7d0;
+}
+
+.play-choices.is-night-vision .choice-btn.is-slide-choice .slide-track-fill {
+  background: rgba(74, 222, 128, 0.22);
+}
+
+.play-choices.is-night-vision .choice-btn.is-slide-choice .slide-target-zone {
+  color: rgba(134, 239, 172, 0.65);
+}
+
+.play-choices.is-encrypted .choice-btn.is-slide-choice .slide-knob {
+  background: rgba(127, 29, 29, 0.85);
+  border: 1px solid rgba(248, 113, 113, 0.55);
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.35);
+}
+
+.play-choices.is-encrypted .choice-btn.is-slide-choice .slide-knob .choice-letter {
+  background: transparent;
+  color: #fecaca;
+}
+
+.play-choices.is-encrypted .choice-btn.is-slide-choice .slide-track-fill {
+  background: rgba(239, 68, 68, 0.22);
+}
+
+.play-choices.is-encrypted .choice-btn.is-slide-choice .slide-target-zone {
+  color: rgba(252, 165, 165, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-target-zone,
+  .slide-knob.is-slide-nudge {
+    animation: none !important;
+  }
+  .slide-knob,
+  .slide-track-fill,
+  .choice-btn.is-slide-choice .choice-text {
+    transition: none !important;
+  }
+}
+
 /* Player Card Break flow */
 .play-card-break {
   width: 100%;
@@ -2270,4 +2512,709 @@ body.play-layout {
   color: #e2e8f0;
   font-size: 0.9rem;
   line-height: 1.4;
+}
+
+/* ==================== MONEYBAGS ==================== */
+.play-choices.is-moneybags-mode .choice-btn {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: visible;
+  position: relative;
+}
+
+.choice-btn.is-moneybags-pop {
+  animation: moneybags-pop 120ms ease-out;
+}
+
+@keyframes moneybags-pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.moneybags-float-pop {
+  position: absolute;
+  right: 0.85rem;
+  top: 0.25rem;
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #fde047;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+  z-index: 6;
+  animation: moneybags-float 500ms ease-out forwards;
+}
+
+@keyframes moneybags-float {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28px) scale(1.22);
+  }
+}
+
+.player-chip.mashing {
+  border-color: #facc15;
+  background: rgba(250, 204, 21, 0.16);
+}
+
+.player-chip.mashing .status-dot {
+  background: #facc15;
+}
+
+.chip-moneybags-pts {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #fde047;
+  margin-left: 0.15rem;
+}
+
+.player-chip.busted {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.16);
+}
+
+.player-chip.busted .status-dot {
+  background: #ef4444;
+}
+
+.chip-moneybags-bust {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #fca5a5;
+  margin-left: 0.15rem;
+}
+
+/* ==================== BOMB ==================== */
+.effect-pill-bomb {
+  background: rgba(234, 88, 12, 0.22);
+  border-color: rgba(251, 146, 60, 0.75);
+  color: #fed7aa;
+  box-shadow: 0 0 12px rgba(249, 115, 22, 0.35);
+}
+
+.bomb-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 14px;
+  border: 1.5px solid rgba(251, 146, 60, 0.78);
+  background: linear-gradient(135deg, rgba(67, 20, 7, 0.92), rgba(28, 10, 10, 0.95));
+  box-shadow:
+    0 6px 20px rgba(234, 88, 12, 0.32),
+    inset 0 0 16px rgba(251, 146, 60, 0.18);
+  overflow: hidden;
+}
+
+.bomb-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(251, 146, 60, 0.16), transparent);
+  transform: translateX(-100%);
+  animation: bomb-banner-sweep 2.2s linear infinite;
+  pointer-events: none;
+}
+
+.bomb-banner[data-bomb-stage="warning"] {
+  border-color: rgba(249, 115, 22, 0.95);
+  background: linear-gradient(135deg, rgba(124, 45, 18, 0.94), rgba(69, 10, 10, 0.96));
+  box-shadow:
+    0 0 22px rgba(249, 115, 22, 0.5),
+    inset 0 0 20px rgba(239, 68, 68, 0.25);
+}
+
+.bomb-banner[data-bomb-stage="critical"] {
+  border-color: #ef4444;
+  animation: bomb-danger-strobe 0.32s ease-in-out infinite alternate;
+}
+
+.bomb-banner[data-bomb-stage="exploded"] {
+  border-color: rgba(239, 68, 68, 0.85);
+  background: linear-gradient(135deg, rgba(28, 15, 12, 0.96), rgba(15, 10, 10, 0.98));
+  box-shadow:
+    0 0 20px rgba(239, 68, 68, 0.35),
+    inset 0 0 18px rgba(234, 88, 12, 0.22);
+}
+
+.bomb-banner[data-bomb-stage="exploded"]::before {
+  animation: none;
+  opacity: 0;
+}
+
+.bomb-icon-badge {
+  position: relative;
+  z-index: 1;
+  font-size: 1.55rem;
+  line-height: 1;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 8px rgba(251, 146, 60, 0.65));
+  animation: bomb-heartbeat 0.95s ease-in-out infinite;
+}
+
+.bomb-banner[data-bomb-stage="warning"] .bomb-icon-badge {
+  animation-duration: 0.48s;
+}
+
+.bomb-banner[data-bomb-stage="critical"] .bomb-icon-badge {
+  animation: bomb-jitter 0.16s linear infinite;
+}
+
+.bomb-banner[data-bomb-stage="exploded"] .bomb-icon-badge {
+  animation: none;
+  filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.85));
+}
+
+.bomb-banner-main {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.bomb-banner-title {
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #fed7aa;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bomb-banner[data-bomb-stage="critical"] .bomb-banner-title {
+  color: #fecaca;
+}
+
+.bomb-banner[data-bomb-stage="exploded"] .bomb-banner-title {
+  color: #fca5a5;
+}
+
+.bomb-fuse-track {
+  position: relative;
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(15, 10, 8, 0.85);
+  border: 1px solid rgba(251, 146, 60, 0.4);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.75);
+  overflow: visible;
+}
+
+.bomb-fuse-rope {
+  position: relative;
+  height: 100%;
+  border-radius: 999px;
+  background: repeating-linear-gradient(
+    -55deg,
+    #d6b27c 0px,
+    #d6b27c 5px,
+    #9a6b39 5px,
+    #9a6b39 10px
+  );
+  box-shadow:
+    inset 0 1px 2px rgba(255, 243, 199, 0.45),
+    0 0 8px rgba(251, 146, 60, 0.55);
+  transition: width 60ms linear;
+}
+
+.bomb-fuse-spark {
+  position: absolute;
+  right: -7px;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #fef08a 28%, #f97316 62%, transparent 78%);
+  box-shadow:
+    0 0 10px 3px rgba(254, 240, 138, 0.9),
+    0 0 22px 6px rgba(249, 115, 22, 0.75);
+  animation: bomb-spark-flicker 0.14s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.bomb-countdown {
+  position: relative;
+  z-index: 1;
+  font-size: 1.18rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: #fde047;
+  text-shadow: 0 0 10px rgba(249, 115, 22, 0.75);
+  flex-shrink: 0;
+  min-width: 3.1rem;
+  text-align: right;
+}
+
+.bomb-banner[data-bomb-stage="critical"] .bomb-countdown {
+  color: #ffffff;
+  text-shadow: 0 0 12px rgba(239, 68, 68, 0.95);
+}
+
+.bomb-banner[data-bomb-stage="exploded"] .bomb-countdown {
+  color: #f87171;
+}
+
+/* Warning / critical stage aura around the options */
+.play-choices-stage[data-bomb-stage="warning"]::after,
+.play-choices-stage[data-bomb-stage="critical"]::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 18px;
+  pointer-events: none;
+  z-index: 3;
+  box-shadow: inset 0 0 26px rgba(239, 68, 68, 0.45);
+  border: 2px solid rgba(249, 115, 22, 0.6);
+  animation: bomb-stage-pulse 0.65s ease-in-out infinite alternate;
+}
+
+.play-choices-stage[data-bomb-stage="critical"]::after {
+  border-color: rgba(239, 68, 68, 0.9);
+  box-shadow: inset 0 0 40px rgba(220, 38, 38, 0.65);
+  animation-duration: 0.26s;
+}
+
+.play-choices-stage[data-bomb-stage="critical"] .play-choices:not(.is-bomb-destroyed) .choice-btn {
+  animation: bomb-btn-tremble 0.14s linear infinite;
+}
+
+.play-choices-stage.is-bomb-shaking {
+  animation: bomb-screen-shake 0.58s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* Destroyed & scattered choice buttons */
+.play-choices.is-bomb-destroyed {
+  pointer-events: none;
+}
+
+.play-choices.is-bomb-destroyed .choice-btn.is-bomb-blown,
+.play-choices.is-blackout.is-bomb-destroyed .choice-btn.is-bomb-blown,
+.play-choices.is-night-vision.is-bomb-destroyed .choice-btn.is-bomb-blown,
+.play-choices.is-encrypted.is-bomb-destroyed .choice-btn.is-bomb-blown {
+  background:
+    radial-gradient(circle at 25% 30%, rgba(234, 88, 12, 0.22), transparent 55%),
+    repeating-linear-gradient(125deg, #1c1917 0px, #1c1917 12px, #292524 12px, #292524 18px) !important;
+  color: rgba(168, 162, 158, 0.45) !important;
+  border: 1.5px dashed rgba(234, 88, 12, 0.45) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65) !important;
+  text-decoration: line-through;
+  filter: grayscale(0.75) brightness(0.65) contrast(1.2);
+  opacity: 0.36;
+  transform: translate3d(var(--blast-x, 0px), var(--blast-y, 0px), 0) rotate(var(--blast-rot, 0deg)) scale(0.9);
+  animation: bomb-btn-blast 0.48s cubic-bezier(0.16, 0.84, 0.26, 1) forwards;
+}
+
+.play-choices.is-bomb-destroyed .choice-btn.is-bomb-blown .choice-letter {
+  background: rgba(124, 45, 18, 0.4) !important;
+  color: rgba(251, 146, 60, 0.5) !important;
+}
+
+/* Layered explosion & crater overlay */
+.bomb-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(234, 88, 12, 0.26) 0%, rgba(28, 15, 12, 0.78) 54%, rgba(9, 8, 10, 0.92) 100%);
+  box-shadow:
+    inset 0 0 42px rgba(234, 88, 12, 0.38),
+    inset 0 0 90px rgba(0, 0, 0, 0.85);
+  overflow: hidden;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.bomb-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, #ffffff 0%, #fef08a 38%, #f97316 74%, #991b1b 100%);
+  opacity: 0;
+  pointer-events: none;
+  animation: bomb-flash-burst 0.55s ease-out forwards;
+  z-index: 5;
+}
+
+.bomb-shockwave {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 60px;
+  height: 60px;
+  margin-left: -30px;
+  margin-top: -30px;
+  border-radius: 50%;
+  border: 6px solid rgba(254, 240, 138, 0.95);
+  box-shadow:
+    0 0 24px rgba(249, 115, 22, 0.95),
+    inset 0 0 22px rgba(249, 115, 22, 0.7);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+  animation: bomb-shockwave-expand 0.62s cubic-bezier(0.12, 0.78, 0.25, 1) forwards;
+}
+
+.bomb-shockwave.bomb-shockwave-2 {
+  border-width: 3px;
+  border-color: rgba(251, 146, 60, 0.8);
+  animation-delay: 0.1s;
+  animation-duration: 0.74s;
+}
+
+.bomb-fireball {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 140px;
+  height: 140px;
+  margin-left: -70px;
+  margin-top: -70px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #fde047 26%, #f97316 55%, #dc2626 78%, transparent 100%);
+  filter: blur(2px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+  animation: bomb-fireball-expand 0.78s cubic-bezier(0.16, 0.8, 0.3, 1) forwards;
+}
+
+.bomb-sparks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.bomb-spark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--size, 8px);
+  height: var(--size, 8px);
+  margin-left: calc(var(--size, 8px) * -0.5);
+  margin-top: calc(var(--size, 8px) * -0.5);
+  border-radius: 3px;
+  background: var(--spark-color, #fbbf24);
+  box-shadow: 0 0 10px var(--spark-color, #f97316);
+  opacity: 0;
+  animation: bomb-spark-fly var(--dur, 0.75s) cubic-bezier(0.12, 0.72, 0.25, 1) var(--delay, 0s) forwards;
+}
+
+.bomb-smoke-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.bomb-smoke {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(68, 64, 60, 0.82) 0%, rgba(28, 25, 23, 0.55) 55%, transparent 78%);
+  filter: blur(10px);
+  opacity: 0;
+  animation: bomb-smoke-rise 1.9s ease-out forwards;
+}
+
+.bomb-smoke.smoke-1 {
+  width: 150px;
+  height: 150px;
+  margin-left: -115px;
+  margin-top: -65px;
+  animation-delay: 0.08s;
+}
+
+.bomb-smoke.smoke-2 {
+  width: 170px;
+  height: 170px;
+  margin-left: -45px;
+  margin-top: -100px;
+  animation-delay: 0.14s;
+}
+
+.bomb-smoke.smoke-3 {
+  width: 140px;
+  height: 140px;
+  margin-left: -20px;
+  margin-top: -40px;
+  animation-delay: 0.2s;
+}
+
+.bomb-smoke.smoke-4 {
+  width: 160px;
+  height: 160px;
+  margin-left: -95px;
+  margin-top: -20px;
+  animation-delay: 0.26s;
+}
+
+.bomb-crater-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.bomb-crater-crack {
+  fill: none;
+  stroke: rgba(251, 146, 60, 0.52);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px rgba(234, 88, 12, 0.65));
+}
+
+.bomb-ruins-card {
+  position: relative;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.4rem;
+  width: 100%;
+  max-width: 270px;
+  padding: 1.25rem 1.2rem;
+  border-radius: 16px;
+  background: radial-gradient(circle at 50% 0%, rgba(124, 45, 18, 0.72), rgba(18, 14, 14, 0.94) 68%);
+  border: 2px solid rgba(251, 146, 60, 0.75);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.72),
+    0 0 28px rgba(234, 88, 12, 0.38),
+    inset 0 0 18px rgba(239, 68, 68, 0.22);
+  opacity: 0;
+  transform: scale(0.7);
+  animation: bomb-ruins-in 0.42s cubic-bezier(0.2, 1.25, 0.35, 1) 0.34s forwards;
+}
+
+.bomb-ruins-icon {
+  font-size: 3rem;
+  line-height: 1;
+  filter: drop-shadow(0 0 16px rgba(249, 115, 22, 0.9));
+  animation: bomb-ember-pulse 1.5s ease-in-out infinite;
+}
+
+.bomb-ruins-title {
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  background: linear-gradient(180deg, #fef08a 0%, #fb923c 55%, #ef4444 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(239, 68, 68, 0.55));
+}
+
+.bomb-ruins-subtitle {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #fed7aa;
+}
+
+.bomb-ruins-note {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: rgba(254, 215, 170, 0.72);
+}
+
+/* Instant settled crater (mid-round reconnects) */
+.bomb-overlay.is-instant .bomb-flash,
+.bomb-overlay.is-instant .bomb-shockwave,
+.bomb-overlay.is-instant .bomb-fireball,
+.bomb-overlay.is-instant .bomb-sparks,
+.bomb-overlay.is-instant .bomb-smoke-layer {
+  display: none;
+}
+
+.bomb-overlay.is-instant .bomb-ruins-card {
+  opacity: 1;
+  transform: scale(1);
+  animation: none;
+}
+
+@keyframes bomb-banner-sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes bomb-heartbeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.16) rotate(-5deg); }
+  50% { transform: scale(0.96) rotate(4deg); }
+  75% { transform: scale(1.1) rotate(-3deg); }
+}
+
+@keyframes bomb-jitter {
+  0% { transform: translate(-1px, 1px) rotate(-6deg) scale(1.12); }
+  25% { transform: translate(2px, -1px) rotate(6deg) scale(1.18); }
+  50% { transform: translate(-2px, -1px) rotate(-4deg) scale(1.15); }
+  75% { transform: translate(1px, 2px) rotate(5deg) scale(1.2); }
+  100% { transform: translate(-1px, 1px) rotate(-6deg) scale(1.12); }
+}
+
+@keyframes bomb-spark-flicker {
+  0% { transform: scale(0.85) rotate(0deg); opacity: 0.88; }
+  100% { transform: scale(1.28) rotate(22deg); opacity: 1; }
+}
+
+@keyframes bomb-danger-strobe {
+  0% {
+    background: linear-gradient(135deg, rgba(127, 29, 29, 0.95), rgba(69, 10, 10, 0.98));
+    box-shadow: 0 0 18px rgba(239, 68, 68, 0.45), inset 0 0 18px rgba(239, 68, 68, 0.35);
+  }
+  100% {
+    background: linear-gradient(135deg, rgba(185, 28, 28, 0.98), rgba(124, 45, 18, 0.96));
+    box-shadow: 0 0 32px rgba(239, 68, 68, 0.85), inset 0 0 24px rgba(254, 240, 138, 0.35);
+  }
+}
+
+@keyframes bomb-stage-pulse {
+  0% { opacity: 0.45; }
+  100% { opacity: 1; }
+}
+
+@keyframes bomb-btn-tremble {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-1.5px, 1px); }
+  50% { transform: translate(1.5px, -1px); }
+  75% { transform: translate(-1px, -1px); }
+  100% { transform: translate(1px, 1px); }
+}
+
+@keyframes bomb-screen-shake {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  10% { transform: translate3d(-12px, 8px, 0) rotate(-1.6deg); }
+  22% { transform: translate3d(13px, -9px, 0) rotate(1.7deg); }
+  34% { transform: translate3d(-10px, -6px, 0) rotate(-1.2deg); }
+  46% { transform: translate3d(9px, 7px, 0) rotate(1.1deg); }
+  60% { transform: translate3d(-6px, 4px, 0) rotate(-0.7deg); }
+  76% { transform: translate3d(4px, -3px, 0) rotate(0.4deg); }
+  90% { transform: translate3d(-2px, 1px, 0) rotate(-0.2deg); }
+}
+
+@keyframes bomb-btn-blast {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    filter: brightness(2.6) saturate(1.4);
+    opacity: 1;
+  }
+  28% {
+    filter: sepia(1) hue-rotate(-30deg) brightness(1.4) contrast(1.5);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(var(--blast-x, 0px), var(--blast-y, 0px), 0) rotate(var(--blast-rot, 0deg)) scale(0.9);
+    filter: grayscale(0.75) brightness(0.65) contrast(1.2);
+    opacity: 0.36;
+  }
+}
+
+@keyframes bomb-flash-burst {
+  0% { opacity: 0.98; }
+  35% { opacity: 0.72; }
+  100% { opacity: 0; }
+}
+
+@keyframes bomb-shockwave-expand {
+  0% { transform: scale(0.35); opacity: 1; }
+  100% { transform: scale(9.5); opacity: 0; }
+}
+
+@keyframes bomb-fireball-expand {
+  0% { transform: scale(0.25); opacity: 1; }
+  38% { transform: scale(2.8); opacity: 0.95; }
+  100% { transform: scale(3.9); opacity: 0; }
+}
+
+@keyframes bomb-spark-fly {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1.1);
+    opacity: 1;
+  }
+  75% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(var(--dx, 100px), var(--dy, -100px), 0) rotate(var(--rot, 360deg)) scale(0.25);
+    opacity: 0;
+  }
+}
+
+@keyframes bomb-smoke-rise {
+  0% { transform: translateY(16px) scale(0.45); opacity: 0; }
+  22% { opacity: 0.78; }
+  100% { transform: translateY(-90px) scale(1.65); opacity: 0; }
+}
+
+@keyframes bomb-ruins-in {
+  0% { opacity: 0; transform: scale(0.68); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes bomb-ember-pulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 12px rgba(249, 115, 22, 0.75)); }
+  50% { transform: scale(1.08); filter: drop-shadow(0 0 22px rgba(254, 240, 138, 0.95)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bomb-banner::before,
+  .bomb-banner[data-bomb-stage="critical"],
+  .bomb-icon-badge,
+  .bomb-fuse-spark,
+  .play-choices-stage[data-bomb-stage="warning"]::after,
+  .play-choices-stage[data-bomb-stage="critical"]::after,
+  .play-choices-stage[data-bomb-stage="critical"] .play-choices:not(.is-bomb-destroyed) .choice-btn,
+  .play-choices-stage.is-bomb-shaking,
+  .play-choices.is-bomb-destroyed .choice-btn.is-bomb-blown,
+  .bomb-flash,
+  .bomb-shockwave,
+  .bomb-fireball,
+  .bomb-spark,
+  .bomb-smoke,
+  .bomb-ruins-card,
+  .bomb-ruins-icon {
+    animation: none !important;
+  }
+  .bomb-flash,
+  .bomb-shockwave,
+  .bomb-fireball,
+  .bomb-sparks,
+  .bomb-smoke-layer {
+    display: none !important;
+  }
+  .bomb-ruins-card {
+    opacity: 1 !important;
+    transform: scale(1) !important;
+  }
+  .play-choices.is-bomb-destroyed .choice-btn.is-bomb-blown {
+    opacity: 0.32 !important;
+    transform: scale(0.96) !important;
+  }
 }

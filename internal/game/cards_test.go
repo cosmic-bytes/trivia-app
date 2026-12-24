@@ -442,10 +442,18 @@ func TestCardModeWebSocketFlow(t *testing.T) {
 		if !p1Play2.BlitzRound {
 			t.Fatalf("expected BlitzRound=true in round 2 after Bob played %s", rolledCard.ID)
 		}
+	} else if rolledCard.ID == cards.IDSlideToAnswer {
+		if !p1Play2.SlideRound {
+			t.Fatalf("expected SlideRound=true in round 2 after Bob played %s", rolledCard.ID)
+		}
+	} else if rolledCard.ID == cards.IDMoneybags {
+		if !p1Play2.MoneybagsRound {
+			t.Fatalf("expected MoneybagsRound=true in round 2 after Bob played %s", rolledCard.ID)
+		}
 	} else if rolledCard.Category == cards.CategoryDebuff && p1Play2.Me.ActiveEffects == nil {
 		t.Fatalf("expected Alice to have active debuff in round 2 from Bob's %s", rolledCard.ID)
 	}
-	if rolledCard.Category == cards.CategoryBuff && p2Play2.Me.ActiveEffects == nil {
+	if rolledCard.Category == cards.CategoryBuff && rolledCard.TargetType != cards.TargetAll && p2Play2.Me.ActiveEffects == nil {
 		t.Fatalf("expected Bob to have active buff in round 2 from his %s", rolledCard.ID)
 	}
 
@@ -1397,6 +1405,92 @@ func TestBlitzRoundTimerAndScoring(t *testing.T) {
 	}
 }
 
+func TestSlideToAnswerRoomWideLifecycle(t *testing.T) {
+	hub := makeCardTestHub(4, []string{"Caster", "Shielded", "Reflected", "Other"})
+	hostC := &Client{hub: hub, role: RoleHost, send: make(chan []byte, 16)}
+	c0 := &Client{hub: hub, role: RolePlayer, playerID: "p1", send: make(chan []byte, 16)}
+	c1 := &Client{hub: hub, role: RolePlayer, playerID: "p2", send: make(chan []byte, 16)}
+	c2 := &Client{hub: hub, role: RolePlayer, playerID: "p3", send: make(chan []byte, 16)}
+	c3 := &Client{hub: hub, role: RolePlayer, playerID: "p4", send: make(chan []byte, 16)}
+
+	hub.mu.Lock()
+	hub.startRoundLocked()
+	hub.endRoundLocked()
+	hub.players["p1"].Hand = []cards.Card{mustCardByID(t, "sl1", cards.IDSlideToAnswer)}
+	hub.players["p2"].Hand = []cards.Card{mustCardByID(t, "sh1", cards.IDShield)}
+	hub.players["p3"].Hand = []cards.Card{mustCardByID(t, "rf1", cards.IDReflect)}
+	hub.players["p4"].Hand = []cards.Card{mustCardByID(t, "sl2", cards.IDSlideToAnswer)}
+	for _, p := range hub.players {
+		p.RollResolved = true
+		p.PendingRoll = nil
+	}
+	hub.mu.Unlock()
+
+	hub.handlePlayCard(c1, "sh1", "")
+	hub.handlePlayCard(c2, "rf1", "")
+	hub.handlePlayCard(c0, "sl1", "")
+
+	hub.mu.Lock()
+	var breakHost, breakOther StateMsg
+	_ = json.Unmarshal(hub.marshalStateLocked(hostC), &breakHost)
+	_ = json.Unmarshal(hub.marshalStateLocked(c3), &breakOther)
+	eventCount := len(hub.roundCardEvents)
+	var foundSlideEvent bool
+	for _, ev := range hub.roundCardEvents {
+		if ev.CardID == cards.IDSlideToAnswer && ev.Kind == cards.EventKindPlay {
+			foundSlideEvent = true
+		}
+	}
+	hub.mu.Unlock()
+
+	if !breakHost.NextRoundSlide || !breakOther.NextRoundSlide {
+		t.Fatalf("expected NextRoundSlide=true for host and players during card break, host=%v other=%v", breakHost.NextRoundSlide, breakOther.NextRoundSlide)
+	}
+	if !foundSlideEvent || eventCount == 0 {
+		t.Fatalf("expected Slide to Answer play event in roundCardEvents")
+	}
+
+	// Second player also plays Slide to Answer (idempotent) -> advances to round 2.
+	hub.handlePlayCard(c3, "sl2", "")
+
+	hub.mu.Lock()
+	if hub.phase != PhasePlaying || hub.roundNumber != 2 {
+		hub.mu.Unlock()
+		t.Fatalf("expected transition to round 2 PLAYING, got phase=%s round=%d", hub.phase, hub.roundNumber)
+	}
+	for label, cl := range map[string]*Client{"host": hostC, "caster": c0, "shielded": c1, "reflected": c2, "other": c3} {
+		var st StateMsg
+		_ = json.Unmarshal(hub.marshalStateLocked(cl), &st)
+		if !st.SlideRound || st.NextRoundSlide {
+			hub.mu.Unlock()
+			t.Fatalf("expected %s round 2 SlideRound=true & NextRoundSlide=false, got slide=%v next=%v", label, st.SlideRound, st.NextRoundSlide)
+		}
+	}
+
+	// Advancing to round 3 clears SlideRound.
+	hub.startRoundLocked()
+	var play3State StateMsg
+	_ = json.Unmarshal(hub.marshalStateLocked(c0), &play3State)
+	if play3State.SlideRound || play3State.NextRoundSlide {
+		hub.mu.Unlock()
+		t.Fatalf("expected round 3 to reset SlideRound=false, got slide=%v next=%v", play3State.SlideRound, play3State.NextRoundSlide)
+	}
+
+	// Queue again and confirm handleBackToLobby resets both flags.
+	hub.nextRoundSlide = true
+	hub.activeRoundSlide = true
+	hub.mu.Unlock()
+
+	hub.handleBackToLobby()
+
+	hub.mu.Lock()
+	if hub.nextRoundSlide || hub.activeRoundSlide {
+		hub.mu.Unlock()
+		t.Fatalf("expected handleBackToLobby to reset nextRoundSlide and activeRoundSlide, got next=%v active=%v", hub.nextRoundSlide, hub.activeRoundSlide)
+	}
+	hub.mu.Unlock()
+}
+
 func TestNightVisionRoomBlackoutAndDefenses(t *testing.T) {
 	hub := makeCardTestHub(4, []string{"Caster", "RivalA", "RivalB", "RivalC"})
 	c0 := &Client{hub: hub, role: RolePlayer, playerID: "p1", send: make(chan []byte, 16)}
@@ -1984,5 +2078,739 @@ func TestCardRollEveryoneMode(t *testing.T) {
 	playing := readWSState(t, hostConn, PhasePlaying)
 	if playing.CardRollMode != CardRollEveryone {
 		t.Fatalf("expected PLAYING StateMsg CardRollMode=%q, got %q", CardRollEveryone, playing.CardRollMode)
+	}
+}
+
+func TestTurkeyStreakBonusesAndReset(t *testing.T) {
+	// Part 1: Full 3-round Turkey streak (1 -> 2 (+500) -> 3 (+1500) -> cleared in round 4).
+	hub := makeCardTestHub(6, []string{"Alice", "Bob"})
+	c1 := &Client{hub: hub, role: RolePlayer, playerID: "p1", send: make(chan []byte, 16)}
+	c2 := &Client{hub: hub, role: RolePlayer, playerID: "p2", send: make(chan []byte, 16)}
+
+	hub.mu.Lock()
+	hub.startRoundLocked()
+	hub.endRoundLocked()
+	hub.players["p1"].Hand = []cards.Card{
+		mustCardByID(t, "tk1", cards.IDTurkey),
+		mustCardByID(t, "tk2", cards.IDTurkey),
+	}
+	for _, p := range hub.players {
+		p.RollResolved = true
+		p.PendingRoll = nil
+	}
+	hub.mu.Unlock()
+
+	hub.handlePlayCard(c1, "tk1", "")
+	hub.mu.Lock()
+	var foundPlayEvent bool
+	for _, ev := range hub.roundCardEvents {
+		if ev.CardID == cards.IDTurkey && ev.Kind == cards.EventKindPlay && ev.Text == "🦃 Alice played Turkey!" {
+			foundPlayEvent = true
+		}
+	}
+	if !foundPlayEvent {
+		t.Fatalf("expected '🦃 Alice played Turkey!' event, got %+v", hub.roundCardEvents)
+	}
+	// Duplicate play while queued must be rejected without consuming tk2.
+	hub.players["p1"].CardPlayedThisBreak = false
+	hub.mu.Unlock()
+
+	hub.handlePlayCard(c1, "tk2", "")
+	hub.mu.Lock()
+	if len(hub.players["p1"].Hand) != 1 || hub.players["p1"].Hand[0].InstanceID != "tk2" {
+		hub.mu.Unlock()
+		t.Fatalf("expected duplicate queued Turkey to be rejected without consuming card, got hand=%+v", hub.players["p1"].Hand)
+	}
+	hub.mu.Unlock()
+
+	// Advance to Round 2 (streak round 1).
+	hub.handleCardReady(c2)
+	hub.mu.Lock()
+	if !hub.players["p1"].TurkeyActive || hub.players["p1"].TurkeyStreak != 0 || !hub.players["p1"].ActiveEffects.Turkey {
+		hub.mu.Unlock()
+		t.Fatalf("expected Turkey active entering round 2, got active=%v streak=%d eff=%v", hub.players["p1"].TurkeyActive, hub.players["p1"].TurkeyStreak, hub.players["p1"].ActiveEffects.Turkey)
+	}
+	correct2 := hub.correctIndex
+	hub.mu.Unlock()
+
+	// Correct on Round 2 -> streak=1, no bonus yet.
+	hub.handleSubmitAnswer(c1, 2, correct2)
+	hub.mu.Lock()
+	base2 := hub.players["p1"].RoundPoints
+	scoreBeforeSettle2 := hub.players["p1"].Score
+	hub.endRoundLocked()
+	if hub.players["p1"].TurkeyStreak != 1 || !hub.players["p1"].TurkeyActive {
+		hub.mu.Unlock()
+		t.Fatalf("expected streak=1 & active after round 2 correct, got streak=%d active=%v", hub.players["p1"].TurkeyStreak, hub.players["p1"].TurkeyActive)
+	}
+	if hub.players["p1"].RoundPoints != base2 || hub.players["p1"].Score != scoreBeforeSettle2 {
+		hub.mu.Unlock()
+		t.Fatalf("expected no Turkey bonus at streak=1, got roundPts=%d (want %d) score=%d (want %d)", hub.players["p1"].RoundPoints, base2, hub.players["p1"].Score, scoreBeforeSettle2)
+	}
+	// Duplicate play while active must also be rejected without consuming tk2.
+	for _, p := range hub.players {
+		p.RollResolved = true
+		p.PendingRoll = nil
+		p.CardPlayedThisBreak = false
+		p.CardBreakReady = false
+	}
+	hub.mu.Unlock()
+
+	hub.handlePlayCard(c1, "tk2", "")
+	hub.mu.Lock()
+	if len(hub.players["p1"].Hand) != 1 || hub.players["p1"].Hand[0].InstanceID != "tk2" {
+		hub.mu.Unlock()
+		t.Fatalf("expected duplicate active Turkey to be rejected without consuming card, got hand=%+v", hub.players["p1"].Hand)
+	}
+	hub.mu.Unlock()
+
+	// Advance to Round 3 (streak round 2 -> +500 bonus).
+	hub.handleCardReady(c1)
+	hub.handleCardReady(c2)
+	hub.mu.Lock()
+	if !hub.players["p1"].ActiveEffects.Turkey {
+		hub.mu.Unlock()
+		t.Fatalf("expected Turkey carried forward into round 3 ActiveEffects")
+	}
+	correct3 := hub.correctIndex
+	hub.mu.Unlock()
+
+	hub.handleSubmitAnswer(c1, 3, correct3)
+	hub.mu.Lock()
+	base3 := hub.players["p1"].RoundPoints
+	scoreBeforeSettle3 := hub.players["p1"].Score
+	hub.endRoundLocked()
+	if hub.players["p1"].TurkeyStreak != 2 || !hub.players["p1"].TurkeyActive {
+		hub.mu.Unlock()
+		t.Fatalf("expected streak=2 & active after round 3 correct, got streak=%d active=%v", hub.players["p1"].TurkeyStreak, hub.players["p1"].TurkeyActive)
+	}
+	if hub.players["p1"].RoundPoints != base3+cards.TurkeyDoubleBonus || hub.players["p1"].Score != scoreBeforeSettle3+cards.TurkeyDoubleBonus {
+		hub.mu.Unlock()
+		t.Fatalf("expected +%d Turkey double bonus at streak=2, got roundPts=%d score=%d", cards.TurkeyDoubleBonus, hub.players["p1"].RoundPoints, hub.players["p1"].Score)
+	}
+	if len(hub.players["p1"].RoundCardNotes) == 0 || !strings.Contains(hub.players["p1"].RoundCardNotes[0], "+500") {
+		hub.mu.Unlock()
+		t.Fatalf("expected RoundCardNotes to mention +500, got %v", hub.players["p1"].RoundCardNotes)
+	}
+	var foundDoubleEvent bool
+	for _, ev := range hub.roundCardEvents {
+		if ev.CardID == cards.IDTurkey && strings.Contains(ev.Text, "+500") {
+			foundDoubleEvent = true
+		}
+	}
+	if !foundDoubleEvent {
+		hub.mu.Unlock()
+		t.Fatalf("expected +500 Turkey feed event, got %+v", hub.roundCardEvents)
+	}
+	hub.stopRevealTimerLocked()
+
+	// Advance to Round 4 (streak round 3 -> +1500 bonus & complete).
+	hub.startRoundLocked()
+	if !hub.players["p1"].ActiveEffects.Turkey {
+		hub.mu.Unlock()
+		t.Fatalf("expected Turkey carried forward into round 4 ActiveEffects")
+	}
+	correct4 := hub.correctIndex
+	hub.mu.Unlock()
+
+	hub.handleSubmitAnswer(c1, 4, correct4)
+	hub.mu.Lock()
+	base4 := hub.players["p1"].RoundPoints
+	scoreBeforeSettle4 := hub.players["p1"].Score
+	hub.endRoundLocked()
+	if hub.players["p1"].TurkeyActive || hub.players["p1"].TurkeyStreak != 0 {
+		hub.mu.Unlock()
+		t.Fatalf("expected Turkey completed after 3 in a row, got active=%v streak=%d", hub.players["p1"].TurkeyActive, hub.players["p1"].TurkeyStreak)
+	}
+	if hub.players["p1"].RoundPoints != base4+cards.TurkeyTripleBonus || hub.players["p1"].Score != scoreBeforeSettle4+cards.TurkeyTripleBonus {
+		hub.mu.Unlock()
+		t.Fatalf("expected +%d Turkey triple bonus at streak=3, got roundPts=%d score=%d", cards.TurkeyTripleBonus, hub.players["p1"].RoundPoints, hub.players["p1"].Score)
+	}
+	var foundTripleEvent bool
+	for _, ev := range hub.roundCardEvents {
+		if ev.CardID == cards.IDTurkey && strings.Contains(ev.Text, "+1500") {
+			foundTripleEvent = true
+		}
+	}
+	if !foundTripleEvent {
+		hub.mu.Unlock()
+		t.Fatalf("expected +1500 Turkey feed event, got %+v", hub.roundCardEvents)
+	}
+	hub.stopRevealTimerLocked()
+
+	// Round 5 should have no Turkey active and no bonus.
+	hub.startRoundLocked()
+	if hub.players["p1"].ActiveEffects.Turkey {
+		hub.mu.Unlock()
+		t.Fatalf("expected Turkey cleared in round 5")
+	}
+	hub.mu.Unlock()
+
+	// Part 2: Missing after 1 correct cancels Turkey so next correct grants no bonus.
+	hub2 := makeCardTestHub(4, []string{"Alice", "Bob"})
+	a1 := &Client{hub: hub2, role: RolePlayer, playerID: "p1", send: make(chan []byte, 16)}
+	a2 := &Client{hub: hub2, role: RolePlayer, playerID: "p2", send: make(chan []byte, 16)}
+
+	hub2.mu.Lock()
+	hub2.startRoundLocked()
+	hub2.endRoundLocked()
+	hub2.players["p1"].Hand = []cards.Card{mustCardByID(t, "tk-miss", cards.IDTurkey)}
+	for _, p := range hub2.players {
+		p.RollResolved = true
+		p.PendingRoll = nil
+	}
+	hub2.mu.Unlock()
+
+	hub2.handlePlayCard(a1, "tk-miss", "")
+	hub2.handleCardReady(a2)
+
+	// Round 2 correct -> streak=1.
+	hub2.mu.Lock()
+	cIdx2 := hub2.correctIndex
+	hub2.mu.Unlock()
+	hub2.handleSubmitAnswer(a1, 2, cIdx2)
+	hub2.mu.Lock()
+	hub2.endRoundLocked()
+	hub2.stopRevealTimerLocked()
+	hub2.startRoundLocked()
+	wIdx3 := wrongChoiceIndex(hub2.correctIndex)
+	hub2.mu.Unlock()
+
+	// Round 3 wrong -> cancels Turkey.
+	hub2.handleSubmitAnswer(a1, 3, wIdx3)
+	hub2.mu.Lock()
+	hub2.endRoundLocked()
+	if hub2.players["p1"].TurkeyActive || hub2.players["p1"].TurkeyStreak != 0 {
+		hub2.mu.Unlock()
+		t.Fatalf("expected miss to cancel Turkey, got active=%v streak=%d", hub2.players["p1"].TurkeyActive, hub2.players["p1"].TurkeyStreak)
+	}
+	hub2.stopRevealTimerLocked()
+	hub2.startRoundLocked()
+	cIdx4 := hub2.correctIndex
+	hub2.mu.Unlock()
+
+	// Round 4 correct -> no bonus.
+	hub2.handleSubmitAnswer(a1, 4, cIdx4)
+	hub2.mu.Lock()
+	base4Miss := hub2.players["p1"].RoundPoints
+	hub2.endRoundLocked()
+	if hub2.players["p1"].RoundPoints != base4Miss {
+		hub2.mu.Unlock()
+		t.Fatalf("expected no bonus after broken streak, got %d (want %d)", hub2.players["p1"].RoundPoints, base4Miss)
+	}
+	hub2.mu.Unlock()
+}
+
+func readAnswerResultFromChan(t *testing.T, ch <-chan []byte) AnswerResultMsg {
+	t.Helper()
+	for {
+		select {
+		case raw := <-ch:
+			var probe struct {
+				Type string `json:"type"`
+			}
+			if err := json.Unmarshal(raw, &probe); err != nil {
+				t.Fatalf("failed to unmarshal message: %v", err)
+			}
+			if probe.Type == "ANSWER_RESULT" {
+				var res AnswerResultMsg
+				if err := json.Unmarshal(raw, &res); err != nil {
+					t.Fatalf("failed to unmarshal ANSWER_RESULT: %v", err)
+				}
+				return res
+			}
+		default:
+			t.Fatalf("expected ANSWER_RESULT message in client channel, found none")
+		}
+	}
+}
+
+func drainClientChan(ch <-chan []byte) {
+	for {
+		select {
+		case <-ch:
+		default:
+			return
+		}
+	}
+}
+
+func TestMoneybagsRoomWideLifecycle(t *testing.T) {
+	hub := makeCardTestHub(4, []string{"Caster", "Shielded", "Reflected", "Other"})
+	hostC := &Client{hub: hub, role: RoleHost, send: make(chan []byte, 32)}
+	c0 := &Client{hub: hub, role: RolePlayer, playerID: "p1", send: make(chan []byte, 32)}
+	c1 := &Client{hub: hub, role: RolePlayer, playerID: "p2", send: make(chan []byte, 32)}
+	c2 := &Client{hub: hub, role: RolePlayer, playerID: "p3", send: make(chan []byte, 32)}
+	c3 := &Client{hub: hub, role: RolePlayer, playerID: "p4", send: make(chan []byte, 32)}
+
+	hub.mu.Lock()
+	hub.startRoundLocked()
+	hub.endRoundLocked()
+	hub.players["p1"].Hand = []cards.Card{mustCardByID(t, "mb1", cards.IDMoneybags)}
+	hub.players["p2"].Hand = []cards.Card{mustCardByID(t, "sh1", cards.IDShield)}
+	hub.players["p3"].Hand = []cards.Card{mustCardByID(t, "rf1", cards.IDReflect)}
+	hub.players["p4"].Hand = []cards.Card{mustCardByID(t, "mb2", cards.IDMoneybags)}
+	for _, p := range hub.players {
+		p.RollResolved = true
+		p.PendingRoll = nil
+	}
+	hub.mu.Unlock()
+
+	hub.handlePlayCard(c1, "sh1", "")
+	hub.handlePlayCard(c2, "rf1", "")
+	hub.handlePlayCard(c0, "mb1", "")
+
+	hub.mu.Lock()
+	var breakHost, breakOther StateMsg
+	_ = json.Unmarshal(hub.marshalStateLocked(hostC), &breakHost)
+	_ = json.Unmarshal(hub.marshalStateLocked(c3), &breakOther)
+	var foundMoneybagsEvent bool
+	for _, ev := range hub.roundCardEvents {
+		if ev.CardID == cards.IDMoneybags && ev.Kind == cards.EventKindPlay {
+			foundMoneybagsEvent = true
+		}
+	}
+	hub.mu.Unlock()
+
+	if !breakHost.NextRoundMoneybags || !breakOther.NextRoundMoneybags {
+		t.Fatalf("expected NextRoundMoneybags=true during break, host=%v other=%v", breakHost.NextRoundMoneybags, breakOther.NextRoundMoneybags)
+	}
+	if !foundMoneybagsEvent {
+		t.Fatalf("expected Moneybags play event in roundCardEvents")
+	}
+
+	// Second player also plays Moneybags (idempotent) -> advances to round 2.
+	hub.handlePlayCard(c3, "mb2", "")
+
+	hub.mu.Lock()
+	if hub.phase != PhasePlaying || hub.roundNumber != 2 {
+		hub.mu.Unlock()
+		t.Fatalf("expected round 2 PLAYING, got phase=%s round=%d", hub.phase, hub.roundNumber)
+	}
+	for label, cl := range map[string]*Client{"host": hostC, "caster": c0, "shielded": c1, "reflected": c2, "other": c3} {
+		var st StateMsg
+		_ = json.Unmarshal(hub.marshalStateLocked(cl), &st)
+		if !st.MoneybagsRound || st.NextRoundMoneybags || st.MoneybagsPtsPerTap != cards.MoneybagsPointsPerTap {
+			hub.mu.Unlock()
+			t.Fatalf("expected %s round 2 MoneybagsRound=true pts=%d, got active=%v next=%v pts=%d", label, cards.MoneybagsPointsPerTap, st.MoneybagsRound, st.NextRoundMoneybags, st.MoneybagsPtsPerTap)
+		}
+	}
+
+	// Advancing to round 3 resets MoneybagsRound.
+	hub.startRoundLocked()
+	var play3State StateMsg
+	_ = json.Unmarshal(hub.marshalStateLocked(c0), &play3State)
+	if play3State.MoneybagsRound || play3State.NextRoundMoneybags || play3State.MoneybagsPtsPerTap != 0 {
+		hub.mu.Unlock()
+		t.Fatalf("expected round 3 Moneybags reset, got active=%v next=%v pts=%d", play3State.MoneybagsRound, play3State.NextRoundMoneybags, play3State.MoneybagsPtsPerTap)
+	}
+	hub.mu.Unlock()
+}
+
+func TestMoneybagsTappingRateLimitMultiplierAndSettlement(t *testing.T) {
+	hub := makeCardTestHub(4, []string{"Alice", "Bob", "Carol"})
+	c1 := &Client{hub: hub, role: RolePlayer, playerID: "p1", send: make(chan []byte, 32)}
+	c2 := &Client{hub: hub, role: RolePlayer, playerID: "p2", send: make(chan []byte, 32)}
+	c3 := &Client{hub: hub, role: RolePlayer, playerID: "p3", send: make(chan []byte, 32)}
+
+	hub.mu.Lock()
+	hub.startRoundLocked()
+	hub.endRoundLocked()
+	hub.players["p1"].Hand = []cards.Card{mustCardByID(t, "mb1", cards.IDMoneybags)}
+	hub.players["p2"].Hand = []cards.Card{mustCardByID(t, "dp1", cards.IDDoublePoints)}
+	hub.players["p3"].Hand = []cards.Card{mustCardByID(t, "pg1", cards.IDPiggyback)}
+	// Also apply Turkey to Alice (start streak = 1 via round 2) and Pickpocket Alice from Carol.
+	hub.players["p1"].TurkeyActive = true
+	hub.players["p1"].TurkeyStreak = 1
+	cards.ApplyEffect(&hub.players["p1"].NextRoundEffects, mustCardByID(t, "pk1", cards.IDPickpocket), "p3", "Carol")
+	for _, p := range hub.players {
+		p.RollResolved = true
+		p.PendingRoll = nil
+	}
+	hub.mu.Unlock()
+
+	hub.handlePlayCard(c1, "mb1", "")
+	hub.handlePlayCard(c2, "dp1", "")
+	hub.handlePlayCard(c3, "pg1", "p1")
+
+	hub.mu.Lock()
+	correctIdx := hub.correctIndex
+	hub.mu.Unlock()
+
+	// Alice taps once -> +50, round stays PLAYING.
+	drainClientChan(c1.send)
+	hub.handleSubmitAnswer(c1, 2, correctIdx)
+	res1 := readAnswerResultFromChan(t, c1.send)
+	if !res1.MoneybagsActive || !res1.Correct || res1.Points != 50 || res1.DeltaPoints != 50 || res1.MoneybagsTaps != 1 {
+		t.Fatalf("unexpected Alice tap 1 result: %+v", res1)
+	}
+
+	// Immediate duplicate tap within 80ms must be ignored.
+	drainClientChan(c1.send)
+	hub.handleSubmitAnswer(c1, 2, correctIdx)
+	select {
+	case raw := <-c1.send:
+		t.Fatalf("expected rapid tap within min interval to be ignored, got %s", string(raw))
+	default:
+	}
+
+	// Rewind LastMoneybagsTapAt to test spaced taps without sleeping.
+	hub.mu.Lock()
+	hub.players["p1"].LastMoneybagsTapAt = time.Now().Add(-cards.MoneybagsMinTapIntervalMs * time.Millisecond * 2)
+	if hub.phase != PhasePlaying {
+		hub.mu.Unlock()
+		t.Fatalf("expected round to remain PLAYING while Moneybags tapping, got %s", hub.phase)
+	}
+	hub.mu.Unlock()
+
+	// Alice taps 2nd & 3rd times -> 150 total.
+	drainClientChan(c1.send)
+	hub.handleSubmitAnswer(c1, 2, correctIdx)
+	res2 := readAnswerResultFromChan(t, c1.send)
+	if res2.Points != 100 || res2.MoneybagsTaps != 2 || res2.DeltaPoints != 50 {
+		t.Fatalf("unexpected Alice tap 2 result: %+v", res2)
+	}
+	hub.mu.Lock()
+	hub.players["p1"].LastMoneybagsTapAt = time.Now().Add(-cards.MoneybagsMinTapIntervalMs * time.Millisecond * 2)
+	hub.mu.Unlock()
+	drainClientChan(c1.send)
+	hub.handleSubmitAnswer(c1, 2, correctIdx)
+	res3 := readAnswerResultFromChan(t, c1.send)
+	if res3.Points != 150 || res3.MoneybagsTaps != 3 {
+		t.Fatalf("unexpected Alice tap 3 result: %+v", res3)
+	}
+
+	// Bob (Double Points 2x) taps twice slightly later -> +100, +200 total.
+	hub.mu.Lock()
+	hub.roundStartedAt = time.Now().Add(-500 * time.Millisecond)
+	hub.mu.Unlock()
+	drainClientChan(c2.send)
+	hub.handleSubmitAnswer(c2, 2, correctIdx)
+	bRes1 := readAnswerResultFromChan(t, c2.send)
+	if bRes1.Points != 100 || bRes1.DeltaPoints != 100 || bRes1.Multiplier != 2 {
+		t.Fatalf("unexpected Bob tap 1 result: %+v", bRes1)
+	}
+	hub.mu.Lock()
+	hub.players["p2"].LastMoneybagsTapAt = time.Now().Add(-cards.MoneybagsMinTapIntervalMs * time.Millisecond * 2)
+	hub.mu.Unlock()
+	drainClientChan(c2.send)
+	hub.handleSubmitAnswer(c2, 2, correctIdx)
+	bRes2 := readAnswerResultFromChan(t, c2.send)
+	if bRes2.Points != 200 || bRes2.DeltaPoints != 100 {
+		t.Fatalf("unexpected Bob tap 2 result: %+v", bRes2)
+	}
+
+	// Spyware / state check while Alice is still active (RoundAnswered=false).
+	hub.mu.Lock()
+	if hub.players["p1"].RoundAnswered || hub.players["p1"].Score != 0 {
+		hub.mu.Unlock()
+		t.Fatalf("expected Alice RoundAnswered=false and banked score not yet committed, got answered=%v score=%d", hub.players["p1"].RoundAnswered, hub.players["p1"].Score)
+	}
+	hub.endRoundLocked()
+
+	p1 := hub.players["p1"]
+	p2 := hub.players["p2"]
+	p3 := hub.players["p3"]
+	hub.mu.Unlock()
+
+	if !p1.RoundAnswered || !p1.RoundCorrect || !p2.RoundAnswered || !p2.RoundCorrect {
+		t.Fatalf("expected Alice and Bob finalized as answered & correct, got p1=(%v,%v) p2=(%v,%v)", p1.RoundAnswered, p1.RoundCorrect, p2.RoundAnswered, p2.RoundCorrect)
+	}
+	// Alice earned 150, Carol pickpocketed 40% (60), Alice got Turkey 2-in-a-row (+500) -> 150 - 60 + 500 = 590.
+	if p1.Score != 590 {
+		t.Fatalf("expected Alice final score 590 (150 - 60 pickpocket + 500 turkey), got %d (notes=%v)", p1.Score, p1.RoundCardNotes)
+	}
+	if p2.Score != 200 {
+		t.Fatalf("expected Bob final score 200, got %d", p2.Score)
+	}
+	// Carol piggybacked 75% of 150 (113) + pickpocketed 40% of 150 (60) = 173.
+	if p3.Score != 173 {
+		t.Fatalf("expected Carol final score 173 (113 piggyback + 60 pickpocket), got %d (notes=%v)", p3.Score, p3.RoundCardNotes)
+	}
+	if hub.choiceCounts[correctIdx] != 2 {
+		t.Fatalf("expected choiceCounts[correct]=2, got %d", hub.choiceCounts[correctIdx])
+	}
+	if hub.fastest == nil || hub.fastest.PlayerID != "p1" {
+		t.Fatalf("expected Alice as fastest answer, got %+v", hub.fastest)
+	}
+}
+
+func TestMoneybagsBustAndWipe(t *testing.T) {
+	hub := makeCardTestHub(4, []string{"Alice", "Bob"})
+	c1 := &Client{hub: hub, role: RolePlayer, playerID: "p1", send: make(chan []byte, 32)}
+	c2 := &Client{hub: hub, role: RolePlayer, playerID: "p2", send: make(chan []byte, 32)}
+
+	hub.mu.Lock()
+	hub.startRoundLocked()
+	hub.endRoundLocked()
+	hub.players["p1"].Hand = []cards.Card{mustCardByID(t, "mb1", cards.IDMoneybags)}
+	for _, p := range hub.players {
+		p.RollResolved = true
+		p.PendingRoll = nil
+	}
+	hub.mu.Unlock()
+
+	hub.handlePlayCard(c1, "mb1", "")
+	hub.handleCardReady(c2)
+
+	hub.mu.Lock()
+	correctIdx := hub.correctIndex
+	wrongIdx := wrongChoiceIndex(correctIdx)
+	hub.mu.Unlock()
+
+	// Alice banks 3 taps (+150).
+	for i := 0; i < 3; i++ {
+		hub.mu.Lock()
+		hub.players["p1"].LastMoneybagsTapAt = time.Now().Add(-cards.MoneybagsMinTapIntervalMs * time.Millisecond * 2)
+		hub.mu.Unlock()
+		drainClientChan(c1.send)
+		hub.handleSubmitAnswer(c1, 2, correctIdx)
+		_ = readAnswerResultFromChan(t, c1.send)
+	}
+
+	// Alice taps wrong -> busted & wiped!
+	drainClientChan(c1.send)
+	hub.handleSubmitAnswer(c1, 2, wrongIdx)
+	bustRes := readAnswerResultFromChan(t, c1.send)
+	if !bustRes.Busted || bustRes.Correct || bustRes.WipedPoints != 150 || bustRes.Points != 0 || bustRes.TotalScore != 0 {
+		t.Fatalf("unexpected Alice bust result: %+v", bustRes)
+	}
+
+	hub.mu.Lock()
+	if hub.phase != PhasePlaying {
+		hub.mu.Unlock()
+		t.Fatalf("expected round to stay PLAYING while Bob hasn't busted, got %s", hub.phase)
+	}
+	if !hub.players["p1"].RoundMoneybagsBusted || hub.players["p1"].RoundPoints != 0 || hub.players["p1"].RoundMoneybagsTaps != 0 {
+		hub.mu.Unlock()
+		t.Fatalf("unexpected Alice busted state: %+v", hub.players["p1"])
+	}
+	hub.mu.Unlock()
+
+	// Further taps by Alice are ignored.
+	drainClientChan(c1.send)
+	hub.handleSubmitAnswer(c1, 2, correctIdx)
+	select {
+	case raw := <-c1.send:
+		t.Fatalf("expected busted player's tap to be ignored, got %s", string(raw))
+	default:
+	}
+
+	// Bob also busts -> all connected answered -> round ends immediately!
+	drainClientChan(c2.send)
+	hub.handleSubmitAnswer(c2, 2, wrongIdx)
+	bBust := readAnswerResultFromChan(t, c2.send)
+	if !bBust.Busted || bBust.WipedPoints != 0 {
+		t.Fatalf("unexpected Bob bust result: %+v", bBust)
+	}
+	hub.mu.Lock()
+	phase := hub.phase
+	hub.mu.Unlock()
+	if phase != PhaseReveal {
+		t.Fatalf("expected PhaseReveal after all connected players busted, got %s", phase)
+	}
+}
+
+func TestMoneybagsSecondChanceAndHighRoller(t *testing.T) {
+	hub := makeCardTestHub(4, []string{"Safe", "Risky"})
+	c1 := &Client{hub: hub, role: RolePlayer, playerID: "p1", send: make(chan []byte, 32)}
+	c2 := &Client{hub: hub, role: RolePlayer, playerID: "p2", send: make(chan []byte, 32)}
+
+	hub.mu.Lock()
+	hub.startRoundLocked()
+	hub.endRoundLocked()
+	hub.players["p1"].Hand = []cards.Card{mustCardByID(t, "sc1", cards.IDSecondChance)}
+	hub.players["p2"].Hand = []cards.Card{mustCardByID(t, "hr1", cards.IDHighRoller)}
+	hub.nextRoundMoneybags = true
+	for _, p := range hub.players {
+		p.RollResolved = true
+		p.PendingRoll = nil
+	}
+	hub.mu.Unlock()
+
+	hub.handlePlayCard(c1, "sc1", "")
+	hub.handlePlayCard(c2, "hr1", "")
+
+	hub.mu.Lock()
+	correctIdx := hub.correctIndex
+	wrongIdx := wrongChoiceIndex(correctIdx)
+	hub.mu.Unlock()
+
+	// Safe banks 1 tap (+50), hits wrong -> Second Chance saves banked points!
+	drainClientChan(c1.send)
+	hub.handleSubmitAnswer(c1, 2, correctIdx)
+	_ = readAnswerResultFromChan(t, c1.send)
+
+	drainClientChan(c1.send)
+	hub.handleSubmitAnswer(c1, 2, wrongIdx)
+	saveRes := readAnswerResultFromChan(t, c1.send)
+	if !saveRes.RetryAllowed || saveRes.Busted || saveRes.Points != 50 || saveRes.MoneybagsTaps != 1 || saveRes.TotalScore != 50 {
+		t.Fatalf("expected Second Chance to save Safe's banked points, got %+v", saveRes)
+	}
+
+	// Safe taps correct again -> +100!
+	hub.mu.Lock()
+	hub.players["p1"].LastMoneybagsTapAt = time.Now().Add(-cards.MoneybagsMinTapIntervalMs * time.Millisecond * 2)
+	hub.mu.Unlock()
+	drainClientChan(c1.send)
+	hub.handleSubmitAnswer(c1, 2, correctIdx)
+	tapAfterSave := readAnswerResultFromChan(t, c1.send)
+	if !tapAfterSave.MoneybagsActive || tapAfterSave.Points != 100 || tapAfterSave.MoneybagsTaps != 2 {
+		t.Fatalf("expected Safe to keep banking after Second Chance, got %+v", tapAfterSave)
+	}
+
+	// Risky (High Roller 3x / -500) banks 1 tap (+150), then misses -> wipes 150 and applies -500!
+	drainClientChan(c2.send)
+	hub.handleSubmitAnswer(c2, 2, correctIdx)
+	hrTap := readAnswerResultFromChan(t, c2.send)
+	if hrTap.Points != 150 || hrTap.Multiplier != 3 {
+		t.Fatalf("expected High Roller tap to earn 150 (3x), got %+v", hrTap)
+	}
+
+	drainClientChan(c2.send)
+	hub.handleSubmitAnswer(c2, 2, wrongIdx)
+	hrBust := readAnswerResultFromChan(t, c2.send)
+	if !hrBust.Busted || hrBust.WipedPoints != 150 || hrBust.Points != -cards.HighRollerPenalty || hrBust.TotalScore != -cards.HighRollerPenalty {
+		t.Fatalf("expected High Roller bust to wipe 150 and apply -%d, got %+v", cards.HighRollerPenalty, hrBust)
+	}
+
+	hub.mu.Lock()
+	hub.endRoundLocked()
+	safeScore := hub.players["p1"].Score
+	riskyScore := hub.players["p2"].Score
+	hub.mu.Unlock()
+	if safeScore != 100 || riskyScore != -cards.HighRollerPenalty {
+		t.Fatalf("expected final scores safe=100 risky=-%d, got safe=%d risky=%d", cards.HighRollerPenalty, safeScore, riskyScore)
+	}
+}
+
+func TestBombCardGameplay(t *testing.T) {
+	// Part 1: Play Bomb, promote to ActiveEffects, enforce fuse detonation, grace period, and reveal note.
+	hub := makeCardTestHub(4, []string{"Attacker", "Victim", "FastVictim"})
+	cAtt := &Client{hub: hub, role: RolePlayer, playerID: "p1", send: make(chan []byte, 32)}
+	cVic := &Client{hub: hub, role: RolePlayer, playerID: "p2", send: make(chan []byte, 32)}
+	cFast := &Client{hub: hub, role: RolePlayer, playerID: "p3", send: make(chan []byte, 32)}
+
+	hub.mu.Lock()
+	hub.startRoundLocked()
+	hub.endRoundLocked()
+	hub.players["p1"].Hand = []cards.Card{mustCardByID(t, "b-vic", cards.IDBomb)}
+	hub.players["p2"].Hand = []cards.Card{mustCardByID(t, "b-fast", cards.IDBomb)}
+	for _, p := range hub.players {
+		p.RollResolved = true
+		p.PendingRoll = nil
+	}
+	hub.mu.Unlock()
+
+	hub.handlePlayCard(cAtt, "b-vic", "p2")
+	hub.handlePlayCard(cVic, "b-fast", "p3")
+
+	hub.mu.Lock()
+	if !hub.players["p2"].NextRoundEffects.Bomb || !hub.players["p3"].NextRoundEffects.Bomb {
+		hub.mu.Unlock()
+		t.Fatalf("expected NextRoundEffects.Bomb queued on both targets")
+	}
+	hub.mu.Unlock()
+
+	hub.handleCardReady(cFast)
+
+	hub.mu.Lock()
+	if hub.phase != PhasePlaying || hub.roundNumber != 2 {
+		hub.mu.Unlock()
+		t.Fatalf("expected round 2 PLAYING, got phase=%s round=%d", hub.phase, hub.roundNumber)
+	}
+	if !hub.players["p2"].ActiveEffects.Bomb || !hub.players["p3"].ActiveEffects.Bomb {
+		hub.mu.Unlock()
+		t.Fatalf("expected ActiveEffects.Bomb promoted on both targets")
+	}
+	var vicState StateMsg
+	_ = json.Unmarshal(hub.marshalStateLocked(cVic), &vicState)
+	if vicState.Me.ActiveEffects == nil || !vicState.Me.ActiveEffects.Bomb || vicState.Me.ActiveEffects.BombMs != cards.BombFuseMs {
+		hub.mu.Unlock()
+		t.Fatalf("expected Victim EffectsView Bomb=true BombMs=%d, got %+v", cards.BombFuseMs, vicState.Me.ActiveEffects)
+	}
+	correctIdx := hub.correctIndex
+	hub.mu.Unlock()
+
+	// FastVictim answers before fuse expires -> defuses bomb and scores points.
+	hub.handleSubmitAnswer(cFast, 2, correctIdx)
+	hub.handleSubmitAnswer(cAtt, 2, correctIdx)
+	hub.mu.Lock()
+	if !hub.players["p3"].RoundAnswered || !hub.players["p3"].RoundCorrect {
+		hub.mu.Unlock()
+		t.Fatalf("expected FastVictim to defuse bomb by answering before fuse")
+	}
+	// Shift roundStartedAt past BombFuseSec (6s) but before BombFuseSec+BombPostBlastGraceSec (8.2s).
+	hub.roundStartedAt = time.Now().Add(-time.Duration(cards.BombFuseSec*1000+200) * time.Millisecond)
+	hub.mu.Unlock()
+
+	// Victim tries to answer after detonation -> rejected!
+	hub.handleSubmitAnswer(cVic, 2, correctIdx)
+	hub.mu.Lock()
+	if hub.players["p2"].RoundAnswered {
+		hub.mu.Unlock()
+		t.Fatalf("expected Victim answer after BombFuseSec to be rejected")
+	}
+	if hub.allConnectedAnsweredLocked() {
+		hub.mu.Unlock()
+		t.Fatalf("expected allConnectedAnsweredLocked()=false during post-blast grace period")
+	}
+	// Advance past grace period -> Victim counts as done so round can reveal.
+	hub.roundStartedAt = time.Now().Add(-time.Duration((cards.BombFuseSec+cards.BombPostBlastGraceSec)*1000+200) * time.Millisecond)
+	if !hub.allConnectedAnsweredLocked() {
+		hub.mu.Unlock()
+		t.Fatalf("expected allConnectedAnsweredLocked()=true after post-blast grace period")
+	}
+	hub.endRoundLocked()
+	vicNotes := strings.Join(hub.players["p2"].RoundCardNotes, " | ")
+	fastNotes := strings.Join(hub.players["p3"].RoundCardNotes, " | ")
+	hub.mu.Unlock()
+
+	if !strings.Contains(vicNotes, "Bomb") {
+		t.Fatalf("expected Victim reveal notes to mention Bomb, got %q", vicNotes)
+	}
+	if strings.Contains(fastNotes, "Bomb") {
+		t.Fatalf("expected FastVictim who beat the fuse to have no Bomb note, got %q", fastNotes)
+	}
+
+	// Part 2: Shield blocks Bomb and Reverse reflects Bomb back onto sender.
+	hub2 := makeCardTestHub(3, []string{"SenderA", "Shielded", "SenderB", "Reverser"})
+	sA := &Client{hub: hub2, role: RolePlayer, playerID: "p1", send: make(chan []byte, 16)}
+	sh := &Client{hub: hub2, role: RolePlayer, playerID: "p2", send: make(chan []byte, 16)}
+	sB := &Client{hub: hub2, role: RolePlayer, playerID: "p3", send: make(chan []byte, 16)}
+	rv := &Client{hub: hub2, role: RolePlayer, playerID: "p4", send: make(chan []byte, 16)}
+
+	hub2.mu.Lock()
+	hub2.startRoundLocked()
+	hub2.endRoundLocked()
+	hub2.players["p1"].Hand = []cards.Card{mustCardByID(t, "b1", cards.IDBomb)}
+	hub2.players["p2"].Hand = []cards.Card{mustCardByID(t, "sh1", cards.IDShield)}
+	hub2.players["p3"].Hand = []cards.Card{mustCardByID(t, "b2", cards.IDBomb)}
+	hub2.players["p4"].Hand = []cards.Card{mustCardByID(t, "rv1", cards.IDReflect)}
+	for _, p := range hub2.players {
+		p.RollResolved = true
+		p.PendingRoll = nil
+	}
+	hub2.mu.Unlock()
+
+	hub2.handlePlayCard(sh, "sh1", "")
+	hub2.handlePlayCard(sA, "b1", "p2")
+	hub2.handlePlayCard(rv, "rv1", "")
+	hub2.handlePlayCard(sB, "b2", "p4")
+
+	hub2.mu.Lock()
+	shieldedBombed := hub2.players["p2"].ActiveEffects.Bomb
+	reverserBombed := hub2.players["p4"].ActiveEffects.Bomb
+	senderBBombed := hub2.players["p3"].ActiveEffects.Bomb
+	hub2.mu.Unlock()
+
+	if shieldedBombed {
+		t.Fatalf("expected Shield to block Bomb")
+	}
+	if reverserBombed {
+		t.Fatalf("expected Reverse to deflect Bomb")
+	}
+	if !senderBBombed {
+		t.Fatalf("expected Reverse to bounce Bomb back onto SenderB")
 	}
 }

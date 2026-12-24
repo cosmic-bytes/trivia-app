@@ -90,6 +90,7 @@ type LeaderboardEntry struct {
 	ActiveEffectIcons   []string `json:"active_effect_icons,omitempty"`
 	IncomingEffectIcons []string `json:"incoming_effect_icons,omitempty"`
 	IsAudioHost         bool     `json:"is_audio_host,omitempty"`
+	MoneybagsTaps       int      `json:"moneybags_taps,omitempty"`
 }
 
 // SessionLeaderboardEntry represents a ranked player row across the session.
@@ -154,6 +155,8 @@ type PlayerSelfState struct {
 	CardBreakReady      bool               `json:"card_break_ready"`
 	ActiveEffects       *cards.EffectsView `json:"active_effects,omitempty"`
 	IncomingEffects     *cards.EffectsView `json:"incoming_effects,omitempty"`
+	MoneybagsTaps       int                `json:"moneybags_taps,omitempty"`
+	MoneybagsBusted     bool               `json:"moneybags_busted,omitempty"`
 }
 
 // StateMsg is the authoritative server state broadcast over WebSocket.
@@ -176,7 +179,12 @@ type StateMsg struct {
 	RoundDurationMs     int64                     `json:"round_duration_ms,omitempty"`
 	BlitzRound          bool                      `json:"blitz_round,omitempty"`
 	NextRoundBlitz      bool                      `json:"next_round_blitz,omitempty"`
+	SlideRound          bool                      `json:"slide_round,omitempty"`
+	NextRoundSlide      bool                      `json:"next_round_slide,omitempty"`
 	BlackoutRound       bool                      `json:"blackout_round,omitempty"`
+	MoneybagsRound      bool                      `json:"moneybags_round,omitempty"`
+	NextRoundMoneybags  bool                      `json:"next_round_moneybags,omitempty"`
+	MoneybagsPtsPerTap  int                       `json:"moneybags_pts_per_tap,omitempty"`
 	AudioPending        bool                      `json:"audio_pending,omitempty"`
 	AudioHostPlayerID   string                    `json:"audio_host_player_id,omitempty"`
 	AudioHostName       string                    `json:"audio_host_name,omitempty"`
@@ -205,8 +213,13 @@ type AnswerResultMsg struct {
 	Multiplier  float64 `json:"multiplier,omitempty"`
 	Points       int     `json:"points"`
 	ElapsedSec   float64 `json:"elapsed_sec"`
-	TotalScore   int     `json:"total_score"`
-	RetryAllowed bool    `json:"retry_allowed,omitempty"`
+	TotalScore      int     `json:"total_score"`
+	RetryAllowed    bool    `json:"retry_allowed,omitempty"`
+	DeltaPoints     int     `json:"delta_points,omitempty"`
+	MoneybagsTaps   int     `json:"moneybags_taps,omitempty"`
+	MoneybagsActive bool    `json:"moneybags_active,omitempty"`
+	Busted          bool    `json:"busted,omitempty"`
+	WipedPoints     int     `json:"wiped_points,omitempty"`
 }
 
 // ErrorMsg notifies a single client of an invalid action.

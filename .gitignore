@@ -1,4 +1,6 @@
 playlists/*/art/
 playlists/*/audio/
 /music-trivia
+.deploy.env
+.deploy
 

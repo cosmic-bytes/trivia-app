@@ -8,12 +8,12 @@ import (
 
 func TestCatalogAndSelfBuffCatalog(t *testing.T) {
 	all := Catalog()
-	if len(all) != 25 {
-		t.Fatalf("expected 25 cards in catalog, got %d", len(all))
+	if len(all) != 29 {
+		t.Fatalf("expected 29 cards in catalog, got %d", len(all))
 	}
 	self := SelfBuffCatalog()
-	if len(self) != 8 {
-		t.Fatalf("expected 8 self-buff cards, got %d", len(self))
+	if len(self) != 9 {
+		t.Fatalf("expected 9 self-buff cards, got %d", len(self))
 	}
 	for _, c := range self {
 		if c.TargetType != TargetSelf {
@@ -369,6 +369,14 @@ func TestTaxCollectorEMPAndBlitzCards(t *testing.T) {
 	if !ok || blitzCard.TargetType != TargetAll || blitzCard.Category != CategoryDebuff {
 		t.Fatalf("unexpected Blitz Round card definition: ok=%v card=%+v", ok, blitzCard)
 	}
+	slideCard, ok := ByID(IDSlideToAnswer)
+	if !ok || slideCard.TargetType != TargetAll || slideCard.Category != CategoryDebuff || slideCard.Icon != IconSlideToAnswer {
+		t.Fatalf("unexpected Slide to Answer card definition: ok=%v card=%+v", ok, slideCard)
+	}
+	moneybagsCard, ok := ByID(IDMoneybags)
+	if !ok || moneybagsCard.TargetType != TargetAll || moneybagsCard.Category != CategoryBuff || moneybagsCard.Icon != IconMoneybags || MoneybagsPointsPerTap != 50 {
+		t.Fatalf("unexpected Moneybags card definition: ok=%v card=%+v pts=%d", ok, moneybagsCard, MoneybagsPointsPerTap)
+	}
 
 	var eff RoundEffects
 	ApplyEffect(&eff, taxCard, "p1", "Alice")
@@ -568,5 +576,60 @@ func TestDDoSSpywareAndBruteForceEffects(t *testing.T) {
 	}
 	if !eff.BruteForce || eff.SpywareTargetID != "p2" {
 		t.Fatalf("expected BruteForce and Spyware buffs preserved after ClearDebuffs, got %+v", eff)
+	}
+}
+
+func TestTurkeyCardEffect(t *testing.T) {
+	turkeyCard, ok := ByID(IDTurkey)
+	if !ok || turkeyCard.TargetType != TargetSelf || turkeyCard.Category != CategoryBuff || turkeyCard.Icon != IconTurkey {
+		t.Fatalf("unexpected Turkey card definition: ok=%v card=%+v", ok, turkeyCard)
+	}
+
+	var eff RoundEffects
+	ApplyEffect(&eff, turkeyCard, "p1", "Alice")
+	if !eff.Turkey {
+		t.Fatalf("expected Turkey=true after ApplyEffect")
+	}
+	if !containsString(EffectIcons(eff), IconTurkey) {
+		t.Fatalf("expected %q in EffectIcons, got %v", IconTurkey, EffectIcons(eff))
+	}
+
+	view := ToEffectsView(eff)
+	if view == nil || !view.Turkey {
+		t.Fatalf("expected Turkey=true in EffectsView, got %+v", view)
+	}
+
+	removed := ClearDebuffs(&eff)
+	if len(removed) != 0 || !eff.Turkey {
+		t.Fatalf("expected ClearDebuffs to preserve Turkey buff, removed=%d eff=%+v", len(removed), eff)
+	}
+}
+
+func TestBombEffect(t *testing.T) {
+	bombCard, ok := ByID(IDBomb)
+	if !ok || bombCard.TargetType != TargetOpponent || bombCard.Category != CategoryDebuff || bombCard.Icon != IconBomb {
+		t.Fatalf("unexpected Bomb card definition: ok=%v card=%+v", ok, bombCard)
+	}
+
+	var eff RoundEffects
+	ApplyEffect(&eff, bombCard, "p2", "Bob")
+	if !eff.Bomb {
+		t.Fatalf("expected Bomb=true after ApplyEffect")
+	}
+	if !containsString(EffectIcons(eff), IconBomb) {
+		t.Fatalf("expected %q in EffectIcons, got %v", IconBomb, EffectIcons(eff))
+	}
+
+	view := ToEffectsView(eff)
+	if view == nil || !view.Bomb || view.BombMs != BombFuseMs {
+		t.Fatalf("expected Bomb=true & BombMs=%d in EffectsView, got %+v", BombFuseMs, view)
+	}
+
+	removed := ClearDebuffs(&eff)
+	if len(removed) != 1 || eff.Bomb {
+		t.Fatalf("expected ClearDebuffs to remove Bomb, got removed=%d eff=%+v", len(removed), eff)
+	}
+	if ToEffectsView(eff) != nil {
+		t.Fatalf("expected nil EffectsView after clearing sole debuff")
 	}
 }
