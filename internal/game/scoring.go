@@ -113,6 +113,7 @@ func (h *Hub) leaderboardLocked() []LeaderboardEntry {
 			CardCount:           len(p.Hand),
 			ActiveEffectIcons:   cards.EffectIcons(p.ActiveEffects),
 			IncomingEffectIcons: cards.PublicIncomingEffectIcons(p.NextRoundEffects),
+			IsAudioHost:         h.audioHostPlayerID != "" && p.ID == h.audioHostPlayerID,
 		}
 	}
 	return entries

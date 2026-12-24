@@ -202,6 +202,25 @@ body.host-layout {
   flex-wrap: wrap;
 }
 
+.audio-host-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.audio-host-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.chip-audio-badge {
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
 .host-main {
   flex: 1;
   display: flex;
@@ -232,6 +251,29 @@ body.host-layout {
 }
 
 @media (max-width: 780px) {
+  body.host-layout {
+    padding: 0.9rem 1rem 1.5rem;
+  }
+
+  .host-header {
+    gap: 0.75rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .host-controls-bar {
+    width: 100%;
+    gap: 0.5rem;
+  }
+
+  .audio-host-control {
+    flex: 1 1 auto;
+  }
+
+  .audio-host-control .select-compact {
+    max-width: 180px;
+  }
+
   .lobby-grid {
     grid-template-columns: 1fr;
   }
@@ -558,16 +600,18 @@ body.host-layout {
 
 .host-choices-grid.is-blackout .host-choice-card,
 .play-choices.is-blackout .choice-btn {
-  background: #090c12;
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  background: #06080d;
+  border: 1px solid rgba(255, 255, 255, 0.03);
   box-shadow: none;
-  color: rgba(255, 255, 255, 0.11);
+  color: rgba(255, 255, 255, 0.025);
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .host-choices-grid.is-blackout .host-choice-card .choice-letter,
 .play-choices.is-blackout .choice-btn .choice-letter {
-  background: rgba(255, 255, 255, 0.03);
-  color: rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.015);
+  color: rgba(255, 255, 255, 0.025);
 }
 
 .play-choices.is-night-vision {
@@ -945,6 +989,49 @@ body.play-layout {
   font-weight: 800;
   color: #c4b5fd;
   font-variant-numeric: tabular-nums;
+}
+
+.play-audio-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  background: rgba(124, 92, 255, 0.14);
+  border: 1px solid rgba(124, 92, 255, 0.45);
+  border-radius: 12px;
+  padding: 0.55rem 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.play-audio-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.play-audio-icon {
+  font-size: 1.05rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.play-audio-status {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #e9d5ff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.play-audio-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
 }
 
 .conn-banner {

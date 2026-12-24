@@ -89,6 +89,7 @@ type LeaderboardEntry struct {
 	CardCount           int      `json:"card_count,omitempty"`
 	ActiveEffectIcons   []string `json:"active_effect_icons,omitempty"`
 	IncomingEffectIcons []string `json:"incoming_effect_icons,omitempty"`
+	IsAudioHost         bool     `json:"is_audio_host,omitempty"`
 }
 
 // SessionLeaderboardEntry represents a ranked player row across the session.
@@ -177,6 +178,10 @@ type StateMsg struct {
 	NextRoundBlitz      bool                      `json:"next_round_blitz,omitempty"`
 	BlackoutRound       bool                      `json:"blackout_round,omitempty"`
 	AudioPending        bool                      `json:"audio_pending,omitempty"`
+	AudioHostPlayerID   string                    `json:"audio_host_player_id,omitempty"`
+	AudioHostName       string                    `json:"audio_host_name,omitempty"`
+	AudioHostReady      bool                      `json:"audio_host_ready,omitempty"`
+	IsAudioHost         bool                      `json:"is_audio_host,omitempty"`
 	RemainingMs         int64                     `json:"remaining_ms"`
 	AutoAdvance         bool                      `json:"auto_advance"`
 	AutoAdvanceSec      int                       `json:"auto_advance_sec"`

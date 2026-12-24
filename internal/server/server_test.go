@@ -57,11 +57,14 @@ func TestRouterEndpoints(t *testing.T) {
 	}
 
 	webFS := fstest.MapFS{
-		"web/host.html": {Data: []byte("<html>host</html>")},
-		"web/play.html": {Data: []byte("<html>play</html>")},
-		"web/style.css": {Data: []byte("body{}")},
-		"web/app.js":    {Data: []byte("console.log('app');")},
-		"web/cards.js":  {Data: []byte("console.log('cards');")},
+		"web/host.html":         {Data: []byte("<html>host</html>")},
+		"web/play.html":         {Data: []byte("<html>play</html>")},
+		"web/style.css":         {Data: []byte("body{}")},
+		"web/app.js":            {Data: []byte("console.log('app');")},
+		"web/cards.js":          {Data: []byte("console.log('cards');")},
+		"web/favicon.ico":       {Data: []byte("fake-ico")},
+		"web/favicon-32x32.png": {Data: []byte("fake-png-32")},
+		"web/favicon-96x96.png": {Data: []byte("fake-png-96")},
 	}
 	stub := &stubGameHandler{
 		summaries: []playlist.Summary{{ID: "test-pack", Title: "Test Pack", TrackCount: 1}},
@@ -79,6 +82,24 @@ func TestRouterEndpoints(t *testing.T) {
 		resp.Body.Close()
 		if resp.StatusCode != http.StatusOK {
 			t.Fatalf("GET %s status = %d, want 200", path, resp.StatusCode)
+		}
+	}
+
+	for path, wantCT := range map[string]string{
+		"/favicon.ico":       "image/x-icon",
+		"/favicon-32x32.png": "image/png",
+		"/favicon-96x96.png": "image/png",
+	} {
+		resp, err := http.Get(srv.URL + path)
+		if err != nil {
+			t.Fatalf("GET %s failed: %v", path, err)
+		}
+		resp.Body.Close()
+		if resp.StatusCode != http.StatusOK {
+			t.Fatalf("GET %s status = %d, want 200", path, resp.StatusCode)
+		}
+		if gotCT := resp.Header.Get("Content-Type"); gotCT != wantCT {
+			t.Fatalf("GET %s Content-Type = %q, want %q", path, gotCT, wantCT)
 		}
 	}
 

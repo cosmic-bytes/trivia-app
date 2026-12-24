@@ -4,7 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Party Trivia — Host Screen</title>
-  <link rel="stylesheet" href="/style.css?v=17">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon-96x96.png">
+  <link rel="stylesheet" href="/style.css?v=19">
 </head>
 <body class="host-layout" data-role="host">
   <header class="host-header">
@@ -26,6 +30,13 @@
           <option value="25">25s</option>
           <option value="30">30s</option>
         </select>
+      </div>
+      <div class="audio-host-control">
+        <label class="audio-host-label" for="audio-host-select">&#127925; Music</label>
+        <select id="audio-host-select" class="select-compact" aria-label="Music playback device">
+          <option value="">Host Screen</option>
+        </select>
+        <span id="audio-host-ready-pill" class="pill hidden"></span>
       </div>
       <button id="btn-audio-unlock" class="btn-secondary hidden" type="button">Play Audio</button>
       <button id="btn-mute" class="btn-secondary" type="button">Sound: On</button>
@@ -264,6 +275,6 @@
 
   <audio id="host-audio" preload="auto"></audio>
   <script src="/cards.js?v=19"></script>
-  <script src="/app.js?v=24"></script>
+  <script src="/app.js?v=25"></script>
 </body>
 </html>

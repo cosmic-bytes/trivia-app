@@ -5,7 +5,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Party Trivia — Join & Play</title>
-  <link rel="stylesheet" href="/style.css?v=17">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon-96x96.png">
+  <link rel="stylesheet" href="/style.css?v=19">
 </head>
 
 <body class="play-layout" data-role="player">
@@ -18,6 +22,17 @@
       <span id="hud-score" class="play-hud-score">0 pts</span>
     </div>
   </header>
+
+  <div id="play-audio-bar" class="play-audio-bar hidden">
+    <div class="play-audio-info">
+      <span class="play-audio-icon" aria-hidden="true">&#127925;</span>
+      <span id="play-audio-status" class="play-audio-status">Music Host</span>
+    </div>
+    <div class="play-audio-actions">
+      <button id="btn-play-audio-unlock" class="btn-primary btn-compact hidden" type="button">Enable Music</button>
+      <button id="btn-play-mute" class="btn-secondary btn-compact" type="button">Sound: On</button>
+    </div>
+  </div>
 
   <!-- JOIN SCREEN -->
   <section id="view-join" class="play-card-center">
@@ -164,8 +179,9 @@
     </div>
   </section>
 
+  <audio id="player-audio" preload="auto"></audio>
   <script src="/cards.js?v=19"></script>
-  <script src="/app.js?v=24"></script>
+  <script src="/app.js?v=25"></script>
 </body>
 
 </html>

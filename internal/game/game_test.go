@@ -1325,3 +1325,259 @@ func TestTriviaPackWebSocketGameLoopAndCards(t *testing.T) {
 		t.Fatalf("expected active card effect on Round 2 after playing rolled self-buff")
 	}
 }
+
+func TestSelectableMusicHostLifecycle(t *testing.T) {
+	tmp := t.TempDir()
+	plDir := filepath.Join(tmp, "dj-pack")
+	if err := os.MkdirAll(plDir, 0755); err != nil {
+		t.Fatal(err)
+	}
+	pl := playlist.Playlist{
+		ID:    "dj-pack",
+		Title: "DJ Pack",
+		Tracks: []playlist.Track{
+			{
+				ITunesID:          201,
+				Title:             "Track One",
+				Artist:            "Artist One",
+				Year:              2020,
+				AudioFile:         "audio/201.m4a",
+				ArtFile:           "art/201.jpg",
+				TitleDistractors:  []string{"Wrong 1", "Wrong 2", "Wrong 3"},
+				ArtistDistractors: []string{"Band 1", "Band 2", "Band 3"},
+			},
+			{
+				ITunesID:          202,
+				Title:             "Track Two",
+				Artist:            "Artist Two",
+				Year:              2021,
+				AudioFile:         "audio/202.m4a",
+				ArtFile:           "art/202.jpg",
+				TitleDistractors:  []string{"Wrong A", "Wrong B", "Wrong C"},
+				ArtistDistractors: []string{"Band A", "Band B", "Band C"},
+			},
+		},
+	}
+	raw, _ := json.MarshalIndent(pl, "", "  ")
+	if err := os.WriteFile(filepath.Join(plDir, "playlist.json"), raw, 0644); err != nil {
+		t.Fatal(err)
+	}
+	playlists, order, err := playlist.Load(tmp)
+	if err != nil {
+		t.Fatal(err)
+	}
+	hub := NewHub(playlists, order)
+	srv := newWSTestServer(hub)
+	defer srv.Close()
+
+	wsBase := "ws" + strings.TrimPrefix(srv.URL, "http")
+
+	hostConn, _, err := websocket.DefaultDialer.Dial(wsBase+"/ws?role=host", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer hostConn.Close()
+	hostInit := readWSState(t, hostConn, PhaseLobby)
+	if !hostInit.IsAudioHost {
+		t.Fatalf("expected Host Screen to be default audio host")
+	}
+
+	p1Conn, _, err := websocket.DefaultDialer.Dial(wsBase+"/ws?role=player", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer p1Conn.Close()
+	if err := p1Conn.WriteJSON(InboundMsg{Type: "JOIN", PlayerID: "p1", Name: "Alice"}); err != nil {
+		t.Fatal(err)
+	}
+	_ = readWSState(t, p1Conn, PhaseLobby)
+
+	p2Conn, _, err := websocket.DefaultDialer.Dial(wsBase+"/ws?role=player", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer p2Conn.Close()
+	if err := p2Conn.WriteJSON(InboundMsg{Type: "JOIN", PlayerID: "p2", Name: "Bob"}); err != nil {
+		t.Fatal(err)
+	}
+	_ = readWSState(t, p2Conn, PhaseLobby)
+
+	// Player cannot invoke SET_AUDIO_HOST.
+	if err := p1Conn.WriteJSON(InboundMsg{Type: "SET_AUDIO_HOST", PlayerID: "p1"}); err != nil {
+		t.Fatal(err)
+	}
+	time.Sleep(50 * time.Millisecond)
+	hub.mu.Lock()
+	if hub.audioHostPlayerID != "" {
+		hub.mu.Unlock()
+		t.Fatalf("player must not be able to assign audio host")
+	}
+	hub.mu.Unlock()
+
+	// Host assigns Alice (p1) as Music Host.
+	if err := hostConn.WriteJSON(InboundMsg{Type: "SET_AUDIO_HOST", PlayerID: "p1"}); err != nil {
+		t.Fatal(err)
+	}
+	hostAfterAssign := readWSStateMatching(t, hostConn, func(st StateMsg) bool {
+		return st.AudioHostPlayerID == "p1"
+	})
+	if hostAfterAssign.IsAudioHost || hostAfterAssign.AudioHostName != "Alice" || hostAfterAssign.AudioHostReady {
+		t.Fatalf("unexpected host state after assign: %+v", hostAfterAssign)
+	}
+	p1Assigned := readWSStateMatching(t, p1Conn, func(st StateMsg) bool {
+		return st.AudioHostPlayerID == "p1"
+	})
+	if !p1Assigned.IsAudioHost {
+		t.Fatalf("expected p1 to have IsAudioHost=true")
+	}
+	p2Assigned := readWSStateMatching(t, p2Conn, func(st StateMsg) bool {
+		return st.AudioHostPlayerID == "p1"
+	})
+	if p2Assigned.IsAudioHost {
+		t.Fatalf("expected p2 to have IsAudioHost=false")
+	}
+
+	// Non-audio-host AUDIO_READY is ignored.
+	if err := p2Conn.WriteJSON(InboundMsg{Type: "AUDIO_READY"}); err != nil {
+		t.Fatal(err)
+	}
+	time.Sleep(50 * time.Millisecond)
+	hub.mu.Lock()
+	if hub.audioHostReady {
+		hub.mu.Unlock()
+		t.Fatalf("non-audio-host AUDIO_READY must be ignored")
+	}
+	hub.mu.Unlock()
+
+	// Selected Music Host sends AUDIO_READY.
+	if err := p1Conn.WriteJSON(InboundMsg{Type: "AUDIO_READY"}); err != nil {
+		t.Fatal(err)
+	}
+	hostReady := readWSStateMatching(t, hostConn, func(st StateMsg) bool {
+		return st.AudioHostReady
+	})
+	if !hostReady.AudioHostReady {
+		t.Fatalf("expected AudioHostReady=true after p1 reports ready")
+	}
+
+	// Start game with audio_sync enabled. Only p1 receives AudioURL / NextAudioURL (and no NextArtURL).
+	if err := hostConn.WriteJSON(InboundMsg{
+		Type:       "START_GAME",
+		PlaylistID: "dj-pack",
+		Mode:       ModeTitle,
+		Shuffle:    false,
+		AudioSync:  true,
+	}); err != nil {
+		t.Fatal(err)
+	}
+	hostPlaying := readWSStateMatching(t, hostConn, func(st StateMsg) bool {
+		return st.Phase == PhasePlaying && st.AudioPending
+	})
+	if hostPlaying.RoundData == nil || hostPlaying.RoundData.AudioURL != "" || hostPlaying.RoundData.NextAudioURL != "" {
+		t.Fatalf("Host Screen must not receive audio URLs when player is Music Host: %+v", hostPlaying.RoundData)
+	}
+	if hostPlaying.RoundData.NextArtURL != "/playlists/dj-pack/art/202.jpg" {
+		t.Fatalf("Host Screen should still receive NextArtURL: %+v", hostPlaying.RoundData)
+	}
+	p1Playing := readWSStateMatching(t, p1Conn, func(st StateMsg) bool {
+		return st.Phase == PhasePlaying && st.AudioPending
+	})
+	if p1Playing.RoundData == nil || p1Playing.RoundData.AudioURL != "/playlists/dj-pack/audio/201.m4a" {
+		t.Fatalf("expected p1 AudioURL, got %+v", p1Playing.RoundData)
+	}
+	if p1Playing.RoundData.NextAudioURL != "/playlists/dj-pack/audio/202.m4a" {
+		t.Fatalf("expected p1 NextAudioURL, got %+v", p1Playing.RoundData)
+	}
+	if p1Playing.RoundData.NextArtURL != "" || p1Playing.RoundData.NextImageURL != "" {
+		t.Fatalf("player Music Host must not receive NextArtURL/NextImageURL: %+v", p1Playing.RoundData)
+	}
+	p2Playing := readWSStateMatching(t, p2Conn, func(st StateMsg) bool {
+		return st.Phase == PhasePlaying && st.AudioPending
+	})
+	if p2Playing.RoundData == nil || p2Playing.RoundData.AudioURL != "" || p2Playing.RoundData.NextAudioURL != "" {
+		t.Fatalf("non-DJ player must not receive audio URLs: %+v", p2Playing.RoundData)
+	}
+
+	// Host Screen AUDIO_STARTED must be ignored while p1 is Music Host.
+	if err := hostConn.WriteJSON(InboundMsg{Type: "AUDIO_STARTED", RoundSeq: p1Playing.RoundSeq}); err != nil {
+		t.Fatal(err)
+	}
+	time.Sleep(50 * time.Millisecond)
+	hub.mu.Lock()
+	if !hub.audioPending {
+		hub.mu.Unlock()
+		t.Fatalf("AUDIO_STARTED from non-audio-host must not start round clock")
+	}
+	hub.mu.Unlock()
+
+	// p1 AUDIO_STARTED starts the round clock.
+	if err := p1Conn.WriteJSON(InboundMsg{Type: "AUDIO_STARTED", RoundSeq: p1Playing.RoundSeq}); err != nil {
+		t.Fatal(err)
+	}
+	_ = readWSStateMatching(t, p1Conn, func(st StateMsg) bool {
+		return st.Phase == PhasePlaying && !st.AudioPending
+	})
+
+	// Mid-round switch from p1 to p2 clears AudioHostReady and moves AudioURL to p2.
+	if err := hostConn.WriteJSON(InboundMsg{Type: "SET_AUDIO_HOST", PlayerID: "p2"}); err != nil {
+		t.Fatal(err)
+	}
+	p2Switched := readWSStateMatching(t, p2Conn, func(st StateMsg) bool {
+		return st.Phase == PhasePlaying && st.AudioHostPlayerID == "p2" && st.IsAudioHost
+	})
+	if p2Switched.AudioHostReady {
+		t.Fatalf("expected AudioHostReady reset when switching Music Host")
+	}
+	if p2Switched.RoundData == nil || p2Switched.RoundData.AudioURL != "/playlists/dj-pack/audio/201.m4a" {
+		t.Fatalf("expected p2 to receive current round AudioURL on mid-round switch: %+v", p2Switched.RoundData)
+	}
+	p1AfterSwitch := readWSStateMatching(t, p1Conn, func(st StateMsg) bool {
+		return st.AudioHostPlayerID == "p2"
+	})
+	if p1AfterSwitch.IsAudioHost || (p1AfterSwitch.RoundData != nil && p1AfterSwitch.RoundData.AudioURL != "") {
+		t.Fatalf("expected p1 to lose IsAudioHost and AudioURL after switch: %+v", p1AfterSwitch)
+	}
+
+	// Kicking the active Music Host resets back to Host Screen.
+	if err := hostConn.WriteJSON(InboundMsg{Type: "KICK_PLAYER", PlayerID: "p2"}); err != nil {
+		t.Fatal(err)
+	}
+	hostAfterKick := readWSStateMatching(t, hostConn, func(st StateMsg) bool {
+		return st.AudioHostPlayerID == "" && st.IsAudioHost
+	})
+	if hostAfterKick.RoundData == nil || hostAfterKick.RoundData.AudioURL != "/playlists/dj-pack/audio/201.m4a" {
+		t.Fatalf("expected Host Screen to regain AudioURL after kicking DJ: %+v", hostAfterKick.RoundData)
+	}
+
+	// Reassign to p1, advance to Round 2 (audio_pending), then disconnect p1 -> failsafe starts clock.
+	if err := hostConn.WriteJSON(InboundMsg{Type: "SET_AUDIO_HOST", PlayerID: "p1"}); err != nil {
+		t.Fatal(err)
+	}
+	_ = readWSStateMatching(t, hostConn, func(st StateMsg) bool {
+		return st.AudioHostPlayerID == "p1"
+	})
+	if err := hostConn.WriteJSON(InboundMsg{Type: "NEXT_ROUND"}); err != nil {
+		t.Fatal(err)
+	}
+	_ = readWSStateMatching(t, hostConn, func(st StateMsg) bool {
+		return st.Phase == PhasePlaying && st.Round == 2 && st.AudioPending
+	})
+	_ = p1Conn.Close()
+	hostAfterDisconnect := readWSStateMatching(t, hostConn, func(st StateMsg) bool {
+		return st.Phase == PhasePlaying && st.Round == 2 && !st.AudioPending
+	})
+	if hostAfterDisconnect.AudioHostReady {
+		t.Fatalf("expected AudioHostReady=false after DJ disconnects")
+	}
+
+	// Switch back to Host Screen explicitly.
+	if err := hostConn.WriteJSON(InboundMsg{Type: "SET_AUDIO_HOST", PlayerID: ""}); err != nil {
+		t.Fatal(err)
+	}
+	hostFinal := readWSStateMatching(t, hostConn, func(st StateMsg) bool {
+		return st.AudioHostPlayerID == "" && st.IsAudioHost
+	})
+	if hostFinal.RoundData == nil || hostFinal.RoundData.AudioURL != "/playlists/dj-pack/audio/202.m4a" {
+		t.Fatalf("expected Host Screen AudioURL for Round 2: %+v", hostFinal.RoundData)
+	}
+}

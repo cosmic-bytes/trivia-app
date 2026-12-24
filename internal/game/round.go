@@ -288,6 +288,10 @@ func (h *Hub) handleStartGame(c *Client, playlistID, mode string, shuffle bool, 
 		keptOrder = append(keptOrder, pid)
 	}
 	h.playerOrder = keptOrder
+	if h.audioHostPlayerID != "" && h.players[h.audioHostPlayerID] == nil {
+		h.audioHostPlayerID = ""
+		h.audioHostReady = false
+	}
 	h.resetAllCardsLocked()
 
 	h.startRoundLocked()
@@ -366,6 +370,10 @@ func (h *Hub) handleBackToLobby() {
 	for _, p := range h.players {
 		p.resetGame()
 	}
+	if h.audioHostPlayerID != "" && h.players[h.audioHostPlayerID] == nil {
+		h.audioHostPlayerID = ""
+		h.audioHostReady = false
+	}
 	h.resetAllCardsLocked()
 
 	deliveries := h.prepareBroadcastLocked()
@@ -387,6 +395,13 @@ func (h *Hub) handleKickPlayer(playerID string) {
 		}
 	}
 	h.playerOrder = filtered
+	if h.audioHostPlayerID == playerID {
+		h.audioHostPlayerID = ""
+		h.audioHostReady = false
+	}
+	if h.phase == PhasePlaying && h.audioPending && !h.hasAudioHostConnLocked() {
+		h.beginPlayClockLocked()
+	}
 	if h.phase == PhasePlaying && h.allConnectedAnsweredLocked() {
 		h.endRoundLocked()
 	} else if h.isCardBreakActiveLocked() && h.allConnectedCardReadyLocked() {
@@ -427,7 +442,7 @@ func (h *Hub) startRoundLocked() {
 		p.resetRound()
 	}
 
-	if h.audioSyncEnabled && h.currentItem.AudioFile != "" && h.hasHostConnLocked() {
+	if h.audioSyncEnabled && h.currentItem.AudioFile != "" && h.hasAudioHostConnLocked() {
 		h.audioPending = true
 		h.roundStartedAt = time.Time{}
 		seq := h.roundSeq
@@ -438,15 +453,6 @@ func (h *Hub) startRoundLocked() {
 	}
 
 	h.beginPlayClockLocked()
-}
-
-func (h *Hub) hasHostConnLocked() bool {
-	for cl := range h.clients {
-		if cl.role == RoleHost {
-			return true
-		}
-	}
-	return false
 }
 
 func (h *Hub) beginPlayClockLocked() {
@@ -463,11 +469,52 @@ func (h *Hub) beginPlayClockLocked() {
 	})
 }
 
-func (h *Hub) handleAudioStarted(seq int64) {
+func (h *Hub) handleSetAudioHost(c *Client, playerID string) {
+	cleanID := strings.TrimSpace(playerID)
 	var deliveries []outboundDelivery
 
 	h.mu.Lock()
-	if h.phase == PhasePlaying && h.audioPending && h.roundSeq == seq {
+	if cleanID == "" {
+		h.audioHostPlayerID = ""
+		h.audioHostReady = false
+	} else {
+		if _, ok := h.players[cleanID]; !ok {
+			h.mu.Unlock()
+			h.sendError(c, "Selected player is not in the game.")
+			return
+		}
+		if h.audioHostPlayerID != cleanID {
+			h.audioHostPlayerID = cleanID
+			h.audioHostReady = false
+		}
+	}
+	if h.phase == PhasePlaying && h.audioPending && !h.hasAudioHostConnLocked() {
+		h.beginPlayClockLocked()
+	}
+	deliveries = h.prepareBroadcastLocked()
+	h.mu.Unlock()
+
+	h.sendDeliveries(deliveries)
+}
+
+func (h *Hub) handleAudioReady(c *Client) {
+	var deliveries []outboundDelivery
+
+	h.mu.Lock()
+	if h.audioHostPlayerID != "" && c.role == RolePlayer && c.playerID == h.audioHostPlayerID && !h.audioHostReady {
+		h.audioHostReady = true
+		deliveries = h.prepareBroadcastLocked()
+	}
+	h.mu.Unlock()
+
+	h.sendDeliveries(deliveries)
+}
+
+func (h *Hub) handleAudioStarted(c *Client, seq int64) {
+	var deliveries []outboundDelivery
+
+	h.mu.Lock()
+	if h.phase == PhasePlaying && h.audioPending && h.roundSeq == seq && h.isClientAudioHostLocked(c) {
 		h.beginPlayClockLocked()
 		deliveries = h.prepareBroadcastLocked()
 	}

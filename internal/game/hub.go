@@ -52,9 +52,11 @@ type Hub struct {
 	nextRoundBlackout   bool
 	activeRoundBlackout bool
 	audioSyncEnabled    bool
-	audioPending       bool
-	audioReadyTimer    *time.Timer
-	cardSeq            int64
+	audioPending        bool
+	audioReadyTimer     *time.Timer
+	audioHostPlayerID   string
+	audioHostReady      bool
+	cardSeq             int64
 	roundCardEvents    []cards.Event
 	autoAdvance        bool
 	autoAdvanceSec     int
@@ -270,7 +272,7 @@ func (h *Hub) unregisterClient(c *Client) {
 		delete(h.clients, c)
 		drop = true
 	}
-	if c.role == RoleHost && h.phase == PhasePlaying && h.audioPending && !h.hasOtherHostConnLocked(c) {
+	if h.isClientAudioHostLocked(c) && h.phase == PhasePlaying && h.audioPending && !h.hasOtherAudioHostConnLocked(c) {
 		h.beginPlayClockLocked()
 		deliveries = h.prepareBroadcastLocked()
 	}
@@ -278,6 +280,9 @@ func (h *Hub) unregisterClient(c *Client) {
 		if p, exists := h.players[c.playerID]; exists {
 			if !h.hasOtherPlayerConnLocked(c.playerID, c) {
 				p.Connected = false
+				if c.playerID == h.audioHostPlayerID {
+					h.audioHostReady = false
+				}
 			}
 		}
 		if h.phase == PhasePlaying && h.allConnectedAnsweredLocked() {
@@ -314,6 +319,34 @@ func (h *Hub) hasOtherHostConnLocked(exclude *Client) bool {
 	return false
 }
 
+func (h *Hub) isClientAudioHostLocked(c *Client) bool {
+	if c == nil {
+		return false
+	}
+	if h.audioHostPlayerID == "" {
+		return c.role == RoleHost
+	}
+	return c.role == RolePlayer && c.playerID == h.audioHostPlayerID
+}
+
+func (h *Hub) hasAudioHostConnLocked() bool {
+	for cl := range h.clients {
+		if h.isClientAudioHostLocked(cl) {
+			return true
+		}
+	}
+	return false
+}
+
+func (h *Hub) hasOtherAudioHostConnLocked(exclude *Client) bool {
+	for cl := range h.clients {
+		if cl != exclude && h.isClientAudioHostLocked(cl) {
+			return true
+		}
+	}
+	return false
+}
+
 func (h *Hub) handleMessage(c *Client, raw []byte) {
 	var msg InboundMsg
 	if err := json.Unmarshal(raw, &msg); err != nil {
@@ -343,10 +376,17 @@ func (h *Hub) handleMessage(c *Client, raw []byte) {
 		}
 		h.handleStartGame(c, msg.PlaylistID, msg.Mode, msg.Shuffle, msg.SongCount, msg.CardsEnabled, msg.CardRollMode, msg.AudioSync)
 	case "AUDIO_STARTED":
+		h.handleAudioStarted(c, msg.RoundSeq)
+	case "SET_AUDIO_HOST":
 		if c.role != RoleHost {
 			return
 		}
-		h.handleAudioStarted(msg.RoundSeq)
+		h.handleSetAudioHost(c, msg.PlayerID)
+	case "AUDIO_READY":
+		if c.role != RolePlayer {
+			return
+		}
+		h.handleAudioReady(c)
 	case "SET_CARDS_MODE":
 		if c.role != RoleHost {
 			return

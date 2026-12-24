@@ -90,7 +90,7 @@ func newEmbeddedAsset(webFS fs.FS, filePath, contentType string) embeddedAsset {
 	if err == nil {
 		_, writeErr := gz.Write(raw)
 		closeErr := gz.Close()
-		if writeErr == nil && closeErr == nil {
+		if writeErr == nil && closeErr == nil && buf.Len() < len(raw) {
 			gzipped = buf.Bytes()
 		}
 	}
@@ -184,12 +184,18 @@ func NewRouterWithOptions(hub GameHandler, webFS fs.FS, playlistsDir string, pla
 	styleCSS := newEmbeddedAsset(webFS, "web/style.css", "text/css; charset=utf-8")
 	appJS := newEmbeddedAsset(webFS, "web/app.js", "application/javascript; charset=utf-8")
 	cardsJS := newEmbeddedAsset(webFS, "web/cards.js", "application/javascript; charset=utf-8")
+	faviconICO := newEmbeddedAsset(webFS, "web/favicon.ico", "image/x-icon")
+	favicon32 := newEmbeddedAsset(webFS, "web/favicon-32x32.png", "image/png")
+	favicon96 := newEmbeddedAsset(webFS, "web/favicon-96x96.png", "image/png")
 
 	mux.HandleFunc("/host", hostHTML.serve)
 	mux.HandleFunc("/play", playHTML.serve)
 	mux.HandleFunc("/style.css", styleCSS.serve)
 	mux.HandleFunc("/app.js", appJS.serve)
 	mux.HandleFunc("/cards.js", cardsJS.serve)
+	mux.HandleFunc("/favicon.ico", faviconICO.serve)
+	mux.HandleFunc("/favicon-32x32.png", favicon32.serve)
+	mux.HandleFunc("/favicon-96x96.png", favicon96.serve)
 
 	mux.HandleFunc("/qr.png", func(w http.ResponseWriter, r *http.Request) {
 		targetURL := resolveQRPlayURL(r, playURL)

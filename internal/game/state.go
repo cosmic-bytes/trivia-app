@@ -73,16 +73,22 @@ func (h *Hub) buildRoundPayloadLocked(c *Client, plPrefix string) *RoundPayload 
 	if h.currentItem.ImageFile != "" && !(h.phase == PhasePlaying && h.audioPending) {
 		rp.ImageURL = plPrefix + strings.TrimPrefix(h.currentItem.ImageFile, "/")
 	}
-	if c.role == RoleHost {
+	if h.isClientAudioHostLocked(c) {
 		if h.currentItem.AudioFile != "" {
 			rp.AudioURL = plPrefix + strings.TrimPrefix(h.currentItem.AudioFile, "/")
 		}
-		// Expose the next round's media URLs only to the host so it can preload in the background.
+		// Expose the next round's audio URL to the active Music Host so it can preload in the background.
 		if h.roundNumber >= 1 && h.roundNumber < len(h.queue) {
 			nextItem := h.queue[h.roundNumber]
 			if nextItem.AudioFile != "" {
 				rp.NextAudioURL = plPrefix + strings.TrimPrefix(nextItem.AudioFile, "/")
 			}
+		}
+	}
+	if c.role == RoleHost {
+		// Expose the next round's art/image URLs only to the host screen for preloading.
+		if h.roundNumber >= 1 && h.roundNumber < len(h.queue) {
+			nextItem := h.queue[h.roundNumber]
 			if nextItem.RevealImageFile != "" {
 				rp.NextArtURL = plPrefix + strings.TrimPrefix(nextItem.RevealImageFile, "/")
 			}
@@ -220,6 +226,13 @@ func (h *Hub) marshalStateLocked(c *Client) []byte {
 		catalogCopy = cards.Catalog()
 	}
 
+	audioHostName := ""
+	if h.audioHostPlayerID != "" {
+		if p := h.players[h.audioHostPlayerID]; p != nil {
+			audioHostName = p.Name
+		}
+	}
+
 	state := StateMsg{
 		Type:                "STATE",
 		Phase:               h.phase,
@@ -241,6 +254,10 @@ func (h *Hub) marshalStateLocked(c *Client) []byte {
 		NextRoundBlitz:      cardBreakActive && h.nextRoundBlitz,
 		BlackoutRound:       h.phase == PhasePlaying && h.cardsEnabled && h.activeRoundBlackout,
 		AudioPending:        h.phase == PhasePlaying && h.audioPending,
+		AudioHostPlayerID:   h.audioHostPlayerID,
+		AudioHostName:       audioHostName,
+		AudioHostReady:      h.audioHostPlayerID != "" && h.audioHostReady,
+		IsAudioHost:         h.isClientAudioHostLocked(c),
 		RemainingMs:         remainingMs,
 		AutoAdvance:         h.autoAdvance,
 		AutoAdvanceSec:      h.autoAdvanceSec,
